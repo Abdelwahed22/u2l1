@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ٦ · الدرس 6-1: الاستدلال الإحصائي — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني الثانوي. الدرس 6-1 الاستدلال الإحصائي: التقدير النقطي والفاصل، فترة الثقة، اختبار الفرضيات، القيمة الاحتمالية ومستوى الدلالة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start;gap:8px}
+.era{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.9}
+.era dl{margin:0;display:grid;gap:4px}
+.era dt{font-weight:700;font-family:var(--f-d);font-size:.92rem;color:var(--accent)}
+.era dd{margin:0 0 6px}
+@media (max-width:560px){
+ .q .row{flex-wrap:wrap}
+ .q .row>span{flex:1 1 100%;min-width:0}
+ .q .row select.inp,.q .row input.inp{max-width:100%;width:100%}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u4l1"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main>
+<section class="view" id="v-intro" hidden>
+ <div class="vh"><p class="kicker">Statistical Inference</p><h1>الاستدلال الإحصائي</h1>
+ <p class="lead">قد يصعب دراسة كل فرد في المجتمع، لذا ندرس عينة منه ونستخدم نتائجها لتقدير خصائص المجتمع أو اختبار ادعاءات عنه؛ وهذا هو الاستدلال الإحصائي.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أهداف التعلم</h3>
+  <ul>
+   <li>شرح الفرق بين التقدير بنقطة والتقدير بفترة، بما في ذلك معنى مستوى الثقة.</li>
+   <li>وصف إجراءات اختبار الفرضيات، موضحًا المحاذير الواجب مراعاتها عند تفسير نتائجه.</li>
+  </ul>
+  <h3>المفاهيم الأساسية</h3>
+  <p class="muted">الاستدلال الإحصائي · التقدير النقطي / الفاصل · فترة الثقة ومستوى الثقة · فرضية العدم / الفرضية البديلة · القيمة الاحتمالية ومستوى الدلالة · أخطاء النوع الأول / الثاني</p>
+ </div>
+ <aside class="panel"><h3>السؤال الرئيس</h3>
+  <p>كيف يمكننا الاستنتاج من عينة إلى مجتمع كامل، وكيف نقيس عدم اليقين في هذا الاستنتاج؟</p>
+  <p class="try"><b>لاحظ:</b> بما أن العينة جزء من المجتمع، تحمل النتائج قدرًا من عدم اليقين ينبغي قياسه والإفصاح عنه، كما أن الدلالة الإحصائية لا تعني بالضرورة الأهمية العملية.</p>
+ </aside></div>
+ <div class="panel"><h3>النهجان</h3>
+  <div class="tw"><table>
+   <thead><tr><th>النهج</th><th>الوصف</th><th>مثال</th></tr></thead>
+   <tbody>
+    <tr><th>التقدير</th><td>استخدام بيانات العينة لتقدير خصائص المجتمع بقيمة واحدة أو بنطاق من القيم</td><td>استنتاج متوسط طول المجتمع من متوسط طول العينة</td></tr>
+    <tr><th>اختبار الفرضيات</th><td>تقييم مدى تعارض البيانات مع فرضية العدم في ظل نموذج وافتراضات محددة</td><td>اختبار ما إذا كانت البيانات تقدم دليلًا على اختلاف الأداء بين طريقتين</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات</h1><p class="lead">مصطلحات الدرس كما وردت في الكتاب.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead>
+  <tbody>
+   <tr><th>الاستدلال الإحصائي</th><td>الاستنتاج من العينة إلى المجتمع.</td></tr>
+   <tr><th>التقدير</th><td>استنتاج خصائص المجتمع بالأرقام.</td></tr>
+   <tr><th>اختبار الفرضيات</th><td>الحكم على ادعاء بخصوص المجتمع.</td></tr>
+   <tr><th>فرضية العدم (H0)</th><td>نقطة البداية القائلة بـ«لا فرق» أو «لا علاقة».</td></tr>
+   <tr><th>الفرضية البديلة (H1)</th><td>التي تُتبنى إذا رُفضت H0.</td></tr>
+   <tr><th>القيمة الاحتمالية (p)</th><td>احتمال الحصول على بيانات بهذا التطرف أو أشد إذا كانت H0 صحيحة.</td></tr>
+   <tr><th>مستوى الدلالة (α)</th><td>القيمة الحدية لرفض H0، تُحدَّد قبل رؤية النتيجة.</td></tr>
+   <tr><th>ذو دلالة إحصائية</th><td>القيمة الاحتمالية أقل من القيمة الحدية.</td></tr>
+   <tr><th>مهم عمليًا</th><td>كبير بما يكفي ليكون له أثر في الواقع.</td></tr>
+   <tr><th>خطأ النوع الأول</th><td>إنذار كاذب: رفض H0 وهي صحيحة.</td></tr>
+   <tr><th>خطأ النوع الثاني</th><td>تفويت للاكتشاف: عدم رفض H0 وهي غير صحيحة.</td></tr>
+  </tbody>
+ </table></div></div>
+</section>
+
+<section class="view" id="v-estimate" hidden>
+ <div class="vh"><p class="kicker">Estimation</p><h1>التقدير النقطي والتقدير الفاصل</h1><p class="lead">التقدير النقطي سهل الفهم لأنه يُعرض كقيمة واحدة، ولكن عدم يقين التقدير يكون غير مرئي. أما التقدير الفاصل فله عرض، فيظهر درجة عدم اليقين أيضًا.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>اضغط لترى الفرق</h3>
+  <div class="flow" id="est" role="group" aria-label="نوع التقدير"></div>
+  <div class="era" id="estd" aria-live="polite"></div>
+ </div>
+ <aside class="panel"><h3>توقف وفكّر</h3>
+  <p>قيمة واحدة أم مدى — أي تقدير يُظهر لك مدى عدم اليقين؟</p>
+  <details><summary>اعرض الإجابة</summary><p>التقدير الفاصل (المدى)، لأنه يعرض فترة من القيم مع مستوى ثقة بدلًا من قيمة واحدة تُخفي عدم اليقين.</p></details>
+  <p class="muted">مستوى الثقة بيان عن الطريقة لا عن فترة بعينها: عدد مرات احتواء الطريقة للحقيقة لو تكرر أخذ العينات.</p>
+ </aside></div>
+
+ <figure style="margin:14px auto;max-width:680px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px">
+  <svg viewBox="0 0 400 170" width="100%" height="auto" role="img" aria-label="التقدير النقطي مقابل فاصل الثقة" style="display:block">
+   <line x1="20" y1="110" x2="380" y2="110" stroke="currentColor" stroke-width="2"/>
+   <g stroke="currentColor" stroke-width="2">
+    <line x1="40" y1="105" x2="40" y2="115"/><line x1="120" y1="105" x2="120" y2="115"/>
+    <line x1="200" y1="105" x2="200" y2="115"/><line x1="280" y1="105" x2="280" y2="115"/><line x1="360" y1="105" x2="360" y2="115"/>
+   </g>
+   <rect x="120" y="52" width="160" height="16" rx="8" fill="var(--accent)" opacity="0.35"/>
+   <line x1="120" y1="60" x2="120" y2="68" stroke="var(--accent)" stroke-width="3"/>
+   <line x1="280" y1="60" x2="280" y2="68" stroke="var(--accent)" stroke-width="3"/>
+   <circle cx="200" cy="60" r="7" fill="var(--accent)"/>
+   <text x="200" y="40" text-anchor="middle" font-size="13" fill="currentColor">فاصل الثقة (تقدير ± هامش خطأ)</text>
+   <text x="200" y="90" text-anchor="middle" font-size="12" fill="currentColor">التقدير النقطي (متوسط العينة)</text>
+   <text x="40" y="132" text-anchor="middle" font-size="11" fill="currentColor">قيمة منخفضة</text>
+   <text x="360" y="132" text-anchor="middle" font-size="11" fill="currentColor">قيمة مرتفعة</text>
+   <text x="200" y="155" text-anchor="middle" font-size="11" fill="currentColor">المحور: قيم المتغير في المجتمع</text>
+  </svg>
+  <figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل توضيحي — التقدير النقطي والفاصل</b><br>التقدير النقطي رقم واحد، والفاصل يبيّن مدى عدم اليقين حوله: كلما اتسع الفاصل قلّت دقة تحديد القيمة.</figcaption>
+ </figure>
+</section>
+
+<section class="view" id="v-hypothesis" hidden>
+ <div class="vh"><p class="kicker">Hypothesis Testing</p><h1>اختبار الفرضيات</h1><p class="lead">اختبار الفرضيات إجراء يستخدم البيانات لتقييم الدليل ضد فرضية العدم، ولا يثبت صحة فرضية أو خطأها يقينًا.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>الخطوات الأربع</h3>
+  <div class="flow" id="hyp" role="group" aria-label="خطوات اختبار الفرضيات"></div>
+  <div class="era" id="hypd" aria-live="polite"></div>
+ </div>
+ <aside class="panel"><h3>مثال الكتاب</h3>
+  <p>ادعاء: «طريقة التعلم الجديدة تحقق متوسط درجات أعلى من التقليدية».</p>
+  <ul>
+   <li><b>H0:</b> لا يوجد فرق في متوسط الدرجات بين طريقتي التعلم.</li>
+   <li><b>H1:</b> طريقة التعلم الجديدة تحقق متوسط درجات أعلى.</li>
+   <li><b>α = 0.05</b> تُحدَّد مسبقًا قبل رؤية النتيجة.</li>
+   <li>إذا كانت p = 0.02 فإن p &lt; α فنرفض H0.</li>
+  </ul>
+ </aside></div>
+ <div class="panel"><h3>جرّب: القرار</h3>
+  <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">
+   <label class="muted">القيمة الاحتمالية p<br><input class="inp" id="pv" type="number" step="0.01" value="0.02" style="width:110px"></label>
+   <label class="muted">مستوى الدلالة α<br><select class="inp" id="al"><option value="0.05">0.05</option><option value="0.01">0.01</option><option value="0.10">0.10</option></select></label>
+   <button class="btn primary" type="button" id="dec">اتخذ الحكم</button>
+  </div>
+  <p class="era" id="decout" aria-live="polite"></p>
+ </div>
+
+ <figure style="margin:14px auto;max-width:680px;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px">
+  <svg viewBox="0 0 400 180" width="100%" height="auto" role="img" aria-label="اختبار الفرضيات: منطقة الرفض ومستوى الدلالة" style="display:block">
+   <path d="M20 140 C70 140 95 60 130 60 C165 60 175 140 200 140 C225 140 235 60 270 60 C305 60 330 140 380 140" fill="none" stroke="currentColor" stroke-width="2"/>
+   <path d="M20 140 C70 140 95 60 130 60 L130 140 Z" fill="var(--accent)" opacity="0.18"/>
+   <path d="M270 60 C305 60 330 140 380 140 L270 140 Z" fill="var(--accent)" opacity="0.18"/>
+   <line x1="20" y1="140" x2="380" y2="140" stroke="currentColor" stroke-width="2"/>
+   <line x1="130" y1="60" x2="130" y2="140" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+   <line x1="270" y1="60" x2="270" y2="140" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+   <line x1="320" y1="88" x2="320" y2="140" stroke="var(--accent)" stroke-width="2.5"/>
+   <circle cx="320" cy="88" r="4" fill="var(--accent)"/>
+   <text x="75" y="160" text-anchor="middle" font-size="12" fill="currentColor">α/2 رفض</text>
+   <text x="325" y="160" text-anchor="middle" font-size="12" fill="currentColor">α/2 رفض</text>
+   <text x="200" y="160" text-anchor="middle" font-size="12" fill="currentColor">منطقة عدم الرفض</text>
+   <text x="200" y="30" text-anchor="middle" font-size="13" fill="currentColor">توزيع الإحصاء تحت فرضية العدم</text>
+   <text x="320" y="78" text-anchor="middle" font-size="12" fill="var(--accent)">القيمة المشاهدة</text>
+  </svg>
+  <figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل توضيحي — اختبار الفرضيات: α والقيمة الاحتمالية</b><br>α يحدد منطقة الرفض مسبقًا. فإذا وقعت القيمة المشاهدة في منطقة الرفض — أي إن كانت قيمة p أصغر من α — رفضنا فرضية العدم.</figcaption>
+ </figure>
+</section>
+
+<section class="view" id="v-errors" hidden>
+ <div class="vh"><p class="kicker">Errors &amp; Significance</p><h1>الأخطاء والدلالة</h1><p class="lead">قرار p مقابل α قاعدة إجرائية في الاختبار، لكنه لا يثبت صحة النتيجة أو أهميتها العملية.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>المفهوم</th><th>المعنى</th></tr></thead>
+  <tbody>
+   <tr><th>خطأ النوع الأول</th><td>إنذار كاذب: نرفض H0 وهي صحيحة.</td></tr>
+   <tr><th>خطأ النوع الثاني</th><td>تفويت للاكتشاف: لا نرفض H0 وهي غير صحيحة.</td></tr>
+   <tr><th>الدلالة الإحصائية</th><td>p ≤ α: النتيجة ذات دلالة إحصائية وفق α المحدد، من دون إثبات H1 يقينًا.</td></tr>
+   <tr><th>الأهمية العملية</th><td>الفرق كبير بما يكفي ليكون له أثر فعلي — أمر مختلف عن الدلالة.</td></tr>
+  </tbody>
+ </table></div>
+ <p class="muted">مثال الكتاب: مقارنة تصميمين لموقع ببيانات ١٠٠٠٠٠ شخص، وفرق ٠٫١ نقطة مئوية فقط — قد يكون ذا دلالة إحصائية بسبب كبر حجم البيانات، لكن ما إذا كان يؤدي إلى ربح فعلي أو تحسين تجربة المستخدم يحتاج حكمًا من منظور منفصل.</p>
+ </div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Book Questions</p><h1>أسئلة الكتاب</h1><p class="lead">كل أسئلة الدرس من كتاب الوزارة — توقف وفكّر، تدرب، فكر كمهندس، طبق ما تعلمته، وتمارين — بتصحيح فوري وإجابة معلَّلة.</p></div>
+ <div id="qb"></div>
+</section>
+
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Model Exams</p><h1>نماذج الامتحان</h1><p class="lead">أربعة نماذج على الدرس في المستويات الأربعة: العام والمتوسط، الفهم والتطبيق، التحليل والمقارنة، والتفكير النقدي — كل نموذج ٧ صح/خطأ و٧ اختيار وسؤال مقالي، بإجابة معلَّلة لكل سؤال.</p></div>
+ <div id="ex"></div>
+</section>
+</main>
+<script>
+const PAPERS=[
+{k:'p1',title:'النموذج الأول · المستوى العام والمتوسط',note:'أسئلة مباشرة على مفاهيم الدرس.',items:[
+{t:'tf',q:'١. الاستدلال الإحصائي هو استخدام بيانات عينة لتقدير خصائص المجتمع أو اختبار ادعاءات عنه.',v:true,fb:'هذا تعريف الكتاب.'},
+{t:'tf',q:'٢. التقدير النقطي يُظهر عدم اليقين بوضوح مثل التقدير الفاصل.',v:false,fb:'التقدير النقطي قيمة واحدة فيكون عدم يقينه غير مرئي.'},
+{t:'tf',q:'٣. فترة الثقة مدى من القيم يُستخدم في التقدير الفاصل.',v:true,fb:'من مصطلحات الدرس.'},
+{t:'tf',q:'٤. فرضية العدم هي نقطة البداية القائلة بـ«لا فرق» أو «لا علاقة».',v:true,fb:'من تعريف الكتاب لـ H0.'},
+{t:'tf',q:'٥. القيمة الاحتمالية تُحدَّد قبل رؤية النتيجة.',v:false,fb:'مستوى الدلالة α هو الذي يُحدَّد مسبقًا، والقيمة الاحتمالية تُحسب من البيانات.'},
+{t:'tf',q:'٦. إذا كانت p ≤ α نرفض فرضية العدم وتكون النتيجة ذات دلالة إحصائية وفق α المحدد.',v:true,fb:'هذه قاعدة الحكم في الدرس.'},
+{t:'tf',q:'٧. الدلالة الإحصائية تعني بالضرورة أن الأثر مهم عمليًا.',v:false,fb:'الدلالة والأهمية العملية أمران مختلفان.'},
+{t:'mcq',q:'١. استنتاج خصائص المجتمع من العينة يسمى:',o:['أ) التقدير','ب) الاستدلال الإحصائي','ج) اختبار الفرضيات','د) القيمة الاحتمالية'],c:1,ex:'الإجابة: (ب). الاستدلال الإحصائي هو الاستنتاج من العينة إلى المجتمع.'},
+{t:'mcq',q:'٢. التقدير بقيمة واحدة يسمى:',o:['أ) التقدير الفاصل','ب) التقدير النقطي','ج) فترة الثقة','د) مستوى الدلالة'],c:1,ex:'الإجابة: (ب). التقدير النقطي قيمة واحدة.'},
+{t:'mcq',q:'٣. الفرضية التي تُتبنى إذا رُفضت H0 تسمى:',o:['أ) فرضية العدم','ب) الفرضية البديلة','ج) فرضية الصفر','د) فرضية العينة'],c:1,ex:'الإجابة: (ب). الفرضية البديلة H1.'},
+{t:'mcq',q:'٤. احتمال الحصول على بيانات بهذا التطرف أو أشد إذا كانت H0 صحيحة يسمى:',o:['أ) مستوى الدلالة','ب) القيمة الاحتمالية','ج) فترة الثقة','د) مستوى الثقة'],c:1,ex:'الإجابة: (ب). هذا تعريف القيمة الاحتمالية p.'},
+{t:'mcq',q:'٥. القيمة الحدية لرفض H0 تسمى:',o:['أ) مستوى الدلالة α','ب) القيمة الاحتمالية p','ج) H1','د) فترة الثقة'],c:0,ex:'الإجابة: (أ). مستوى الدلالة α.'},
+{t:'mcq',q:'٦. رفض H0 وهي صحيحة يسمى:',o:['أ) خطأ النوع الأول','ب) خطأ النوع الثاني','ج) دلالة إحصائية','د) تقديرًا فاصلًا'],c:0,ex:'الإجابة: (أ). خطأ النوع الأول = إنذار كاذب.'},
+{t:'mcq',q:'٧. عدم رفض H0 وهي غير صحيحة يسمى:',o:['أ) خطأ النوع الأول','ب) خطأ النوع الثاني','ج) أهمية عملية','د) تقديرًا نقطيًا'],c:1,ex:'الإجابة: (ب). خطأ النوع الثاني = تفويت للاكتشاف.'},
+{t:'open',q:'السؤال المقالي: اشرح الفرق بين التقدير النقطي والتقدير الفاصل، وما يعنيه مستوى الثقة، ولماذا يهم ذلك عند الاستنتاج من عينة. [٦ درجات]',a:'<ul><li><b>النقطي:</b> قيمة واحدة تُقدَّر من العينة، سهلة الفهم لكنها تخفي عدم اليقين.</li><li><b>الفاصل:</b> مدى من القيم (فترة ثقة) يُظهر درجة عدم اليقين.</li><li><b>مستوى الثقة:</b> بيان عن الطريقة لا عن فترة بعينها — نسبة المرات التي تحتوي فيها الفترات الحقيقة لو تكرر أخذ العينات.</li><li><b>الأهمية:</b> العينة جزء من المجتمع، فالاستدلال يحمل عدم يقين يجب قياسه والإفصاح عنه.</li></ul>'}
+]},
+{k:'p2',title:'النموذج الثاني · مستوى الفهم والتطبيق',note:'تطبيق على مواقف اختبار.',items:[
+{t:'tf',q:'١. اختبار الفرضيات يثبت صحة الفرضية أو خطأها يقينًا.',v:false,fb:'الكتاب: لا يثبت صحة فرضية أو خطأها يقينًا، بل يقيّم الدليل ضد H0.'},
+{t:'tf',q:'٢. تُوضع الفرضيات قبل حساب القيمة الاحتمالية.',v:true,fb:'الترتيب: وضع الفرضيات، تحديد α، حساب p، الحكم.'},
+{t:'tf',q:'٣. إذا كانت p أكبر من α فلا نرفض فرضية العدم.',v:true,fb:'هذه قاعدة الحكم.'},
+{t:'tf',q:'٤. يمكن تغيير مستوى الدلالة بعد رؤية القيمة الاحتمالية للوصول إلى نتيجة مرغوبة.',v:false,fb:'α يُحدَّد مسبقًا قبل رؤية النتيجة.'},
+{t:'tf',q:'٥. اختيار طريقة الاختبار يعتمد على غرض التحليل ونوع البيانات.',v:true,fb:'من الكتاب عند عرض طرق الاختبار.'},
+{t:'tf',q:'٦. اختبار كاي مربع مناسب لفحص علاقة بين متغيرين فئويين.',v:true,fb:'من أسئلة الكتاب: طريقة تفحص علاقة بين فئتين.'},
+{t:'tf',q:'٧. حجم العينة الكبير يضمن أن الفرق مهم عمليًا.',v:false,fb:'قد يجعل الفرق الصغير ذا دلالة إحصائية فقط.'},
+{t:'mcq',q:'١. اختبار فرضيات بمستوى دلالة 0.01 وقيمة احتمالية 0.03؛ الحكم:',o:['أ) نرفض H0','ب) لا نرفض H0','ج) نرفض H1','د) نغير α'],c:1,ex:'الإجابة: (ب). p = 0.03 > α = 0.01 فلا نرفض H0.'},
+{t:'mcq',q:'٢. مقارنة متوسطي درجات مجموعتين تدرستا بطريقتين مختلفتين؛ الاختبار الأنسب:',o:['أ) اختبار فرق المتوسطين','ب) اختبار العلاقة بين فئتين','ج) تقدير نقطي','د) فترة ثقة'],c:0,ex:'الإجابة: (أ). المتوسطات كمية والمقارنة بين مجموعتين.'},
+{t:'mcq',q:'٣. فحص علاقة بين نوع الجهاز وفئة المنتج المشترى؛ الاختبار الأنسب:',o:['أ) اختبار فرق المتوسطين','ب) اختبار كاي مربع','ج) تقدير فاصل','د) مستوى ثقة'],c:1,ex:'الإجابة: (ب). متغيران فئويان ← كاي مربع.'},
+{t:'mcq',q:'٤. ما الذي يجب تحديده قبل رؤية النتيجة في اختبار الفرضيات؟',o:['أ) القيمة الاحتمالية','ب) مستوى الدلالة α','ج) الحكم النهائي','د) حجم الأثر بعد الحساب'],c:1,ex:'الإجابة: (ب). α يُحدَّد مسبقًا.'},
+{t:'mcq',q:'٥. اختبار أُجري فظهرت p = 0.20 مع α = 0.05؛ الاستنتاج السليم:',o:['أ) نرفض H0','ب) لا نرفض H0 ولا يمكن القول بوجود دلالة إحصائية عند هذا المستوى','ج) نثبت H1','د) نغير α إلى 0.25'],c:1,ex:'الإجابة: (ب). p > α.'},
+{t:'mcq',q:'٦. تقدير متوسط طول المجتمع بفترة ثقة 95٪ يعني أن:',o:['أ) 95٪ من الأفراد داخل الفترة','ب) الطريقة تنتج فترات تحتوي القيمة الحقيقية في 95٪ من المرات لو تكرر أخذ العينات','ج) القيمة الحقيقية مؤكدة','د) العينة غير ممثلة'],c:1,ex:'الإجابة: (ب). مستوى الثقة بيان عن الطريقة لا عن فترة بعينها.'},
+{t:'mcq',q:'٧. أي الحالات التالية تعبر عن خطأ النوع الثاني؟',o:['أ) رفض H0 وهي صحيحة','ب) عدم رفض H0 وهي غير صحيحة','ج) رفض H1','د) تحديد α مسبقًا'],c:1,ex:'الإجابة: (ب). تفويت للاكتشاف.'},
+{t:'open',q:'السؤال المقالي: أجرى باحث اختبارًا لادعاء أن طريقة تدريس جديدة أفضل، فحصل على p = 0.04 مع α = 0.05. اذكر خطوات الاختبار التي كان يجب أن يتبعها، وفسّر النتيجة، وبيّن ما لا تستطيع النتيجة إثباته. [٦ درجات]',a:'<ul><li><b>الخطوات:</b> وضع H0 (لا فرق) وH1 (الطريقة الجديدة أفضل)، تحديد α مسبقًا، حساب p، ثم المقارنة والحكم.</li><li><b>التفسير:</b> p = 0.04 ≤ 0.05 فنرفض H0، والنتيجة ذات دلالة إحصائية وفق α المحدد.</li><li><b>ما لا تثبته:</b> لا تثبت H1 يقينًا، ولا تعني أن الفرق مهم عمليًا.</li><li><b>ما يلزم إضافته:</b> حجم الأثر وفترة الثقة وتصميم الدراسة وتكرار النتيجة قبل قرار تعميم.</li></ul>'}
+]},
+{k:'p3',title:'النموذج الثالث · مستوى التحليل والمقارنة',note:'مقارنة النهجين وتفسير النتائج.',items:[
+{t:'tf',q:'١. التقدير واختبار الفرضيات نهجان للاستدلال الإحصائي يجيبان سؤالين مختلفين.',v:true,fb:'التقدير: ما القيمة التقريبية؟ والاختبار: هل توجد أدلة كافية ضد H0؟'},
+{t:'tf',q:'٢. عدم يقين التقدير يكون مرئيًا في التقدير النقطي.',v:false,fb:'غير مرئي؛ ولذلك يفيد التقدير الفاصل.'},
+{t:'tf',q:'٣. الدلالة الإحصائية تتحقق عندما تكون p أقل من أو تساوي α.',v:true,fb:'من جدول الحكم في الدرس.'},
+{t:'tf',q:'٤. قد تكون النتيجة ذات دلالة إحصائية دون أن تكون مهمة عمليًا.',v:true,fb:'مثال الكتاب: فرق ٠٫١ نقطة مئوية ببيانات كبيرة.'},
+{t:'tf',q:'٥. الأهمية العملية تقاس بقيمة p وحدها.',v:false,fb:'الأهمية العملية تحتاج حكمًا من منظور منفصل عن p.'},
+{t:'tf',q:'٦. خطأ النوع الأول أشد خطرًا عندما تكون تكلفة القرار الخاطئ عالية.',v:true,fb:'قرار الاختبار بين الأخطاء يعتمد على السياق وتكلفة كل خطأ.'},
+{t:'tf',q:'٧. اختيار مستوى دلالة أصغر يقلل احتمال خطأ النوع الأول.',v:true,fb:'α الأصغر معيار أشد لرفض H0.'},
+{t:'mcq',q:'١. أي المقارنات بين التقدير النقطي والفاصل أدق؟',o:['أ) النقطي يُظهر عدم اليقين والفاصل يخفيه','ب) النقطي قيمة واحدة والفاصل مدى يُظهر عدم اليقين','ج) كلاهما مدى','د) لا فرق'],c:1,ex:'الإجابة: (ب). هذا فرق النهجين في الدرس.'},
+{t:'mcq',q:'٢. باحثان اختبرا الادعاء نفسه، أحدهما عند α = 0.05 والآخر عند 0.01، وكانت p = 0.03. النتيجة:',o:['أ) كلاهما يرفض H0','ب) الأول يرفض والثاني لا يرفض','ج) كلاهما لا يرفض','د) لا يمكن الحكم'],c:1,ex:'الإجابة: (ب). 0.03 ≤ 0.05 رفض، و0.03 > 0.01 عدم رفض.'},
+{t:'mcq',q:'٣. لماذا لا يصح اختيار α بعد رؤية p؟',o:['أ) لأنه يبطئ الحساب','ب) لأن ذلك يحوّل القاعدة الإجرائية إلى اختيار نتيجة مرغوبة مسبقًا','ج) لأن p تصبح صفرًا','د) لأنه يغير حجم العينة'],c:1,ex:'الإجابة: (ب). α معيار يُقرَّر قبل رؤية النتيجة.'},
+{t:'mcq',q:'٤. تجربة كبيرة جدًا أظهرت فرقًا ضئيلًا وp صغيرة؛ التفسير الأنسب:',o:['أ) الفرق كبير عمليًا','ب) الدلالة قد تكون أثرًا لحجم البيانات، ويلزم فحص حجم الأثر','ج) البيانات خاطئة بالضرورة','د) يجب رفض H1'],c:1,ex:'الإجابة: (ب). كما في مثال الكتاب عن ٠٫١ نقطة مئوية.'},
+{t:'mcq',q:'٥. أي خطأ يصف «إنذارًا كاذبًا»؟',o:['أ) النوع الأول','ب) النوع الثاني','ج) خطأ القياس','د) خطأ المعاينة'],c:0,ex:'الإجابة: (أ). رفض H0 وهي صحيحة.'},
+{t:'mcq',q:'٦. متى يكون خطأ النوع الثاني أخطر؟',o:['أ) عندما يكون اكتشاف أثر حقيقي مهمًا وتكلفة تفويته عالية','ب) دائمًا','ج) عندما تكون α كبيرة','د) عندما تكون العينة صغيرة فقط'],c:0,ex:'الإجابة: (أ). يعتمد على السياق وتكلفة تفويت الاكتشاف.'},
+{t:'mcq',q:'٧. أي العبارات يمثل استدلالًا سليمًا من الدرس؟',o:['أ) القيمة الاحتمالية تحدد الحقيقة العلمية وحدها','ب) قرار p مقابل α قاعدة إجرائية لا تثبت صحة النتيجة أو أهميتها العملية','ج) الدلالة تكفي لاتخاذ قرار تطبيقي','د) فترة الثقة تثبت القيمة الحقيقية'],c:1,ex:'الإجابة: (ب). نص الكتاب: القاعدة الإجرائية لا تثبت صحة النتيجة أو أهميتها العملية.'},
+{t:'open',q:'السؤال المقالي: قارن بين التقدير واختبار الفرضيات من حيث السؤال الذي يجيب عنه كل منهما ونوع النتيجة التي يعطيها وحدود تفسيرها. [٦ درجات]',a:'<ul><li><b>التقدير:</b> يجيب «ما القيمة التقريبية؟» ويعطي قيمة (نقطية) أو مدى (فاصل) مع مستوى ثقة.</li><li><b>اختبار الفرضيات:</b> يجيب «هل توفر البيانات دليلًا كافيًا ضد فرضية العدم؟» ويعطي قرارًا بمقارنة p بـ α.</li><li><b>عدم اليقين:</b> كلاهما يحمله؛ فالفاصل يُظهره، والاختبار يعبّر عنه باحتمال ومستوى دلالة.</li><li><b>حدود التفسير:</b> الدلالة ليست أهمية عملية، والقرار الإجرائي لا يثبت الحقيقة، ويلزم فحص حجم الأثر وتصميم الدراسة.</li></ul>'}
+]},
+{k:'p4',title:'النموذج الرابع · مستوى التفكير النقدي',note:'نقد الاستخدام وسوء التفسير.',items:[
+{t:'tf',q:'١. نتيجة «ذات دلالة» تُنشر كأنها «أثر مؤكد» خطأ في التفسير.',v:true,fb:'الدلالة لا تثبت H1 يقينًا ولا تعني أهمية عملية.'},
+{t:'tf',q:'٢. اختيار α بعد رؤية p يضعف مصداقية التحليل.',v:true,fb:'α يُحدَّد مسبقًا؛ تغييره بعد النتيجة يهدم القاعدة الإجرائية.'},
+{t:'tf',q:'٣. تكرار الاختبار على بيانات كثيرة قد ينتج دلالات بالمصادفة وحدها.',v:true,fb:'المقارنات المتعددة ترفع احتمال الإنذارات الكاذبة؛ ولهذا يُخطَّط للاختبار مسبقًا.'},
+{t:'tf',q:'٤. الإبلاغ عن p دون حجم الأثر يترك القارئ عاجزًا عن تقدير الأهمية العملية.',v:true,fb:'حجم الأثر لازم للحكم العملي.'},
+{t:'tf',q:'٥. فترة الثقة الواسعة تدل على تقدير أدق من الفترة الضيقة.',v:false,fb:'العكس: الفترة الأوسع تعني عدم يقين أكبر.'},
+{t:'tf',q:'٦. اعتماد قرار تجاري على p وحدها دون تكلفة القرار خطأ منهجي.',v:true,fb:'القرار يحتاج حجم الأثر وتكلفة كل نوع من الخطأ.'},
+{t:'tf',q:'٧. وصف النتيجة بأنها «غير ذات دلالة» يعني إثبات عدم وجود فرق.',v:false,fb:'عدم رفض H0 لا يثبت غياب الفرق؛ قد يكون السبب صغر العينة.'},
+{t:'mcq',q:'١. دراسة على ٥٠٠٠٠٠ شخص وجدت فرقًا ضئيلًا وp = 0.001؛ القرار التطبيقي السليم:',o:['أ) التعميم فورًا لأن الدلالة قوية','ب) فحص حجم الأثر وتكلفة التغيير قبل القرار','ج) تجاهل الدراسة لأن العينة كبيرة','د) تغيير α إلى 0.10'],c:1,ex:'الإجابة: (ب). الدلالة لا تساوي أهمية عملية.'},
+{t:'mcq',q:'٢. باحث جرب عشرين اختبارًا حتى وجد واحدًا بقيمة p = 0.04 ونشره وحده. المشكلة:',o:['أ) استخدم α','ب) انتقاء النتائج بعد تجارب متعددة يرفع الإنذارات الكاذبة','ج) استخدم عينة','د) كتب النتيجة'],c:1,ex:'الإجابة: (ب). الاختبارات المتعددة ترفع احتمال الدلالة بالمصادفة.'},
+{t:'mcq',q:'٣. «لا توجد دلالة إحصائية» في دراسة صغيرة العينة تعني:',o:['أ) إثبات عدم وجود فرق','ب) عدم كفاية الدليل ضد H0، وقد يكون السبب ضعف قوة الدراسة','ج) خطأ في البيانات','د) أن الفرق كبير'],c:1,ex:'الإجابة: (ب). عدم الرفض لا يثبت الغياب.'},
+{t:'mcq',q:'٤. أي العبارات يمثل استدلالًا سليمًا؟',o:['أ) p صغيرة تعني أثرًا كبيرًا','ب) فترة الثقة الضيقة تعني تقديرًا أدق','ج) α الكبير يلغي الأخطاء','د) العينة الكبيرة تُلغي عدم اليقين'],c:1,ex:'الإجابة: (ب). ضيق الفترة يعكس دقة التقدير.'},
+{t:'mcq',q:'٥. لماذا يُطلب تحديد الفرضيات قبل جمع البيانات؟',o:['أ) لتسريع الحساب','ب) لمنع صياغة الفرضية بعد رؤية النتيجة (HARKing)','ج) لأن H0 اختيارية','د) لتقليل حجم العينة'],c:1,ex:'الإجابة: (ب). الصياغة المسبقة تحمي التحليل من الانحياز.'},
+{t:'mcq',q:'٦. أي القرارات التالية يوازن بين الأخطاء بشكل سليم؟',o:['أ) اختيار α دائمًا 0.05 بلا نظر للسياق','ب) الموازنة بين تكلفة الإنذار الكاذب وتكلفة تفويت الاكتشاف بحسب القرار','ج) تجنب الإحصاء كله','د) الاعتماد على الخبرة وحدها'],c:1,ex:'الإجابة: (ب). الاختيار يعتمد على تكلفة كل نوع من الخطأ.'},
+{t:'mcq',q:'٧. تقرير يقول «p = 0.03 إذن البرنامج ناجح» — النقد الأنسب:',o:['أ) صحيح تمامًا','ب) قفزة: الدلالة لا تثبت النجاح العملي، ويلزم حجم الأثر وفترة الثقة وتصميم الدراسة','ج) خطأ لأن p كبيرة','د) صحيح إذا كانت α = 0.01'],c:1,ex:'الإجابة: (ب). الدلالة ≠ نجاح عملي.'},
+{t:'open',q:'السؤال المقالي: نشر فريق نتائج اختبار بـ«p = 0.04» وقال إن المنتج الجديد «أفضل بشكل مؤكد». انقد الاستنتاج، واذكر ما كان يجب الإبلاغ عنه، وكيف تتغير الثقة لو كانت p = 0.20. [٦ درجات]',a:'<ul><li><b>نقد الاستنتاج:</b> p ≤ α تعني دلالة إحصائية وفق المستوى المحدد، لا إثباتًا يقينيًا للتفوق ولا أهمية عملية.</li><li><b>ما يلزم الإبلاغ عنه:</b> الفرضيتان، ومستوى الدلالة المحدد مسبقًا، وحجم الأثر، وفترة الثقة، وحجم العينة، وتصميم الدراسة، وعدد الاختبارات التي أُجريت.</li><li><b>لو كانت p = 0.20:</b> لا نرفض H0، ولا يمكن القول بوجود دلالة عند هذا المستوى؛ ولا يعني ذلك إثبات عدم وجود فرق — فقد تكون الدراسة ضعيفة القوة.</li><li><b>الخلاصة:</b> القرار التطبيقي يحتاج تكلفة كل نوع من الخطأ وحجم الأثر، لا قيمة p وحدها.</li></ul>'}
+]}
+];
+
+const QB=[
+{k:'tf1',title:'توقف وفكّر',items:[
+ {t:'open',q:'١. قيمة واحدة أم مدى — أي تقدير يُظهر لك مدى عدم اليقين؟',a:'<b>التقدير الفاصل (المدى).</b> لأنه يعرض فترة من القيم مع مستوى ثقة، فيُظهر درجة عدم اليقين. أما التقدير النقطي فعرضه كقيمة واحدة يجعل عدم اليقين غير مرئي.'},
+ {t:'open',q:'٢. أي اختبار يقارن متوسطي مجموعتين، وأيهما يفحص علاقة بين فئتين؟',a:'<b>مقارنة متوسطي مجموعتين:</b> اختبار الفرق بين المتوسطين. <b>علاقة بين متغيرين فئويين:</b> اختبار كاي مربع (Chi-square). وطريقة الاختبار تُختار بحسب غرض التحليل ونوع البيانات.'}
+]},
+{k:'dr1',title:'تدرب ١ — أجب عن الأسئلة التالية',items:[
+ {t:'open',q:'١. ما المصطلح الخاص باستنتاج خصائص المجتمع من العينة؟',a:'الاستدلال الإحصائي.'},
+ {t:'open',q:'٢. ما المصطلح الخاص بطريقة تقدير أن خصائص المجتمع تقع ضمن مدى معين؟',a:'التقدير الفاصل.'},
+ {t:'open',q:'٣. ما المصطلح الخاص بالفاصل المستخدم في التقدير الفاصل؟',a:'فترة الثقة.'},
+ {t:'open',q:'٤. ما المصطلح الخاص بطريقة اختبار فرضيات نموذجية تفحص ما إذا كانت هناك علاقة بين متغيرين فئويين؟',a:'اختبار كاي مربع (Chi-square).'}
+]},
+{k:'dr2',title:'تدرب ٢ — اختر الإجابة الصحيحة',items:[
+ {t:'mcq',q:'١. اختر الخيار الذي يصف بشكل أنسب إجراء اختبار الفرضيات.',o:['أ) ضع فرضية العدم والفرضية البديلة ← حدد مستوى الدلالة ← احسب القيمة الاحتمالية ← اتخذ حكمًا','ب) احسب القيمة الاحتمالية ← ضع فرضية العدم ← حدد مستوى الدلالة ← اتخذ حكمًا','جـ) حدد مستوى الدلالة ← تبنَّ الفرضية البديلة ← احسب القيمة الاحتمالية ← ضع فرضية العدم','د) اتخذ حكمًا ← ضع فرضية العدم ← حدد مستوى الدلالة ← احسب القيمة الاحتمالية'],c:0,ex:'الإجابة: (أ). <b>السبب:</b> الفرضيات أولًا، ثم α مسبقًا، ثم p، ثم الحكم. <b>ولماذا البقية خطأ:</b> كلها تبدأ من خطوة متأخرة أو تضع الحكم قبل الحساب.'},
+ {t:'mcq',q:'٢. إذا كان مستوى الدلالة 0.05 والقيمة الاحتمالية 0.03، فالحكم الأنسب:',o:['أ) رفض فرضية العدم وتبني الفرضية البديلة','ب) عدم رفض فرضية العدم','جـ) رفض الفرضية البديلة','د) تغيير مستوى الدلالة إلى 0.01 وإعادة الحساب'],c:0,ex:'الإجابة: (أ). <b>السبب:</b> p = 0.03 ≤ α = 0.05 فنرفض H0. <b>ولماذا البقية خطأ:</b> عدم الرفض يخالف القاعدة، ورفض H1 غير صحيح، وتغيير α بعد رؤية النتيجة لا يجوز.'},
+ {t:'mcq',q:'٣. لفحص ما إذا كان متوسط درجات الطلاب يختلف بين طريقتي تدريس، الاختبار الأنسب:',o:['أ) اختبار الفرق بين المتوسطين','ب) اختبار العلاقة بين فئتين (كاي مربع)'],c:0,ex:'الإجابة: (أ). المتوسطات كمية، والمقارنة بين مجموعتين عبر اختبار فرق المتوسطين.'},
+ {t:'mcq',q:'٤. لفحص ما إذا كانت هناك علاقة بين الجنس وفئة المنتجات المشتراة، الاختبار الأنسب:',o:['أ) اختبار الفرق بين المتوسطين','ب) اختبار العلاقة بين فئتين (كاي مربع)'],c:1,ex:'الإجابة: (ب). المتغيران فئويان، وفحص العلاقة بينهما يتم باختبار كاي مربع.'}
+]},
+{k:'eng',title:'فكر كمهندس — ادعاء النادي المدرسي',items:[
+ {t:'open',q:'يدّعي نادٍ مدرسي أن أداة اختباراته الإلكترونية الجديدة ترفع متوسط درجات الطلاب (متوسط ٧٤ مقابل ٧٠ لمجموعة ضابطة من نفس الحجم). غيّر الفرضيات، وحلّل المخاطر، ثم قرر وفسّر.',a:'<ul><li><b>الفرضيات:</b> H0: لا يوجد فرق في متوسط الدرجات بين الأداة الجديدة والطريقة المعتادة. H1: متوسط درجات مجموعة الأداة الجديدة أعلى. والبيانات المطلوبة إجراء الاختبار: حجم كل مجموعة، وتباين الدرجات (أو انحرافها المعياري)، وتوزيع الدرجات، لا المتوسطان وحدهما.</li><li><b>مستوى الدلالة:</b> α = 0.05 أو 0.01 يُحدَّد قبل رؤية النتيجة؛ و0.01 أكثر تحفظًا ضد الإنذار الكاذب.</li><li><b>المخاطر:</b> خطأ النوع الأول = إنذار كاذب بأن الأداة أفضل وهي ليست كذلك، فيُوصى بها بلا أساس؛ وخطأ النوع الثاني = تفويت أداة أفضل فعلًا. والأول أخطر هنا لأنه يترتب عليه قرار بتغيير طريقة التدريس.</li><li><b>القرار:</b> إذا كانت p = 0.04 مع α = 0.05 نرفض H0 (دلالة إحصائية)؛ ومع α = 0.01 لا نرفضها. وحتى مع الدلالة، لا تبرر النتيجة تحويل جميع الفصول، لأن الدلالة ليست أهمية عملية؛ نحتاج حجم الأثر وفترة الثقة وتصميم الدراسة وتكرار النتيجة.</li></ul>'}
+]},
+{k:'apply',title:'طبق ما تعلمته — زر الدفع',items:[
+ {t:'open',q:'متجر يختبر لونين لزر الدفع ببيانات ٢٠٠٠٠٠ زائر، فيجد أن معدل النقر للون الجديد أعلى بمقدار 0.05 نقطة مئوية، بقيمة احتمالية 0.01 عند مستوى دلالة 5٪. حدد ما إذا كانت النتيجة ذات دلالة إحصائية، واشرح لماذا قد يقرر المتجر مع ذلك عدم تغيير اللون.',a:'<ul><li><b>الدلالة:</b> p = 0.01 ≤ α = 0.05، فالنتيجة ذات دلالة إحصائية وفق المستوى المحدد.</li><li><b>لماذا قد لا يغيّر المتجر:</b> الفرق 0.05 نقطة مئوية صغير جدًا، وقد تكون الدلالة ناتجة عن كبر حجم البيانات لا عن أثر فعلي.</li><li><b>الأهمية العملية:</b> ما إذا كان هذا الفرق يؤدي إلى ربح فعلي أو تحسين تجربة المستخدم يحتاج حكمًا من منظور منفصل.</li><li><b>ما يلزم قبل القرار:</b> حجم الأثر وفترة الثقة وتكلفة التغيير، لا قيمة p وحدها.</li></ul>'}
+]},
+{k:'ex2',title:'تمارين ٢ — املأ الفراغات',items:[
+ {t:'fill',q:'في الاستدلال الإحصائي نستخدم العينة لتقدير خصائص المجتمع أو اختبار ادعاءات عنه. يسمى التقدير بقيمة واحدة (١)، والتقدير بنطاق (٢). ويسمى تقييم الدليل ضد فرضية مرجعية (٣). نحدد (٤) و(٥) قبل النتيجة، ونحسب (٦) باختبار مناسب، ثم نقارنها بـ(٧) المحدد مسبقًا.',blanks:[{n:1,a:'التقدير النقطي',alt:['تقدير نقطي','النقطي']},{n:2,a:'التقدير الفاصل',alt:['تقدير فاصل','الفاصل']},{n:3,a:'اختبار الفرضيات',alt:['اختبار فرضيه']},{n:4,a:'فرضية العدم',alt:['H0']},{n:5,a:'الفرضية البديلة',alt:['H1']},{n:6,a:'القيمة الاحتمالية',alt:['p']},{n:7,a:'مستوى الدلالة',alt:['الفا','α']}]}
+]},
+{k:'ex3',title:'تمارين ٣ — اختر الإجابة الصحيحة',items:[
+ {t:'mcq',q:'١. اختر الخيار الذي يصف بشكل أنسب فترة الثقة.',o:['أ) قيمة واحدة تُقدَّر من العينة','ب) مدى من القيم يُقدَّر أن خصائص المجتمع تقع ضمنه بمستوى ثقة معين','جـ) قيمة احتمالية تُقارن بمستوى الدلالة','د) ادعاء بلا فرق بين مجموعتين'],c:1,ex:'الإجابة: (ب). فترة الثقة مدى يُظهر عدم اليقين. <b>ولماذا البقية خطأ:</b> (أ) التقدير النقطي، و(جـ) القيمة الاحتمالية، و(د) فرضية العدم.'},
+ {t:'mcq',q:'٢. مستوى الثقة 95٪ بيان عن:',o:['أ) فترة بعينها محسوبة من عينة واحدة','ب) الطريقة: نسبة المرات التي تحتوي فيها الفترات الحقيقة لو تكرر أخذ العينات','جـ) احتمال أن تكون الفرضية صحيحة','د) حجم العينة'],c:1,ex:'الإجابة: (ب). مستوى الثقة بيان عن الطريقة لا عن فترة بعينها.'},
+ {t:'mcq',q:'٣. «الدلالة الإحصائية تعني بالضرورة أهمية عملية» — هذه العبارة:',o:['أ) صحيحة دائمًا','ب) خاطئة: الدلالة والأهمية العملية أمران مختلفان','جـ) صحيحة إذا كان α = 0.01','د) صحيحة إذا كان حجم العينة كبيرًا'],c:1,ex:'الإجابة: (ب). من الكتاب صراحة: كون النتيجة ذات دلالة إحصائية وكونها مهمة عمليًا أمران مختلفان.'}
+]}
+];
+
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['estimate','التقدير'],['hypothesis','اختبار الفرضيات'],['errors','الأخطاء والدلالة'],['quiz','أسئلة الكتاب'],['exams','نماذج الامتحان']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+const init={},F={};
+function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+ if(!TABS.some(t=>t[0]===h))h='intro';
+ $$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);
+ $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});
+ if(F[h]&&!init[h]){init[h]=1;F[h]()}
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- interactions ---------- */
+const EST=[
+ {t:'التقدير النقطي',d:'قيمة واحدة تُقدَّر من العينة، مثل متوسط طول العينة كتقدير لمتوسط المجتمع. سهل الفهم، لكن عدم يقين التقدير يكون غير مرئي.'},
+ {t:'التقدير الفاصل',d:'مدى من القيم مع مستوى ثقة (فترة الثقة). له عرض، فيظهر درجة عدم اليقين، ويلزم الحذر في تفسيره.'}
+];
+F.estimate=()=>{let k=0;const tr=$('#est'),d=$('#estd');
+ tr.innerHTML=EST.map((x,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${esc(x.t)}</button>`).join('');
+ const r=()=>{$$('button',tr).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));d.innerHTML=`<b>${esc(EST[k].t)}</b><p>${esc(EST[k].d)}</p>`;};
+ tr.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){k=+b.dataset.i;r()}};r();};
+
+const HYP=[
+ {t:'١. وضع الفرضيات',d:'H0: لا فرق (نقطة البداية). H1: نوع الفرق أو العلاقة التي يهتم بها السؤال. ولاختبار صحة الادعاء تُوضع نقيضه H0 وتُختبر.'},
+ {t:'٢. تحديد مستوى الدلالة',d:'تُحدَّد α مسبقًا (مثل α = 0.05)، وهي معيار رفض H0، ويُقرَّر قبل رؤية النتيجة.'},
+ {t:'٣. حساب القيمة الاحتمالية',d:'احتمال الحصول على نتيجة بهذا التطرف أو أشد، بافتراض صحة الفرضية الصفرية.'},
+ {t:'٤. المقارنة والحكم',d:'إذا كانت p ≤ α نرفض H0 وتكون النتيجة ذات دلالة إحصائية وفق α؛ وإذا كانت p > α فلا نرفض H0.'}
+];
+F.hypothesis=()=>{let k=0;const tr=$('#hyp'),d=$('#hypd');
+ tr.innerHTML=HYP.map((x,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${esc(x.t)}</button>`).join('');
+ const r=()=>{$$('button',tr).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));d.innerHTML=`<b>${esc(HYP[k].t)}</b><p>${esc(HYP[k].d)}</p>`;};
+ tr.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){k=+b.dataset.i;r()}};r();
+ const dec=$('#dec'),out=$('#decout');
+ const run=()=>{const p=parseFloat($('#pv').value),a=parseFloat($('#al').value);
+  if(isNaN(p)||p<0||p>1){out.textContent='أدخل قيمة احتمالية بين ٠ و١.';return}
+  if(p<=a){out.innerHTML=`<b>p = ${p} ≤ α = ${a}</b> → نرفض فرضية العدم H0، والنتيجة ذات دلالة إحصائية وفق α المحدد، من دون إثبات H1 يقينًا.`;}
+  else{out.innerHTML=`<b>p = ${p} &gt; α = ${a}</b> → لا نرفض فرضية العدم، ولا يمكن القول بوجود دلالة إحصائية عند هذا المستوى.`;}};
+ dec.onclick=run;run();};
+
+/* ---------- question bank ---------- */
+function cardTF(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><div class="opts"><button class="btn" type="button" data-v="1">صح</button><button class="btn" type="button" data-v="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`}
+function cardMCQ(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><div class="opts">${it.o.map((o,i)=>`<button class="btn" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`}
+function cardOpen(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><textarea class="inp" rows="3" placeholder="اكتب إجابتك هنا قبل أن تعرض الإجابة النموذجية…" aria-label="إجابتك"></textarea><div><button class="btn primary" type="button" data-a="reveal">أظهر الإجابة النموذجية</button></div><div class="model" hidden>${it.a}</div></div>`}
+function cardFill(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p>${it.blanks.map(b=>`<div class="row" style="display:flex;gap:8px;align-items:center;margin:6px 0"><span class="tag">(${b.n})</span><input class="inp" data-b="${b.n}" aria-label="الفراغ ${b.n}" style="flex:1"></div>`).join('')}<div><button class="btn primary" type="button" data-a="check">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`}
+
+F.quiz=()=>{
+ const host=$('#qb');
+ host.innerHTML=QB.map(s=>`<section class="panel te-sec" data-k="${s.k}" style="margin-bottom:14px"><h2>${esc(s.title)}</h2><div class="qwrap" style="display:grid;gap:10px">${s.items.map((it,i)=>{const k=s.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):it.t==='fill'?cardFill(k,it):cardOpen(k,it);}).join('')}</div></section>`).join('');
+ host.onclick=e=>{
+  const card=e.target.closest('.q');if(!card)return;
+  const s=QB.find(x=>x.k===card.closest('.te-sec').dataset.k);
+  const it=s.items[+card.dataset.k.split('-')[1]];
+  if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
+  if(e.target.dataset.a==='check'){
+    let ok=0,tot=it.blanks.length;
+    it.blanks.forEach(b=>{const inp=card.querySelector(`input[data-b="${b.n}"]`);const val=(inp.value||'').trim();
+      const good=val===b.a||(b.alt||[]).includes(val);
+      inp.style.borderColor=good?'#12813f':'#c02626';if(good)ok++;});
+    card.querySelector('.fb').textContent=ok===tot?'إجابة صحيحة كاملة.':`أصبت ${ok} من ${tot}. راجع الإجابة الصحيحة: ${it.blanks.map(b=>`(${b.n}) ${b.a}`).join(' · ')}`;
+    return}
+  if(e.target.dataset.v!==undefined||e.target.dataset.i!==undefined){
+    if(card.dataset.done)return;card.dataset.done='1';
+    const ok=e.target.dataset.v!==undefined?(e.target.dataset.v==='1')===(it.v===true):(+e.target.dataset.i===it.c);
+    card.classList.add(ok?'done-good':'done-bad');
+    card.querySelector('.fb').innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+(it.ex||it.fb||'');
+    $$('.opts button',card).forEach(z=>z.disabled=true);}
+ };
+};
+
+
+F.exams=()=>{
+ const host=document.getElementById('ex');
+ if(!host) return;
+ host.innerHTML=PAPERS.map(p=>`<section class="panel te-sec" data-k="${p.k}" style="margin-bottom:14px"><h2>${esc(p.title)}</h2>${p.note?`<p class="lead sm muted">${esc(p.note)}</p>`:''}<div class="qwrap" style="display:grid;gap:10px">${p.items.map((it,i)=>{const k=p.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):cardOpen(k,it);}).join('')}</div><span class="tag info">النتيجة: 0 من ${p.items.length}</span></section>`).join('');
+ host.onclick=e=>{
+  const card=e.target.closest('.q');if(!card)return;
+  if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
+  if(card.dataset.done)return;
+  const sec=card.closest('.te-sec');const p=PAPERS.find(x=>x.k===sec.dataset.k);
+  const it=p.items[+card.dataset.k.split('-')[1]];
+  let ok=null;
+  if(e.target.dataset.v!==undefined) ok=(e.target.dataset.v==='1')===(it.v===true);
+  else if(e.target.dataset.i!==undefined) ok=(+e.target.dataset.i===it.c);
+  if(ok===null) return;
+  card.dataset.done='1';
+  card.classList.add(ok?'done-good':'done-bad');
+  card.querySelector('.fb').innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+(it.ex||it.fb||'');
+  $$('.opts button',card).forEach(z=>z.disabled=true);
+ };
+};
+
+route();
+})();
+
+</script>
+
+
