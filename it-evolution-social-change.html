@@ -95,6 +95,26 @@ table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px soli
 details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
 .done{color:var(--muted);font-size:.9rem}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.sim{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.sim-modes{display:flex;flex-wrap:wrap;gap:8px}
+.sim-track{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.sim-node{display:grid;place-items:center;gap:2px;min-width:64px;padding:8px 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:.74rem;font-weight:700;text-align:center;line-height:1.2}
+.sim-node .ico2{font-size:1.1rem}
+.sim-node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.sim-wire{position:relative;height:6px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 15px)}
+.sim-wire.down{background:repeating-linear-gradient(90deg,#e05252 0 8px,transparent 8px 15px)}
+.sim-pkt{position:absolute;top:-6px;width:16px;height:16px;border-radius:50%;background:var(--accent);inset-inline-start:0;opacity:0;transition:inset-inline-start .45s linear,opacity .1s}
+.sim-pkt.show{opacity:1}
+.sim-pkt.lost{background:#e05252;animation:simblink .5s steps(2) 3}
+@keyframes simblink{50%{opacity:.25}}
+.sim-actions{display:flex;flex-wrap:wrap;gap:8px}
+.sim-time{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.sim-out{display:grid;gap:6px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);min-height:64px}
+.sim-out .ok{color:#12813f}
+.sim-out .bad{color:#c02626}
+.sim-out b{display:block;margin-bottom:2px}
+@media (prefers-reduced-motion: reduce){.sim-pkt{transition:none}.sim-pkt.lost{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
@@ -304,13 +324,21 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;backgro
   <h3>١. القيادة الذاتية والحوسبة الطرفية</h3>
   <p>القيادة الذاتية تقنية تستخدم الذكاء الاصطناعي للمساعدة على قيادة المركبة. تستخدم المركبة كاميرات ومستشعرات لإدراك محيطها، ثم يعالج النظام البيانات لاتخاذ قرارات القيادة والتحكم فيها. ولأن التأخير في معالجة بيانات القيادة قد يؤثر في السلامة، تُعالج بعض البيانات محليًا بالحوسبة الطرفية لتقليل زمن الاستجابة.</p>
   <p class="try"><b>جرّب:</b> بدّل بين معالجة البيانات في السحابة ومعالجتها على المركبة نفسها، ولاحظ الفرق في زمن الاستجابة.</p>
-  <div class="lat">
-   <div class="row" role="group" aria-label="مكان معالجة البيانات">
-    <button class="btn p" id="lc" type="button" aria-pressed="true">المعالجة في السحابة</button>
-    <button class="btn" id="le" type="button" aria-pressed="false">المعالجة على المركبة (الحوسبة الطرفية)</button>
-   </div>
-   <div class="path"><span class="node" id="n1">المركبة</span><span class="wire" id="w1"><i></i></span><span class="node" id="n2">السحابة</span></div>
-   <div class="era" id="ld" aria-live="polite"></div>
+  <div class="sim" id="sim" aria-live="off"></div>
+  <div class="panel" style="margin-top:12px">
+   <h3>الحوسبة الطرفية مقابل الحوسبة السحابية — نظرة واحدة</h3>
+   <div class="tw"><table>
+    <thead><tr><th>وجه المقارنة</th><th>الحوسبة الطرفية (على المركبة)</th><th>الحوسبة السحابية</th></tr></thead>
+    <tbody>
+     <tr><th>مكان المعالجة</th><td>على الجهاز نفسه داخل المركبة</td><td>على خوادم بعيدة عبر الإنترنت</td></tr>
+     <tr><th>زمن الاستجابة</th><td>فوري تقريبًا — القرار يُتخذ في لحظته</td><td>أطول: إرسال ثم معالجة ثم عودة</td></tr>
+     <tr><th>الاعتماد على الشبكة</th><td>لا يحتاج اتصالًا لاتخاذ القرار</td><td>لا يعمل دون اتصال مستقر</td></tr>
+     <tr><th>لو انقطع الاتصال</th><td>القرار يستمر على المركبة</td><td>لا قرار، أو بيانات تضيع في الطريق</td></tr>
+     <tr><th>الخصوصية</th><td>البيانات تبقى في الجهاز</td><td>البيانات تُرسل إلى جهة خارجية</td></tr>
+     <tr><th>الموارد</th><td>محدودة بقدرة الجهاز نفسه</td><td>قدرة تخزين وحساب كبيرة</td></tr>
+    </tbody>
+   </table></div>
+   <p class="muted">أزمنة المحاكاة تقريبية لتوضيح الفرق؛ وفكرة الدرس من الكتاب: المعالجة على الجهاز نفسه تقلل زمن الاستجابة.</p>
   </div>
  </div>
  <aside class="panel"><h3>توقف وفكّر</h3>
@@ -529,23 +557,125 @@ F.society=()=>{
   r();
 };
 
+
+function initSim(){
+  const host=document.getElementById('sim');
+  if(!host) return;
+  host.innerHTML=''
+   +'<div class="sim-modes" role="group" aria-label="مكان معالجة البيانات">'
+   +'<button class="btn p" type="button" data-m="cloud" aria-pressed="true">المعالجة في السحابة</button>'
+   +'<button class="btn" type="button" data-m="edge" aria-pressed="false">المعالجة على المركبة (الحوسبة الطرفية)</button>'
+   +'</div>'
+   +'<div class="sim-track"><div class="sim-node on" id="sim-car"><svg class="ic2" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-5h14l2 5v5h-3"/><path d="M6 18H3v-5h18"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>المركبة</div>'
+   +'<div class="sim-wire" id="sim-wire"><span class="sim-pkt" id="sim-pkt"></span></div>'
+   +'<div class="sim-node" id="sim-cloud"><svg class="ic2" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9.5 3.5 3.5 0 0 0 7 18z"/></svg>السحابة</div></div>'
+   +'<div class="sim-actions">'
+   +'<button class="btn primary" type="button" id="sim-run">شغّل المحاكاة</button>'
+   +'<button class="btn" type="button" id="sim-cut">اقطع الاتصال أثناء الإرسال</button>'
+   +'<button class="btn" type="button" id="sim-down">اقطع الشبكة تمامًا</button>'
+   +'<button class="btn" type="button" id="sim-reset">إعادة الضبط</button>'
+   +'</div>'
+   +'<p class="sim-time" id="sim-time">الزمن حتى القرار: —</p>'
+   +'<div class="sim-out" id="sim-out" aria-live="polite"><b>اختر مكان المعالجة ثم اضغط «شغّل المحاكاة».</b><span class="muted">ويمكنك قطع الاتصال في أي لحظة لترى ما يحدث.</span></div>';
+
+  const $=s=>host.querySelector(s);
+  const pkt=$('#sim-pkt'), wire=$('#sim-wire'), cloud=$('#sim-cloud'), car=$('#sim-car'),
+        out=$('#sim-out'), tm=$('#sim-time'), runB=$('#sim-run');
+  let mode='cloud', netUp=true, busy=false, timers=[];
+  const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clear=()=>{timers.forEach(clearTimeout);timers=[];busy=false;};
+  const later=(fn,ms)=>{timers.push(setTimeout(fn,ms))};
+
+  function setMode(m){
+    mode=m;
+    host.querySelectorAll('[data-m]').forEach(b=>{
+      const on=b.dataset.m===m; b.setAttribute('aria-pressed',String(on)); b.classList.toggle('p',on);
+    });
+    clear(); reset(false);
+  }
+  function reset(msg){
+    clear();
+    pkt.className='sim-pkt'; pkt.style.insetInlineStart='0';
+    wire.classList.toggle('down',!netUp);
+    cloud.classList.toggle('on',netUp&&mode==='cloud');
+    tm.textContent='الزمن حتى القرار: —';
+    if(msg!==false) out.innerHTML='<b>'+(mode==='cloud'?'المعالجة في السحابة':'المعالجة على المركبة (الحوسبة الطرفية)')+'</b><span class="muted">اضغط «شغّل المحاكاة» لتبدأ الرحلة.</span>';
+  }
+  function say(html){ out.innerHTML=html; }
+
+  function run(){
+    clear(); reset(false);
+    if(mode==='edge'){
+      tm.textContent='الزمن حتى القرار: ٥ مللي ثانية تقريبًا';
+      say('<b class="ok">القرار اتُّخذ على المركبة نفسها.</b>'
+        +'<span>البيانات تُعالج محليًا فورًا، فلا تنتظر الشبكة ولا السحابة. '
+        +(netUp?'':'<b>والشبكة مقطوعة الآن، ومع ذلك القرار يعمل.</b>')
+        +'</span>');
+      return;
+    }
+    if(!netUp){
+      tm.textContent='الزمن حتى القرار: لا قرار';
+      say('<b class="bad">الشبكة مقطوعة: لا وصول إلى السحابة، فلا قرار.</b>'
+        +'<span>هذا هو الخطر الذي يذكره الدرس: التأخير في معالجة بيانات القيادة قد يؤثر في السلامة. '
+        +'لو كانت المعالجة على المركبة لاستمر القرار رغم انقطاع الشبكة.</span>');
+      return;
+    }
+    busy=true;
+    pkt.className='sim-pkt show';
+    tm.textContent='الزمن حتى القرار: …';
+    say('<b>البيانات في الطريق إلى السحابة…</b><span class="muted">المركبة أرسلت بيانات الكاميرات والمستشعرات، وتنتظر القرار.</span>');
+    const t1=reduce?0:520, t2=reduce?0:520;
+    later(()=>{ pkt.style.insetInlineStart='calc(100% - 16px)'; },10);
+    later(()=>{ cloud.classList.add('on'); },t1);
+    later(()=>{ say('<b>السحابة استلمت البيانات واتخذت القرار…</b><span class="muted">والقرار في طريق العودة إلى المركبة.</span>'); },t1+40);
+    later(()=>{ pkt.style.insetInlineStart='0'; },t1+60);
+    later(()=>{
+      busy=false;
+      tm.textContent='الزمن حتى القرار: ١٨٠ مللي ثانية تقريبًا';
+      say('<b class="ok">وصل القرار إلى المركبة.</b>'
+        +'<span>الرحلة كاملة: إرسال إلى السحابة، معالجة هناك، ثم عودة القرار. زمن أطول من المعالجة على المركبة، '
+        +'وكل هذا الزمن لا تملكه السيارة أثناء القيادة.</span>');
+    },t1+60+t2);
+  }
+
+  function cut(){
+    if(mode==='edge'){ tm.textContent='الزمن حتى القرار: ٥ مللي ثانية تقريبًا'; say('<b class="ok">لا يوجد ما ينقطع: القرار يُتخذ داخل المركبة.</b><span>قطع الاتصال لا يوقف المعالجة الطرفية.</span>'); return; }
+    if(!busy){ run(); later(cut,260); return; }
+    clear();
+    pkt.classList.add('lost');
+    tm.textContent='الزمن حتى القرار: لا قرار — البيانات ضاعت';
+    say('<b class="bad">انقطع الاتصال والبيانات في الطريق.</b>'
+      +'<span>لم تصل البيانات إلى السحابة، ولم يعد منها قرار: الطلب كله يُعاد إرساله من البداية، '
+      +'والوقت يمر على المركبة وهي تنتظر. لو كانت المعالجة على المركبة لما تأثر القرار بالانقطاع.</span>');
+  }
+
+  function down(){
+    netUp=false;
+    clear();
+    wire.classList.add('down'); cloud.classList.remove('on');
+    if(mode==='edge'){
+      tm.textContent='الزمن حتى القرار: ٥ مللي ثانية تقريبًا';
+      say('<b class="ok">الشبكة مقطوعة، والقرار ما زال يعمل.</b><span>لأن البيانات تُعالج على المركبة نفسها.</span>');
+    } else {
+      tm.textContent='الزمن حتى القرار: لا قرار';
+      say('<b class="bad">الشبكة مقطوعة تمامًا: المركبة لا تستطيع سؤال السحابة.</b>'
+        +'<span>هنا يظهر الفرق الذي يقرره الدرس: المعالجة على المركبة نفسها تقلل زمن الاستجابة وتحمي القرار من انقطاع الشبكة.</span>');
+    }
+  }
+
+  host.addEventListener('click',e=>{
+    const m=e.target.closest('[data-m]'); if(m){ setMode(m.dataset.m); return; }
+    if(e.target.closest('#sim-run')){ netUp=true; wire.classList.remove('down'); run(); return; }
+    if(e.target.closest('#sim-cut')){ cut(); return; }
+    if(e.target.closest('#sim-down')){ down(); return; }
+    if(e.target.closest('#sim-reset')){ netUp=true; reset(); return; }
+  });
+  setMode('cloud');
+}
+
 /* ===== 4. emerging ===== */
 F.emerging=()=>{
-  /* edge vs cloud */
-  let edge=false;
-  const paint=()=>{
-    $('#lc').setAttribute('aria-pressed',String(!edge));
-    $('#le').setAttribute('aria-pressed',String(edge));
-    $('#lc').classList.toggle('p',!edge);$('#le').classList.toggle('p',edge);
-    $('#n2').classList.toggle('on',!edge);
-    $('#w1').classList.toggle('go',!edge);
-    $('#ld').innerHTML=edge
-      ?'<b>المعالجة على المركبة نفسها (الحوسبة الطرفية)</b><p>البيانات تُعالج محليًا فورًا، فيقل زمن الاستجابة. ولهذا تُعالج بعض بيانات القيادة على المركبة بدلًا من إرسالها إلى السحابة.</p>'
-      :'<b>المعالجة في السحابة</b><p>البيانات تُرسل إلى السحابة، ثم يعود القرار إلى المركبة. المسافة أطول، وزمن الاستجابة أكبر — وهذا مؤثر في السلامة عند القيادة.</p>';
-  };
-  $('#lc').onclick=()=>{edge=false;paint()};
-  $('#le').onclick=()=>{edge=true;paint()};
-  paint();
+  initSim();
 
   /* AR / VR */
   let vr=false;
