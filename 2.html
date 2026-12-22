@@ -410,6 +410,36 @@ summary{cursor:pointer;font-weight:600}
     <h1>المنطقة المعزولة DMZ</h1>
     <p class="lead">منطقة تُوضع فيها الخوادم المعرّضة للإنترنت (ويب وبريد) منفصلة عن الشبكة الداخلية، حتى إذا سقط أحدها لا يصل المهاجم بسهولة للداخل.</p>
   </div>
+   <figure class="book-fig" style="margin:18px 0;padding:14px;background:var(--surface,#fff);border:1px solid var(--line,#d7dee8);border-radius:14px">
+<svg viewBox="0 0 620 232" width="100%" style="display:block;height:auto" role="img" aria-label="الشكل 2.2.1 — تكوين شبكة المنطقة المعزولة DMZ">
+  <g transform="translate(0,-26)"><defs><marker id="ar221" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+  <rect x="500" y="70" width="110" height="110" rx="12" fill="#eef2ff" stroke="#94a3b8"/>
+  <text x="555" y="118" text-anchor="middle" font-size="18.5" font-weight="700" fill="#1e293b">الإنترنت</text>
+  <text x="555" y="140" text-anchor="middle" font-size="15.8" fill="#475569">زوار ومهاجمون</text>
+  <rect x="455" y="70" width="26" height="110" rx="6" fill="#fee2e2" stroke="#f87171"/>
+  <text x="468" y="204" text-anchor="middle" font-size="14.5" fill="#991b1b">جدار خارجي</text>
+  <rect x="255" y="62" width="180" height="126" rx="12" fill="#f0fdf4" stroke="#4ade80" stroke-dasharray="6 4"/>
+  <text x="345" y="84" text-anchor="middle" font-size="17.2" font-weight="700" fill="#166534">المنطقة المعزولة <tspan direction="ltr">DMZ</tspan></text>
+  <rect x="270" y="96" width="150" height="34" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="345" y="118" text-anchor="middle" font-size="16.5" fill="#14532d">خادم الويب العام</text>
+  <rect x="270" y="140" width="150" height="34" rx="8" fill="#fff" stroke="#86efac"/>
+  <text x="345" y="162" text-anchor="middle" font-size="16.5" fill="#14532d">خادم البريد</text>
+  <rect x="219" y="62" width="26" height="126" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+  <text x="232" y="206" text-anchor="middle" font-size="14.5" fill="#92400e">جدار داخلي</text>
+  <rect x="20" y="62" width="185" height="126" rx="12" fill="#f8fafc" stroke="#64748b"/>
+  <text x="112" y="84" text-anchor="middle" font-size="17.2" font-weight="700" fill="#0f172a">الشبكة الداخلية</text>
+  <rect x="34" y="96" width="157" height="34" rx="8" fill="#fff" stroke="#cbd5e1"/>
+  <text x="112" y="118" text-anchor="middle" font-size="16.5" fill="#1e293b">قاعدة بيانات العملاء</text>
+  <rect x="34" y="140" width="157" height="34" rx="8" fill="#fff" stroke="#cbd5e1"/>
+  <text x="112" y="162" text-anchor="middle" font-size="16.5" fill="#1e293b">بطاقات الائتمان</text>
+  <line x1="497" y1="125" x2="484" y2="125" stroke="#64748b" stroke-width="2" marker-end="url(#ar221)"/>
+  <line x1="452" y1="125" x2="439" y2="125" stroke="#64748b" stroke-width="2" marker-end="url(#ar221)"/>
+  <line x1="252" y1="125" x2="239" y2="125" stroke="#64748b" stroke-width="2" marker-end="url(#ar221)"/>
+  <line x1="216" y1="125" x2="208" y2="125" stroke="#64748b" stroke-width="2" marker-end="url(#ar221)"/>
+  <text x="310" y="240" text-anchor="middle" font-size="15.2" fill="#475569">إذا سقط خادم الويب في المنطقة المعزولة لا يصل المهاجم إلى قاعدة البيانات</text>
+</g></svg>
+<figcaption style="margin-top:8px;font-size:.92rem;line-height:1.7;color:var(--muted,#475569)"><b>شكل 2.2.1 — تكوين شبكة المنطقة المعزولة (<bdi>DMZ</bdi>)</b> — الخوادم العامة في منطقة معزولة بين جدارين، وقاعدة البيانات وبطاقات الائتمان في الشبكة الداخلية.</figcaption>
+</figure>
   <div class="grid2">
     <div class="panel">
       <p class="try"><b>جرّب:</b> اضغط «المهاجم يخترق خادم الويب» والـ DMZ مفعّلة، ثم عطّلها وأعد المحاولة.</p>
@@ -487,6 +517,32 @@ summary{cursor:pointer;font-weight:600}
     <h1>نهج انعدام الثقة</h1>
     <p class="lead">لا يمنح الثقة تلقائياً لمستخدم أو جهاز داخل الشبكة. يفحص الهوية والصلاحيات والسياق عند كل طلب وصول: «لا تثق أبداً، وتحقق دائماً».</p>
   </div>
+   <figure class="book-fig" style="margin:18px 0;padding:14px;background:var(--surface,#fff);border:1px solid var(--line,#d7dee8);border-radius:14px">
+<svg viewBox="0 0 620 254" width="100%" style="display:block;height:auto" role="img" aria-label="الشكل 2.2.2 — الأمان التقليدي مقابل نهج انعدام الثقة">
+  <rect x="320" y="38" width="285" height="205" rx="12" fill="#fff7ed" stroke="#fb923c"/>
+  <text x="462" y="62" text-anchor="middle" font-size="17.8" font-weight="700" fill="#9a3412">الأمان التقليدي — المحيط</text>
+  <rect x="336" y="80" width="252" height="106" rx="10" fill="none" stroke="#9a3412" stroke-dasharray="7 5" stroke-width="2"/>
+  <text x="462" y="102" text-anchor="middle" font-size="13.5" fill="#9a3412">داخل المحيط: موثوق تلقائياً</text>
+  <rect x="378" y="116" width="168" height="34" rx="8" fill="#fff" stroke="#fdba74"/>
+  <text x="462" y="138" text-anchor="middle" font-size="16.5" fill="#7c2d12">مستخدم أو جهاز بالداخل</text>
+  <rect x="378" y="158" width="168" height="30" rx="8" fill="#fff" stroke="#fdba74"/>
+  <text x="462" y="178" text-anchor="middle" font-size="16.5" fill="#7c2d12">وصول شبه حرّ للموارد</text>
+  <text x="462" y="212" text-anchor="middle" font-size="13.5" fill="#9a3412">حاجز واحد: من يعبره صار موثوقاً</text>
+  <rect x="15" y="38" width="285" height="205" rx="12" fill="#eff6ff" stroke="#3b82f6"/>
+  <text x="157" y="62" text-anchor="middle" font-size="17.8" font-weight="700" fill="#1e3a8a">نهج انعدام الثقة</text>
+  <rect x="30" y="78" width="255" height="34" rx="8" fill="#fff" stroke="#93c5fd"/>
+  <text x="157" y="100" text-anchor="middle" font-size="15.8" fill="#1e40af">كل طلب وصول يُفحص من جديد</text>
+  <g font-size="15.2" fill="#1e3a8a">
+    <rect x="36" y="124" width="112" height="28" rx="7" fill="#fff" stroke="#93c5fd"/><text x="92" y="143" text-anchor="middle">الهوية</text>
+    <rect x="156" y="124" width="112" height="28" rx="7" fill="#fff" stroke="#93c5fd"/><text x="212" y="143" text-anchor="middle">الصلاحية</text>
+    <rect x="36" y="160" width="112" height="28" rx="7" fill="#fff" stroke="#93c5fd"/><text x="92" y="179" text-anchor="middle">الجهاز</text>
+    <rect x="156" y="160" width="112" height="28" rx="7" fill="#fff" stroke="#93c5fd"/><text x="212" y="179" text-anchor="middle">السياق والسلوك</text>
+  </g>
+  <text x="157" y="212" text-anchor="middle" font-size="15.2" fill="#1e3a8a">«لا تثق أبداً، وتحقق دائماً»</text>
+  <text x="157" y="230" text-anchor="middle" font-size="15.2" fill="#1e3a8a">الثقة لا تأتي من مكان الجهاز</text>
+</g></svg>
+<figcaption style="margin-top:8px;font-size:.92rem;line-height:1.7;color:var(--muted,#475569)"><b>شكل 2.2.2 — الأمان التقليدي مقابل نهج انعدام الثقة</b> — الأول يثق بما هو داخل المحيط، والثاني يتحقق من كل طلب وصول أياً كان مصدره.</figcaption>
+</figure>
   <div class="grid2">
     <div class="panel">
       <p class="try"><b>جرّب:</b> اختر سيناريو، ثم بدّل بين النموذجين وقارن القرار.</p>
