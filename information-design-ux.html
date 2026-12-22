@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ٤ · الدرس 4-2: تصميم المعلومات وتجربة المستخدم — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا. الدرس 4-2: تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية — شخصية المستخدم والمخطط الهيكلي ومبادئ CRAP والتصميم المتمحور حول المستخدم وقابلية الاستخدام وإمكانية الوصول، مع أسئلة الكتاب ونماذج الامتحان ونماذج الإجابة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start;gap:8px}
+.era{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.9}
+.wf{display:grid;gap:6px;background:#fff;border:1px dashed #9aa;border-radius:10px;padding:10px}
+.wf-b{background:#e6e6e6;border:1px dashed #999;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#666;font-size:.8rem}
+.wf.fin{background:linear-gradient(180deg,#0f2740,#123a56);border:1px solid #1f5a80}
+.wf-h{color:#8fd6ff;font-weight:700;font-family:var(--f-d)}
+.wf-t{color:#fff;font-weight:800;font-size:1.05rem}
+.wf-c{background:rgba(255,255,255,.12);color:#eaf6ff;border-radius:8px;padding:10px;text-align:center;font-size:.85rem;border:1px solid rgba(255,255,255,.2)}
+.wf-btn{background:#ffb020;color:#221;font-weight:800;text-align:center;border-radius:8px;padding:10px}
+@media (max-width:560px){
+ .q .row{flex-wrap:wrap}
+ .q .row>span{flex:1 1 100%;min-width:0}
+ .q .row select.inp,.q .row input.inp{max-width:100%;width:100%}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u4l2"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main class="g">
+
+<section class="view" id="v-intro">
+ <div class="vh"><p class="kicker">Unit 4 · Lesson 4-2 · Information Design &amp; UX</p><h1>تصميم المعلومات وتجربة المستخدم للمواقع الإلكترونية</h1>
+ <p class="lead">في الدرس 4-1 اخترت الوسيلة وفق الغرض والجمهور. عندما تكون الوسيلة موقعًا إلكترونيًا، تبدأ الخطوة التالية بفهم المستخدم وتنظيم المعلومات حول احتياجاته.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أهداف التعلم</h3>
+  <ul>
+   <li>أنشئ وصفًا مناسبًا لمستخدم مستهدف استنادًا إلى احتياجات أو بيانات ذات صلة.</li>
+   <li>استخدم مخططًا هيكليًا لتنظيم المعلومات قبل التصميم البصري النهائي.</li>
+   <li>طبّق مبادئ <bdi>CRAP</bdi> لتبرير قرارات تصميمية.</li>
+   <li>قيّم قرارًا تصميميًا من منظور قابلية الاستخدام وإمكانية الوصول.</li>
+  </ul>
+ </div>
+ <aside class="panel">
+  <h3>السؤال الرئيسي</h3>
+  <p>كيف يخطط المصممون لموقع إلكتروني حول مستخدميه، وما المبادئ التي تجعل الصفحة واضحة وسهلة الاستخدام؟</p>
+  <p class="muted">المفاهيم الأساسية: شخصية المستخدم · المخطط الهيكلي · التباين / التكرار · المحاذاة / التقارب · التصميم المتمحور حول المستخدم (<bdi>UCD</bdi>).</p>
+ </aside></div>
+ <div class="panel">
+  <h3>خريطة الدرس</h3>
+  <p>قد يبدو الموقع منطقيًا لمصممه لكنه يربك زواره؛ لذلك يجب أن يعتمد التصميم على فهم المستخدم واحتياجاته وسياق استخدامه، لا على ذوق المصمم فقط.</p>
+  <p>ويمكن للفريق استخدام <b>شخصية المستخدم</b> توضّح من هو المستخدم، و<b>المخطط الهيكلي</b> يحدد مكان كل عنصر، ومبادئ بصرية مثل التباين والتكرار والمحاذاة والتقارب. وتندرج هذه الأدوات ضمن عملية تصميم متمحورة حول المستخدم تتطور بالاختبار والتحسين.</p>
+  <p><b>الفكرة الأساسية:</b> يبدأ تصميم الويب الجيد من المستخدم: شخصية المستخدم توضح من هو المستخدم، والمخطط الهيكلي يحدد مكان كل عنصر، ومبادئ <bdi>CRAP</bdi> تجعل الصفحة واضحة، والتصميم المتمحور حول المستخدم يبقي كل قرار في صالح المستخدم.</p>
+ </div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات الأساسية</h1></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>المصطلح</th><th>التعريف كما في الكتاب</th></tr></thead>
+  <tbody>
+   <tr><td>شخصية المستخدم <bdi>(Persona)</bdi></td><td>تمثيل لنمط من المستخدمين يستند قدر الإمكان إلى بحث أو بيانات عن أهدافهم واحتياجاتهم وسلوكهم وسياق استخدامهم.</td></tr>
+   <tr><td>المخطط الهيكلي <bdi>(Wireframe)</bdi></td><td>مخطط للتخطيط قبل إضافة أي لون أو زخرفة.</td></tr>
+   <tr><td><bdi>CRAP</bdi></td><td>التباين والتكرار والمحاذاة والتقارب.</td></tr>
+   <tr><td>التصميم المتمحور حول المستخدم <bdi>(UCD)</bdi></td><td>التصميم من منظور المستخدم.</td></tr>
+   <tr><td>قابلية الاستخدام <bdi>(Usability)</bdi></td><td>مدى سهولة استخدام المستخدمين للموقع.</td></tr>
+   <tr><td>إمكانية الوصول <bdi>(Accessibility)</bdi></td><td>تصميم المحتوى والواجهة بحيث يمكن لأصحاب القدرات والاحتياجات المختلفة استخدامها، بمن فيهم ذوو الإعاقة.</td></tr>
+  </tbody>
+ </table></div></div>
+</section>
+
+<section class="view" id="v-persona" hidden>
+ <div class="vh"><p class="kicker">Persona</p><h1>١. شخصية المستخدم <bdi>(Persona)</bdi></h1></div>
+ <div class="g2"><div class="panel">
+  <p>شخصية المستخدم: تمثيل لنوع من المستخدمين، يُبنى قدر الإمكان على بحث أو بيانات عن أهدافهم واحتياجاتهم وسلوكهم وسياقهم وتحدياتهم. وتُضاف معلومات مثل العمر أو المهنة فقط إذا كانت مهمة للتصميم.</p>
+  <p>ويمكن لشخصية المستخدم أن تساعد الفريق على مناقشة احتياجات نمط من المستخدمين بدل الاعتماد على الافتراضات الشخصية، لكنها ليست خطوة إلزامية في كل مشروع.</p>
+  <p>شخصية المستخدم تجسّد أهداف واحتياجات نمط أو فئة من المستخدمين المستهدفين.</p>
+ </div>
+ <aside class="panel">
+  <h3>جرّب: إيه اللي ينفع في شخصية المستخدم؟</h3>
+  <p class="try">اضغط على كل معلومة لترى: تنفع تُدرج في شخصية المستخدم ولا لأ؟ وليه؟</p>
+  <div class="flow" id="per" role="group" aria-label="معلومات شخصية المستخدم"></div>
+  <div class="era" id="perd" aria-live="polite"></div>
+ </aside></div>
+</section>
+
+<section class="view" id="v-wire" hidden>
+ <div class="vh"><p class="kicker">Wireframe</p><h1>٢. المخطط الهيكلي <bdi>(Wireframe)</bdi></h1></div>
+ <div class="g2"><div class="panel">
+  <p>المخطط الهيكلي: مخطط أولي يساعد على تحديد أماكن العناصر وأولوياتها. وغالبًا يستخدم تفاصيل بصرية قليلة حتى يركز الفريق على البنية قبل التصميم البصري النهائي.</p>
+  <p>باستخدام المخطط الهيكلي، يمكن النظر في «توزيع المعلومات ومواضعها» بمعزل عن التصميم البصري. فإذا تم تحديد الزخارف كالألوان والخطوط أولًا، تميل النقاشات إلى الانجراف نحو التفضيلات الشخصية في المظهر، لذا فإن تحديد مكان وأولوية المعلومات أولًا يسهّل على أصحاب المصلحة الوصول إلى اتفاق.</p>
+  <p>ويتطور المخطط الهيكلي الأولي إلى تصميم نهائي متكامل.</p>
+ </div>
+ <aside class="panel">
+  <h3>جرّب: من الهيكل إلى الشكل</h3>
+  <p class="try">بدّل بين «مخطط هيكلي» و«تصميم نهائي» لنفس الصفحة، ولاحظ إيه اللي اتغير.</p>
+  <div class="row"><button class="btn p" type="button" id="wf0" aria-pressed="true">مخطط هيكلي</button><button class="btn" type="button" id="wf1" aria-pressed="false">تصميم نهائي</button></div>
+  <div class="era" id="wfd" aria-live="polite"></div>
+ </aside></div>
+</section>
+
+<section class="view" id="v-crap" hidden>
+ <div class="vh"><p class="kicker">CRAP</p><h1>٣. المبادئ الأربعة للتصميم (مبادئ <bdi>CRAP</bdi>)</h1>
+ <p class="lead">تساعد المبادئ البصرية الأربعة على تنظيم الشكل وجعل الصفحة أسهل للفهم، لكنها لا تحل محل معايير قابلية الاستخدام أو إمكانية الوصول.</p></div>
+ <div class="g2"><div class="panel">
+  <div class="tw"><table>
+   <thead><tr><th>المبدأ</th><th>الوصف (الغرض)</th><th>تقنيات وأمثلة محددة</th></tr></thead>
+   <tbody>
+    <tr><td>التباين</td><td>جعل أولوية المعلومات واضحة وإبراز أهم العناصر فورًا</td><td>اجعل العناوين واضحة مقارنة بالنص · استخدم تباينًا واضحًا للأزرار المهمة مع مراعاة سهولة القراءة وعدم الاعتماد على اللون وحده</td></tr>
+    <tr><td>التكرار</td><td>تكرار خصائص معينة لتحقيق الاتساق في التصميم ككل، مما يتيح للمستخدمين التنقل دون تشتت</td><td>وحّد اللون والحجم والخط للعناوين في كل صفحة · طابق تصميم أيقونات النقاط</td></tr>
+    <tr><td>المحاذاة</td><td>محاذاة موضع كل عنصر إلى خط أساس مشترك، مما يمنح الشاشة بأكملها نظامًا</td><td>حاذِ العناصر حسب اتجاه اللغة وشبكة التصميم؛ ففي العربية يكون اتجاه النص الأساسي من اليمين إلى اليسار · استخدم قواعد محاذاة متسقة</td></tr>
+    <tr><td>التقارب</td><td>وضع المعلومات المرتبطة قريبة من بعضها حتى تُدرك كمجموعة واحدة من أول نظرة</td><td>اجمع صور المنتجات وأسماءها وأسعارها معًا · اترك مسافات مناسبة (هوامش) بين العناصر</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+ <aside class="panel">
+  <h3>جرّب: أي مبدأ يحل المشكلة؟</h3>
+  <p class="try">اضغط على كل مشكلة لترى المبدأ المناسب.</p>
+  <div class="flow" id="cr" role="group" aria-label="مشاكل تصميمية"></div>
+  <div class="era" id="crd" aria-live="polite"></div>
+ </aside></div>
+</section>
+
+<section class="view" id="v-ucd" hidden>
+ <div class="vh"><p class="kicker">UCD</p><h1>٤. التصميم المتمحور حول المستخدم <bdi>(UCD – User-Centered Design)</bdi></h1>
+ <p class="lead">التصميم المتمحور حول المستخدم يدور حول المستخدم الفعلي.</p></div>
+ <div class="g2"><div class="panel">
+  <p>التصميم المتمحور حول المستخدم: نهج يجعل فهم المستخدمين واحتياجاتهم وسياق استخدامهم أساسًا لقرارات التصميم.</p>
+  <p>يبدأ التصميم بفهم ما يحتاجه المستخدم، والمهمة التي يريد إنجازها، والظروف التي سيستخدم فيها الموقع. ثم ينظم الفريق المعلومات، ويصمم الحل، ويختبره مع المستخدمين، ويكرر التحسين. وشخصية المستخدم أداة ممكنة ضمن هذه العملية وليست شرطًا دائمًا.</p>
+  <p>ومن أهداف التصميم الجيد تحسين <b>قابلية الاستخدام</b>، أي سهولة وفاعلية إنجاز المهمة، ودعم <b>إمكانية الوصول الرقمي</b>، أي تمكين الأشخاص ذوي الإعاقة من استخدام الموقع والتفاعل معه.</p>
+ </div>
+ <aside class="panel">
+  <h3>الفكرة الرئيسة</h3>
+  <p>صمّم انطلاقًا من المستخدم: تخيّل المستخدم (شخصية المستخدم)، وخطّط للتخطيط قبل المظهر (المخطط الهيكلي)، وطبّق التباين والتكرار والمحاذاة والتقارب، وأبقِ كل قرار مرتكزًا على المستخدم.</p>
+  <p><b>تذكّر:</b> شخصية المستخدم (من) ← المخطط الهيكلي (أين) ← <bdi>CRAP</bdi> (اجعله واضحًا) ← <bdi>UCD</bdi> (قرّر لصالح المستخدم).</p>
+  <p class="muted">قابلية الاستخدام وإمكانية الوصول هدفان مستقلان يحتاجان اختبارًا ومعايير مناسبة، ولا تكفي المبادئ البصرية وحدها لتحقيقهما.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-example" hidden>
+ <div class="vh"><p class="kicker">Worked Example</p><h1>مثال محلول من الكتاب</h1></div>
+ <div class="panel" id="ex"></div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Practice &amp; Exam</p><h1>الأسئلة</h1>
+ <p class="lead">كل أسئلة الكتاب في الدرس: تدرب ١ وتدرب ٢، وتمارين «اختبر فهمك» وقطعة ملء الفراغات، وتمارين الاختيار من متعدد، وسؤال على نمط الامتحان ٦ درجات، و«طبق ما تعلمته» (صفحة نتائج مدرسة)، و«فكر كمهندس» (عيادة مجتمعية)، و«فكر وتحدّ نفسك». وفي تبويب <a href="#exams">نماذج الامتحان</a> أربعة نماذج كاملة من دليل المعلم. التصحيح فوري، ولكل سؤال نموذج إجابة وتعليل.</p></div>
+ <div class="panel" id="qz"></div>
+</section>
+
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Teacher's Edition</p><h1>نماذج الامتحان</h1>
+ <p class="lead">أربعة نماذج على الدرس من دليل المعلم: العام والمتوسط، والفهم والتطبيق، والتحليل والمقارنة، والتفكير النقدي وحل المشكلات. في كل نموذج سبع عبارات صح أو خطأ، وسبعة أسئلة اختيار من متعدد، وسؤال مقالي. ولكل سؤال نموذج إجابة وتعليل.</p></div>
+ <div class="panel"><h3>النموذج الأول <span class="muted">(المستوى العام والمتوسط)</span></h3><div id="e1"></div></div>
+ <div class="panel"><h3>النموذج الثاني <span class="muted">(مستوى الفهم والتطبيق)</span></h3><div id="e2"></div></div>
+ <div class="panel"><h3>النموذج الثالث <span class="muted">(مستوى التحليل والمقارنة)</span></h3><div id="e3"></div></div>
+ <div class="panel"><h3>النموذج الرابع <span class="muted">(مستوى التفكير النقدي وحل المشكلات)</span></h3><div id="e4"></div></div>
+</section>
+</main>
+
+<script>
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=n=>`<span class="ico"><svg aria-hidden="true"><use href="#s-${n}"/></svg></span>`;
+const nz=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,'').toLowerCase();
+
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['persona','شخصية المستخدم'],['wire','المخطط الهيكلي'],['crap','مبادئ CRAP'],['ucd','التصميم حول المستخدم'],['example','مثال محلول'],['quiz','اختبر نفسك'],['exams','نماذج الامتحان']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+
+const F={},inited={};
+function route(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(!TABS.some(t=>t[0]===h))h='intro';
+  $$('.view').forEach(v=>{v.hidden=v.id!=='v-'+h});
+  $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
+  if(F[h]&&!inited[h]){inited[h]=1;F[h]()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ===== question engine ===== */
+function cardHTML(o,i){
+  const head=`<p><b>${i+1}.</b> ${o.q}</p>`;
+  if(o.type==='mcq')return `<div class="q" data-i="${i}">${head}<div class="opts">${o.opts.map((t,k)=>`<button class="btn" type="button" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='tfset')return `<div class="q" data-i="${i}">${head}${o.items.map((it,k)=>`<div data-row="${k}" style="display:grid;gap:6px;padding-block:8px;border-top:1px dashed var(--line)"><p>${it[0]}</p><div class="opts"><button class="btn sm" type="button" data-tf="1">صح</button><button class="btn sm" type="button" data-tf="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`).join('')}</div>`;
+  if(o.type==='multi')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.opts.map((t,k)=>`<label class="row" style="gap:8px;align-items:flex-start"><input type="checkbox" data-k="${k}" style="margin-top:.45rem"><span>${t}</span></label>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='fill')return `<div class="q" data-i="${i}">${head}${o.blanks.map((b,k)=>`<label class="row" style="gap:8px"><span class="muted">(${k+1})</span><input class="inp" data-k="${k}" style="flex:1;min-width:8rem" autocomplete="off"></label>`).join('')}<div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='match')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:14rem"><option value="">اختر…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='classify')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:15rem"><option value="">اختر الفئة…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='open')return `<div class="q" data-i="${i}">${head}<textarea class="inp" rows="4" data-k="0" placeholder="اكتب إجابتك هنا ثم قارنها بالنموذج…"></textarea><div class="row"><button class="btn p" type="button" data-reveal="1">اعرض نموذج الإجابة</button></div><div class="fb" aria-live="polite"></div></div>`;
+  return '';
+}
+function okText(ok,ex){return `<span class="tag ${ok?'good':'bad'}">${ok?'إجابة صحيحة':'إجابة غير صحيحة'}</span> ${ex||''}`}
+function bind(host,list,scoreEl){
+  const update=()=>{
+    if(!scoreEl)return;
+    const cards=$$('.q',host).filter(c=>list[+c.dataset.i]&&list[+c.dataset.i].type!=='open');
+    const answered=cards.filter(c=>c.dataset.done==='1').length;
+    const right=cards.filter(c=>c.dataset.ok==='1').length;
+    scoreEl.textContent=`النتيجة: ${right} من ${cards.length}`+(answered===cards.length?' · انتهيت':' · أجبت عن '+answered);
+  };
+  host.addEventListener('click',e=>{
+    const card=e.target.closest('.q');if(!card)return;
+    const o=list[+card.dataset.i];if(!o)return;
+    const btn=e.target.closest('button');
+    if(btn&&o.type==='mcq'&&btn.dataset.k!==undefined){
+      if(card.dataset.done==='1')return;
+      const ok=+btn.dataset.k===o.a;
+      $$('button[data-k]',card).forEach(b=>b.disabled=true);
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&o.type==='tfset'&&btn.dataset.tf!==undefined){
+      const row=btn.closest('[data-row]'),k=+row.dataset.row;
+      if(row.dataset.done==='1')return;
+      const ok=(btn.dataset.tf==='1')===o.items[k][1];
+      row.dataset.done='1';
+      $$('button',row).forEach(b=>b.disabled=true);
+      row.querySelector('.fb').innerHTML=okText(ok,o.items[k][2]||'');
+      const all=$$('[data-row]',card).filter(r=>r.dataset.done==='1').length===o.items.length;
+      if(all){card.dataset.done='1';
+        const allOk=$$('[data-row]',card).every(r=>r.querySelector('.tag.good'));
+        card.dataset.ok=allOk?'1':'0';card.classList.add(allOk?'ok':'no');}
+      update();return;
+    }
+    if(btn&&btn.dataset.check==='1'){
+      if(card.dataset.done==='1')return;
+      let ok=true;
+      if(o.type==='fill'){
+        o.blanks.forEach((b,k)=>{
+          const inp=$(`input[data-k="${k}"]`,card);
+          const good=b.some(a=>nz(inp.value)&&(nz(inp.value).includes(nz(a))||nz(a).includes(nz(inp.value))));
+          inp.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='match'||o.type==='classify'){
+        o.items.forEach((it,k)=>{
+          const sel=$(`select[data-k="${k}"]`,card);
+          const want=o.a[k],v=+sel.value;
+          const good=Array.isArray(want)?want.includes(v):want===v;
+          sel.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='multi'){
+        o.a.forEach((want,k)=>{
+          const cb=$(`input[data-k="${k}"]`,card);
+          const good=!!cb.checked===!!want;
+          cb.parentElement.style.color=good?'':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $$('input,select',card).forEach(x=>x.disabled=true);
+      btn.disabled=true;
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&btn.dataset.reveal==='1'){
+      card.dataset.done='1';
+      const t=$('textarea',card);if(t)t.disabled=true;
+      $('.fb',card).innerHTML=`<div class="an"><b>نموذج الإجابة:</b> ${o.ex}</div>`;
+      btn.disabled=true;return;
+    }
+  });
+  host.innerHTML=list.map(cardHTML).join('');
+  update();
+}
+
+/* ===== persona picker ===== */
+const PER=[
+ ['أهداف المستخدم واحتياجاته',true,'ينفع: الشخصية تُبنى على أهداف المستخدم واحتياجاته.'],
+ ['سلوكه وسياق استخدامه',true,'ينفع: السلوك وسياق الاستخدام من أهم ما تبنى عليه الشخصية.'],
+ ['التحديات التي يواجهها',true,'ينفع: التحديات جزء من وصف الشخصية.'],
+ ['عمر المستخدم ومهنته',true,'ينفع بشرط: تُضاف معلومات مثل العمر أو المهنة فقط إذا كانت مهمة للتصميم.'],
+ ['غرض المستخدم من استخدام الموقع',true,'ينفع: الغرض من الاستخدام يوضح المهمة التي يريد إنجازها.'],
+ ['أداء خادم الموقع الإلكتروني',false,'ما ينفعش: أداء الخادم مواصفة فنية للعتاد ولا يرتبط بخصائص المستخدم أو سلوكه.']
+];
+F.persona=()=>{
+  const h=$('#per'),d=$('#perd');
+  h.innerHTML=PER.map((p,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%">${p[0]}</button>`).join('');
+  const show=k=>{$$('button',h).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    const p=PER[k];d.innerHTML=`<p><span class="tag ${p[1]?'good':'bad'}">${p[1]?'تنفع':'ما تنفعش'}</span></p><p>${p[2]}</p>`;};
+  h.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== wireframe vs final ===== */
+F.wire=()=>{
+  const d=$('#wfd');let k=0;
+  const draw=()=>{
+    $('#wf0').setAttribute('aria-pressed',String(k===0));$('#wf1').setAttribute('aria-pressed',String(k===1));
+    if(k===0){
+      d.innerHTML=`<div class="wf"><div class="wf-b" style="height:34px">الشعار · القائمة</div><div class="wf-b" style="height:70px">العنوان الرئيسي</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><div class="wf-b" style="height:52px">بطاقة</div><div class="wf-b" style="height:52px">بطاقة</div><div class="wf-b" style="height:52px">بطاقة</div></div><div class="wf-b" style="height:40px">زر الإجراء</div></div><p class="muted">مخطط هيكلي: مربعات رمادية تحدد <b>مكان</b> كل عنصر و<b>أولويته</b>، بدون ألوان أو خطوط نهائية، فيركز الفريق على البنية.</p>`;
+    }else{
+      d.innerHTML=`<div class="wf fin"><div class="wf-h">Pixtor edu</div><div class="wf-t">ابدأ التعلّم التفاعلي</div><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px"><div class="wf-c">درس ١</div><div class="wf-c">درس ٢</div><div class="wf-c">درس ٣</div></div><div class="wf-btn">ابدأ الآن</div></div><p class="muted">تصميم نهائي: نفس البنية، لكن بالألوان والخطوط والزخارف — أي أن الشكل البصري أُضيف بعد أن استقرت البنية.</p>`;
+    }
+  };
+  $('#wf0').onclick=()=>{k=0;draw()};$('#wf1').onclick=()=>{k=1;draw()};draw();
+};
+
+/* ===== CRAP problems ===== */
+const CR=[
+ ['كل العناوين بنفس الحجم واللون، فمش عارف أهم حاجة في الصفحة','التباين','اجعل العناوين واضحة مقارنة بالنص، واستخدم تباينًا واضحًا للأزرار المهمة مع عدم الاعتماد على اللون وحده.'],
+ ['كل صفحة بشكل مختلف: خط ولون مختلفين للعناوين، فتتوه وأنت تتنقل','التكرار','وحّد اللون والحجم والخط للعناوين في كل صفحة، وطابق تصميم أيقونات النقاط.'],
+ ['العناصر موزعة بشكل عشوائي، والحواف غير مستقيمة','المحاذاة','حاذِ العناصر إلى خط أساس مشترك وشبكة تصميم، وفي العربية يكون اتجاه النص من اليمين إلى اليسار.'],
+ ['اسم المنتج بعيد عن صورته وسعره، فتظن أنها منتجات مختلفة','التقارب','اجمع صور المنتجات وأسماءها وأسعارها معًا، واترك مسافات مناسبة بين المجموعات.']
+];
+F.crap=()=>{
+  const h=$('#cr'),d=$('#crd');
+  h.innerHTML=CR.map((c,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%">${c[0]}</button>`).join('');
+  const show=k=>{$$('button',h).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    const c=CR[k];d.innerHTML=`<p><b>المبدأ:</b> ${c[1]}</p><p class="muted">${c[2]}</p>`;};
+  h.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== worked example ===== */
+const EX=[
+{type:'tfset',q:'المثال المحلول (١): ضع علامة صح إذا كانت العبارة صحيحة أو خطأ إذا كانت خاطئة لكل عبارة (أ – د).',items:[
+ ['شخصية المستخدم تمثيل لنمط من المستخدمين يستند قدر الإمكان إلى بحث أو بيانات عن أهدافهم واحتياجاتهم.',true,'الإجابة: صح. تعريف صحيح للشخصية النموذجية.'],
+ ['المخطط الهيكلي هو تصميم بنسخته النهائية يتضمن الألوان والزخارف التصميمية.',false,'الإجابة: خطأ. المخطط الهيكلي مخطط لتحديد مكان وأولوية المعلومات، دون تضمين الألوان أو الزخارف التصميمية.'],
+ ['«التقارب» في المبادئ الأربعة للتصميم يعني تجميع المعلومات المرتبطة قريبة من بعضها.',true,'الإجابة: صح. تعريف صحيح للتقارب.'],
+ ['التصميم المتمحور حول المستخدم هو نهج تصميم يعطي الأولوية لراحة المُنشئ.',false,'الإجابة: خطأ. التصميم المتمحور حول المستخدم نهج تصميم من منظور المستخدم، لا من منظور راحة المنشئ.']]},
+{type:'match',q:'المثال المحلول (٢): طابق كل وصف (١–٤) مع المبدأ التصميمي الأنسب من الاختيارات أدناه.',
+ items:['إبراز المعلومات المهمة والإشارة بصريًا إلى الأولوية','تكرار نفس النمط لإعطاء مظهر موحد','محاذاة مواضع العناصر لإعطاء مظهر منظم','تجميع المعلومات المرتبطة قريبة من بعضها'],
+ opts:['أ) التباين','ب) التكرار','جـ) المحاذاة','د) التقارب'],
+ a:[0,1,2,3],
+ ex:'<ul><li><b>١ ← أ:</b> إبراز المعلومات هو التباين.</li><li><b>٢ ← ب:</b> خلق مظهر موحد هو التكرار.</li><li><b>٣ ← جـ:</b> محاذاة المواضع هي المحاذاة.</li><li><b>٤ ← د:</b> تجميع المعلومات المرتبطة هو التقارب.</li></ul>'}
+];
+
+/* ===== book question set ===== */
+const QZ=[
+{type:'open',q:'تدرب ١ (١): ما اسم التمثيل الذي يلخص نوعًا من المستخدمين واحتياجاته وسياق استخدامه؟',
+ ex:'<b>الإجابة:</b> شخصية المستخدم <bdi>(Persona)</bdi>.'},
+{type:'open',q:'تدرب ١ (٢): ما المصطلح المستخدم لمخطط يوضح مكان وأولوية المعلومات في صفحة الويب؟',
+ ex:'<b>الإجابة:</b> المخطط الهيكلي <bdi>(Wireframe)</bdi>.'},
+{type:'open',q:'تدرب ١ (٣): ما اسم المبادئ الأربعة للتصميم عند التعبير عنها بالأحرف الأولى الإنجليزية؟',
+ ex:'<b>الإجابة:</b> مبادئ <bdi>CRAP</bdi>: التباين <bdi>(Contrast)</bdi>، التكرار <bdi>(Repetition)</bdi>، المحاذاة <bdi>(Alignment)</bdi>، التقارب <bdi>(Proximity)</bdi>.'},
+{type:'open',q:'تدرب ١ (٤): ما مصطلح نهج التصميم الذي يصمم المواقع الإلكترونية والخدمات من منظور المستخدم؟ واذكر اختصاره المكوّن من ثلاثة أحرف.',
+ ex:'<b>الإجابة:</b> التصميم المتمحور حول المستخدم، واختصاره <bdi>(UCD)</bdi>.'},
+{type:'mcq',q:'تدرب ٢ (١): من الخيارات التالية (أ – د)، اختر الخيار الذي لا يُعد معلومة مناسبة لإدراجها عند إعداد شخصية نموذجية.',opts:['أ) عمر المستخدم ومهنته','ب) غرض المستخدم من استخدام الموقع الإلكتروني','جـ) أداء خادم الموقع الإلكتروني','د) التحديات التي يواجهها المستخدم'],a:2,
+ ex:'الإجابة: (جـ). <b>السبب:</b> أداء خادم الموقع مواصفة فنية للعتاد ولا يرتبط بخصائص المستخدم وسلوكه. <b>ولماذا البقية خطأ:</b> العمر والمهنة يُضافان إذا كانا مهمين للتصميم، والغرض والتحديات من صميم الشخصية.'},
+{type:'classify',q:'تدرب ٢ (٢): لكل تحسين تصميمي (١–٤) حدد المبدأ المناسب من المبادئ الأربعة.',
+ items:['جعل العناوين كبيرة وغامقة لتمييزها عن نص المحتوى','تجميع أسماء المنتجات وأسعارها وصورها قريبة من بعضها','محاذاة الحواف اليمنى للنص العربي والعناصر المرتبطة وفق شبكة التصميم','توحيد خط ولون العناوين في جميع الصفحات'],
+ opts:['أ) التباين','ب) التكرار','جـ) المحاذاة','د) التقارب'],
+ a:[0,3,2,1],
+ ex:'<ul><li><b>١ ← أ:</b> تمييز العناوين عن النص تباين.</li><li><b>٢ ← د:</b> تجميع المنتج وسعره وصورته تقارب.</li><li><b>٣ ← جـ:</b> المحاذاة وفق شبكة التصميم.</li><li><b>٤ ← ب:</b> توحيد الخط واللون في كل الصفحات تكرار.</li></ul>'},
+{type:'fill',q:'تمارين — اختبر فهمك (١): اقرأ الفقرة وأكمل الفراغات. «عند تصميم موقع، ابدأ بفهم المستخدم وسياق الاستخدام. ويمكنك استخدام (1) لتلخيص نوع من المستخدمين واحتياجاته، و(2) لتخطيط أماكن العناصر وأولوياتها. كما يمكن استخدام (3) — التباين والتكرار والمحاذاة والتقارب — لتنظيم الشكل، مع اختبار قابلية الاستخدام وإمكانية الوصول وتحسين التصميم تكرارًا.»',
+ blanks:[['شخصية المستخدم','شخصية المستخدم (Persona)'],['المخطط الهيكلي','المخطط الهيكلي (Wireframe)'],['مبادئ CRAP','مبادئ CRAP']],
+ ex:'<ul><li><b>(١)</b> شخصية المستخدم <bdi>(Persona)</bdi>.</li><li><b>(٢)</b> المخطط الهيكلي <bdi>(Wireframe)</bdi>.</li><li><b>(٣)</b> مبادئ <bdi>CRAP</bdi>.</li></ul>'},
+{type:'mcq',q:'تمارين (٢): من الخيارات التالية (أ – د)، اختر الخيار غير المدرج ضمن المبادئ الأربعة للتصميم (مبادئ <bdi>CRAP</bdi>).',opts:['أ) التباين','ب) التشفير','جـ) المحاذاة','د) التقارب'],a:1,
+ ex:'الإجابة: (ب). <b>السبب:</b> التشفير مفهوم أمني ولا علاقة له بالمبادئ البصرية الأربعة. <b>ولماذا البقية خطأ:</b> التباين والمحاذاة والتقارب ثلاثة من مبادئ <bdi>CRAP</bdi>.'},
+{type:'mcq',q:'تمارين (٣): من الخيارات التالية (أ – د)، اختر الخيار الذي يصف مفهوم التصميم المتمحور حول المستخدم بأنسب شكل.',opts:['أ) إعطاء الأولوية للتصميم الذي يجده المطوّر سهل الاستخدام.','ب) إعطاء الأهمية القصوى للتصميم البصري.','جـ) بدء التصميم انطلاقًا مما يحتاجه المستخدم.','د) استخدام أكبر عدد ممكن من أحدث التقنيات.'],a:2,
+ ex:'الإجابة: (جـ). <b>السبب:</b> <bdi>UCD</bdi> نهج يجعل فهم المستخدمين واحتياجاتهم أساسًا لقرارات التصميم. <b>ولماذا البقية خطأ:</b> (أ) يخدم المطوّر لا المستخدم، و(ب) يقدّم المظهر على الاحتياج، و(د) يقدّم التقنية على الغرض.'},
+{type:'open',q:'سؤال على نمط الامتحان <span class="tag">٦ درجات</span><br>اشرح لماذا يُنشئ المصمم شخصية نموذجية وإطارًا هيكليًا قبل اختيار الألوان والخطوط.',
+ ex:'<ul><li><b>١) التركيز على احتياجات وسياق المستخدم (من خلال شخصية المستخدم):</b> يساعد إنشاء شخصية المستخدم <bdi>(Persona)</bdi> الفريق البرمجي والتصميمي على تجسيد الأهداف والتحديات الواقعية للمستخدمين الفعليين، وبناء الموقع لخدمة تلك الاحتياجات المحددة بدلًا من الانحراف وراء الافتراضات الشخصية أو الرؤية الذاتية للمصمم.</li><li><b>٢) تنظيم بنية المعلومات والأولويات (من خلال المخطط الهيكلي):</b> يتيح المخطط الهيكلي <bdi>(Wireframe)</bdi> تحديد مواضع العناصر الأساسية وأولويات ظهورها على الشاشة وترتيب تدفق المهام بعزل تام عن المؤثرات البصرية والديكورات.</li><li><b>٣) تسهيل التوصل إلى اتفاق موضوعي مع أصحاب المصلحة:</b> إدخال الألوان والخطوط والزخارف في بداية المشروع يؤدي إلى تشتيت النقاشات وتحويلها إلى خلافات شخصية حول الأذواق الفردية؛ لذا فإن حسم الهيكل المجرد أولًا يوفر أرضية مشتركة وواضحة للاتفاق السريع بين المصممين والعملاء والإدارة على منطق الصفحة وسهولة استخدامها.</li></ul>'},
+{type:'open',q:'طبق ما تعلمته: تريد مدرسة إعادة تصميم صفحة نتائجها المزدحمة حتى يتمكن أولياء الأمور من العثور على درجات أطفالهم بسرعة. اذكر شخصية المستخدم التي ستحددها، وقرارًا واحدًا خاصًا بالمخطط الهيكلي، ومبدأ واحدًا من <bdi>CRAP</bdi> ستطبقه، وبيّن ما الذي يحسّنه كل منها.',
+ ex:'<ul><li><b>شخصية المستخدم:</b> ولي أمر مشغول يستخدم هاتفه للوصول السريع لدرجات أبنائه.</li><li><b>قرار المخطط الهيكلي:</b> وضع حقل إدخال «رقم جلوس الطالب» وزر «عرض النتيجة» في منتصف أعلى الصفحة مباشرة قبل أي تفاصيل أخرى.</li><li><b>مبدأ CRAP المطبق:</b> التباين (بجعل زر البحث بارزًا بلون واضح) ومبدأ التقارب (بتجميع اسم الطالب ومواده ودرجاته في جدول موحد ومستقل).</li><li><b>ما يحسّنه كل منها:</b> المخطط الهيكلي يجعل المهمة الأساسية أول ما يقابل المستخدم، والتباين يبرز زر البحث، والتقارب يجمع بيانات الطالب ودرجاته في مكان واحد بدل التشتت.</li></ul>'},
+{type:'open',q:'فكر كمهندس: عيادة مجتمعية في مدينتك تريد موقعًا إلكترونيًا بسيطًا حتى يتمكن المرضى من معرفة ساعات العمل والخدمات والاتجاهات. أنت تقود عملية التصميم. اذكر كيف تجمع البيانات، وكيف تحلل مستخدميك، وكيف تقرر بناءً على بياناتك (مع ذكر حاجز وصول وحل له).',
+ ex:'<ul><li><b>١) جمع البيانات:</b> اسأل ثمانية إلى عشرة من زملائك: «لو كنت ستفتح موقعًا إلكترونيًا لعيادة مجتمعية، ما أول شيء ستبحث عنه؟» ثم سجّل الإجابات في جدول تكراري.</li><li><b>٢) تحليل المستخدمين (إمكانية الوصول والنفاذ الرقمي):</b> ادرس مثالين: مستخدم ضعيف البصر يحتاج تباينًا لونيًا عاليًا بين النصوص والخلفيات، وإمكانية تكبير الخطوط، ونصوص بديلة للصور؛ ومستخدم بلا إنترنت منزلي يحتاج صفحة خفيفة وسريعة التحميل بأقل استهلاك للبيانات، وموقعًا جغرافيًا وأرقام هواتف واضحة في أعلى الصفحة.</li><li><b>٣) القرار والتوصية:</b> البدء من المستخدم ثم التصميم (<bdi>UCD</bdi>) نهج، والبدء بالمخطط الهيكلي قبل الألوان؛ لضمان وضع الخدمات وساعات العمل في مقدمة الصفحة، وتطبيق مبدأ التباين للنصوص لضعاف البصر، والتكرار لتوحيد أزرار الاتصال لتسهيل استخدام الموقع لجميع الفئات.</li><li><b>حاجز وصول وحل:</b> ضعف التباين أو غياب النص البديل أو صعوبة استخدام لوحة المفاتيح؛ والحل تباين أعلى، ونص بديل لكل صورة، وتنقل كامل بلوحة المفاتيح.</li></ul>'},
+{type:'open',q:'فكر وتحدّ نفسك (١) — تأمّل: في موقع إلكتروني تجده مربكًا، أي مبدأ من مبادئ <bdi>CRAP</bdi> يبدو الأكثر خللًا، ولماذا؟',
+ ex:'<b>نموذج إجابة:</b> غالبًا يكون الخلل في <b>التقارب</b> أو <b>التباين</b>: عناصر غير مرتبطة متلاصقة، أو عناصر مرتبطة متباعدة، فيصعب إدراك المجموعات من أول نظرة؛ أو نصوص رمادية باهتة على خلفية فاتحة فتتعب العين. والسبب أن المستخدم يضطر لقراءة كل شيء ليستخرج المعنى بدلًا من أن توجّهه البنية البصرية.'},
+{type:'open',q:'فكر وتحدّ نفسك (٢) — تحدٍّ: عيادتك يمكنها تمويل تحسين واحد فقط في إمكانية الوصول هذا العام. بالنسبة للمستخدم ضعيف البصر أو بلا إنترنت الذي حددته، اختر مبدأ واحدًا من <bdi>CRAP</bdi> لتطبيقه، وبيّن ما ستتخلى عنه (زخرفة أو ميزة) لإفساح المجال له، ولماذا تخدم هذه المقايضة المستخدم بشكل أفضل.',
+ ex:'<b>نموذج إجابة:</b> أختار <b>التباين</b>: نص داكن على خلفية فاتحة، وأزرار مهمة بتباين واضح دون الاعتماد على اللون وحده. وأتخلى عن الزخارف الثقيلة والصور الخلفية الكبيرة (التي تستهلك بيانات وتربك ضعيف البصر). السبب: التحسين الواحد يخدم المستخدم في كل صفحة وفي كل زيارة، بينما الزخرفة لا تضيف وظيفة.'}
+];
+
+F.example=()=>{bind($('#ex'),EX,null)};
+F.quiz=()=>{
+  const host=$('#qz'),sc=document.createElement('span');sc.className='tag';
+  const n=QZ.filter(q=>q.type!=='open').length;
+  sc.textContent=`النتيجة: 0 من ${n}`;
+  bind(host,QZ,sc);host.appendChild(sc);
+};
+
+/* ===== exam papers E1-E4 (TE models p133-136) ===== */
+const EXAMS=[
+{name:'النموذج الأول',sub:'المستوى العام والمتوسط',tf:[
+ ['تُبنى شخصية المستخدم (Persona) بناءً على بحث أو بيانات واقعية عن احتياجاتهم وسلوك المستخدمين.',true,'الإجابة: صح. الشخصية تُبنى قدر الإمكان على بحث أو بيانات.'],
+ ['يتضمن المخطط الهيكلي (Wireframe) اختيار الألوان النهائية والخطوط الزخرفية للموقع.',false,'الإجابة: خطأ. المخطط الهيكلي يستخدم تفاصيل بصرية قليلة ويركز على البنية قبل التصميم البصري النهائي.'],
+ ['يساعد مبدأ التباين (Contrast) في إبراز العناصر الهامة وجعل أولوية المعلومات واضحة للعين.',true,'الإجابة: صح. غرض التباين جعل أولوية المعلومات واضحة وإبراز أهم العناصر.'],
+ ['يهدف التصميم المتمحور حول المستخدم (UCD) إلى إعطاء الأولوية القصوى لرغبات المبرمج الشخصية.',false,'الإجابة: خطأ. UCD يجعل فهم المستخدم واحتياجاته أساس القرارات، لا رغبات المبرمج.'],
+ ['يُقصد بمبدأ التقارب (Proximity) وضع العناصر المرتبطة ببعضها في مجموعات متقاربة بصريًا.',true,'الإجابة: صح. التقارب يجمع المعلومات المرتبطة لتُدرك كمجموعة واحدة.'],
+ ['يُعد توحيد نوع الخط ولون العناوين في كافة صفحات الموقع تطبيقًا لمبدأ التكرار (Repetition).',true,'الإجابة: صح. التكرار يوحّد خصائص معينة لتحقيق الاتساق.'],
+ ['إمكانية الوصول تعني تمكين الأشخاص ذوي الإعاقة من استخدام وتصفح الموقع الإلكتروني بسهولة.',true,'الإجابة: صح. إمكانية الوصول تصميم المحتوى والواجهة ليمكن أصحاب القدرات المختلفة من استخدامها.']],
+ mcq:[
+ ['المخطط الأولي المجرد الذي يحدد أماكن العناصر وأولوياتها قبل التصميم البصري يُعرف بـ:',['أ) قاعدة البيانات','ب) رمز حالة HTTP','جـ) مفتاح التشفير','د) المخطط الهيكلي'],3,'الإجابة: (د). المخطط الهيكلي يحدد أماكن العناصر وأولوياتها. والباقي مفاهيم أخرى لا علاقة لها ببنية الصفحة.'],
+ ['إبراز زر «سجل الآن» بلون واضح ومختلف تمامًا عن خلفية الصفحة هو تطبيق لمبدأ:',['أ) التباين','ب) التكرار','جـ) التقارب','د) المحاذاة'],0,'الإجابة: (أ). إبراز العنصر الأهم وتمييزه عن الخلفية هو التباين.'],
+ ['تمثيل افتراضي مبني على بيانات حقيقية لنمط من مستخدمي الموقع يسمى:',['أ) جدار الحماية','ب) شخصية المستخدم (Persona)','جـ) واجهة التطبيقات','د) الحوسبة الطرفية'],1,'الإجابة: (ب). هذا تعريف شخصية المستخدم. والباقي مصطلحات أمنية أو تقنية.'],
+ ['ضبط نصوص الموقع باللغة العربية لتبدأ من جهة اليمين على خط مستقيم موحد يمثل مبدأ:',['أ) المحاذاة','ب) التباين','جـ) التشفير','د) التقارب'],0,'الإجابة: (أ). المحاذاة تضع كل عنصر على خط أساس مشترك، وفي العربية من اليمين إلى اليسار.'],
+ ['أي مما يلي لا يُعد من المبادئ الأربعة البصرية في نموذج CRAP؟',['أ) التباين','ب) التكرار','جـ) التشفير','د) المحاذاة'],2,'الإجابة: (جـ). التشفير مفهوم أمني وليس من مبادئ CRAP.'],
+ ['نهج التصميم الذي يضع احتياجات المستخدم الفعلي وسياق استخدامه أساسًا لكل قرار هو:',['أ) التصميم المتمحور حول المستخدم','ب) التفكير الرياضي','جـ) البرمجة الصريحة','د) التصميم العشوائي'],0,'الإجابة: (أ). هذا تعريف UCD.'],
+ ['تجميع صورة الكتاب وعنوانه وسعره وزر شرائه داخل بطاقة واحدة يمثل تطبيقًا لمبدأ:',['أ) التقارب','ب) التشفير المتماثل','جـ) التباين الحاد','د) الخادم الافتراضي'],0,'الإجابة: (أ). المعلومات المرتبطة تُجمع قريبة لتُدرك كوحدة واحدة.']],
+ open:['سؤال مقالي: وضّح دور مبدأ «التباين (Contrast)» و«المحاذاة (Alignment)» في تحسين تجربة القراءة وتسهيل وصول المستخدم للمعلومات المهمة داخل الموقع.','<ul><li><b>التباين:</b> يجعل أولوية المعلومات واضحة ويبرز أهم العناصر فورًا (عناوين واضحة مقابل النص، أزرار مهمة بتباين واضح) مع مراعاة سهولة القراءة وعدم الاعتماد على اللون وحده؛ فيسهل على العين أن تجد المهم أولًا، ويرفع وضوح النص لمن لديه ضعف بصر.</li><li><b>المحاذاة:</b> تضع كل عنصر على خط أساس مشترك وشبكة تصميم، فيمنح الشاشة نظامًا وترتيبًا، ويقلل الجهد اللازم لتتبع المحتوى؛ وفي العربية تكون المحاذاة وفق اتجاه النص من اليمين إلى اليسار.</li><li><b>الأثر المشترك:</b> معًا يجعلان الصفحة مقروءة ومنظمة، فيصل المستخدم للمعلومة المهمة بسرعة بدل أن يقرأ كل شيء ليستخرج المعنى.</li></ul>']},
+
+{name:'النموذج الثاني',sub:'مستوى الفهم والتطبيق',tf:[
+ ['يساعد المخطط الهيكلي في تجنب الجدال حول التفضيلات الشخصية للألوان بين أصحاب المصلحة.',true,'الإجابة: صح. تحديد مكان وأولوية المعلومات أولًا يسهّل الوصول إلى اتفاق.'],
+ ['يُقصد بقابلية الاستخدام (Usability) مدى سهولة وفاعلية إنجاز المستخدم لمهمته داخل الموقع.',true,'الإجابة: صح. قابلية الاستخدام هي سهولة وفاعلية إنجاز المهمة.'],
+ ['يقتضي مبدأ المحاذاة توزيع العناصر في الصفحة بصورة عشوائية لكسر الروتين البصري.',false,'الإجابة: خطأ. المحاذاة تضع العناصر على خط أساس مشترك، والعشوائية عكسها.'],
+ ['تُعتبر شخصية المستخدم خطوة إلزامية يجب تطبيقها حرفيًا في كل مشروع ويب مهما كان بسيطًا.',false,'الإجابة: خطأ. الشخصية أداة ممكنة وليست شرطًا دائمًا.'],
+ ['يساعد تطبيق مبادئ CRAP في جعل صفحة الويب مريحة بصريًا وسهلة الفهم للمستخدم.',true,'الإجابة: صح. المبادئ تنظم الشكل وتجعل الصفحة أسهل للفهم، لكنها لا تحل محل معايير قابلية الاستخدام وإمكانية الوصول.'],
+ ['يُعد ترك مسافات وهوامش مناسبة بين المجموعات المختلفة من تطبيقات مبدأ التقارب.',true,'الإجابة: صح. التقارب يجمع المرتبط ويترك مسافات مناسبة بين المجموعات.'],
+ ['لا تتأثر إمكانية وصول ضعاف البصر بضعف التباين اللوني بين النص ولون خلفية الصفحة.',false,'الإجابة: خطأ. ضعف التباين يعوق القراءة، ولهذا يؤثر مباشرة في إمكانية الوصول.']],
+ mcq:[
+ ['استخدام نفس النمط والشكل للأزرار في جميع صفحات موقع المدرسة يهدف إلى تحقيق:',['أ) زيادة استهلاك الذاكرة','ب) الاتساق ومنع تشتت المستخدم (التكرار)','جـ) حذف قواعد البيانات','د) إبطاء سرعة التصفح'],1,'الإجابة: (ب). تكرار خصائص معينة يحقق الاتساق ويتيح التنقل دون تشتت.'],
+ ['إتاحة نصوص بديلة للصور واستخدام تباين لوني قوي يدعم بشكل مباشر:',['أ) إمكانية الوصول الرقمي','ب) تشفير TLS','جـ) طريقة طلب POST','د) الاستجابة للحادث'],0,'الإجابة: (أ). النص البديل والتباين القوي يمكّنان أصحاب القدرات المختلفة من استخدام الموقع.'],
+ ['عند تصميم موقع لمتجر إلكتروني، ما الفائدة الأساسية من إعداد «المخطط الهيكلي» أولًا؟',['أ) كتابة أكواد لغة بايثون','ب) الاتفاق على مكان وأولويات المعلومات بمعزل عن الألوان والزخارف','جـ) شراء أجهزة خوادم جديدة','د) تسجيل النطاق رسميًا'],1,'الإجابة: (ب). المخطط الهيكلي يفصل البنية عن المظهر فيسهّل الاتفاق.'],
+ ['المبدأ البصري المسؤول عن الربط بين العناصر ذات الصلة بجعلها وحدة واحدة للعين هو:',['أ) التقارب (Proximity)','ب) التعلم العميق','جـ) الحوسبة السحابية','د) المحيط الأمني'],0,'الإجابة: (أ). التقارب يجمع المرتبط ليدرك كمجموعة واحدة.'],
+ ['أي البيانات التالية تُعد الأقل أهمية عند صياغة وتحديد شخصية المستخدم (Persona)؟',['أ) أهداف المستخدم واحتياجاته','ب) التحديات التقنية التي تواجهه','جـ) عنوان الـ IP الخاص بمزود خدمته','د) سياق وظروف استخدامه للموقع'],2,'الإجابة: (جـ). عنوان الـ IP مواصفة شبكية لا تصف المستخدم، بخلاف الأهداف والتحديات والسياق.'],
+ ['جعل العناوين الرئيسية بحجم خط كبير ولون عريض مقارنة بالفقرات يحقق مبدأ:',['أ) التباين (Contrast)','ب) التشفير المتماثل','جـ) عدم التنصل','د) الاتصال الأحادي'],0,'الإجابة: (أ). تمييز العناوين عن النص تباين.'],
+ ['قياس مدى نجاح الزائر في حجز موعد خلال أقل من دقيقة دون أخطاء يعبر عن:',['أ) قابلية الاستخدام (Usability)','ب) سعة بطاقة الذاكرة','جـ) سرعة اتصال الـ VPN','د) بنية قاعدة البيانات'],0,'الإجابة: (أ). سهولة وفاعلية إنجاز المهمة هي قابلية الاستخدام.']],
+ open:['سؤال مقالي: علل: البدء بتصميم الموقع مباشرة باختيار الألوان والخطوط قبل إعداد المخطط الهيكلي غالبًا يؤدي إلى إرباك المستخدمين وتأخر تسليم المشروع.','<ul><li><b>إرباك المستخدم:</b> بدون مخطط هيكلي لا تُحدد أماكن العناصر وأولوياتها، فتضيع المهمة الأساسية وسط الزخارف، ويجد المستخدم صعوبة في إيجاد ما يحتاجه.</li><li><b>انحراف النقاش:</b> الألوان والخطوط تفضيلات شخصية، فتبدأ النقاشات حول الأذواق وتتشتت بدلًا من الاتفاق على البنية والمنطق.</li><li><b>تأخر التسليم:</b> أي تغيير في البنية بعد التصميم البصري يعني إعادة العمل على الواجهة كلها، فتتكرر المراجعات ويطول المشروع.</li><li><b>الحل:</b> البدء من المستخدم (شخصية المستخدم) ثم المخطط الهيكلي ثم المبادئ البصرية، مع الاختبار والتحسين التكراري.</li></ul>']},
+
+{name:'النموذج الثالث',sub:'مستوى التحليل والمقارنة',tf:[
+ ['التصميم المتمحور حول المستخدم هو عملية مستمرة تتطور من خلال الاختبار والتكرار مع المستخدمين.',true,'الإجابة: صح. UCD ينظم المعلومات ويصمم ويختبر ويكرر التحسين.'],
+ ['يضمن تطبيق مبدأ التكرار (Repetition) جعل كل صفحة في الموقع مختلفة كليًا عن بقية الصفحات.',false,'الإجابة: خطأ. التكرار يوحّد الخصائص ويحقق الاتساق، لا الاختلاف.'],
+ ['تركز شخصية المستخدم على الأهداف والتحديات الوظيفية أكثر من تركيزها على البيانات الشخصية غير المفيدة.',true,'الإجابة: صح. المعلومات مثل العمر أو المهنة تُضاف فقط إذا كانت مهمة للتصميم.'],
+ ['يقتصر المخطط الهيكلي على توضيح البنية الهيكلية وتوزيع مساحات الشاشة فقط.',true,'الإجابة: صح. المخطط الهيكلي يوضح أماكن العناصر وأولوياتها بتفاصيل بصرية قليلة، ولا يحدد الألوان أو الزخارف.'],
+ ['يمكن للمبادئ البصرية وحدها أن تغني تمامًا عن إجراء اختبارات قابلية الاستخدام مع المستخدمين الفعليين.',false,'الإجابة: خطأ. المبادئ لا تحل محل معايير قابلية الاستخدام أو إمكانية الوصول، وكلاهما يحتاج اختبارًا.'],
+ ['يؤدي غياب التباين الكافي بين النصوص والخلفيات إلى صعوبة بالغة في القراءة للمستخدمين عمومًا.',true,'الإجابة: صح. ضعف التباين يعوق القراءة ويؤثر في إمكانية الوصول.'],
+ ['يساعد ترتيب العناصر وفق شبكة محاذاة واضحة في منح الصفحة تنظيمًا ونظامًا مريحًا للعين.',true,'الإجابة: صح. المحاذاة تمنح الشاشة نظامًا.']],
+ mcq:[
+ ['ما الحرف الإنجليزي في كلمة CRAP الذي يرمز لمبدأ تجميع العناصر المترابطة معًا؟',['أ) C','ب) R','جـ) A','د) P'],3,'الإجابة: (د). P تعني Proximity أي التقارب.'],
+ ['الخطوة التي تُمكن فريق التصميم من استيعاب عقليات واحتياجات الفئات المستهدفة هي:',['أ) بناء شخصية المستخدم (Persona)','ب) تثبيت نظام التشفير','جـ) إعداد جدار الحماية','د) إرسال طلب'],0,'الإجابة: (أ). الشخصية تلخص نوع المستخدمين واحتياجاتهم.'],
+ ['محاذاة كافة الحقول والأزرار في استمارة التسجيل على خط رأسي واحد يخدم مبدأ:',['أ) المحاذاة (Alignment)','ب) التباين','جـ) التشفير','د) الهلوسة'],0,'الإجابة: (أ). وضع العناصر على خط أساس مشترك هو المحاذاة.'],
+ ['أي مما يلي يصف العلاقة الصحيحة بين المخطط الهيكلي والتصميم البصري النهائي؟',['أ) المخطط الهيكلي يحدد البنية أولًا، ثم يضيف التصميم البصري الألوان والزخارف لاحقًا','ب) التصميم البصري يلغي الحاجة للمحتوى','جـ) لا توجد أي علاقة بينهما','د) المخطط الهيكلي يأتي بعد إطلاق الموقع بسنة'],0,'الإجابة: (أ). المخطط الهيكلي يحدد البنية والأولويات ثم يتطور إلى تصميم نهائي متكامل.'],
+ ['المبدأ الذي يضمن عدم شعور المستخدم بالارتباك عند التنقل بين صفحات الموقع المختلفة هو:',['أ) التكرار (Repetition)','ب) التباين الحاد','جـ) الحوسبة الطرفية','د) التقارب فقط'],0,'الإجابة: (أ). التكرار يحقق الاتساق فيتنقل المستخدم دون تشتت.'],
+ ['مصطلح يشير إلى تمكين ذوي الاحتياجات الخاصة مثل فاقدي البصر من قراءة محتوى الموقع عبر التقنيات المساعدة:',['أ) إمكانية الوصول (Accessibility)','ب) كفاءة التخزين','جـ) التشفير بالمفتاح العام','د) رمز حالة ٢٠٠'],0,'الإجابة: (أ). إمكانية الوصول تمكّن أصحاب القدرات المختلفة من الاستخدام والتفاعل.'],
+ ['عند وجود نص أسود على خلفية رمادية داكنة مما يجعل القراءة شبه مستحيلة، فإن المبدأ المفقود هو:',['أ) التباين (Contrast)','ب) التقارب','جـ) التكرار','د) المحاذاة'],0,'الإجابة: (أ). غياب التباين الكافي يجعل القراءة شبه مستحيلة.']],
+ open:['سؤال مقالي: قارن بين مفهومي «قابلية الاستخدام (Usability)» و«إمكانية الوصول (Accessibility)» من حيث: التعريف، والفئة المستهدفة من كل منهما.','<ul><li><b>قابلية الاستخدام:</b> مدى سهولة وفاعلية إنجاز المستخدم لمهمته داخل الموقع (هل يستطيع إتمام المهمة بسرعة وبدون أخطاء؟). وفئتها المستهدفة: المستخدمون عمومًا في سياق استخدامهم الفعلي.</li><li><b>إمكانية الوصول:</b> تصميم المحتوى والواجهة بحيث يمكن لأصحاب القدرات والاحتياجات المختلفة استخدامها، بمن فيهم ذوو الإعاقة. وفئتها المستهدفة: أصحاب الاحتياجات المختلفة مثل ضعاف البصر وفاقدي البصر ومن لا يستخدم الفأرة.</li><li><b>العلاقة بينهما:</b> هدفان مستقلان، وكلاهما يحتاج اختبارًا ومعايير مناسبة؛ فالمبادئ البصرية وحدها لا تحقق أيًا منهما.</li><li><b>مثال يوضح الفرق:</b> نموذج تسجيل بسيط الخطوات سهل الاستخدام، لكنه غير متاح لمن لا يرى، إلا إذا دُعم بنصوص بديلة وتنقل بلوحة المفاتيح وتباين كافٍ.</li></ul>']},
+
+{name:'النموذج الرابع',sub:'مستوى التفكير النقدي وحل المشكلات',tf:[
+ ['يبدأ نهج التصميم المتمحور حول المستخدم بفهم احتياجات المستخدم والمهمة التي يريد إنجازه.',true,'الإجابة: صح. UCD يبدأ بفهم ما يحتاجه المستخدم والمهمة والظروف.'],
+ ['الاعتماد على اللون وحده لتمييز الأزرار الهامة يُعد كافيًا ومثاليًا لجميع المستخدمين بما فيهم المصابون بعمى الألوان.',false,'الإجابة: خطأ. التباين يجب ألا يعتمد على اللون وحده، لأن من لا يميز الألوان لن يدرك التمييز.'],
+ ['يساعد المخطط الهيكلي فريق العمل في التركيز على تدفق المعلومات وأولوياتها قبل الانشغال بالألوان.',true,'الإجابة: صح. هذا غرض المخطط الهيكلي.'],
+ ['يقتصر تطبيق مبادئ CRAP على مواقع التسوق الإلكتروني فقط ولا يصلح للمواقع الإخبارية أو التعليمية.',false,'الإجابة: خطأ. المبادئ البصرية عامة تُطبق على أي صفحة.'],
+ ['يؤدي وضع مسافات وهوامش فاصلة بين بطاقات المنتجات المختلفة إلى تعزيز مبدأ التقارب لكل منتج على حدة.',true,'الإجابة: صح. المسافات تفصل المجموعات فتُدرك كل بطاقة كوحدة.'],
+ ['تُعتبر شخصية المستخدم أداة مساعدة قابلة للاستخدام ضمن عملية التصميم وليست شرطًا إلزاميًا لكل مشروع.',true,'الإجابة: صح. هي أداة ممكنة وليست شرطًا دائمًا.'],
+ ['يساهم تكرار موضع شريط التنقل في أعلى كل صفحة في توفير تجربة تصفح مريحة للزائر.',true,'الإجابة: صح. التكرار يحقق الاتساق فيسهل التنقل.']],
+ mcq:[
+ ['لاحظ مصمم أن زوار الموقع يخلطون بين أسعار المنتجات وصور المنتجات المجاورة لها؛ المبدأ البصري الواجب تطبيقه لحل هذه المشكلة هو:',['أ) التقارب','ب) حذف كافة الأسعار','جـ) تغيير لغة البرمجة','د) تصغير حجم الشاشة'],0,'الإجابة: (أ). التقارب يجمع صورة المنتج واسمه وسعره في وحدة واحدة فلا تختلط.'],
+ ['عند إعداد شخصية مستخدم لموقع يقدم استشارات لكبار السن، أي الخصائص الأكثر أهمية في مراعاة قدراتهم؟',['أ) ضعف البصر والحاجة لواجهات بسيطة وخطوط وأزرار بارزة','ب) معرفتهم بلغات البرمجة المتقدمة','جـ) استخدامهم لأحدث نظارات الواقع الافتراضي','د) رغبتهم في الشاشات المعقدة المزدحمة'],0,'الإجابة: (أ). الشخصية تصف الاحتياجات والقدرات والسياق الفعلي للمستخدم.'],
+ ['إبراز عنوان المقال بخط كبير ولون وخط عريض مع جعل النص الفرعي بلون وأحجام أصغر يحقق مبدأ:',['أ) التباين','ب) الصندوق الأسود','جـ) الاتصال الأحادي','د) الحوسبة السحابية'],0,'الإجابة: (أ). تمييز العنوان وإبراز أولوية المعلومات تباين.'],
+ ['الممارسة التصميمية التي تعبر عن مبدأ «المحاذاة» في واجهة المستخدم هي:',['أ) ربط حواف حقول الإدخال والأزرار على خط شبكي متسق','ب) استخدام ألوان مختلفة في نفس السطر','جـ) تشتيت العناصر في زوايا الشاشة','د) إخفاء القوائم عن المستخدمين'],0,'الإجابة: (أ). المحاذاة ربط العناصر بخط أساس مشترك وشبكة تصميم.'],
+ ['أي مما يلي يصف المنهجية السليمة لتطبيق «التصميم المتمحور حول المستخدم (UCD)»؟',['أ) فهم المستخدم ← تنظيم المعلومات ← التصميم الأولي ← الاختبار والتحسين التكراري','ب) اختيار الألوان ← إطلاق الموقع ← تجاهل المستخدمين','جـ) كتابة الأكواد ← إغلاق المشروع نهائيًا','د) نسخ تصميم موقع آخر دون دراسة'],0,'الإجابة: (أ). هذه خطوات UCD كما يذكرها الكتاب.'],
+ ['توحيد موضع أيقونة البحث وشكل القوائم في موقع بنكي يخدم مبدأ:',['أ) التكرار','ب) الاتصال','جـ) الحوسبة الكمومية','د) الاحتواء'],0,'الإجابة: (أ). توحيد النمط في كل الصفحات تكرار.'],
+ ['ما الإجراء الأمثل لضمان «إمكانية الوصول» لفاقدي البصر عند وضع صور توضيحية في صفحة الموقع؟',['أ) كتابة نصوص وصفية بديلة يقرأها برامج قارئ الشاشة','ب) إلغاء الصور تمامًا من الإنترنت','جـ) تكبير حجم الصورة','د) تشفير الصور بالمفتاح الخاص'],0,'الإجابة: (أ). النص البديل يمكّن قارئ الشاشة من إيصال معنى الصورة.']],
+ open:['سؤال مقالي: تخطط إحدى المدارس لإعادة تصميم جدول الحصص الأسبوعي لتكون واضحة للطلاب وأولياء الأمور؛ اقترح تطبيقين عمليين لكل من (مبدأ التباين، ومبدأ التقارب) لجعل الجدول مريحًا ومنظمًا وأسهل للقراءة.','<ul><li><b>تطبيقات التباين:</b> (١) تمييز عناوين الأيام وأسماء الحصص بخط أكبر وغامق ولون داكن مقابل نص الخلايا. (٢) تظليل خلفية الصفوف أو الأعمدة بالتناوب، وإبراز الحصص المهمة أو التغييرات بتباين واضح دون الاعتماد على اللون وحده (مع رمز أو علامة).</li><li><b>تطبيقات التقارب:</b> (١) تجميع كل يوم في كتلة واحدة بمسافات فاصلة بين الأيام، ووضع اسم المعلم والقاعة مع الحصة نفسها لا في عمود بعيد. (٢) ترك هوامش مناسبة حول الجدول وبين مجموعاته، ووضع عنوان الجدول ومفتاح الرموز قريبين منه ليدرك المستخدم أنهما جزء منه.</li><li><b>الأثر:</b> التباين يبرز الأهم فورًا، والتقارب يجعل كل يوم وحدة مفهومة، فيقرأ الطالب أو ولي الأمر الجدول بسرعة وبدون لبس.</li></ul>']}
+];
+F.exams=()=>{
+  const hosts=['#e1','#e2','#e3','#e4'];
+  EXAMS.forEach((e,i)=>{
+    const host=$(hosts[i]);
+    const list=[
+      {type:'tfset',q:`النموذج ${i+1} · السؤال الأول: ضع علامة صح أو خطأ أمام كل عبارة.`,items:e.tf},
+      ...e.mcq.map((m,k)=>({type:'mcq',q:`النموذج ${i+1} · السؤال الثاني (${k+1}): ${m[0]}`,opts:m[1],a:m[2],ex:m[3]})),
+      {type:'open',q:`النموذج ${i+1} · السؤال الثالث (مقالي): ${e.open[0]}`,ex:e.open[1]}
+    ];
+    const sc=document.createElement('span');sc.className='tag';
+    const n=list.filter(q=>q.type!=='open').length;
+    sc.textContent=`النتيجة: 0 من ${n}`;
+    bind(host,list,sc);host.appendChild(sc);
+  });
+};
+
+route();
+})();
+</script>
+</body></html>
