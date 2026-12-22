@@ -715,7 +715,7 @@ function render32(){
   if(root.dataset.built==='1'){return;}
   root.dataset.built='1';
   let html='';
-  const all=[...TE32.map(s=>({k:s.k,title:s.title,note:s.note,items:s.items})),...PAPERS32.map((p,i)=>({k:'p'+(i+1),title:p.title,note:'سبع عبارات صح أو خطأ، وسبعة أسئلة اختيار من متعدد، وسؤال مقالي بنموذج إجابة.',items:[{type:'tfset',q:'أ. ضع علامة صح أو خطأ.',items:p.tf},...p.mcq.map(m=>({type:'mcq',q:m[0],opts:m[1],a:m[2],ex:m[3]})),{type:'open',q:'ب. سؤال مقالي: '+p.essay.q,a:p.essay.a}]}))];
+  const all=TE32.map(s=>({k:s.k,title:s.title,note:s.note,items:s.items}));
   all.forEach(s=>{
     html+=`<section class="panel te-sec" data-k="${s.k}" style="margin-bottom:14px"><h2>${esc32(s.title)}</h2>${s.note?`<p class="muted">${esc32(s.note)}</p>`:''}<div class="qwrap" style="display:grid;gap:10px">`;
     s.items.forEach((it,i)=>{const k=s.k+'-'+i;T32[k]=it;html+=card32(k,it);});
@@ -724,7 +724,7 @@ function render32(){
   root.innerHTML=html;
 }
 document.addEventListener('click',e=>{
-  const host=document.getElementById('v-te'); if(!host||!host.contains(e.target))return;
+  const host=document.getElementById('v-te'), host2=document.getElementById('v-exams'); if(!(host&&host.contains(e.target))&&!(host2&&host2.contains(e.target)))return;
   const card=e.target.closest('.q'); if(!card)return;
   const it=T32[card.dataset.k]; if(!it)return;
   const btn=e.target.closest('button');
@@ -761,8 +761,22 @@ document.addEventListener('click',e=>{
     return;
   }
 });
+function paperItems32(p){return [{type:'tfset',q:'أ. ضع علامة صح أو خطأ.',items:p.tf},...p.mcq.map(m=>({type:'mcq',q:m[0],opts:m[1],a:m[2],ex:m[3]})),{type:'open',q:'ب. سؤال مقالي: '+p.essay.q,a:p.essay.a}];}
+function renderPapers32(){
+  const host=document.getElementById('v-exams'); if(!host) return;
+  let root=host.querySelector('#ex-root');
+  if(!root){ const h=host.querySelector('.vhead'); const div=document.createElement('div'); div.id='ex-root'; if(h){h.insertAdjacentHTML('afterend','<div id="ex-root"></div>');} else host.append(div); root=host.querySelector('#ex-root'); }
+  if(root.dataset.built==='1') return; root.dataset.built='1';
+  const lead=host.querySelector('.lead'); if(lead) lead.textContent='أربعة نماذج على الدرس في مستويات دليل المعلم: سبع عبارات صح أو خطأ، وسبعة أسئلة اختيار من متعدد، وسؤال مقالي بنموذج إجابة، بتصحيح فوري.';
+  let html='';
+  PAPERS32.forEach((p,i)=>{ const k='p'+(i+1); const items=paperItems32(p);
+    html+='<section class="panel te-sec" data-k="'+k+'" style="margin-bottom:14px"><h2>'+esc32(p.title)+'</h2><div class="qwrap" style="display:grid;gap:10px">';
+    items.forEach((it,j)=>{ const kk=k+'-'+j; T32[kk]=it; html+=card32(kk,it); });
+    html+='</div></section>'; });
+  root.innerHTML=html;
+}
 function boot32(){
-  const go=()=>{ if(location.hash.replace('#','')==='te'){ render32(); const v=document.getElementById('v-te'); if(v){document.querySelectorAll('.view').forEach(x=>{x.hidden=x!==v;});window.scrollTo(0,0);} } };
+  const go=()=>{ if(location.hash.replace('#','')==='exams'){ renderPapers32(); } else if(location.hash.replace('#','')==='te'){ render32(); const v=document.getElementById('v-te'); if(v){document.querySelectorAll('.view').forEach(x=>{x.hidden=x!==v;});window.scrollTo(0,0);} } };
   window.addEventListener('hashchange',go);
   if(document.readyState!=='loading') go(); else document.addEventListener('DOMContentLoaded',go);
 }
