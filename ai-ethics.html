@@ -247,6 +247,11 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;backgro
  </div>
 </section>
 
+<section class="view" id="v-example" hidden>
+ <div class="vh"><p class="kicker">Worked Example</p><h1>مثال محلول</h1>
+ <p class="lead">المثال المحلول كما ورد في كتاب الوزارة: عبارات صح أو خطأ، ثم ربط كل وصف بالمصطلح الأنسب. التصحيح فوري، ومع كل عبارة تعليل من حلّ الكتاب نفسه.</p></div>
+ <div class="panel" id="ex"></div>
+</section>
 <section class="view" id="v-quiz" hidden>
  <div class="vh"><p class="kicker">Practice &amp; Exam</p><h1>الأسئلة</h1>
  <p class="lead">أسئلة الكتاب كاملة في هذا الدرس: أسئلة المصطلحات، وفقرة إكمال الفراغات، وربط المواقف بالمبادئ الأربعة، والاختيار من متعدد، ثم نشاطا «طبق ما تعلمته» و«فكر كمهندس». التصحيح فوري، ولكل سؤال نموذج إجابة وتعليل على طريقة دليل المعلم.</p></div>
@@ -270,7 +275,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ico=n=>`<span class="ico"><svg aria-hidden="true"><use href="#s-${n}"/></svg></span>`;
 const nz=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,'').toLowerCase();
 
-const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['bias','التحيز الخوارزمي'],['privacy','الخصوصية'],['xai','القابل للتفسير'],['principles','المبادئ الأربعة'],['quiz','اختبر نفسك'],['exams','نماذج الامتحان']];
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['bias','التحيز الخوارزمي'],['privacy','الخصوصية'],['xai','القابل للتفسير'],['principles','المبادئ الأربعة'],['example','مثال محلول'],['quiz','اختبر نفسك'],['exams','نماذج الامتحان']];
 $('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
 
 const F={},inited={};
