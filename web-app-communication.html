@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ٣ · الدرس 3-2: طرق اتصال تطبيقات الويب — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا. الدرس 3-2: طرق اتصال تطبيقات الويب: نموذج العميل والخادم ودورة الطلب والاستجابة، وHTTP وHTTPS، وطرق GET وPOST، ورموز الحالة، وAPI وJSON، مع أسئلة الكتاب ونماذج الامتحان ونماذج الإجابة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start;gap:8px}
+.era{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.9}
+.era dl{margin:0;display:grid;gap:4px}
+.era dt{font-weight:700;font-family:var(--f-d);font-size:.92rem;color:var(--accent)}
+.era dd{margin:0 0 6px}
+
+@media (max-width:560px){
+ .q .row{flex-wrap:wrap}
+ .q .row>span{flex:1 1 100%;min-width:0}
+ .q .row select.inp,.q .row input.inp{max-width:100%;width:100%}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u3l2"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main class="g">
+
+<section class="view" id="v-intro">
+ <div class="vh"><p class="kicker">Unit 3 · Lesson 3-2 · How Web Applications Communicate</p><h1>طرق اتصال تطبيقات الويب</h1>
+ <p class="lead">في الدرس ٣-١ تعلمت أن الواجهة الأمامية والواجهة الخلفية تتعاونان لتنفيذ طلب المستخدم. في هذا الدرس تتعلم كيف تنتقل الطلبات والاستجابات بين العميل والخادم.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أهداف الدرس</h3>
+  <ul>
+   <li>أشرح نموذج العميل والخادم ودورة الطلب والاستجابة.</li>
+   <li>أميّز بين <bdi>HTTP</bdi> و<bdi>HTTPS</bdi>، وأستخدم <bdi>GET</bdi> و<bdi>POST</bdi> في سياقات مناسبة.</li>
+   <li>أفسّر رموز حالة <bdi>HTTP</bdi> الشائعة، وأشرح دور <bdi>API</bdi> و<bdi>JSON</bdi> في تبادل البيانات.</li>
+   <li>أصمّم طريقة اتصال مناسبة لمهمة في تطبيق ويب، وأبرّر اختياري.</li>
+  </ul>
+ </div>
+ <aside class="panel">
+  <h3>السؤال الرئيسي</h3>
+  <p>كيف يتواصل العميل والخادم لتشغيل تطبيق الويب، وما القواعد والرسائل التي يستخدمانها؟</p>
+  <p class="muted">المفاهيم الأساسية: العميل/الخادم · <bdi>HTTP</bdi>/<bdi>HTTPS</bdi> · طريقة طلب <bdi>HTTP</bdi> · رمز حالة <bdi>HTTP</bdi> · <bdi>API</bdi>/<bdi>JSON</bdi></p>
+ </aside></div>
+ <div class="panel">
+  <h3>خريطة الدرس</h3>
+  <p><b>الفكرة الأساسية:</b> تعمل تطبيقات الويب من خلال إرسال العميل للطلبات وإرجاع الخادم للاستجابات، باستخدام بروتوكولات (<bdi>HTTP/HTTPS</bdi>) وغالبًا واجهات برمجة تطبيقات تتبادل البيانات بصيغ مثل <bdi>JSON</bdi>.</p>
+  <p>عندما تنقر على رابط أو تبدأ بحثًا، يطلب المتصفح غالبًا البيانات التي يحتاجها من خدمة على خادم عبر الشبكة. المتصفح هنا <b>عميل (client)</b> يرسل طلبًا، ويعيد <b>الخادم (server)</b> استجابة، وتحدد بروتوكولات مثل <bdi>HTTP</bdi> قواعد هذا التبادل.</p>
+ </div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات الأساسية</h1>
+ <p class="lead">هذه التعريفات بصياغة الكتاب المدرسي نفسه.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>المصطلح</th><th>التعريف كما في الكتاب</th></tr></thead>
+  <tbody>
+   <tr><td>العميل</td><td>الجانب الذي يطلب البيانات أو المعالجة.</td></tr>
+   <tr><td>الخادم</td><td>الجانب الذي يعالج الطلبات ويعيد الاستجابات.</td></tr>
+   <tr><td><bdi>HTTP</bdi></td><td>بروتوكول نقل النص التشعبي: بروتوكول يستخدم لتبادل الرسائل بين عميل وخادم على الويب.</td></tr>
+   <tr><td><bdi>HTTPS</bdi></td><td>استخدام <bdi>HTTP</bdi> عبر اتصال <bdi>TLS</bdi> آمن.</td></tr>
+   <tr><td>طريقة طلب <bdi>HTTP</bdi></td><td>يوضح ما هو مطلوب (<bdi>GET</bdi>، <bdi>POST</bdi>).</td></tr>
+   <tr><td>رمز حالة <bdi>HTTP</bdi></td><td>يبلغ عن النتيجة (<bdi>200</bdi>، <bdi>404</bdi>، <bdi>500</bdi>).</td></tr>
+   <tr><td><bdi>API</bdi></td><td>مجموعة قواعد واضحة تسمح لبرنامج بطلب بيانات أو وظائف من برنامج آخر.</td></tr>
+   <tr><td><bdi>JSON</bdi></td><td>صيغة بيانات نصية قابلة للقراءة لتمثيل وتبادل البيانات المهيكلة.</td></tr>
+  </tbody>
+ </table></div></div>
+</section>
+
+<section class="view" id="v-cs" hidden>
+ <div class="vh"><p class="kicker">Client &amp; Server</p><h1>١. العميل والخادم</h1>
+ <p class="lead">يعتمد كثير من تطبيقات الويب على إرسال العميل طلبًا وإعادة الخادم استجابة.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>العميل</h3>
+  <p>برنامج أو جهاز يرسل طلبًا إلى خدمة أخرى؛ ومن أمثلته متصفح الويب وتطبيق الهاتف.</p>
+  <h3>الخادم</h3>
+  <p>الجانب الذي يستقبل الطلبات من العملاء، ويعالجها، ويعيد الاستجابات.</p>
+ </div>
+ <aside class="panel">
+  <h3>توقف وفكّر</h3>
+  <p>عندما تفتح تطبيقًا على هاتفك ويظهر لك جدول الحصص، أي طرف هو العميل وأي طرف هو الخادم؟</p>
+  <details><summary>اعرض الإجابة</summary><p>تطبيق الهاتف هو <b>العميل</b> لأنه يطلب البيانات، ونظام المدرسة على الشبكة هو <b>الخادم</b> لأنه يعالج الطلب ويعيد الاستجابة.</p></details>
+ </aside></div>
+ <div class="panel">
+  <h3>جرّب: دورة الطلب والاستجابة</h3>
+  <p class="try"><b>جرّب:</b> اختر ما يطلبه المتصفح ثم اضغط «أرسل الطلب» لترى الرحلة كاملة بين العميل والخادم.</p>
+  <div class="row" id="csreq" role="group" aria-label="نوع المورد المطلوب"></div>
+  <div class="row"><button class="btn p" id="cssend" type="button">أرسل الطلب</button></div>
+  <div class="era" id="csd" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="view" id="v-http" hidden>
+ <div class="vh"><p class="kicker">HTTP &amp; HTTPS</p><h1>٢. بروتوكول HTTP و HTTPS</h1>
+ <p class="lead"><bdi>HTTP</bdi> بروتوكول يستخدم لتبادل الرسائل بين عميل وخادم على الويب، و<bdi>HTTPS</bdi> هو استخدام <bdi>HTTP</bdi> عبر اتصال <bdi>TLS</bdi> آمن.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>ما يفعله <bdi>TLS</bdi></h3>
+  <ul>
+   <li>يساعد على حماية سرية الاتصال وسلامته.</li>
+   <li>يساعد على مصادقة الخادم.</li>
+   <li>بحيث لا يستطيع المتجسس قراءة المحتوى أو تعديله بسهولة أثناء النقل.</li>
+  </ul>
+  <p class="muted">المواقع التي تبدأ عناوينها بـ <bdi>https://</bdi> تستخدم اتصال <bdi>HTTPS</bdi>.</p>
+ </div>
+ <aside class="panel">
+  <h3>توقف وفكّر</h3>
+  <p>لماذا يجب أن تستخدم صفحة تسجيل الدخول <bdi>HTTPS</bdi> بدلًا من <bdi>HTTP</bdi> العادي؟</p>
+  <details><summary>اعرض الإجابة</summary><p>لأن بيانات الدخول (المعرّف وكلمة المرور) تُنقل عبر الشبكة؛ ومع <bdi>HTTPS</bdi> يحمي <bdi>TLS</bdi> سرية الاتصال وسلامته ويصادق الخادم، فلا يستطيع المتجسس قراءة المحتوى أو تعديله بسهولة. أما <bdi>HTTP</bdi> العادي فلا يوفر هذه الحماية.</p></details>
+ </aside></div>
+ <div class="panel">
+  <h3>طرق الطلب: <bdi>GET</bdi> و<bdi>POST</bdi></h3>
+  <p class="try"><b>جرّب:</b> اضغط على كل إجراء لترى طريقة الطلب المناسبة ولماذا.</p>
+  <div class="flow" id="gp" role="group" aria-label="إجراءات وطريقة الطلب المناسبة"></div>
+  <div class="era" id="gpd" aria-live="polite"></div>
+ </div>
+ <div class="panel">
+  <h3>رموز حالة <bdi>HTTP</bdi></h3>
+  <p class="try"><b>جرّب:</b> اضغط على كل رمز لترى معناه.</p>
+  <div class="row" id="stc" role="group" aria-label="رموز حالة HTTP"></div>
+  <div class="era" id="std" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="view" id="v-api" hidden>
+ <div class="vh"><p class="kicker">API &amp; JSON</p><h1>٣. واجهة برمجة التطبيقات و JSON</h1>
+ <p class="lead">واجهة برمجة التطبيقات <bdi>(API)</bdi> مجموعة قواعد واضحة تسمح لبرنامج بطلب بيانات أو وظائف من برنامج آخر.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>كيف تعمل</h3>
+  <ul>
+   <li>قد ترسل الواجهة الأمامية طلبات إلى خدمة خلفية عبر <bdi>API</bdi> وتستقبل منها البيانات.</li>
+   <li>قد تعيد <bdi>API</bdi> بيانات بصيغة <bdi>JSON</bdi>، وهي صيغة نصية شائعة لتمثيل وتبادل البيانات المهيكلة باستخدام كائنات ومصفوفات وقيم بسيطة، وتدعمها لغات وأدوات برمجية كثيرة.</li>
+  </ul>
+  <p><b>الفكرة الرئيسة:</b> يتواصل تطبيق الويب كتبادل منظم: يطلب العميل ويستجيب الخادم، باستخدام بروتوكول (<bdi>HTTP</bdi>) وواجهة أو عقد محدد للتواصل بين البرمجيات.</p>
+ </div>
+ <aside class="panel">
+  <h3>جرّب: اقرأ البيانات (JSON)</h3>
+  <p class="try"><b>جرّب:</b> اضغط على أي مفتاح في البيانات لترى قيمته.</p>
+  <pre id="jsonbox" dir="ltr" style="background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;line-height:1.9">{
+  <span class="jkey" data-k="city">"city"</span>: <span class="jval">"Cairo"</span>,
+  <span class="jkey" data-k="temperature">"temperature"</span>: <span class="jval">31</span>,
+  <span class="jkey" data-k="condition">"condition"</span>: <span class="jval">"sunny"</span>
+}</pre>
+  <div class="era" id="jd" aria-live="polite"></div>
+  <details><summary>اعرض الإجابة</summary><p>أي زوج من الشكل <bdi>"key": value</bdi> يمثل مفتاحًا وقيمته: مثل <bdi>"city"</bdi> هو المفتاح وقيمته <bdi>"Cairo"</bdi>، و<bdi>"temperature"</bdi> مفتاح قيمته <bdi>31</bdi>.</p></details>
+ </aside></div>
+</section>
+
+<section class="view" id="v-example" hidden>
+ <div class="vh"><p class="kicker">Worked Example</p><h1>مثال محلول من الكتاب</h1>
+ <p class="lead">هذا هو المثال المحلول في الكتاب، وحلّه كما ورد فيه.</p></div>
+ <div class="panel" id="ex"></div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Practice &amp; Exam</p><h1>الأسئلة</h1>
+ <p class="lead">أسئلة الكتاب كاملة في هذا الدرس: أسئلة المصطلحات، وإكمال الفراغات، وتحديد طريقة الطلب <bdi>GET</bdi> أو <bdi>POST</bdi>، والاختيار من متعدد، ثم سؤال على نمط الامتحان بدرجاته ونموذج إجابته، ونشاطا «طبق ما تعلمته» و«فكر كمهندس». وفي تبويب <a href="#exams">نماذج الامتحان</a> أربعة نماذج كاملة من دليل المعلم. التصحيح فوري، ولكل سؤال نموذج إجابة وتعليل.</p></div>
+ <div class="panel" id="qz"></div>
+</section>
+
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Teacher's Edition Exams</p><h1>نماذج الامتحان</h1>
+ <p class="lead">أربعة نماذج كاملة على الدرس من دليل المعلم: المستوى العام والمتوسط، ومستوى الفهم والتطبيق، ومستوى التحليل والمقارنة، ومستوى التفكير النقدي وحل المشكلات. في كل نموذج سبع عبارات صح أو خطأ، وسبعة أسئلة اختيار من متعدد، وسؤال مقالي. ولكل سؤال نموذج إجابة: التصحيح فوري، ومع كل إجابة تعليل يبيّن لماذا هي صحيحة.</p></div>
+ <div class="panel"><h3>النموذج الأول <span class="muted">(المستوى العام والمتوسط)</span></h3><div id="e1"></div></div>
+ <div class="panel"><h3>النموذج الثاني <span class="muted">(مستوى الفهم والتطبيق)</span></h3><div id="e2"></div></div>
+ <div class="panel"><h3>النموذج الثالث <span class="muted">(مستوى التحليل والمقارنة)</span></h3><div id="e3"></div></div>
+ <div class="panel"><h3>النموذج الرابع <span class="muted">(مستوى التفكير النقدي وحل المشكلات)</span></h3><div id="e4"></div></div>
+</section>
+</main>
+
+<script>
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=n=>`<span class="ico"><svg aria-hidden="true"><use href="#s-${n}"/></svg></span>`;
+const nz=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,'').toLowerCase();
+
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['cs','العميل والخادم'],['http','HTTP وHTTPS'],['api','API وJSON'],['example','مثال محلول'],['quiz','اختبر نفسك'],['exams','نماذج الامتحان']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+
+const F={},inited={};
+function route(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(!TABS.some(t=>t[0]===h))h='intro';
+  $$('.view').forEach(v=>{v.hidden=v.id!=='v-'+h});
+  $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
+  if(F[h]&&!inited[h]){inited[h]=1;F[h]()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ===== question engine ===== */
+function cardHTML(o,i){
+  const head=`<p><b>${i+1}.</b> ${o.q}</p>`;
+  if(o.type==='mcq')return `<div class="q" data-i="${i}">${head}<div class="opts">${o.opts.map((t,k)=>`<button class="btn" type="button" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='tfset')return `<div class="q" data-i="${i}">${head}${o.items.map((it,k)=>`<div data-row="${k}" style="display:grid;gap:6px;padding-block:8px;border-top:1px dashed var(--line)"><p>${it[0]}</p><div class="opts"><button class="btn sm" type="button" data-tf="1">صح</button><button class="btn sm" type="button" data-tf="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`).join('')}</div>`;
+  if(o.type==='multi')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.opts.map((t,k)=>`<label class="row" style="gap:8px;align-items:flex-start"><input type="checkbox" data-k="${k}" style="margin-top:.45rem"><span>${t}</span></label>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='fill')return `<div class="q" data-i="${i}">${head}${o.blanks.map((b,k)=>`<label class="row" style="gap:8px"><span class="muted">(${k+1})</span><input class="inp" data-k="${k}" style="flex:1;min-width:8rem" autocomplete="off"></label>`).join('')}<div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='match')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:14rem"><option value="">اختر…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='classify')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:15rem"><option value="">اختر الفئة…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='open')return `<div class="q" data-i="${i}">${head}<textarea class="inp" rows="4" data-k="0" placeholder="اكتب إجابتك هنا ثم قارنها بالنموذج…"></textarea><div class="row"><button class="btn p" type="button" data-reveal="1">اعرض نموذج الإجابة</button></div><div class="fb" aria-live="polite"></div></div>`;
+  return '';
+}
+function okText(ok,ex){return `<span class="tag ${ok?'good':'bad'}">${ok?'إجابة صحيحة':'إجابة غير صحيحة'}</span> ${ex||''}`}
+function bind(host,list,scoreEl){
+  const update=()=>{
+    if(!scoreEl)return;
+    const cards=$$('.q',host).filter(c=>list[+c.dataset.i]&&list[+c.dataset.i].type!=='open');
+    const answered=cards.filter(c=>c.dataset.done==='1').length;
+    const right=cards.filter(c=>c.dataset.ok==='1').length;
+    scoreEl.textContent=`النتيجة: ${right} من ${cards.length}`+(answered===cards.length?' · انتهيت':' · أجبت عن '+answered);
+  };
+  host.addEventListener('click',e=>{
+    const card=e.target.closest('.q');if(!card)return;
+    const o=list[+card.dataset.i];if(!o)return;
+    const btn=e.target.closest('button');
+    if(btn&&o.type==='mcq'&&btn.dataset.k!==undefined){
+      if(card.dataset.done==='1')return;
+      const ok=+btn.dataset.k===o.a;
+      $$('button[data-k]',card).forEach(b=>b.disabled=true);
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&o.type==='tfset'&&btn.dataset.tf!==undefined){
+      const row=btn.closest('[data-row]'),k=+row.dataset.row;
+      if(row.dataset.done==='1')return;
+      const ok=(btn.dataset.tf==='1')===o.items[k][1];
+      row.dataset.done='1';
+      $$('button',row).forEach(b=>b.disabled=true);
+      row.querySelector('.fb').innerHTML=okText(ok,o.items[k][2]||'');
+      const all=$$('[data-row]',card).filter(r=>r.dataset.done==='1').length===o.items.length;
+      if(all){card.dataset.done='1';
+        const allOk=$$('[data-row]',card).every(r=>r.querySelector('.tag.good'));
+        card.dataset.ok=allOk?'1':'0';card.classList.add(allOk?'ok':'no');}
+      update();return;
+    }
+    if(btn&&btn.dataset.check==='1'){
+      if(card.dataset.done==='1')return;
+      let ok=true;
+      if(o.type==='fill'){
+        o.blanks.forEach((b,k)=>{
+          const inp=$(`input[data-k="${k}"]`,card);
+          const good=b.some(a=>nz(inp.value)&&(nz(inp.value).includes(nz(a))||nz(a).includes(nz(inp.value))));
+          inp.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='match'||o.type==='classify'){
+        o.items.forEach((it,k)=>{
+          const sel=$(`select[data-k="${k}"]`,card);
+          const want=o.a[k],v=+sel.value;
+          const good=Array.isArray(want)?want.includes(v):want===v;
+          sel.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='multi'){
+        o.a.forEach((want,k)=>{
+          const cb=$(`input[data-k="${k}"]`,card);
+          const good=!!cb.checked===!!want;
+          cb.parentElement.style.color=good?'':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $$('input,select',card).forEach(x=>x.disabled=true);
+      btn.disabled=true;
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&btn.dataset.reveal==='1'){
+      card.dataset.done='1';
+      const t=$('textarea',card);if(t)t.disabled=true;
+      $('.fb',card).innerHTML=`<div class="an"><b>نموذج الإجابة:</b> ${o.ex}</div>`;
+      btn.disabled=true;return;
+    }
+  });
+  host.innerHTML=list.map(cardHTML).join('');
+  update();
+}
+
+/* ===== client/server round trip ===== */
+const REQS=[
+ {t:'صفحة الدرس',method:'GET',code:'200',ok:true,note:'المورد موجود على الخادم.'},
+ {t:'صفحة محذوفة',method:'GET',code:'404',ok:false,note:'المورد المطلوب غير موجود بهذا العنوان.'},
+ {t:'إرسال نموذج تسجيل الدخول',method:'POST',code:'200',ok:true,note:'الخادم يعالج البيانات ويعيد استجابة نجاح.'}
+];
+F.cs=()=>{
+  const req=$('#csreq'),d=$('#csd');let cur=0;
+  req.innerHTML=REQS.map((r,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="${i===0?'true':'false'}">${r.t}</button>`).join('');
+  const paint=()=>{$$('button',req).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cur)));
+    d.innerHTML='<p class="muted">اضغط «أرسل الطلب» لبدء الدورة.</p>';};
+  req.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){cur=+b.dataset.i;paint();}});
+  $('#cssend').onclick=()=>{
+    const r=REQS[cur];
+    d.innerHTML=`<ol>
+      <li><b>العميل (المتصفح)</b> يكوّن طلب <bdi>HTTP</bdi> بطريقة <bdi>${r.method}</bdi> ويطلب «${r.t}».</li>
+      <li><b>الطلب يعبر الشبكة</b> إلى الخادم عبر اتصال <bdi>HTTPS</bdi>.</li>
+      <li><b>الخادم</b> يستقبل الطلب، ويعالجه، ويجهّز المحتوى المطلوب.</li>
+      <li><b>الخادم</b> يعيد استجابة <bdi>HTTP</bdi> ومرفقًا بها رمز الحالة <bdi>${r.code}</bdi>.</li>
+      <li><b>المتصفح</b> يفحص رمز الحالة، ثم يعرض المحتوى أو رسالة الخطأ للمستخدم.</li>
+    </ol>
+    <p><b>النتيجة:</b> ${r.ok?'نجاح — ':'فشل — '}${r.note}</p>`;
+  };
+  paint();
+};
+
+/* ===== GET vs POST ===== */
+const GP=[
+ {a:'عرض صفحة ويب',m:'GET',why:'يُستخدم عادةً لطلب مورد أو بيانات من الخادم.'},
+ {a:'إدخال معرّف وكلمة مرور في نموذج تسجيل الدخول وإرسالهما',m:'POST',why:'يُستخدم عادةً لإرسال بيانات ليعالجها الخادم.'},
+ {a:'عرض نتائج البحث',m:'GET',why:'استرجاع نتائج البحث طلب بيانات من الخادم.'},
+ {a:'إرسال محتويات نموذج التواصل',m:'POST',why:'إرسال بيانات نموذج ليعالجها الخادم.'}
+];
+F.http=()=>{
+  const gp=$('#gp'),gpd=$('#gpd');
+  gp.innerHTML=GP.map((g,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%"><span>${g.a}</span></button>`).join('');
+  gp.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;
+    const i=+b.dataset.i;$$('button',gp).forEach((x,k)=>x.setAttribute('aria-pressed',String(k===i)));
+    gpd.innerHTML=`<p><b>الإجراء:</b> ${GP[i].a}</p><p><b>طريقة الطلب:</b> <bdi>${GP[i].m}</bdi></p><p class="muted">${GP[i].why}</p>`;});
+  const st=[['200','نجاح: تمت معالجة الطلب بنجاح.'],['404','المورد المطلوب غير موجود بهذا العنوان.'],['500','خطأ داخلي في الخادم منعه من إكمال الطلب؛ ولا يحدد الرمز وحده السبب التفصيلي.']];
+  const stc=$('#stc'),std=$('#std');
+  stc.innerHTML=st.map((s,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="${i===0?'true':'false'}"><bdi>${s[0]}</bdi></button>`).join('');
+  const show=k=>{$$('button',stc).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    std.innerHTML=`<p><b>رمز الحالة <bdi>${st[k][0]}</bdi>:</b> ${st[k][1]}</p>`;};
+  stc.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== JSON explorer ===== */
+F.api=()=>{
+  const box=$('#jsonbox'),d=$('#jd');
+  const data={city:'"Cairo"',temperature:'31',condition:'"sunny"'};
+  box.addEventListener('click',e=>{const k=e.target.closest('.jkey');if(!k)return;
+    const key=k.dataset.k;
+    d.innerHTML=`<p><b>المفتاح <bdi>(key)</bdi>:</b> <bdi>"${key}"</bdi></p><p><b>القيمة <bdi>(value)</bdi>:</b> <bdi>${data[key]}</bdi></p>`;});
+  d.innerHTML='<p class="muted">اضغط على أي مفتاح لترى قيمته.</p>';
+};
+
+/* ===== worked example (book) ===== */
+const EX=[
+{type:'tfset',q:'المثال المحلول (١): ضع علامة صح إذا كانت العبارة صحيحة أو خطأ إذا كانت خاطئة لكل من (أ - د).',items:[
+ ['العميل هو الجانب الذي يطلب البيانات أو المعالجة من الخادم، والخادم هو الجانب الذي يعيد الاستجابة.',true,'الإجابة: صح. وصف صحيح لأدوار العميل والخادم.'],
+ ['<bdi>HTTPS</bdi> هو استخدام <bdi>HTTP</bdi> عبر اتصال محمي بـ <bdi>TLS</bdi>.',true,'الإجابة: صح. يستخدم <bdi>HTTPS</bdi> بروتوكول <bdi>HTTP</bdi> عبر اتصال محمي بـ <bdi>TLS</bdi>.'],
+ ['أسلوب <bdi>GET</bdi> مخصص لإرسال البيانات إلى الخادم.',false,'الإجابة: خطأ. يُستخدم <bdi>GET</bdi> عادةً لطلب مورد أو بيانات، و<bdi>POST</bdi> عادةً لإرسال بيانات إلى الخادم لمعالجتها؛ فالعبارة تعكس الاستخدام المعتاد.'],
+ ['رمز حالة <bdi>HTTP</bdi> <bdi>404</bdi> يشير إلى أن المورد المطلوب غير موجود.',true,'الإجابة: صح. <bdi>404</bdi> رمز حالة يشير إلى أن المورد المطلوب غير موجود، وقد تكون صفحة مفقودة مثالًا على ذلك.']]},
+{type:'match',q:'المثال المحلول (٢): طابق كل وصف (١-٣) مع المصطلح الأنسب من الخيارات أدناه.',
+ items:['بروتوكول اتصال لتبادل البيانات بين متصفحات الويب والخوادم','واجهة أو مجموعة قواعد محددة تتيح لبرنامج طلب بيانات أو وظائف من برنامج أو خدمة أخرى','بروتوكول اتصال يضيف تشفيرًا إلى <bdi>HTTP</bdi>'],
+ opts:['أ) <bdi>HTTP</bdi>','ب) <bdi>API</bdi>','جـ) <bdi>HTTPS</bdi>'],
+ a:[0,1,2],
+ ex:'<ul><li><b>١ ← أ:</b> بروتوكول اتصال الويب هو <bdi>HTTP</bdi>.</li><li><b>٢ ← ب:</b> الواجهة أو القواعد المحددة التي تتيح لبرنامج طلب بيانات أو وظائف من آخر هي <bdi>API</bdi>.</li><li><b>٣ ← جـ:</b> <bdi>HTTP</bdi> مع إضافة التشفير هو <bdi>HTTPS</bdi>.</li></ul>'}
+];
+
+/* ===== book question set ===== */
+const QZ=[
+{type:'fill',q:'أسئلة المصطلحات (قسم «تدرب»): اكتب المصطلح المناسب لكل سؤال.<br>١) ما المصطلح الخاص بالجانب الذي يطلب البيانات أو المعالجة من الخادم (مثل متصفح الويب)؟<br>٢) ما المصطلح الخاص بالجانب الذي يستقبل الطلبات من العملاء، ويعالجها، ويعيد الاستجابات؟<br>٣) ما البروتوكول الذي يستخدم لتبادل الرسائل بين عميل وخادم على الويب؟<br>٤) ما المصطلح الذي يصف استخدام <bdi>HTTP</bdi> عبر اتصال <bdi>TLS</bdi> آمن؟',
+ blanks:[['العميل','عميل','client'],['الخادم','خادم','server'],['HTTP'],['HTTPS']],
+ ex:'<ul><li><b>(١) العميل:</b> الجانب الذي يطلب البيانات أو المعالجة.</li><li><b>(٢) الخادم:</b> الجانب الذي يعالج الطلبات ويعيد الاستجابات.</li><li><b>(٣) <bdi>HTTP</bdi>:</b> بروتوكول نقل النص التشعبي بين عميل وخادم على الويب.</li><li><b>(٤) <bdi>HTTPS</bdi>:</b> استخدام <bdi>HTTP</bdi> عبر اتصال <bdi>TLS</bdi> آمن.</li></ul>'},
+{type:'fill',q:'تمارين (٢): اقرأ الفقرة ثم املأ الفراغات (١-٤).<br>«يعتمد كثير من تطبيقات الويب على الاتصال بين ( )، الذي يرسل طلبًا، و( )، الذي يستقبل الطلب ويعالجه ويعيد استجابة. ويستخدم الويب بروتوكولًا يسمى ( ) لتبادل الرسائل. ويسمى استخدام ( ) عبر اتصال <bdi>TLS</bdi> آمن ( ).»',
+ blanks:[['العميل','عميل'],['الخادم','خادم'],['HTTP'],['HTTPS']],
+ ex:'<ul><li><b>(١) العميل:</b> يرسل الطلب.</li><li><b>(٢) الخادم:</b> يستقبل الطلب ويعالجه ويعيد الاستجابة.</li><li><b>(٣) <bdi>HTTP</bdi>:</b> بروتوكول تبادل الرسائل على الويب.</li><li><b>(٤) <bdi>HTTPS</bdi>:</b> <bdi>HTTP</bdi> عبر اتصال <bdi>TLS</bdi> آمن.</li></ul>'},
+{type:'classify',q:'تمارين (٣-١): لكل من العمليات (١-٤) حدد طريقة طلب <bdi>HTTP</bdi> المستخدمة: <bdi>GET</bdi> أو <bdi>POST</bdi>.',
+ items:['عرض صفحة ويب','إدخال معرّف وكلمة مرور في نموذج تسجيل الدخول وإرسالهما','عرض نتائج البحث','إرسال محتويات نموذج التواصل'],
+ opts:['أ) <bdi>GET</bdi>','ب) <bdi>POST</bdi>'],
+ a:[0,1,0,1],
+ ex:'<ul><li><b>١ ← <bdi>GET</bdi>:</b> عرض صفحة ويب طلب مورد من الخادم.</li><li><b>٢ ← <bdi>POST</bdi>:</b> إرسال بيانات الدخول ليعالجها الخادم.</li><li><b>٣ ← <bdi>GET</bdi>:</b> نتائج البحث بيانات تُطلب من الخادم.</li><li><b>٤ ← <bdi>POST</bdi>:</b> محتويات النموذج بيانات تُرسل ليعالجها الخادم.</li></ul>'},
+{type:'mcq',q:'تمارين (٣-٢): من بين الخيارات التالية (أ - د)، اختر الخيار الذي يصف <bdi>HTTPS</bdi> بأنسب شكل.',opts:['أ) أسلوب لاسترجاع البيانات من الخادم','ب) نظام لتبادل البيانات بين برمجيات مختلفة','جـ) بروتوكول يستخدم <bdi>HTTP</bdi> عبر اتصال محمي بـ <bdi>TLS</bdi>','د) رمز حالة يشير إلى حدوث مشكلة في جانب الخادم'],a:2,
+ ex:'الإجابة: (جـ). <b>السبب:</b> تعريف الكتاب: <bdi>HTTPS</bdi> هو استخدام <bdi>HTTP</bdi> عبر اتصال <bdi>TLS</bdi> آمن. <b>ولماذا البقية خطأ:</b> (أ) يصف طريقة <bdi>GET</bdi>، و(ب) يصف <bdi>API</bdi>، و(د) يصف رمز الحالة <bdi>500</bdi>.'},
+{type:'mcq',q:'تدرب: من بين الخيارات التالية (أ - د)، اختر الخيار الذي يصف واجهة برمجة التطبيقات <bdi>(API)</bdi> بأنسب شكل.',opts:['أ) تقنية لتعديل مظهر صفحات الويب','ب) نظام لتبادل البيانات بين برمجيات مختلفة','جـ) تقنية لتشفير البيانات وإرسالها بأمان','د) طريقة طلب <bdi>HTTP</bdi> لاسترجاع البيانات من الخادم'],a:1,
+ ex:'الإجابة: (ب). <b>السبب:</b> <bdi>API</bdi> مجموعة قواعد واضحة تسمح لبرنامج بطلب بيانات أو وظائف من برنامج آخر، أي نظام تبادل منظم بين البرمجيات. <b>ولماذا البقية خطأ:</b> (أ) تعديل المظهر عمل <bdi>CSS</bdi>، و(جـ) التشفير عمل <bdi>TLS</bdi>، و(د) طريقة <bdi>GET</bdi> ليست تعريف <bdi>API</bdi>.'},
+{type:'open',q:'سؤال على نمط الامتحان <span class="tag">٦ درجات</span><br>اشرح خطوة بخطوة ما يحدث عندما يطلب المتصفح صفحة ويب ويستجيب الخادم. أشر إلى: العميل، الطلب، طريقة طلب <bdi>HTTP</bdi>، الاستجابة، رمز حالة <bdi>HTTP</bdi>.',
+ ex:'<ul><li><b>١) إرسال الطلب من العميل:</b> يبدأ العميل (المتصفح) بتكوين طلب <bdi>HTTP</bdi> عند قيام المستخدم بالنقر على رابط أو إدخال عنوان موقع، ويحدد العميل طريقة طلب <bdi>HTTP</bdi> المناسبة، مثل استخدام طريقة <bdi>GET</bdi> لطلب استرجاع صفحة الويب المحددة أو عرض محتواها.</li><li><b>٢) معالجة الطلب على الخادم:</b> يستقبل الخادم الطلب عبر الشبكة، ويتحقق من مسار المورد، ويقوم بمعالجته وتجهيز محتويات الصفحة المطلوبة (كود <bdi>HTML</bdi> والملفات المرتبطة).</li><li><b>٣) إرسال الاستجابة وعرض النتيجة:</b> يعيد الخادم استجابة <bdi>HTTP</bdi> إلى العميل محمّلة ببيانات الصفحة ومرفقًا بها رمز حالة <bdi>HTTP</bdi> يوضح نتيجة المعالجة؛ فإذا تمت المعالجة بنجاح يُرسل الرمز <bdi>200 OK</bdi>، وإذا لم يجد الصفحة يُرسل <bdi>404 Not Found</bdi>. ويستقبل المتصفح الاستجابة، ويفحص رمز الحالة، ثم يعرض محتوى الصفحة فورًا أو رسالة الخطأ للمستخدم.</li></ul>'},
+{type:'open',q:'طبق ما تعلمته: تقدم خدمة الطقس واجهة برمجة تطبيقات تعيد توقعات اليوم عندما يرسل العميل طلبًا. اذكر طريقة طلب <bdi>HTTP</bdi> التي سيستخدمها العميل لاسترجاع التوقعات، ولماذا يجب أن تستخدم الخدمة <bdi>HTTPS</bdi>، ووضّح ميزة واحدة لاستقبال البيانات بصيغة <bdi>JSON</bdi>.',
+ ex:'<ul><li><b>طريقة الطلب:</b> <bdi>GET</bdi>، لأنها تُستخدم عادةً لطلب مورد أو بيانات من الخادم.</li><li><b>لماذا <bdi>HTTPS</bdi>:</b> لأن <bdi>TLS</bdi> يحمي سرية الاتصال وسلامته ويصادق الخادم، فلا يستطيع المتجسس قراءة المحتوى أو تعديله بسهولة أثناء النقل.</li><li><b>ميزة <bdi>JSON</bdi>:</b> صيغة نصية قابلة للقراءة لتمثيل وتبادل البيانات المهيكلة باستخدام كائنات ومصفوفات وقيم بسيطة، وتدعمها لغات وأدوات برمجية كثيرة، فيسهل على الواجهة الأمامية قراءتها وعرضها.</li></ul>'},
+{type:'open',q:'فكر كمهندس: تريد مدرسة في مدينتك تطبيق ويب يسجّل فيه الطلاب الدخول، ويعرضون جدولهم الدراسي، ويحمّلون ملف <bdi>PDF</bdi>. حدد طريقة الطلب الأنسب لثلاثة إجراءات: تحميل سجل درجات الطالب، وإرسال نموذج تسجيل الدخول، وطلب الجدول الدراسي لليوم من نظام مدرسة أخرى، وبيّن ما إذا كانت الأخيرة تحتاج واجهة برمجة تطبيقات، ثم أوص بتصميم الاتصال واذكر سببين.',
+ ex:'<ul><li><b>تحميل سجل الدرجات:</b> <bdi>GET</bdi>، لأنه استرجاع بيانات محفوظة من الخادم.</li><li><b>إرسال نموذج تسجيل الدخول:</b> <bdi>POST</bdi>، لأنه إرسال بيانات ليعالجها الخادم.</li><li><b>طلب الجدول من نظام مدرسة أخرى:</b> <bdi>GET</bdi> مع استخدام <b>واجهة برمجة تطبيقات</b>، لأن الطلب يذهب إلى نظام آخر لا نملكه، فيحتاج إلى عقد محدد للتواصل بين البرمجيات يعيد البيانات بصيغة <bdi>JSON</bdi>.</li><li><b>التوصية:</b> استخدام <bdi>HTTPS</bdi> في كل الإجراءات لأن بيانات الدخول وبيانات الطلاب حساسة، والالتزام بـ <bdi>GET</bdi> للقراءة و<bdi>POST</bdi> للإرسال. <b>السببان:</b> حماية البيانات أثناء النقل، وتنظيم التبادل بما يمنع الخلط بين القراءة والكتابة.</li></ul>'}
+];
+
+F.example=()=>{bind($('#ex'),EX,null)};
+F.quiz=()=>{
+  const host=$('#qz'),sc=document.createElement('span');sc.className='tag';
+  const n=QZ.filter(q=>q.type!=='open').length;
+  sc.textContent=`النتيجة: 0 من ${n}`;
+  bind(host,QZ,sc);host.appendChild(sc);
+};
+
+/* ===== teacher's-edition models ===== */
+const E1=[
+{type:'tfset',q:'النموذج الأول · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['يمثل متصفح الويب على جهاز الحاسوب مثالًا واضحًا على الخادم <bdi>(Server)</bdi>.',false,'الإجابة: خطأ. المتصفح هو العميل لأنه يطلب البيانات، والخادم هو الجانب الذي يعالج الطلبات ويعيد الاستجابات.'],
+ ['يُستخدم بروتوكول <bdi>HTTPS</bdi> لتأمين الاتصال وتشفير البيانات المنقولة عبر <bdi>TLS</bdi>.',true,'الإجابة: صح. <bdi>HTTPS</bdi> هو استخدام <bdi>HTTP</bdi> عبر اتصال <bdi>TLS</bdi> آمن.'],
+ ['يُعد الرمز <bdi>404</bdi> رمز حالة يشير إلى أن الخادم أكمل معالجة الطلب بنجاح تام.',false,'الإجابة: خطأ. <bdi>404</bdi> يعني أن المورد المطلوب غير موجود، ورمز النجاح هو <bdi>200</bdi>.'],
+ ['تُستخدم طريقة الطلب <bdi>GET</bdi> عادةً لاسترجاع وقراءة البيانات وعرض صفحات الويب.',true,'الإجابة: صح. <bdi>GET</bdi> يُستخدم عادةً لطلب مورد أو بيانات من الخادم.'],
+ ['تسمح واجهة برمجة التطبيقات <bdi>(API)</bdi> للبرامج المختلفة بتبادل الخدمات والبيانات.',true,'الإجابة: صح. <bdi>API</bdi> مجموعة قواعد واضحة تسمح لبرنامج بطلب بيانات أو وظائف من برنامج آخر.'],
+ ['تتضمن طريقة الطلب <bdi>POST</bdi> إرسال البيانات الحساسة مكشوفة داخل شريط العنوان <bdi>(URL)</bdi>.',false,'الإجابة: خطأ. <bdi>POST</bdi> ترسل البيانات داخل جسم الطلب لا في شريط العنوان، وهي الأنسب للبيانات الحساسة.'],
+ ['تُعد <bdi>JSON</bdi> صيغة نصية قياسية وشائعة لتبادل البيانات المهيكلة بين العميل والخادم.',true,'الإجابة: صح. <bdi>JSON</bdi> صيغة نصية شائعة لتمثيل وتبادل البيانات المهيكلة.']]},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (١): عند ملء استمارة تسجيل حساب جديد وإرسال كلمة المرور، فإن طريقة طلب <bdi>HTTP</bdi> الأنسب هي:',opts:['أ) <bdi>GET</bdi>','ب) <bdi>POST</bdi>','جـ) <bdi>404</bdi>','د) <bdi>JSON</bdi>'],a:1,ex:'الإجابة: (ب). السبب: إرسال بيانات ليعالجها الخادم يتم عادةً بطريقة <bdi>POST</bdi>. و(أ) للطلب والقراءة، و(جـ) رمز حالة لا طريقة طلب، و(د) صيغة بيانات لا طريقة طلب.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٢): رمز حالة <bdi>HTTP</bdi> الذي يرسله الخادم للدلالة على نجاح العملية بالكامل هو:',opts:['أ) <bdi>500</bdi>','ب) <bdi>404</bdi>','جـ) <bdi>200</bdi>','د) <bdi>301</bdi>'],a:2,ex:'الإجابة: (جـ). السبب: <bdi>200</bdi> يعني نجاح العملية وتمت معالجة الطلب بنجاح. و<bdi>404</bdi> مورد غير موجود، و<bdi>500</bdi> خطأ داخلي في الخادم.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٣): البروتوكول الذي يضمن حماية سرية الاتصال ومصادقة خادم الويب هو:',opts:['أ) <bdi>HTTP</bdi>','ب) <bdi>FTP</bdi>','جـ) <bdi>DNS</bdi>','د) <bdi>HTTPS</bdi>'],a:3,ex:'الإجابة: (د). السبب: <bdi>HTTPS</bdi> يستخدم <bdi>TLS</bdi> لحماية سرية الاتصال وسلامته ومصادقة الخادم. أما <bdi>HTTP</bdi> وحده فلا يوفر هذه الحماية.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٤): مجموعة القواعد التي تتيح لموقع ويب جلب حالة الطقس تلقائيًا من خدمة أرصاد جوية خارجية تُسمى:',opts:['أ) واجهة برمجة التطبيقات <bdi>(API)</bdi>','ب) لغة <bdi>HTML</bdi>','جـ) جدار الحماية','د) التشفير المتماثل'],a:0,ex:'الإجابة: (أ). السبب: <bdi>API</bdi> تسمح لبرنامج بطلب بيانات أو وظائف من برنامج أو خدمة أخرى، وهو ما يحدث عند جلب الطقس من خدمة خارجية.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٥): الجانب الذي يستقبل طلبات المتصفحات ويعالجها ويعيد البيانات المطلوبة يُعرف بـ:',opts:['أ) العميل <bdi>(Client)</bdi>','ب) الخادم <bdi>(Server)</bdi>','جـ) الشاشة','د) المحيط'],a:1,ex:'الإجابة: (ب). السبب: تعريف الخادم: الجانب الذي يستقبل الطلبات من العملاء ويعالجها ويعيد الاستجابات.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٦): الرمز <bdi>500</bdi> في استجابات <bdi>HTTP</bdi> يرمز إلى:',opts:['أ) نجاح معالجة الطلب','ب) خطأ داخلي في جانب الخادم','جـ) الصفحة غير موجودة','د) طلب غير مصرح به'],a:1,ex:'الإجابة: (ب). السبب: <bdi>500</bdi> خطأ داخلي في الخادم منعه من إكمال الطلب، ولا يحدد الرمز وحده السبب التفصيلي.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٧): تُستخدم طريقة الطلب <bdi>GET</bdi> بشكل أساسي في:',opts:['أ) حذف قواعد البيانات','ب) استرجاع نتائج البحث وعرض المقالات','جـ) إرسال كلمات المرور السرية','د) إيقاف تشغيل الخادم'],a:1,ex:'الإجابة: (ب). السبب: <bdi>GET</bdi> يُستخدم عادةً لطلب مورد أو بيانات من الخادم، ومنه عرض صفحة ويب واسترجاع نتائج البحث.'},
+{type:'open',q:'النموذج الأول · السؤال الثالث (سؤال مقالي): وضّح دور واجهات برمجة التطبيقات <bdi>(APIs)</bdi> وصيغة <bdi>(JSON)</bdi> في تسهيل تبادل البيانات بين تطبيقات الويب المختلفة، مع ذكر مثال عملي.',
+ ex:'<ul><li><b>دور <bdi>API</bdi>:</b> مجموعة قواعد واضحة تسمح لبرنامج بطلب بيانات أو وظائف من برنامج آخر، فتعمل كعقد محدد للتواصل بين البرمجيات بدل أن يعرف كل برنامج تفاصيل الآخر.</li><li><b>دور <bdi>JSON</bdi>:</b> صيغة نصية شائعة لتمثيل وتبادل البيانات المهيكلة باستخدام كائنات ومصفوفات وقيم بسيطة، وتدعمها لغات وأدوات برمجية كثيرة، فتسهل قراءتها ومعالجتها.</li><li><b>مثال عملي:</b> تطبيق طقس يرسل طلب <bdi>GET</bdi> إلى <bdi>API</bdi> خدمة أرصاد، فتستجيب الخدمة ببيانات <bdi>JSON</bdi> مثل <bdi>{"city":"Cairo","temperature":31}</bdi>، فيقرأها التطبيق ويعرضها للمستخدم.</li></ul>'}
+];
+
+const E2=[
+{type:'tfset',q:'النموذج الثاني · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['تعتمد غالبية مواقع الويب على نموذج دورة الطلب <bdi>(Request)</bdi> والاستجابة <bdi>(Response)</bdi>.',true,'الإجابة: صح. نموذج الطلب والاستجابة أساسي في كثير من تطبيقات الويب.'],
+ ['يُفضل استخدام طريقة <bdi>GET</bdi> عند إرسال بيانات الدفع وبطاقات الائتمان إلى المتجر.',false,'الإجابة: خطأ. بيانات الدفع تُرسل بطريقة <bdi>POST</bdi>، و<bdi>GET</bdi> للطلب والقراءة.'],
+ ['يحمي بروتوكول <bdi>HTTPS</bdi> محتوى الرسائل المتبادلة من التعديل والتنصت أثناء النقل.',true,'الإجابة: صح. <bdi>TLS</bdi> يحمي سرية الاتصال وسلامته.'],
+ ['يشير رمز الحالة <bdi>200</bdi> إلى حدوث عطل مفاجئ وغير متوقع في خادم قاعدة البيانات.',false,'الإجابة: خطأ. <bdi>200</bdi> يعني نجاح المعالجة، والخطأ الداخلي في الخادم رمزه <bdi>500</bdi>.'],
+ ['يمكن لتطبيق هاتف ذكي أن يعمل كعميل <bdi>(Client)</bdi> يطلب خدمات من خادم بعيد.',true,'الإجابة: صح. العميل برنامج أو جهاز يرسل طلبًا إلى خدمة أخرى، ومن أمثلته تطبيق الهاتف.'],
+ ['تُعد صيغة <bdi>JSON</bdi> مقصورة فقط على لغة جافا سكريبت ولا تدعمها أي لغة برمجة أخرى.',false,'الإجابة: خطأ. <bdi>JSON</bdi> صيغة نصية تدعمها لغات وأدوات برمجية كثيرة.'],
+ ['ظهور الرمز <bdi>404</bdi> يعني أن الرابط أو الملف المطلوب غير متاح بالمسار المكتوب.',true,'الإجابة: صح. <bdi>404</bdi> يعني أن المورد المطلوب غير موجود بهذا العنوان.']]},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (١): ما الذي يرسله الخادم للعميل للإبلاغ الفوري عن نتيجة المعالجة بنجاح أو فشل؟',opts:['أ) رمز حالة <bdi>HTTP</bdi>','ب) كابل الاتصال','جـ) مفتاح التشفير العام فقط','د) اسم الجهاز'],a:0,ex:'الإجابة: (أ). السبب: الاستجابات المرسلة من الخادم تتضمن رقمًا يشير إلى نتيجة المعالجة يسمى رمز حالة <bdi>HTTP</bdi>.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٢): عند الضغط على رابط لقراءة تدوينة قديمة فظهرت رسالة تفيد بعدم وجود المقال، فإن رمز الحالة المتوقع هو:',opts:['أ) <bdi>200</bdi>','ب) <bdi>500</bdi>','جـ) <bdi>404</bdi>','د) <bdi>100</bdi>'],a:2,ex:'الإجابة: (جـ). السبب: <bdi>404</bdi> يعني أن المورد المطلوب غير موجود بهذا العنوان، وهو ما ينطبق على مقال محذوف.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٣): تتميز طريقة الطلب <bdi>POST</bdi> عن طريقة <bdi>GET</bdi> بأنها:',opts:['أ) تضع البيانات كاملة في شريط العنوان','ب) مخصصة لقراءة صفحات الويب فقط','جـ) ترسل البيانات داخل جسم الطلب مما يجعلها مناسبة للبيانات الحساسة','د) لا تتطلب اتصالًا بالإنترنت'],a:2,ex:'الإجابة: (جـ). السبب: <bdi>POST</bdi> ترسل بيانات ليعالجها الخادم داخل جسم الطلب، بخلاف <bdi>GET</bdi> التي تضع بياناتها في شريط العنوان، ولذلك تكون <bdi>POST</bdi> أنسب للبيانات الحساسة.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٤): الصيغة النصية البسيطة والمهيكلة التي تتكون من أزواج (المفتاح والقيمة) لتبادل البيانات هي:',opts:['أ) <bdi>HTML</bdi>','ب) <bdi>JSON</bdi>','جـ) <bdi>CSS</bdi>','د) <bdi>IP</bdi>'],a:1,ex:'الإجابة: (ب). السبب: <bdi>JSON</bdi> صيغة نصية لتمثيل وتبادل البيانات المهيكلة باستخدام كائنات ومصفوفات وقيم بسيطة.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٥): إذا واجه خادم الويب عطلًا برمجيًا داخليًا أثناء معالجة استعلام معقد، فإنه يعيد الرمز:',opts:['أ) <bdi>200</bdi>','ب) <bdi>404</bdi>','جـ) <bdi>500</bdi>','د) <bdi>302</bdi>'],a:2,ex:'الإجابة: (جـ). السبب: <bdi>500</bdi> خطأ داخلي في الخادم منعه من إكمال الطلب.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٦): الجهاز أو البرنامج الذي يبدأ دورة الاتصال بإرسال طلب <bdi>(Request)</bdi> للحصول على خدمة هو:',opts:['أ) العميل <bdi>(Client)</bdi>','ب) الخادم <bdi>(Server)</bdi>','جـ) قاعدة البيانات','د) كابل الألياف'],a:0,ex:'الإجابة: (أ). السبب: العميل هو الجانب الذي يطلب البيانات أو المعالجة ويبدأ دورة الاتصال.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٧): أي المواقع التالية يوفر أعلى درجات الأمان لحماية بيانات المستخدم أثناء التصفح؟',opts:['أ) موقع يبدأ بـ <bdi>http://</bdi>','ب) موقع يبدأ بـ <bdi>https://</bdi>','جـ) موقع غير متصل','د) موقع بدون نطاق'],a:1,ex:'الإجابة: (ب). السبب: المواقع التي تبدأ عناوينها بـ <bdi>https://</bdi> تستخدم اتصال <bdi>HTTPS</bdi> المحمي بـ <bdi>TLS</bdi>.'},
+{type:'open',q:'النموذج الثاني · السؤال الثالث (سؤال مقالي): علل: استخدام بروتوكول <bdi>HTTPS</bdi> وطريقة الطلب <bdi>POST</bdi> يُعد شرطًا أساسيًا عند تصميم صفحات الدفع الإلكتروني في المتاجر.',
+ ex:'<ul><li><b>لماذا <bdi>HTTPS</bdi>:</b> صفحة الدفع تنقل بيانات حساسة (بطاقة، كلمة مرور)، و<bdi>HTTPS</bdi> يستخدم <bdi>TLS</bdi> لحماية سرية الاتصال وسلامته ومصادقة الخادم، فلا يستطيع المتجسس قراءة المحتوى أو تعديله بسهولة.</li><li><b>لماذا <bdi>POST</bdi>:</b> لأنها ترسل البيانات ليعالجها الخادم داخل جسم الطلب، لا مكشوفة في شريط العنوان كما في <bdi>GET</bdi>، فلا تظهر في سجل المتصفح أو الرابط.</li><li><b>النتيجة:</b> الجمع بينهما يحمي البيانات أثناء النقل ويمنع كشفها أو التلاعب بها، وهو ما يجعلهما شرطًا أساسيًا في صفحات الدفع.</li></ul>'}
+];
+
+const E3=[
+{type:'tfset',q:'النموذج الثالث · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['يؤدي استخدام بروتوكول <bdi>HTTPS</bdi> إلى تشفير حركة المرور باستخدام طبقة أمان النقل <bdi>(TLS)</bdi>.',true,'الإجابة: صح. <bdi>HTTPS</bdi> هو <bdi>HTTP</bdi> عبر اتصال محمي بـ <bdi>TLS</bdi>.'],
+ ['تشير طريقة الطلب <bdi>GET</bdi> إلى رغبة العميل في إرسال وتخزين بيانات جديدة داخل الخادم.',false,'الإجابة: خطأ. <bdi>GET</bdi> لطلب مورد أو بيانات، و<bdi>POST</bdi> لإرسال بيانات ليعالجها الخادم.'],
+ ['يوضح رمز الحالة <bdi>500</bdi> أن المشكلة ناتجة عن خطأ في كتابة المستخدم لعنوان الرابط.',false,'الإجابة: خطأ. <bdi>500</bdi> خطأ داخلي في الخادم، وأما العنوان الخاطئ فرازه <bdi>404</bdi>.'],
+ ['تمثل واجهة برمجة التطبيقات <bdi>(API)</bdi> وسيلة تواصل برمجية بين تطبيق العميل والخدمات الخلفية.',true,'الإجابة: صح. <bdi>API</bdi> تسمح لبرنامج بطلب بيانات أو وظائف من برنامج آخر.'],
+ ['يمكن للخادم إرجاع بيانات بصيغة <bdi>JSON</bdi> لتقوم الواجهة الأمامية بعرضها وتنسيقها.',true,'الإجابة: صح. قد تعيد <bdi>API</bdi> بيانات بصيغة <bdi>JSON</bdi> وتعرضها الواجهة الأمامية.'],
+ ['يقتصر مفهوم العميل في تطبيقات الويب على الحواسيب العملاقة داخل مراكز البيانات.',false,'الإجابة: خطأ. العميل برنامج أو جهاز يرسل طلبًا، ومن أمثلته متصفح الويب وتطبيق الهاتف.'],
+ ['يساعد رمز الحالة <bdi>200</bdi> المتصفح على معرفة أن الخادم استجاب بشكل طبيعي وسليم.',true,'الإجابة: صح. <bdi>200</bdi> يعني نجاح معالجة الطلب.']]},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (١): ما الإجراء الذي يقوم به العميل عند الرغبة في البحث عن كلمة داخل متجر إلكتروني؟',opts:['أ) إرسال طلب <bdi>HTTP</bdi> بطريقة <bdi>GET</bdi> يحمل الكلمة المفتاحية','ب) إعادة تشغيل جهاز الحاسوب','جـ) إرسال رمز الحالة <bdi>500</bdi>','د) إغلاق المتصفح'],a:0,ex:'الإجابة: (أ). السبب: البحث استرجاع بيانات من الخادم، فيُنفَّذ بطلب <bdi>GET</bdi> يحمل الكلمة المفتاحية.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٢): أي رموز الحالة التالية يعبر عن خطأ يقع مسؤوليته على جانب الخادم <bdi>(Server-side)</bdi>؟',opts:['أ) <bdi>200</bdi>','ب) <bdi>404</bdi>','جـ) <bdi>500</bdi>','د) <bdi>201</bdi>'],a:2,ex:'الإجابة: (جـ). السبب: <bdi>500</bdi> خطأ داخلي في الخادم منعه من إكمال الطلب. أما <bdi>404</bdi> فمورد غير موجود بهذا العنوان.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٣): تُعد واجهة برمجة التطبيقات <bdi>(API)</bdi> عنصرًا حيويًا لأنها تتيح:',opts:['أ) تشغيل الأجهزة بدون كهرباء','ب) ربط وتكامل الأنظمة البرمجية المختلفة وتبادل البيانات بسلاسة','جـ) إلغاء الحاجة لمتصفحات الويب','د) حظر الوصول لشبكة الإنترنت'],a:1,ex:'الإجابة: (ب). السبب: <bdi>API</bdi> مجموعة قواعد واضحة تسمح لبرنامج بطلب بيانات أو وظائف من برنامج آخر، فتربط الأنظمة وتيسّر تبادل البيانات.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٤): الفارق الأساسي بين <bdi>HTTP</bdi> و<bdi>HTTPS</bdi> يكمن في أن <bdi>HTTPS</bdi>:',opts:['أ) ينقل النصوص كلمات صوتية','ب) يضيف طبقة تشفير ومصادقة عبر اتصال <bdi>TLS</bdi> آمن','جـ) يعمل بدون خوادم','د) يمنع ظهور شاشات العرض'],a:1,ex:'الإجابة: (ب). السبب: <bdi>HTTPS</bdi> هو استخدام <bdi>HTTP</bdi> عبر اتصال <bdi>TLS</bdi> آمن يحمي السرية والسلامة ويصادق الخادم.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٥): لتسجيل تعليق جديد في منتدى وحفظه في قاعدة البيانات، يُرسل المتصفح الطلب باستخدام طريقة:',opts:['أ) <bdi>GET</bdi>','ب) <bdi>POST</bdi>','جـ) <bdi>404</bdi>','د) <bdi>500</bdi>'],a:1,ex:'الإجابة: (ب). السبب: حفظ تعليق جديد يعني إرسال بيانات ليعالجها الخادم ويخزنها، وهذا عمل <bdi>POST</bdi>.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٦): عندما يستقبل المتصفح ردًا ببيانات مثل <bdi>{"status": "active"}</bdi>، فإن هذه الصيغة تُعرف بـ:',opts:['أ) <bdi>JSON</bdi>','ب) <bdi>HTML</bdi>','جـ) <bdi>URL</bdi>','د) <bdi>DNS</bdi>'],a:0,ex:'الإجابة: (أ). السبب: الشكل <bdi>"key": value</bdi> بين قوسين معقوفين هو صيغة <bdi>JSON</bdi> لتمثيل البيانات المهيكلة.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٧): يظهر الرمز <bdi>404</bdi> للمستخدم عندما:',opts:['أ) تتم العملية بنجاح','ب) يطلب العميل صفحة أو ملفًا غير موجود على الخادم','جـ) ينقطع التيار الكهربائي عن الشاشة','د) يتم تحميل الصورة بسرعة'],a:1,ex:'الإجابة: (ب). السبب: <bdi>404</bdi> يعني أن المورد المطلوب غير موجود بهذا العنوان.'},
+{type:'open',q:'النموذج الثالث · السؤال الثالث (سؤال مقالي): قارن بين طريقتي طلب الويب <bdi>(GET)</bdi> و<bdi>(POST)</bdi> من حيث: الغرض الأساسي للاستخدام، ومكان تمرير البيانات في الطلب، ومستوى ملاءمتها للبيانات السرية.',
+ ex:'<ul><li><b>الغرض:</b> <bdi>GET</bdi> تُستخدم عادةً لطلب مورد أو بيانات من الخادم (عرض صفحة، استرجاع نتائج بحث)، و<bdi>POST</bdi> تُستخدم عادةً لإرسال بيانات ليعالجها الخادم (تسجيل دخول، إرسال نموذج).</li><li><b>مكان البيانات:</b> <bdi>GET</bdi> تضع بياناتها في شريط العنوان <bdi>(URL)</bdi>، و<bdi>POST</bdi> ترسلها داخل جسم الطلب.</li><li><b>ملاءمة البيانات السرية:</b> <bdi>POST</bdi> أنسب للبيانات الحساسة لأنها لا تظهر في شريط العنوان ولا في سجل الروابط، أما <bdi>GET</bdi> فلا تُستخدم لها.</li><li><b>الخلاصة:</b> الاختيار يتبع الغرض: قراءة واسترجاع ← <bdi>GET</bdi>، إرسال ومعالجة ← <bdi>POST</bdi>.</li></ul>'}
+];
+
+const E4=[
+{type:'tfset',q:'النموذج الرابع · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['يتضمن اتصال <bdi>HTTPS</bdi> التحقق من الشهادة الرقمية لضمان عدم الاتصال بخادم مزيّف.',true,'الإجابة: صح. <bdi>TLS</bdi> يساعد على مصادقة الخادم، فيقل خطر الاتصال بخادم مزيّف.'],
+ ['استخدام طريقة <bdi>POST</bdi> يضمن عدم إمكانية حفظ كلمة المرور مباشرة داخل سجل الروابط <bdi>(URL History)</bdi>.',true,'الإجابة: صح. <bdi>POST</bdi> ترسل البيانات داخل جسم الطلب لا في شريط العنوان، فلا تُحفظ في سجل الروابط.'],
+ ['يوضح رمز الحالة <bdi>200</bdi> أن المورد المطلوب تم حذفه بالكامل من قاعدة البيانات.',false,'الإجابة: خطأ. <bdi>200</bdi> يعني نجاح المعالجة، والحذف ليس ما يعنيه الرمز.'],
+ ['تُستخدم صيغة <bdi>JSON</bdi> لتبادل البيانات المهيكلة لأنها خفيفة ومدعومة في مختلف المنصات.',true,'الإجابة: صح. <bdi>JSON</bdi> صيغة نصية شائعة وتدعمها لغات وأدوات برمجية كثيرة.'],
+ ['يمكن للمتصفح عرض محتويات صفحة الويب حتى لو أعاد الخادم رمز الحالة <bdi>500</bdi> دائمًا.',false,'الإجابة: خطأ. <bdi>500</bdi> خطأ داخلي يمنع إكمال الطلب، فلا تصل الصفحة كاملة.'],
+ ['يُعد نموذج العميل والخادم نموذجًا مرنًا يتيح لعدة عملاء الاتصال بخادم مركزي واحد.',true,'الإجابة: صح. عدة عملاء يرسلون طلبات إلى خدمة على الخادم.'],
+ ['لا يوجد أي فرق أمني بين تصفح موقع عبر <bdi>HTTP</bdi> أو تصفحه عبر <bdi>HTTPS</bdi>.',false,'الإجابة: خطأ. <bdi>HTTPS</bdi> يضيف حماية <bdi>TLS</bdi> للسرية والسلامة ومصادقة الخادم، وهذه حماية لا يوفرها <bdi>HTTP</bdi> وحده.']]},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (١): قام مطور برمجة تطبيق لحجز التذاكر، واكتشف أن المستخدمين يمكنهم الاطلاع على شريط العنوان؛ الحل الفني الصحيح هو:',opts:['أ) تحويل طريقة إرسال النموذج من <bdi>GET</bdi> إلى <bdi>POST</bdi>','ب) استخدام الرمز <bdi>404</bdi>','جـ) إيقاف الخادم نهائيًا','د) تحويل الملف إلى صيغة فيديو'],a:0,ex:'الإجابة: (أ). السبب: <bdi>GET</bdi> تضع البيانات في شريط العنوان فتُكشف، و<bdi>POST</bdi> ترسلها داخل جسم الطلب فلا تظهر في الرابط.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٢): أي رموز الحالة التالية يجب أن يرسلها خادم تطبيق بنكي عند إتمام عملية تحويل الرصيد بنجاح؟',opts:['أ) <bdi>500</bdi>','ب) <bdi>404</bdi>','جـ) <bdi>200</bdi>','د) <bdi>400</bdi>'],a:2,ex:'الإجابة: (جـ). السبب: <bdi>200</bdi> يشير إلى نجاح معالجة الطلب.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٣): ما الفائدة التي تجنيها تطبيقات الهواتف الذكية من استخدام واجهات برمجة التطبيقات <bdi>(APIs)</bdi>؟',opts:['أ) جلب البيانات وتحديث المحتوى من الخوادم دون الحاجة لإعادة تحميل الواجهة بالكامل','ب) مضاعفة استهلاك باقة الإنترنت','جـ) تقليل دقة وضوح الشاشة','د) منع الاتصال بالسحابة'],a:0,ex:'الإجابة: (أ). السبب: <bdi>API</bdi> تتيح للواجهة الأمامية طلب البيانات من خدمة خلفية واستقبالها، فتحدّث المحتوى دون إعادة تحميل الواجهة كلها.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٤): البروتوكول الذي يُعد معيارًا أساسيًا لتبادل الرسائل عبر شبكة الويب العالمية هو:',opts:['أ) <bdi>CPU</bdi>','ب) <bdi>PDF</bdi>','جـ) <bdi>HTTP</bdi>','د) <bdi>RAM</bdi>'],a:2,ex:'الإجابة: (جـ). السبب: <bdi>HTTP</bdi> بروتوكول يستخدم لتبادل الرسائل بين عميل وخادم على الويب. و(أ) و(د) مكونات جهاز، و(ب) صيغة ملف.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٥): إذا قام العميل بطلب صفحة تم تغيير اسمها دون تعديل الرابط، فإن الخادم سيرد بالرمز:',opts:['أ) <bdi>200</bdi>','ب) <bdi>404</bdi>','جـ) <bdi>500</bdi>','د) <bdi>204</bdi>'],a:1,ex:'الإجابة: (ب). السبب: المورد المطلوب غير موجود بالمسار القديم، و<bdi>404</bdi> هو رمز «المورد غير موجود بهذا العنوان».'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٦): تُعبّر صيغة البيانات <bdi>{"name": "Ali", "age": 17}</bdi> عن كائن مكتوب بصيغة:',opts:['أ) <bdi>JSON</bdi>','ب) <bdi>HTML</bdi>','جـ) <bdi>CSS</bdi>','د) <bdi>VPN</bdi>'],a:0,ex:'الإجابة: (أ). السبب: أزواج المفتاح والقيمة بين قوسين معقوفين هي صيغة <bdi>JSON</bdi> لتمثيل البيانات المهيكلة.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٧): أي مما يلي يصف دور «الخادم <bdi>(Server)</bdi>» في دورة اتصال تطبيق الويب؟',opts:['أ) استقبال طلبات العملاء ومعالجتها وإرجاع البيانات ورموز الحالة المناسبة','ب) الضغط على الأزرار نيابة عن المستخدم','جـ) عرض الشاشة للمستخدم في المتصفح','د) كتابة البيانات بالفقارة'],a:0,ex:'الإجابة: (أ). السبب: الخادم يستقبل الطلبات من العملاء ويعالجها ويعيد الاستجابات، ومنها رموز الحالة. أما العرض والكتابة فمن عمل العميل والمستخدم.'},
+{type:'open',q:'النموذج الرابع · السؤال الثالث (سؤال مقالي): تخيل أنك مهندس برمجيات تقوم ببناء تطبيق لعرض نتائج الطلاب؛ حدد البروتوكول وطريقة الطلب المناسبة لجلب النتيجة، واشرح ما يجب أن يفعله التطبيق في حال استقبال رمز الحالة <bdi>200</bdi> مقارنة برمز الحالة <bdi>404</bdi>.',
+ ex:'<ul><li><b>البروتوكول:</b> <bdi>HTTPS</bdi>، لأن النتائج بيانات طلاب حساسة، و<bdi>TLS</bdi> يحمي سريتها وسلامتها ويصادق الخادم.</li><li><b>طريقة الطلب:</b> <bdi>GET</bdi>، لأن التطبيق يطلب بيانات لعرضها من الخادم ولا يرسل بيانات ليعالجها.</li><li><b>عند <bdi>200</bdi>:</b> يقرأ التطبيق بيانات <bdi>JSON</bdi> ويعرض النتيجة للمستخدم.</li><li><b>عند <bdi>404</bdi>:</b> يعرض رسالة واضحة بأن النتيجة أو الصفحة المطلوبة غير موجودة، ويقترح التحقق من رقم الجلوس أو المسار، ولا يعرض بيانات وهمية.</li></ul>'}
+];
+
+F.exams=()=>{
+  [['#e1',E1],['#e2',E2],['#e3',E3],['#e4',E4]].forEach(([sel,list])=>{
+    const host=$(sel),sc=document.createElement('span');sc.className='tag';
+    const n=list.filter(q=>q.type!=='open').length;
+    sc.textContent=`النتيجة: 0 من ${n}`;
+    bind(host,list,sc);host.appendChild(sc);
+  });
+};
+
+route();
+})();
+</script>
+</body></html>
