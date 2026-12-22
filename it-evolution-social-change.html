@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ١ · الدرس 1-1: تطور تكنولوجيا المعلومات والتحول الاجتماعي — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا. الدرس 1-1: مراحل تطور تكنولوجيا المعلومات، قانون مور، التغيرات الاجتماعية الخمسة، والتقنيات الناشئة، مع معامل تفاعلية وأسئلة ونموذج إجابة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u1l1"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main class="g">
+
+<section class="view" id="v-intro">
+ <div class="vh"><p class="kicker">Unit 1 · Lesson 1-1 · Information Technology</p><h1>تطور تكنولوجيا المعلومات والتحول الاجتماعي</h1>
+ <p class="muted" style="font-size:.9rem;margin:0">مقرر البرمجة والذكاء الاصطناعي · الصف الثاني بكالوريا · الترم الأول</p>
+ <p class="lead">أثناء يومك تقرأ رسائلك على أحد تطبيقات التواصل الاجتماعي، وتدفع ثمن إفطارك إلكترونيًا باستخدام تطبيق للدفع غير النقدي، وتنضم إلى درس عبر الإنترنت، وتطلب كتابًا من متجر إلكتروني. قبل ثلاثين عامًا لم تكن معظم هذه الخدمات منتشرة أو متاحة بالصورة التي نعرفها اليوم. فكيف وصلنا إلى هنا؟</p></div>
+ <div class="g2"><div class="panel">
+  <h3>خريطة الدرس</h3>
+  <p><b>السؤال الرئيسي:</b> كيف تطورت تكنولوجيا المعلومات عبر مراحلها الرئيسية، وكيف غيّرت كل مرحلة المجتمع؟</p>
+  <p class="try"><b>الفكرة الأساسية:</b> في كل مرحلة أضافت تكنولوجيا المعلومات جهازًا جديدًا، وغيّرت معه طريقة تواصل المجتمع وعمله وتجارته.</p>
+  <div>
+   <p class="muted" style="margin-bottom:6px">المفاهيم الأساسية:</p>
+   <div class="chips"><span class="chip">قانون مور</span><span class="chip">شبكات التواصل الاجتماعي <bdi>(SNS)</bdi></span><span class="chip">التجارة الإلكترونية</span><span class="chip">العمل عن بُعد</span><span class="chip">التعلم عبر الإنترنت</span><span class="chip">الدفع غير النقدي</span><span class="chip">الحوسبة الطرفية</span><span class="chip">القيادة الذاتية</span><span class="chip">الواقع المعزز / الواقع الافتراضي</span><span class="chip">الحوسبة الكمومية</span></div>
+  </div>
+  <p class="muted">المفهوم: التغيير · المحتوى: الحواسب، الشبكات، الذكاء الاصطناعي · السياق: اجتماعي واقتصادي · <bdi>ATL</bdi>: البحث، التفكير</p>
+  <p class="an"><b>مسار التعلم:</b> في هذا القسم ستتعلم كيف تطورت تكنولوجيا المعلومات عبر الزمن وكيف غيّرت المجتمع. وفي القسم التالي (1-2) ستتعلم كيف يعمل الذكاء الاصطناعي، وهو من أهم تقنيات عصرنا.</p>
+  <div class="cards">
+   <a class="card" href="#history"><b>١. مراحل التطور</b><span>خمس فترات من الحواسيب الأولى إلى الحوسبة السحابية — بخط زمني تفاعلي.</span></a>
+   <a class="card" href="#moore"><b>٢. قانون مور</b><span>ماذا يقول القانون، ولماذا ليس قانونًا فيزيائيًا، وماذا يحدث بعد أن يتباطأ؟</span></a>
+   <a class="card" href="#society"><b>٣. التغيرات الاجتماعية</b><span>خمسة تحولات أحدثتها تكنولوجيا المعلومات في حياتنا اليومية.</span></a>
+   <a class="card" href="#emerging"><b>٤. التقنيات الناشئة</b><span>القيادة الذاتية، والحوسبة الطرفية، والواقع المعزز والافتراضي، والحوسبة الكمومية.</span></a>
+  </div>
+ </div>
+ <aside class="panel">
+  <h3>أهداف التعلم</h3>
+  <ul><li>اشرح المراحل الرئيسية في تطور تكنولوجيا المعلومات وأثرها في المجتمع.</li><li>اذكر أمثلة على التغيرات الاجتماعية والتقنيات الناشئة التي أحدثتها تكنولوجيا المعلومات، واشرح خصائصها.</li><li>حلّل أثر إحدى تقنيات المعلومات في فئات مختلفة من المجتمع، وبرّر قرارًا مستندًا إلى الأدلة.</li></ul>
+  <h3>كيف تذاكر هذا الدرس؟</h3>
+  <ol><li>اقرأ خريطة الدرس والمصطلحات الأساسية أولًا.</li><li>جرّب المعامل التفاعلية في كل قسم — الجرّب يثبّت الفهم أكثر من القراءة.</li><li>حل المثال المحلول، ثم أجب عن الأسئلة قبل أن تفتح التفسير.</li><li>اختم بسؤال نمط الامتحان واكتب إجابتك بنفسك ثم قارنها بالنموذج.</li></ol>
+ </aside></div>
+ <div class="panel">
+  <h3>استكشف (في ثنائيات)</h3>
+  <p>مع زميلك، انظرا إلى الفترات الزمنية الخمس في <a href="#history">الخط الزمني</a> قبل أن تكمل القراءة. ولكل فترة، اذكرا جهازًا أو خدمة واحدة من تلك الحقبة ما زلتما تستخدمانها أو تسمعان عنها اليوم. ثم اتفقا على المرحلة التي تعتقدان أنها غيّرت الحياة اليومية أكثر من غيرها، وسجّل السبب الذي يدعم اختياركما.</p>
+  <p class="muted">هذا النشاط من الكتاب: الغرض منه أن تبدأ الدرس بتوقع واضح، ثم تعود إليه في نهاية الدرس لتقارنه بما فهمته.</p>
+ </div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات الأساسية</h1><p class="lead">هذه التعريفات بصياغة الكتاب المدرسي نفسه. اضغط على أي مصطلح لترى تعريفه كاملًا.</p></div>
+ <div class="panel">
+  <div class="tw"><table>
+   <thead><tr><th>المصطلح</th><th>التعريف</th></tr></thead>
+   <tbody>
+    <tr><th>قانون مور</th><td>الملاحظة القائلة إن عدد الترانزستورات في الشريحة يتضاعف تقريبًا كل عامين.</td></tr>
+    <tr><th>شبكات التواصل الاجتماعي <bdi>(SNS)</bdi></th><td>منصات تتيح للمستخدمين التواصل ونشر المحتوى ومشاركته بسرعة.</td></tr>
+    <tr><th>التجارة الإلكترونية <bdi>(E-commerce)</bdi></th><td>بيع السلع والخدمات وشراؤها عبر الإنترنت.</td></tr>
+    <tr><th>العمل عن بُعد <bdi>(Remote Work)</bdi></th><td>نمط عمل يؤدي فيه الشخص مهامه من المنزل أو من موقع آخر بعيد باستخدام الإنترنت.</td></tr>
+    <tr><th>التعلم عبر الإنترنت <bdi>(Online Learning)</bdi></th><td>نمط تعليمي تُقدَّم فيه الدروس والمواد التعليمية عبر الإنترنت.</td></tr>
+    <tr><th>الدفع غير النقدي <bdi>(Cashless Payment)</bdi></th><td>دفع قيمة السلع أو الخدمات بوسائل غير نقدية، مثل البطاقات المصرفية أو تطبيقات الهاتف أو رموز <bdi>QR</bdi>.</td></tr>
+    <tr><th>الحوسبة الطرفية <bdi>(Edge Computing)</bdi></th><td>معالجة البيانات على الجهاز نفسه، فورًا، بدلًا من إرسالها إلى السحابة.</td></tr>
+    <tr><th>الحوسبة السحابية</th><td>تكنولوجيا المعلومات المقدَّمة كخدمة عبر الإنترنت.</td></tr>
+    <tr><th>القيادة الذاتية <bdi>(Autonomous Driving)</bdi></th><td>تقنية تستخدم الذكاء الاصطناعي للمساعدة على قيادة المركبة.</td></tr>
+    <tr><th>الواقع المعزز <bdi>(AR)</bdi></th><td>تقنية تضيف عناصر أو معلومات رقمية إلى مشهد من العالم الحقيقي.</td></tr>
+    <tr><th>الواقع الافتراضي <bdi>(VR)</bdi></th><td>تقنية تضع المستخدم داخل بيئة افتراضية مولَّدة حاسوبيًا.</td></tr>
+    <tr><th>الحوسبة الكمومية <bdi>(Quantum Computing)</bdi></th><td>نهج حوسبي يستخدم خصائص ميكانيكا الكم لمعالجة المعلومات، وقد يوفر تفوقًا في فئات محددة من المسائل، لكنه لا يسرّع جميع أنواع الحسابات.</td></tr>
+    <tr><th>الكيوبت <bdi>(qubit)</bdi></th><td>البت التقليدي يحمل حالة واحدة، أما الكيوبت فيستخدم مبدأ التراكب الكمومي.</td></tr>
+   </tbody>
+  </table></div>
+  <p class="try"><b>نصيحة للمراجعة:</b> أغلب أسئلة هذا الدرس تعريفات ومقارنات. اكتب كل مصطلح مرة واحدة بخط يدك مع مثال من حياتك، ثم اختبر نفسك من الجدول دون النظر إليه.</p>
+ </div>
+</section>
+
+<section class="view" id="v-history" hidden>
+ <div class="vh"><p class="kicker">History of IT</p><h1>تاريخ تكنولوجيا المعلومات</h1>
+ <p class="lead">تطورت تقنيات المعلومات عبر مراحل متتابعة، وأصبحت الأجهزة أصغر حجمًا وأكثر ترابطًا. تحرّك في الخط الزمني لترى في كل فترة الجهاز الجديد الذي ظهر، وما تغيّر في حياة الناس بسببه.</p></div>
+ <div class="g2"><div class="panel">
+  <p class="try"><b>جرّب:</b> اختر فترة من الشريط، أو تنقّل بالأزرار. لاحظ أن كل مرحلة أضافت جهازًا جديدًا وغيّرت طريقة التواصل والعمل والتجارة.</p>
+  <div class="tl">
+   <div class="tl-track" id="et" role="group" aria-label="فترات تطور تكنولوجيا المعلومات"></div>
+   <div class="era" id="ec" aria-live="polite"></div>
+   <div class="row" style="justify-content:space-between">
+    <div class="dots" id="ed" aria-hidden="true"></div>
+    <div class="row"><button class="btn" id="ep" type="button">السابق</button><button class="btn p" id="en" type="button">التالي</button></div>
+   </div>
+  </div>
+  <p class="muted">كانت الحواسيب الأولى تمأل غرفة بأكملها.</p>
+ </div>
+ <aside class="panel"><h3>ما الذي يجب أن تلاحظه</h3><ul>
+  <li>الترتيب الزمني هو مفتاح هذا القسم: كل فترة تبني على التي قبلها.</li>
+  <li>الجهاز الجديد في كل مرحلة لم يكن تحسينًا بسيطًا، بل غيّر من يستطيع استخدام التقنية.</li>
+  <li>الأجهزة تتحول من غرفة كاملة إلى جهاز في جيبك، والأهم أنها أصبحت متصلة بغيرها.</li>
+  <li>«السحابة» ليست مكانًا خياليًا: هي أجهزة حقيقية في مكان حقيقي تُقدَّم خدماتها عبر الإنترنت.</li>
+ </ul></aside></div>
+ <div class="panel">
+  <h3>المراحل الرئيسية في تطور تكنولوجيا المعلومات</h3>
+  <p class="muted">الجدول نفسه كما في الكتاب — استخدمه للمراجعة السريعة.</p>
+  <div class="tw"><table>
+   <thead><tr><th>الفترة الزمنية</th><th>التقنيات والأحداث الرئيسية</th><th>التأثير على المجتمع</th></tr></thead>
+   <tbody>
+    <tr><th>الأربعينيات–الستينيات</th><td>ظهور الحواسيب الإلكترونية (ومنها <bdi>ENIAC</bdi>) واستخدام الصمامات المفرغة</td><td>استُخدمت أساسًا للأغراض العسكرية والحسابات العلمية</td></tr>
+    <tr><th>السبعينيات–الثمانينيات</th><td>انتشار الحواسب الشخصية <bdi>(PCs)</bdi></td><td>بداية استخدام الأفراد للحاسب</td></tr>
+    <tr><th>التسعينيات</th><td>إتاحة الإنترنت للاستخدام التجاري؛ ظهور الويب</td><td>انتشار الوصول العالمي إلى المعلومات والبريد الإلكتروني</td></tr>
+    <tr><th>العقد الأول من الألفية</th><td>ظهور الهواتف الذكية (آيفون وغيره)</td><td>انتشار سريع وواسع للإنترنت عبر الهواتف المحمولة</td></tr>
+    <tr><th>من العقد الثاني من الألفية فصاعدًا</th><td>انتشار الحوسبة السحابية</td><td>تحليل البيانات الضخمة والذكاء الاصطناعي؛ انتشار تقديم موارد تكنولوجيا المعلومات في صورة خدمات عبر الإنترنت</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="view" id="v-moore" hidden>
+ <div class="vh"><p class="kicker">Moore's Law</p><h1>قانون مور</h1>
+ <p class="lead">قانون مور يصف اتجاهًا تاريخيًا لازدياد عدد الترانزستورات في الدوائر المتكاملة بمعدل يقارب الضعف كل عامين، وهو ليس قانونًا فيزيائيًا ثابتًا.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>شاهد المضاعفة خطوة بخطوة</h3>
+  <p class="try"><b>جرّب:</b> حرّك المؤشر أو استخدم الأزرار لتمر على السنوات. كل خطوتين زمنيتين تضاعف العدد مرة واحدة.</p>
+  <div class="chart" id="mc" aria-hidden="true"></div>
+  <div class="row" style="justify-content:space-between">
+   <div class="dots" id="md" aria-hidden="true"></div>
+   <div class="row"><button class="btn" id="mp" type="button">السابق</button><button class="btn p" id="mn" type="button">التالي</button></div>
+  </div>
+  <label class="row" style="gap:10px"><span class="muted">الخطوة:</span><input type="range" id="ms" min="0" max="7" value="0" step="1" style="flex:1;accent-color:var(--accent)"></label>
+  <div class="era" id="mo" aria-live="polite"></div>
+  <p class="muted">رسم توضيحي للمضاعفة فقط (كل عامين = ضعف العدد)، وليس بيانات حقيقية لعدد الترانزستورات.</p>
+ </div>
+ <aside class="panel"><h3>ثلاث نقاط يخطئ فيها الطلاب</h3><ul>
+  <li><b>ليس قانونًا فيزيائيًا ثابتًا:</b> هو وصف لاتجاه تاريخي، لا قاعدة لا تتغير.</li>
+  <li><b>المضاعفة كل عامين:</b> ليست كل عام، وهي تقريبية.</li>
+  <li><b>التباطؤ لا يعني التوقف:</b> الأداء تحسّن بطرق أخرى غير تصغير المكونات.</li>
+ </ul>
+ <p class="an"><b>سؤال سريع:</b> لو تضاعف عدد الترانزستورات كل عامين، فكم مرة يزيد العدد بعد ست سنوات؟ <span class="muted">(ثلاث مضاعفات: ٢ × ٢ × ٢ = ٨ مرات.)</span></p>
+ </aside></div>
+ <div class="panel">
+  <h3>ماذا يحدث بعد أن يتباطأ التصغير؟</h3>
+  <p>استمر هذا الاتجاه عقودًا، وأسهم في زيادة قدرات الحوسبة وتحسين أداء المعالجات. لكن استمرار تصغير مكوّنات الدوائر يواجه تحديات هندسية وفيزيائية، منها ازدياد تيارات التسرب وتأثيرات كمومية مثل النفق الكمومي.</p>
+  <p>لذلك يعتمد تحسين الأداء أيضًا على تعدد الأنوية والمعالجة المتوازية وتصميمات متخصصة. أما الحوسبة الكمومية فهي نهج مختلف قد يفيد في فئات محددة من المسائل، وليست بديلًا عامًا لكل الحواسيب التقليدية.</p>
+  <div class="tw"><table>
+   <thead><tr><th>التحدي</th><th>ماذا يعني؟</th></tr></thead>
+   <tbody>
+    <tr><th>تيارات التسرب</th><td>تسرب تيار كهربائي في مكونات أصغر، يستهلك طاقة ويصعّب التصغير.</td></tr>
+    <tr><th>النفق الكمومي</th><td>تأثير كمومي يجعل سلوك المكونات الصغيرة جدًا غير مضمون كما في الأحجام الأكبر.</td></tr>
+    <tr><th>تعدد الأنوية</th><td>بدل تسريع نواة واحدة، تُوزَّع المهام على عدة أنوية تعمل معًا.</td></tr>
+    <tr><th>تصميمات متخصصة</th><td>دوائر مصممة لمهمة محددة تؤديها بكفاءة أعلى من المعالج العام.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+ <div class="panel">
+  <h3>شرح مبسّط لقانون مور وتحدياته</h3>
+  <p>تخيّل شريحة المعالج مثل قطعة أرض تُبنى عليها منازل، والترانزستورات هي هذه المنازل. كان المهندسون يستطيعون تصغير المنزل إلى نصف حجمه، فيتضاعف عدد المنازل في المساحة نفسها، فيصبح المعالج أسرع وأرخص. لكن حين يقترب الترانزستور من حجم الذرات، تبدأ الإلكترونات في التسرب عبر الحواجز (ظاهرة كمومية)، فيصل هذا الطريق إلى حدوده الفيزيائية.</p>
+  <p>ولهذا اتجه العالم إلى حلول بديلة بدل الاعتماد على التصغير وحده، ومنها وضع أكثر من معالج على الشريحة نفسها (تعدد الأنوية).</p>
+  <p class="muted">هذا الشرح من دليل المعلم لتقريب الفكرة، ولا يضيف أرقامًا أو تواريخ جديدة على الكتاب.</p>
+ </div>
+</section>
+
+<section class="view" id="v-society" hidden>
+ <div class="vh"><p class="kicker">Social Change</p><h1>التغيرات الاجتماعية الناتجة عن تكنولوجيا المعلومات</h1>
+ <p class="lead">لم يقتصر أثر تكنولوجيا المعلومات على أجهزة أسرع أو أصغر، بل امتد إلى طرق الوصول إلى المعلومات والتواصل والعمل والتعلم والدفع. هذه خمسة تحولات مجتمعية أحدثتها تكنولوجيا المعلومات.</p></div>
+ <div class="g2"><div class="panel">
+  <p class="try"><b>جرّب:</b> اضغط على كل تحول لترى تعريفه من الكتاب ومثالًا عليه. ثم اسأل نفسك: أي هذه الخمسة تستخدمه أنت كل يوم؟</p>
+  <div id="soc" style="display:grid;gap:10px"></div>
+  <div class="era" id="sod" aria-live="polite"></div>
+ </div>
+ <aside class="panel"><h3>توقف وفكّر</h3>
+  <p>من بين هذه التغيرات الخمسة، أيها سيكون الأصعب في التخلي عنه، ولماذا؟</p>
+  <p class="muted">لا توجد إجابة واحدة صحيحة. المطلوب سبب واضح يربط اختيارك بحياتك اليومية أو بحياة من حولك.</p>
+  <details><summary>اعرض إجابة من دليل المعلم</summary>
+   <p>الدفع غير النقدي، لأنه أصبح عصب المعاملات المالية اليومية: دفع الفواتير والمشتريات وتحويل الأموال فورًا. والتخلي عنه يعيد المجتمع إلى طوابير الانتظار وإلى مخاطر حمل النقود وبطء المعاملات التجارية.</p>
+  </details>
+  <h3>وتوقف وفكّر مرة أخرى</h3>
+  <p>ينتشر الدفع غير النقدي في دول كثيرة. فلو تحقق مجتمع خالٍ تمامًا من النقد، فاختر ميزة واحدة ومصدر قلق واحدًا محتملًا، واشرح باختصار سبب كل منهما.</p>
+  <details><summary>اعرض إجابة من دليل المعلم</summary>
+   <ul>
+    <li><b>ميزة واحدة:</b> سرعة الدفع وسهولة المعاملات دون الحاجة إلى حمل أموال نقدية.</li>
+    <li><b>مصدر قلق واحد:</b> استبعاد الفئات الضعيفة أو كبار السن الذين لا يملكون هواتف ذكية أو حسابات بنكية، وتوقف المعاملات كلها إذا انقطعت الكهرباء أو الإنترنت أو تعطّلت الأنظمة المصرفية.</li>
+   </ul>
+   <p class="muted">الإجابة من دليل المعلم. المطلوب منك أن تختار ميزة واحدة ومصدر قلق واحدًا وتشرح سبب كل منهما.</p>
+  </details>
+ </aside></div>
+ <div class="panel">
+  <h3>الخلاصة في جدول واحد</h3>
+  <div class="tw"><table>
+   <thead><tr><th>التحول</th><th>ما الذي تغيّر في حياة الناس؟</th></tr></thead>
+   <tbody>
+    <tr><th>شبكات التواصل الاجتماعي</th><td>التواصل ونشر المحتوى ومشاركته بسرعة، فأصبح الخبر ينتشر في دقائق.</td></tr>
+    <tr><th>التجارة الإلكترونية</th><td>شراء السلع والخدمات وبيعها عبر الإنترنت بدل الذهاب إلى المتجر.</td></tr>
+    <tr><th>العمل عن بُعد</th><td>أداء المهام من المنزل أو من موقع بعيد باستخدام الإنترنت.</td></tr>
+    <tr><th>التعلم عبر الإنترنت</th><td>تقديم الدروس والمواد التعليمية عبر الإنترنت لمن هم بعيدون عن المدرسة أو الجامعة.</td></tr>
+    <tr><th>الدفع غير النقدي</th><td>الدفع بالبطاقات المصرفية أو تطبيقات الهاتف أو رموز <bdi>QR</bdi> بدل النقد.</td></tr>
+   </tbody>
+  </table></div>
+ </div>
+</section>
+
+<section class="view" id="v-emerging" hidden>
+ <div class="vh"><p class="kicker">Emerging Technologies</p><h1>تقنيات ناشئة بارزة</h1>
+ <p class="lead">ثلاث تقنيات تظهر في هذا الدرس: القيادة الذاتية (ومعها الحوسبة الطرفية)، والواقع المعزز والواقع الافتراضي، والحوسبة الكمومية. كل واحدة منها تستخدم فكرة مختلفة، فلا تخلط بينها.</p></div>
+
+ <div class="g2"><div class="panel">
+  <h3>١. القيادة الذاتية والحوسبة الطرفية</h3>
+  <p>القيادة الذاتية تقنية تستخدم الذكاء الاصطناعي للمساعدة على قيادة المركبة. تستخدم المركبة كاميرات ومستشعرات لإدراك محيطها، ثم يعالج النظام البيانات لاتخاذ قرارات القيادة والتحكم فيها. ولأن التأخير في معالجة بيانات القيادة قد يؤثر في السلامة، تُعالج بعض البيانات محليًا بالحوسبة الطرفية لتقليل زمن الاستجابة.</p>
+  <p class="try"><b>جرّب:</b> بدّل بين معالجة البيانات في السحابة ومعالجتها على المركبة نفسها، ولاحظ الفرق في زمن الاستجابة.</p>
+  <div class="lat">
+   <div class="row" role="group" aria-label="مكان معالجة البيانات">
+    <button class="btn p" id="lc" type="button" aria-pressed="true">المعالجة في السحابة</button>
+    <button class="btn" id="le" type="button" aria-pressed="false">المعالجة على المركبة (الحوسبة الطرفية)</button>
+   </div>
+   <div class="path"><span class="node" id="n1">المركبة</span><span class="wire" id="w1"><i></i></span><span class="node" id="n2">السحابة</span></div>
+   <div class="era" id="ld" aria-live="polite"></div>
+  </div>
+ </div>
+ <aside class="panel"><h3>توقف وفكّر</h3>
+  <p>في القيادة الذاتية، لماذا يكون من الضروري معالجة البيانات فورًا على المركبة نفسها بالحوسبة الطرفية، بدلًا من إرسالها إلى السحابة لاتخاذ القرار؟ اشرح إجابتك.</p>
+  <details><summary>اعرض الإجابة</summary><p>لأن التأخير في معالجة بيانات القيادة قد يؤثر في السلامة. إرسال البيانات إلى السحابة ثم انتظار الرد يضيف زمنًا، أما المعالجة على المركبة فتقلل زمن الاستجابة وتتيح اتخاذ القرار في لحظته.</p></details>
+ </aside></div>
+
+ <div class="g2"><div class="panel">
+  <h3>٢. الواقع المعزز / الواقع الافتراضي</h3>
+  <p>الواقع المعزز <bdi>(AR)</bdi> تقنية تضيف عناصر أو معلومات رقمية إلى مشهد من العالم الحقيقي. والواقع الافتراضي <bdi>(VR)</bdi> تقنية تضع المستخدم داخل بيئة افتراضية مولَّدة حاسوبيًا.</p>
+  <p class="muted"><b>أمثلة من دليل المعلم:</b> في الواقع المعزز، تطبيق يعرض قطعة أثاث في غرفتك قبل شرائها، وفلاتر الكاميرا التي تضيف رسمًا إلى وجهك. وفي الواقع الافتراضي، نظارة تنقلك إلى بيئة رقمية بالكامل، وكأنك تمشي على سطح كوكب آخر أو داخل معمل مغلق.</p>
+  <p class="try"><b>جرّب:</b> بدّل بين الوضعين ولاحظ ما يحدث للمشهد: هل بقي العالم الحقيقي كما هو وأُضيفت إليه معلومات؟ أم استُبدل بالكامل ببيئة رقمية؟</p>
+  <div class="row" role="group" aria-label="نوع الواقع">
+   <button class="btn p" id="va" type="button" aria-pressed="true">الواقع المعزز <bdi>AR</bdi></button>
+   <button class="btn" id="vv" type="button" aria-pressed="false">الواقع الافتراضي <bdi>VR</bdi></button>
+  </div>
+  <div class="scene ar" id="sc">
+   <div class="real">
+    <div class="obj" style="inset-inline-start:12%;top:46%;padding:10px 14px">مبنى</div>
+    <div class="obj" style="inset-inline-end:14%;top:56%;padding:14px 16px;border-radius:50%">شجرة</div>
+   </div>
+   <div class="ar">
+    <div class="hud">AR</div>
+    <div class="obj" style="inset-inline-start:16%;top:24%;border-color:var(--accent);color:var(--accent)">اسم الشارع ←</div>
+    <div class="obj" style="inset-inline-end:10%;top:34%;border-color:var(--accent);color:var(--accent)">معلومات إضافية</div>
+   </div>
+   <div class="vr">
+    <span class="star" style="inset-inline-start:12%;top:18%"></span><span class="star" style="inset-inline-start:34%;top:30%"></span><span class="star" style="inset-inline-start:58%;top:14%"></span><span class="star" style="inset-inline-start:76%;top:36%"></span><span class="star" style="inset-inline-start:88%;top:22%"></span><span class="star" style="inset-inline-start:46%;top:44%"></span>
+    <div class="obj" style="inset-inline-start:30%;top:46%;background:#1b3f66;color:#cfe9ff;border-color:#3FC1CC">كوكب رقمي</div>
+    <div class="obj" style="inset-inline-end:18%;top:58%;background:#1b3f66;color:#cfe9ff;border-color:#3FC1CC">مجسم افتراضي</div>
+   </div>
+   <div class="cap" id="scap">الواقع المعزز: العالم الحقيقي كما هو، مع معلومات رقمية مضافة فوقه</div>
+  </div>
+  <div class="era" id="sd" aria-live="polite"></div>
+ </div>
+ <aside class="panel"><h3>الفرق في سطر واحد</h3>
+  <p>يضيف الواقع المعزز عناصر رقمية إلى العالم الحقيقي، بينما يضع الواقع الافتراضي المستخدم داخل بيئة رقمية كاملة.</p>
+  <h3>سؤال للمقارنة</h3>
+  <p>تطبيق يعرض على كاميرا هاتفك اسم الشارع وأسعار المتاجر أمامك: هل هو <bdi>AR</bdi> أم <bdi>VR</bdi>؟ ولماذا؟</p>
+  <details><summary>اعرض الإجابة</summary><p>هو <bdi>AR</bdi>، لأن العالم الحقيقي بقي كما هو وأُضيفت إليه معلومات رقمية. أما <bdi>VR</bdi> فيستبدل العالم الحقيقي ببيئة افتراضية كاملة.</p></details>
+ </aside></div>
+
+ <div class="g2"><div class="panel">
+  <h3>٣. الحوسبة الكمومية والكيوبت</h3>
+  <p>الحوسبة الكمومية نهج حوسبي يستخدم خصائص ميكانيكا الكم لمعالجة المعلومات، وقد يوفر تفوقًا في فئات محددة من المسائل، لكنه لا يسرّع جميع أنواع الحسابات.</p>
+  <p class="try"><b>جرّب:</b> شاهد الفرق بين البت التقليدي والكيوبت. البت يحمل حالة واحدة، والكيوبت يستخدم مبدأ التراكب الكمومي.</p>
+  <div class="qb">
+   <div class="state"><b>بت تقليدي <bdi>(bit)</bdi></b><div class="big" id="bitv">0</div><div class="row"><button class="btn sm" id="bit0" type="button" aria-pressed="true">0</button><button class="btn sm" id="bit1" type="button" aria-pressed="false">1</button></div><span class="muted" style="font-size:.85rem">حالة واحدة في كل مرة</span></div>
+   <div class="state"><b>كيوبت <bdi>(qubit)</bdi></b><div class="pair" aria-hidden="true"><span>0</span><span>1</span></div><span class="tag">تراكب كمومي</span><span class="muted" style="font-size:.85rem">يستخدم مبدأ التراكب، لا حالة واحدة فقط</span></div>
+  </div>
+  <div class="era" id="qd" aria-live="polite"></div>
+ </div>
+ <aside class="panel"><h3>ثلاث جمل تُحفظ</h3><ul>
+  <li>الحوسبة الكمومية <b>ليست</b> بديلًا عامًا لكل الحواسيب التقليدية.</li>
+  <li>هي تفيد في <b>فئات محددة</b> من المسائل، ولا تسرّع جميع أنواع الحسابات.</li>
+  <li>الكيوبت يستخدم <b>التراكب الكمومي</b>، والبت التقليدي يحمل حالة واحدة.</li>
+ </ul></aside></div>
+</section>
+
+<section class="view" id="v-example" hidden>
+ <div class="vh"><p class="kicker">Worked Example</p><h1>مثال محلول</h1>
+ <p class="lead">هذه أسئلة المثال المحلول في الكتاب. أجب أولًا، ثم اقرأ سبب الإجابة — الهدف أن تفهم «لماذا»، لا أن تحفظ الاختيار.</p></div>
+ <div class="g2"><div class="panel" id="ex"></div>
+ <aside class="panel"><h3>كيف تحل هذا النوع من الأسئلة</h3><ul>
+  <li><b>أسئلة الترتيب الزمني:</b> ابدأ من أقدم حدث تعرفه بيقين، ثم رتّب الباقي حوله.</li>
+  <li><b>صح أو خطأ:</b> ابحث عن كلمة مطلقة مثل «دائمًا» أو «جميع»، أو عن تعريف مختلط بين تقنيّتين.</li>
+  <li><b>المطابقة:</b> ابحث عن الفعل المميز في الوصف: «يضيف» أم «يضع داخل» أم «يقود».</li>
+ </ul>
+ <p class="an"><b>تذكّر:</b> الواقع المعزز <b>يضيف</b> إلى العالم الحقيقي، والواقع الافتراضي <b>يستبدله</b> ببيئة رقمية كاملة.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Practice &amp; Exam</p><h1>الأسئلة</h1>
+ <p class="lead">أسئلة الكتاب كاملة: أسئلة المصطلحات، والتصنيف، والاختيار من متعدد، وأكمل الفراغ، وأسئلة التقنيات الناشئة، ثم سؤال على نمط الامتحان بدرجات ونموذج إجابة. وفي تبويب <a href="#exams">نماذج الامتحان</a> نموذجان كاملان من دليل المعلم.</p></div>
+ <div class="panel" id="qz"></div>
+ <div class="panel">
+  <h3>فكر كمهندس: ابحث ثم قرر</h3>
+  <p>ابدأ من الميزة ومصدر القلق اللذين ذكرتهما في «توقف وفكّر»، ثم اتخذ قرارك.</p>
+  <ol>
+   <li><b>اجمع البيانات:</b> اسأل عشرة من زملائك في الصف: هل يدفعون بطريقة غير نقدية (بطاقة، أو تطبيق على الهاتف المحمول، أو رمز <bdi>QR</bdi>)؟ سجّل النتائج في جدول وحدّد الإجابة الأكثر شيوعًا.</li>
+   <li><b>حلّل أصحاب المصلحة:</b> استنادًا إلى نتائج الاستطلاع ورأيك، اذكر لكل مجموعة فائدة واحدة وتحديًا واحدًا.</li>
+   <li><b>اتخذ قرارًا:</b> هل ينبغي أن يتجه مجتمعك نحو الدفع غير النقدي؟ أوصِ بخطوة واحدة واذكر سببين.</li>
+  </ol>
+  <div class="tw"><table>
+   <thead><tr><th>المجموعة</th><th>الفائدة</th><th>التحدي</th></tr></thead>
+   <tbody>
+    <tr><th>عميل يدفع</th><td>سرعة الدفع وسهولة المعاملات دون الحاجة إلى حمل أموال نقدية.</td><td>خطر الاحتيال الإلكتروني، أو تعطل الدفع عند نفاد بطارية الهاتف أو انقطاع الإنترنت.</td></tr>
+    <tr><th>صاحب متجر صغير</th><td>تقليل أخطاء الحسابات وسرعة تحصيل الإيرادات وتجنب مخاطر سرقة النقد.</td><td>تحمّل رسوم وعمولات لشركات تقديم خدمة الدفع، والحاجة إلى أجهزة إلكترونية وتدريب.</td></tr>
+    <tr><th>شخص ليس لديه بطاقة بنكية أو هاتف ذكي</th><td>تحفيز الدخول في الشمول المالي والاستفادة من الخدمات الرقمية.</td><td>الاستبعاد المالي وصعوبة شراء السلع والخدمات الأساسية اليومية.</td></tr>
+   </tbody>
+  </table></div>
+  <p class="muted">الصفوف الثلاثة من دليل المعلم. ونتيجة استطلاعك في الصف قد تختلف، فسجّلها كما سمعتها.</p>
+  <details><summary>تلميح للقرار النهائي (من دليل المعلم)</summary><p>ينبغي الاتجاه التدريجي نحو الدفع غير النقدي مع الحفاظ على خيار الدفع النقدي متاحًا للمواطنين، وتوفير بطاقات دفع مسبقة مجانية للفئات غير القادرة، لضمان العدالة الاجتماعية.</p></details>
+ </div>
+ <div class="panel">
+  <h3>طبق ما تعلمته</h3>
+  <p>قرية لم يكن فيها اتصال بالإنترنت من قبل، ثم اتصلت بالإنترنت عالي السرعة وأصبحت خدمات الدفع غير النقدي متاحة فيها. توقّع تغيّرين قد يطرآن على الحياة اليومية، وحدّد تحديًا جديدًا محتملًا، وفسّر إجابتك.</p>
+  <details><summary>اعرض إجابة مقترحة</summary>
+   <ul>
+    <li><b>تغيّر أول:</b> ازدهار التجارة المحلية وتسويق المنتجات عبر منصات التجارة الإلكترونية، وانتشار التعلم والدروس عبر الإنترنت لأبناء القرية.</li>
+    <li><b>تغيّر ثانٍ:</b> تحوّل المعاملات المالية للخدمات والفواتير اليومية إلى تطبيقات الهاتف ورموز <bdi>QR</bdi>، دون الحاجة إلى السفر إلى المدن المزدحمة.</li>
+    <li><b>تحدٍّ جديد:</b> الحاجة إلى التوعية ومحو الأمية الرقمية لحماية الأهالي من الاحتيال الإلكتروني، وتأمين استقرار شبكة الكهرباء والإنترنت.</li>
+   </ul>
+   <p class="muted">الإجابة من دليل المعلم.</p>
+  </details>
+ </div>
+</section>
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Teacher's Edition Exams</p><h1>نماذج الامتحان</h1>
+ <p class="lead">أربعة نماذج كاملة على الدرس من دليل المعلم: المستوى العام والمتوسط، ومستوى الفهم والتطبيق، ومستوى التحليل والمقارنة، ومستوى التفكير النقدي وحل المشكلات. في كل نموذج سبع عبارات صح أو خطأ، وسبعة أسئلة اختيار من متعدد، وسؤال مقالي. ولكل سؤال فيهما نموذج إجابة: التصحيح فوري، ومع كل إجابة تعليل يبيّن لماذا هي صحيحة.</p></div>
+ <div class="panel"><h3>النموذج الأول <span class="muted">(المستوى العام والمتوسط)</span></h3><div id="ex1"></div></div>
+ <div class="panel"><h3>النموذج الثاني <span class="muted">(مستوى الفهم والتطبيق)</span></h3><div id="ex2"></div></div>
+ <div class="panel"><h3>النموذج الثالث <span class="muted">(مستوى التحليل والمقارنة)</span></h3><div id="ex3"></div></div>
+ <div class="panel"><h3>النموذج الرابع <span class="muted">(مستوى التفكير النقدي وحل المشكلات)</span></h3><div id="ex4"></div></div>
+</section>
+<section class="view" id="v-comp" hidden>
+ <div class="vh"><p class="kicker">Unit 1 · Comprehensive Papers</p><h1>النماذج الشاملة</h1>
+ <p class="lead">خمسة نماذج شاملة على الوحدة الأولى كلها من دليل المعلم: في كل نموذج سبع عبارات صح أو خطأ، وسبعة أسئلة اختيار من متعدد، وسؤال تطبيقي بدرجاته ونموذج إجابته. التصحيح فوري، ولكل سؤال تعليل يبيّن سبب الصواب وسبب خطأ البدائل.</p></div>
+ <div class="panel"><h3>النموذج الشامل الأول</h3><div id="c1"></div></div>
+ <div class="panel"><h3>النموذج الشامل الثاني</h3><div id="c2"></div></div>
+ <div class="panel"><h3>النموذج الشامل الثالث</h3><div id="c3"></div></div>
+ <div class="panel"><h3>النموذج الشامل الرابع</h3><div id="c4"></div></div>
+ <div class="panel"><h3>النموذج الشامل الخامس</h3><div id="c5"></div></div>
+</section>
+
+</main>
+
+<script>
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=n=>`<span class="ico"><svg aria-hidden="true"><use href="#s-${n}"/></svg></span>`;
+const nz=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,'').toLowerCase();
+
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['history','مراحل التطور'],['moore','قانون مور'],['society','التغيرات الاجتماعية'],['emerging','التقنيات الناشئة'],['example','مثال محلول'],['quiz','اختبر نفسك'],['exams','نماذج الامتحان'],['comp','النماذج الشاملة']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+
+const F={},inited={};
+function route(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(!TABS.some(t=>t[0]===h))h='intro';
+  $$('.view').forEach(v=>{v.hidden=v.id!=='v-'+h});
+  $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
+  if(F[h]&&!inited[h]){inited[h]=1;F[h]()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ===== 1. timeline ===== */
+const ERAS=[
+ {t:'الأربعينيات–الستينيات',ic:'cpu',tech:'ظهور الحواسيب الإلكترونية (ومنها <bdi>ENIAC</bdi>) واستخدام الصمامات المفرغة',imp:'استُخدمت أساسًا للأغراض العسكرية والحسابات العلمية',note:'كانت الحواسيب الأولى تمأل غرفة بأكملها.'},
+ {t:'السبعينيات–الثمانينيات',ic:'pc',tech:'انتشار الحواسب الشخصية <bdi>(PCs)</bdi>',imp:'بداية استخدام الأفراد للحاسب',note:''},
+ {t:'التسعينيات',ic:'globe',tech:'إتاحة الإنترنت للاستخدام التجاري؛ ظهور الويب',imp:'انتشار الوصول العالمي إلى المعلومات والبريد الإلكتروني',note:''},
+ {t:'العقد الأول من الألفية',ic:'phone',tech:'ظهور الهواتف الذكية (آيفون وغيره)',imp:'انتشار سريع وواسع للإنترنت عبر الهواتف المحمولة',note:''},
+ {t:'من العقد الثاني من الألفية فصاعدًا',ic:'cloud',tech:'انتشار الحوسبة السحابية',imp:'تحليل البيانات الضخمة والذكاء الاصطناعي؛ انتشار تقديم موارد تكنولوجيا المعلومات في صورة خدمات عبر الإنترنت',note:'هذه هي «السحابة» — أجهزة حقيقية في مكان حقيقي.'}
+];
+F.history=()=>{
+  const tr=$('#et'),ec=$('#ec'),ed=$('#ed');
+  tr.innerHTML=ERAS.map((e,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${e.t}</button>`).join('');
+  let k=0;
+  const r=()=>{
+    $$('#et button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    const e=ERAS[k];
+    ec.innerHTML=`<div class="row">${ico(e.ic)}<b style="font-family:var(--f-d);font-size:1.05rem">${e.t}</b></div>
+      <dl><dt>التقنيات والأحداث الرئيسية</dt><dd>${e.tech}</dd><dt>التأثير على المجتمع</dt><dd>${e.imp}</dd></dl>
+      ${e.note?`<p class="muted">${e.note}</p>`:''}
+      <p class="muted" style="font-size:.86rem">المرحلة ${k+1} من ${ERAS.length}</p>`;
+    ed.innerHTML=ERAS.map((_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');
+    $('#ep').disabled=k===0;$('#en').disabled=k===ERAS.length-1;
+  };
+  tr.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){k=+b.dataset.i;r()}};
+  $('#ep').onclick=()=>{if(k>0){k--;r()}};
+  $('#en').onclick=()=>{if(k<ERAS.length-1){k++;r()}};
+  r();
+};
+
+/* ===== 2. Moore's law ===== */
+F.moore=()=>{
+  const N=8,ch=$('#mc'),mo=$('#mo'),ms=$('#ms'),md=$('#md');
+  ch.innerHTML=Array.from({length:N},(_,i)=>`<div class="bar" data-i="${i}" style="height:${Math.round(6+ (i/(N-1))*80)}%"><b>${'×'+(2**i)}</b></div>`).join('');
+  let k=0;
+  const r=()=>{
+    $$('.bar',ch).forEach((b,i)=>b.classList.toggle('on',i===k));
+    const years=k*2, times=2**k;
+    mo.innerHTML=`<div class="row"><span class="tag">${years===0?'البداية':'بعد '+years+' سنوات'}</span><b class="mono">${'×'+times}</b></div>
+      <p>${k===0?'نبدأ من عدد ترانزستورات في شريحة عند لحظة معينة.':'كل عامين يضاعف العدد نفسه: '+times+' أضعاف البداية بعد '+years+' سنوات.'}</p>
+      <p class="muted">هذا نموذج للمضاعفة فقط. قانون مور يقول إن العدد يتضاعف تقريبًا كل عامين، وهو اتجاه تاريخي تقريبي وليس قانونًا فيزيائيًا ثابتًا.</p>`;
+    md.innerHTML=Array.from({length:N},(_,i)=>`<i class="${i<=k?'on':''}"></i>`).join('');
+    ms.value=k;$('#mp').disabled=k===0;$('#mn').disabled=k===N-1;
+  };
+  $('#mp').onclick=()=>{if(k>0){k--;r()}};
+  $('#mn').onclick=()=>{if(k<N-1){k++;r()}};
+  ms.oninput=()=>{k=+ms.value;r()};
+  r();
+};
+
+/* ===== 3. social changes ===== */
+const SOC=[
+ {ic:'net',t:'شبكات التواصل الاجتماعي (SNS)',d:'منصات تتيح للمستخدمين التواصل ونشر المحتوى ومشاركته بسرعة.',ex:'أي تطبيق تنشر عليه صورة أو خبرًا وتصل إلى أصدقائك في لحظات.'},
+ {ic:'cart',t:'التجارة الإلكترونية (E-commerce)',d:'بيع السلع والخدمات وشراؤها عبر الإنترنت.',ex:'متاجر إلكترونية مثل أمازون وإيباي.'},
+ {ic:'home',t:'العمل عن بُعد (Remote Work)',d:'نمط عمل يؤدي فيه الشخص مهامه من المنزل أو من موقع آخر بعيد باستخدام الإنترنت.',ex:'موظف ينفذ مهام عمله من المنزل عبر الإنترنت.'},
+ {ic:'school',t:'التعلم عبر الإنترنت (Online Learning)',d:'نمط تعليمي تُقدَّم فيه الدروس والمواد التعليمية عبر الإنترنت.',ex:'درس مباشر أو مواد تعليمية تصل إليك عبر الإنترنت.'},
+ {ic:'wallet',t:'الدفع غير النقدي (Cashless Payment)',d:'دفع قيمة السلع أو الخدمات بوسائل غير نقدية، مثل البطاقات المصرفية أو تطبيقات الهاتف أو رموز QR.',ex:'دفع ثمن إفطارك بتطبيق على الهاتف أو بمسح رمز QR.'}
+];
+F.society=()=>{
+  const box=$('#soc'),d=$('#sod');let k=-1;
+  box.innerHTML=SOC.map((s,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%">${ico(s.ic)}<span>${esc(s.t)}</span></button>`).join('');
+  const r=()=>{
+    $$('#soc button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    if(k<0){d.innerHTML='<p class="muted">اختر أحد التحولات الخمسة لترى تعريفه ومثالًا عليه.</p>';return}
+    const s=SOC[k];
+    d.innerHTML=`<b style="font-family:var(--f-d)">${esc(s.t)}</b><p>${esc(s.d)}</p><p class="muted"><b>مثال من الكتاب:</b> ${esc(s.ex)}</p>`;
+  };
+  box.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){const i=+b.dataset.i;k=(k===i?-1:i);r()}};
+  r();
+};
+
+/* ===== 4. emerging ===== */
+F.emerging=()=>{
+  /* edge vs cloud */
+  let edge=false;
+  const paint=()=>{
+    $('#lc').setAttribute('aria-pressed',String(!edge));
+    $('#le').setAttribute('aria-pressed',String(edge));
+    $('#lc').classList.toggle('p',!edge);$('#le').classList.toggle('p',edge);
+    $('#n2').classList.toggle('on',!edge);
+    $('#w1').classList.toggle('go',!edge);
+    $('#ld').innerHTML=edge
+      ?'<b>المعالجة على المركبة نفسها (الحوسبة الطرفية)</b><p>البيانات تُعالج محليًا فورًا، فيقل زمن الاستجابة. ولهذا تُعالج بعض بيانات القيادة على المركبة بدلًا من إرسالها إلى السحابة.</p>'
+      :'<b>المعالجة في السحابة</b><p>البيانات تُرسل إلى السحابة، ثم يعود القرار إلى المركبة. المسافة أطول، وزمن الاستجابة أكبر — وهذا مؤثر في السلامة عند القيادة.</p>';
+  };
+  $('#lc').onclick=()=>{edge=false;paint()};
+  $('#le').onclick=()=>{edge=true;paint()};
+  paint();
+
+  /* AR / VR */
+  let vr=false;
+  const paint2=()=>{
+    $('#va').setAttribute('aria-pressed',String(!vr));
+    $('#vv').setAttribute('aria-pressed',String(vr));
+    $('#va').classList.toggle('p',!vr);$('#vv').classList.toggle('p',vr);
+    $('#sc').classList.toggle('ar',!vr);$('#sc').classList.toggle('vr',vr);
+    $('#scap').textContent=vr?'الواقع الافتراضي: العالم الحقيقي اختفى، والمستخدم داخل بيئة رقمية كاملة':'الواقع المعزز: العالم الحقيقي كما هو، مع معلومات رقمية مضافة فوقه';
+    $('#sd').innerHTML=vr
+      ?'<b>الواقع الافتراضي (VR)</b><p>تقنية تضع المستخدم داخل بيئة افتراضية مولَّدة حاسوبيًا. المشهد كله رقمي، ولا تعود ترى العالم الحقيقي.</p>'
+      :'<b>الواقع المعزز (AR)</b><p>تقنية تضيف عناصر أو معلومات رقمية إلى مشهد من العالم الحقيقي. المشهد الحقيقي باقٍ، والمعلومات مضافة فوقه.</p>';
+  };
+  $('#va').onclick=()=>{vr=false;paint2()};
+  $('#vv').onclick=()=>{vr=true;paint2()};
+  paint2();
+
+  /* bit / qubit */
+  let bit=0;
+  const paint3=()=>{
+    $('#bitv').textContent=String(bit);
+    $('#bit0').setAttribute('aria-pressed',String(bit===0));
+    $('#bit1').setAttribute('aria-pressed',String(bit===1));
+    $('#qd').innerHTML='<p>البت التقليدي يحمل <b>حالة واحدة</b> في كل مرة: إما 0 وإما 1. أما الكيوبت فيستخدم <b>مبدأ التراكب الكمومي</b>، فلا يقتصر على حالة واحدة فقط.</p><p class="muted">ولهذا قد توفر الحوسبة الكمومية تفوقًا في فئات محددة من المسائل، لكنها لا تسرّع جميع أنواع الحسابات، وليست بديلًا عامًا لكل الحواسيب التقليدية.</p>';
+  };
+  $('#bit0').onclick=()=>{bit=0;paint3()};
+  $('#bit1').onclick=()=>{bit=1;paint3()};
+  paint3();
+};
+
+/* ===== question engine ===== */
+function cardHTML(o,i){
+  const head=`<p><b>${i+1}.</b> ${o.q}</p>`;
+  if(o.type==='mcq')return `<div class="q" data-i="${i}">${head}<div class="opts">${o.opts.map((t,k)=>`<button class="btn" type="button" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='tfset')return `<div class="q" data-i="${i}">${head}${o.items.map((it,k)=>`<div data-row="${k}" style="display:grid;gap:6px;padding-block:8px;border-top:1px dashed var(--line)"><p>${it[0]}</p><div class="opts"><button class="btn sm" type="button" data-tf="1">صح</button><button class="btn sm" type="button" data-tf="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`).join('')}</div>`;
+  if(o.type==='multi')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.opts.map((t,k)=>`<label class="row" style="gap:8px;align-items:flex-start"><input type="checkbox" data-k="${k}" style="margin-top:.45rem"><span>${t}</span></label>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='fill')return `<div class="q" data-i="${i}">${head}${o.blanks.map((b,k)=>`<label class="row" style="gap:8px"><span class="muted">(${k+1})</span><input class="inp" data-k="${k}" style="flex:1;min-width:8rem" autocomplete="off"></label>`).join('')}<div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='match')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:14rem"><option value="">اختر…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='classify')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:15rem"><option value="">اختر الفئة…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='open')return `<div class="q" data-i="${i}">${head}<textarea class="inp" rows="4" data-k="0" placeholder="اكتب إجابتك هنا ثم قارنها بالنموذج…"></textarea><div class="row"><button class="btn p" type="button" data-reveal="1">اعرض نموذج الإجابة</button></div><div class="fb" aria-live="polite"></div></div>`;
+  return '';
+}
+function okText(ok,ex){return `<span class="tag ${ok?'good':'bad'}">${ok?'إجابة صحيحة':'إجابة غير صحيحة'}</span> ${ex||''}`}
+function bind(host,list,scoreEl){
+  const update=()=>{
+    if(!scoreEl)return;
+    const cards=$$('.q',host).filter(c=>list[+c.dataset.i]&&list[+c.dataset.i].type!=='open');
+    const answered=cards.filter(c=>c.dataset.done==='1').length;
+    const right=cards.filter(c=>c.dataset.ok==='1').length;
+    scoreEl.textContent=`النتيجة: ${right} من ${cards.length}`+(answered===cards.length?' · انتهيت':' · أجبت عن '+answered);
+  };
+  host.addEventListener('click',e=>{
+    const card=e.target.closest('.q');if(!card)return;
+    const o=list[+card.dataset.i];if(!o)return;
+    const btn=e.target.closest('button');
+    if(btn&&o.type==='mcq'&&btn.dataset.k!==undefined){
+      if(card.dataset.done==='1')return;
+      const ok=+btn.dataset.k===o.a;
+      $$('button[data-k]',card).forEach(b=>b.disabled=true);
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&o.type==='tfset'&&btn.dataset.tf!==undefined){
+      const row=btn.closest('[data-row]'),k=+row.dataset.row;
+      if(row.dataset.done==='1')return;
+      const ok=(btn.dataset.tf==='1')===o.items[k][1];
+      row.dataset.done='1';
+      $$('button',row).forEach(b=>b.disabled=true);
+      row.querySelector('.fb').innerHTML=okText(ok,o.items[k][2]||'');
+      const all=$$('[data-row]',card).filter(r=>r.dataset.done==='1').length===o.items.length;
+      if(all){card.dataset.done='1';
+        const allOk=$$('[data-row]',card).every(r=>r.querySelector('.tag.good'));
+        card.dataset.ok=allOk?'1':'0';card.classList.add(allOk?'ok':'no');}
+      update();return;
+    }
+    if(btn&&btn.dataset.check==='1'){
+      if(card.dataset.done==='1')return;
+      let ok=true;
+      if(o.type==='fill'){
+        o.blanks.forEach((b,k)=>{
+          const inp=$(`input[data-k="${k}"]`,card);
+          const good=b.some(a=>nz(inp.value)&&(nz(inp.value).includes(nz(a))||nz(a).includes(nz(inp.value))));
+          inp.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='match'||o.type==='classify'){
+        o.items.forEach((it,k)=>{
+          const sel=$(`select[data-k="${k}"]`,card);
+          const want=o.a[k],v=+sel.value;
+          const good=Array.isArray(want)?want.includes(v):want===v;
+          sel.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='multi'){
+        o.a.forEach((want,k)=>{
+          const cb=$(`input[data-k="${k}"]`,card);
+          const good=!!cb.checked===!!want;
+          cb.parentElement.style.color=good?'':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $$('input,select',card).forEach(x=>x.disabled=true);
+      btn.disabled=true;
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&btn.dataset.reveal==='1'){
+      card.dataset.done='1';
+      const t=$('textarea',card);if(t)t.disabled=true;
+      $('.fb',card).innerHTML=`<div class="an"><b>نموذج الإجابة:</b> ${o.ex}</div>`;
+      btn.disabled=true;return;
+    }
+  });
+  host.innerHTML=list.map(cardHTML).join('');
+  update();
+}
+
+/* ===== worked example ===== */
+const EX=[
+{type:'mcq',q:'من بين الخيارات التالية (أ – د)، اختر الخيار الذي يرتّب مراحل تطور تكنولوجيا المعلومات <bdi>(IT)</bdi> بالترتيب الزمني الصحيح.',
+ opts:['أ) بداية ظهور الحاسب ← ظهور الهواتف الذكية ← تسويق الإنترنت تجاريًا ← انتشار الحوسبة السحابية',
+       'ب) بداية ظهور الحاسب ← تسويق الإنترنت تجاريًا ← ظهور الهواتف الذكية ← انتشار الحوسبة السحابية',
+       'جـ) تسويق الإنترنت تجاريًا ← بداية ظهور الحاسب ← انتشار الحوسبة السحابية ← ظهور الهواتف الذكية',
+       'د) ظهور الهواتف الذكية ← تسويق الإنترنت تجاريًا ← ظهور الحاسب ← انتشار الحوسبة السحابية'],
+ a:1,
+ ex:'الترتيب الصحيح هو: بداية ظهور الحاسب (الأربعينيات–الستينيات) ← تسويق الإنترنت تجاريًا (التسعينيات) ← ظهور الهواتف الذكية (العقد الأول من الألفية) ← انتشار الحوسبة السحابية (من العقد الثاني من الألفية فصاعدًا). وبالتالي: ب.'},
+{type:'tfset',q:'ضع أمام كل عبارة (أ – د) علامة صح إذا كانت صحيحة أو خطأ إذا كانت خاطئة.',
+ items:[
+  ['قانون مور هو الملاحظة التجريبية القائلة إن «عدد الترانزستورات في الدائرة المتكاملة يتضاعف تقريبًا كل عامين».',true,'تعريف صحيح لقانون مور.'],
+  ['يواجه استمرار تصغير مكوّنات الدوائر تحديات هندسية وفيزيائية تُبطئ الاتجاه الذي وصفه قانون مور.',true,'من هذه التحديات ازدياد تيارات التسرب والتأثيرات الكمومية مثل النفق الكمومي.'],
+  ['شبكات التواصل الاجتماعي فعّالة جدًا في نشر المعلومات بسرعة.',true,'هذه من خصائصها: التواصل ونشر المحتوى ومشاركته بسرعة.'],
+  ['التجارة الإلكترونية تعني شراء السلع من المتاجر الفعلية باستخدام النقد.',false,'التجارة الإلكترونية تعني البيع والشراء عبر الإنترنت، وليس الشراء في المتاجر الفعلية باستخدام النقد.']]},
+{type:'match',q:'طابق كل وصف (١–٣) مع التقنية الأنسب من الخيارات أدناه.',
+ items:['١) تقنية تُضيف معلومات رقمية فوق صور من العالم الحقيقي','٢) تقنية تستخدم الذكاء الاصطناعي لقيادة مركبة بأقل تدخل بشري بحسب مستوى الأتمتة','٣) تقنية تتيح للمستخدمين الانغماس في فضاء افتراضي يولّده الحاسب'],
+ opts:['القيادة الذاتية','الواقع المعزز','الواقع الافتراضي'],
+ a:[1,0,2],
+ ex:'١ ← الواقع المعزز (AR) لأنه يضيف معلومات رقمية إلى العالم الحقيقي. ٢ ← القيادة الذاتية لأنها تستخدم الذكاء الاصطناعي للمساعدة على القيادة. ٣ ← الواقع الافتراضي (VR) لأنه يضع المستخدم داخل بيئة افتراضية كاملة.'}
+];
+
+/* ===== practice & exam ===== */
+const QZ=[
+{type:'fill',q:'ما اسم الملاحظة التجريبية القائلة إن «عدد الترانزستورات في الدائرة المتكاملة يتضاعف تقريبًا كل عامين»؟',
+ blanks:[['قانون مور','قانونمور','مور']],ex:'<b>الإجابة:</b> قانون مور. <b>السبب:</b> الكتاب يسمّي بهذه الملاحظة التجريبية الملاحظةَ القائلة إن عدد الترانزستورات في الدائرة المتكاملة يتضاعف تقريبًا كل عامين. وهي ملاحظة تجريبية وليست قانونًا فيزيائيًا ثابتًا؛ ولهذا تصل إلى حدها عند الحدود الفيزيائية للتصغير (تيارات التسرب والنفق الكمومي).'},
+{type:'fill',q:'ما المصطلح الذي يشير إلى بيع السلع والخدمات وشرائها عبر الإنترنت؟',
+ blanks:[['التجارة الإلكترونية','التجاره الالكترونيه','التجارة الالكترونية','تجارة إلكترونية']],ex:'<b>الإجابة:</b> التجارة الإلكترونية <bdi>(E-commerce)</bdi>. <b>السبب:</b> الكتاب يعرّفها بأنها بيع السلع والخدمات وشرائها عبر الإنترنت. والمفتاح في السؤال كلمتان: «بيع وشراء» و«عبر الإنترنت»؛ ولهذا لا يصح أن تُخلط بالدفع غير النقدي، فهو وسيلة سداد لا سوق.'},
+{type:'fill',q:'ما المصطلح الذي يصف أداء الشخص عمله من المنزل أو من موقع بعيد عبر الإنترنت؟',
+ blanks:[['العمل عن بعد','العملعنبعد','العمل من المنزل']],ex:'<b>الإجابة:</b> العمل عن بُعد <bdi>(Remote Work)</bdi>. <b>السبب:</b> التعريف يشترط أداء المهام من المنزل أو من موقع آخر بعيد باستخدام الإنترنت. ولو أُدّيت المهمة نفسها داخل مقر العمل لما سُمّيت عملًا عن بُعد.'},
+{type:'fill',q:'ما المصطلح الذي يشير إلى نظام إجراء المدفوعات بالنقود الإلكترونية ورموز <bdi>QR</bdi> وغيرها دون استخدام النقد؟',
+ blanks:[['الدفع غير النقدي','الدفع الغير نقدي','دفع غير نقدي']],ex:'<b>الإجابة:</b> الدفع غير النقدي <bdi>(Cashless Payment)</bdi>. <b>السبب:</b> الكتاب يعرّفه بأنه دفع قيمة السلع أو الخدمات بوسائل غير نقدية، مثل البطاقات المصرفية أو تطبيقات الهاتف أو رموز <bdi>QR</bdi>. والمفتاح في السؤال هو «دون استخدام النقد»، وهو ما يفرّقه عن الدفع النقدي المعتاد.'},
+{type:'fill',q:'ما المصطلح الذي يشير إلى التقنية التي تستخدم الذكاء الاصطناعي لقيادة مركبة بأقل تدخل بشري بحسب مستوى الأتمتة؟',
+ blanks:[['القيادة الذاتية','القياده الذاتيه','قيادة ذاتية']],ex:'<b>الإجابة:</b> القيادة الذاتية <bdi>(Autonomous Driving)</bdi>. <b>السبب:</b> الكتاب يعرّفها بأنها تقنية تستخدم الذكاء الاصطناعي للمساعدة على قيادة المركبة، ويتفاوت مقدار التدخل البشري فيها بحسب مستوى الأتمتة، وهذا يطابق عبارة السؤال «بأقل تدخل بشري».'},
+{type:'classify',q:'صنّف كل مثال ضمن الفئة الأنسب: (أ) تغيرات في الحياة اليومية، (ب) تغيرات في الصناعة والاقتصاد، (جـ) تغيرات في الرعاية الصحية والتعليم. ثم فسّر اختيارًا واحدًا.',
+ items:['١) شراء منتجات عبر التسوق الإلكتروني','٢) الدفع مقابل المشتريات بتطبيق دفع على الهاتف الذكي','٣) مشاركة الصور مع الأصدقاء على شبكات التواصل الاجتماعي','٤) شركة تُطبّق نظام العمل من المنزل'],
+ opts:['أ) تغيرات في الحياة اليومية','ب) تغيرات في الصناعة والاقتصاد','جـ) تغيرات في الرعاية الصحية والتعليم'],
+ a:[[0,1],[0,1],0,1],
+ ex:'<b>الإجابة:</b> ١ ← (ب) ويصح (أ)، ٢ ← (أ)، ٣ ← (أ)، ٤ ← (ب). <b>القاعدة:</b> المعيار هو أثر التغيّر: إن غيّر عادة فردية يومية فهو (أ)، وإن غيّر طريقة عمل شركة أو السوق فهو (ب). <b>التعليل:</b> شراء المنتجات عبر التسوق الإلكتروني يقع بين الاثنين، فهو عادة يومية جديدة وفي الوقت نفسه صورة من صور تغيّر الصناعة والاقتصاد، ولهذا يُقبل الجوابان. والدفع بتطبيق على الهاتف ومشاركة الصور عادة فردية (أ)، وتطبيق العمل من المنزل يغيّر طريقة عمل الشركة (ب). ولا شيء منها يقع في (جـ) لأنها خاصة بالرعاية الصحية والتعليم.'},
+{type:'mcq',q:'من بين الخيارات التالية (أ – د)، اختر الخيار الذي لا يُعد وصفًا مناسبًا لتقنية ناشئة.',
+ opts:['أ) القيادة الذاتية تستخدم الذكاء الاصطناعي للمساعدة على قيادة المركبة، ويتفاوت مقدار التدخل البشري بحسب مستوى الأتمتة.',
+       'ب) الواقع المعزز تقنية تُضيف معلومات رقمية فوق صور من العالم الحقيقي.',
+       'جـ) الواقع الافتراضي تقنية تُحسّن بشكل كبير سرعة معالجة الحاسب.',
+       'د) يُتوقع أن تسرّع الحوسبة الكمومية الحسابات الصعبة على الحواسب التقليدية.'],
+ a:2,
+ ex:'<b>الإجابة:</b> (جـ). <b>السبب:</b> الواقع الافتراضي تقنية تضع المستخدم داخل بيئة افتراضية مولَّدة حاسوبيًا، وليست تقنية لتحسين سرعة معالجة الحاسب. <b>ولماذا بقية الخيارات صحيحة:</b> (أ) تعريف القيادة الذاتية، و(ب) تعريف الواقع المعزز بأنه يضيف معلومات رقمية إلى مشهد حقيقي، و(د) ما يُتوقع من الحوسبة الكمومية في الحسابات الصعبة — وكلها مطابقة لنص الكتاب.'},
+{type:'fill',q:'اقرأ الفقرة ثم أكمل الفراغات الثلاثة.<br><span class="muted">ظهرت الحواسيب الإلكترونية في أربعينيات القرن العشرين، واستُخدمت أولًا في أغراض عسكرية وحسابات علمية. ثم انتشرت (١) … في السبعينيات والثمانينيات، فبدأ استخدامها على نطاق أوسع بين الأفراد. وفي التسعينيات أُتيح (٢) … للاستخدام التجاري وانتشر الويب، فتوسع الوصول العالمي إلى المعلومات. وفي العقد الأول من الألفية ظهرت (٣) … فانتشر الإنترنت عبر الهواتف المحمولة بسرعة.</span>',
+ blanks:[['الحواسب الشخصية','الحواسيب الشخصية','الحاسب الشخصي','الحواسب','PCs'],['الإنترنت','الانترنت'],['الهواتف الذكية','الهاتف الذكي','الهواتف']],
+ ex:'<b>الإجابة:</b> ١ الحواسب الشخصية <bdi>(PCs)</bdi>، ٢ الإنترنت، ٣ الهواتف الذكية. <b>السبب:</b> الترتيب الزمني في الكتاب: في السبعينيات والثمانينيات انتشرت الحواسب الشخصية فبدأ استخدام الأفراد للحاسب، وفي التسعينيات أُتيح الإنترنت للاستخدام التجاري وظهر الويب فتوسع الوصول العالمي إلى المعلومات، وفي العقد الأول من الألفية ظهرت الهواتف الذكية فانتشر الإنترنت المحمول بسرعة.'},
+{type:'fill',q:'ما التقنية التي انتشرت من العقد الثاني من الألفية فصاعدًا، والتي تدعم تحليل البيانات الضخمة واستخدام الذكاء الاصطناعي؟',
+ blanks:[['الحوسبة السحابية','الحوسبه السحابيه']],ex:'<b>الإجابة:</b> الحوسبة السحابية. <b>السبب:</b> الكتاب يذكر أن انتشارها من العقد الثاني من الألفية فصاعدًا هو ما أتاح تحليل البيانات الضخمة واستخدام الذكاء الاصطناعي؛ لأنها تقدّم موارد تكنولوجيا المعلومات في صورة خدمات عبر الإنترنت، فلا يحتاج المستخدم إلى شراء الأجهزة وتشغيلها بنفسه.'},
+{type:'multi',q:'من بين الخيارات التالية، اختر كل ما يُعد من التقنيات الناشئة.',
+ opts:['البريد الإلكتروني','القيادة الذاتية','الحواسب الشخصية','الواقع المعزز','الواقع الافتراضي','الحوسبة الكمومية'],
+ a:[false,true,false,true,true,true],
+ ex:'<b>الإجابة:</b> القيادة الذاتية، والواقع المعزز، والواقع الافتراضي، والحوسبة الكمومية. <b>السبب:</b> هذه هي التقنيات التي يعرضها الدرس تحت عنوان التقنيات الناشئة. <b>ولماذا استُبعد الآخران:</b> البريد الإلكتروني والحواسب الشخصية من مراحل سابقة في تاريخ تكنولوجيا المعلومات، فهما تقنيتان مستقرتان ومستخدمتان منذ عقود، وليستا ناشئتين الآن.'},
+{type:'mcq',q:'اختر الخيار الذي يصف بشكل أنسب خصائص شبكات التواصل الاجتماعي.',
+ opts:['أ) خدمة تتيح للمستخدمين التواصل فيما بينهم ونشر المعلومات ومشاركتها، وهي فعّالة جدًا في نشر المعلومات بسرعة.',
+       'ب) خدمة لبيع السلع والخدمات وشرائها عبر الإنترنت.',
+       'جـ) أسلوب يعمل فيه الشخص من المنزل أو من مواقع بعيدة أخرى.',
+       'د) نظام لإجراء المدفوعات بالنقود الإلكترونية أو رموز QR دون استخدام النقد.'],
+ a:0,
+ ex:'<b>الإجابة:</b> (أ). <b>السبب:</b> تعريف الكتاب لشبكات التواصل الاجتماعي هو منصات تتيح للمستخدمين التواصل ونشر المحتوى ومشاركته بسرعة، وهذا نص الخيار (أ). <b>ولماذا الأخرى خطأ:</b> (ب) يصف التجارة الإلكترونية، و(جـ) يصف العمل عن بُعد، و(د) يصف الدفع غير النقدي؛ فكل خيار منها تعريف لمفهوم آخر في الدرس نفسه.'},
+{type:'open',q:'سؤال على نمط الامتحان <span class="tag">٦ درجات</span><br>حلّل كيف غيّر انتشار الحوسبة السحابية (من العقد الثاني من الألفية فصاعدًا) طريقة استخدام تكنولوجيا المعلومات. في إجابتك، أشر إلى: تحليل البيانات الضخمة، والذكاء الاصطناعي، و«تكنولوجيا المعلومات كخدمة».',
+ ex:'<ul><li><b>تكنولوجيا المعلومات كخدمة:</b> أصبحت موارد تكنولوجيا المعلومات تُقدَّم في صورة خدمات عبر الإنترنت، فلا يحتاج المستخدم إلى شراء أجهزة أو تشغيلها بنفسه.</li><li><b>تحليل البيانات الضخمة:</b> أتاحت السحابة قدرة حسابية وتخزينًا كبيرًا، فأصبح تحليل كميات ضخمة من البيانات ممكنًا لعملاء كثيرين.</li><li><b>الذكاء الاصطناعي:</b> انتشر استخدامه مع توفر هذه القدرة، لأنه يحتاج بيانات كثيرة ومعالجة كبيرة.</li><li><b>الأثر الاجتماعي والاقتصادي:</b> تغيّرت طريقة الوصول إلى المعلومات والعمل والتعلم والدفع، وظهرت تحديات جديدة تتعلق بالأمان والإنصاف وإتاحة الوصول.</li></ul>'}
+];
+
+F.example=()=>{bind($('#ex'),EX,null)};
+F.quiz=()=>{
+  const host=$('#qz');
+  const sc=document.createElement('span');sc.className='tag';
+  const n=QZ.filter(q=>q.type!=='open').length;
+  sc.textContent=`النتيجة: 0 من ${n}`;
+  bind(host,QZ,sc);
+  host.appendChild(sc);
+};
+
+const EX1=[
+{type:'tfset',q:'النموذج الأول · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['قانون مور هو قانون فيزيائي ثابت لا يتغير بمرور الزمن.',false,'قانون مور ملاحظة تجريبية تصف اتجاهًا تقريبيًا في تضاعف عدد الترانزستورات، وليست قانونًا فيزيائيًا ثابتًا.'],
+ ['استُخدمت حواسيب الأربعينيات والستينيات مثل <bdi>ENIAC</bdi> أساسًا في الأغراض العسكرية.',true,'الكتاب: حاسوب ضخم استُخدم في الأغراض العسكرية.'],
+ ['تعالج السيارات ذات القيادة الذاتية كافة بياناتها الحرجة داخل السحابة لضمان أمان القيادة.',false,'البيانات الحرجة تُعالج محليًا بالحوسبة الطرفية لتقليل زمن الاستجابة، لأن التأخير قد يؤثر في السلامة.'],
+ ['يتيح العمل عن بُعد للموظف أداء مهامه من أي موقع بعيد باستخدام شبكة الإنترنت.',true,'هذا تعريف الكتاب للعمل عن بُعد.'],
+ ['الواقع المعزز <bdi>(AR)</bdi> ينقل المستخدم بالكامل إلى بيئة افتراضية رقمية معزولة عن العالم الحقيقي.',false,'هذا وصف الواقع الافتراضي <bdi>(VR)</bdi>. أما الواقع المعزز فيضيف عناصر أو معلومات رقمية إلى مشهد من العالم الحقيقي.'],
+ ['ظهرت الهواتف الذكية وانتشرت تطبيقات الإنترنت المحمول في العقد الأول من الألفية.',true,'الكتاب يذكر أن انتشار الهواتف الذكية وتطبيقات الإنترنت المحمول كان في العقد الأول من الألفية.'],
+ ['الحوسبة الكمومية تُعد بديلًا عامًا وشاملًا لكافة الحواسب التقليدية في جميع أنواع الحسابات.',false,'الكتاب: نهج حوسبي قد يوفر تفوقًا في فئات محددة من المسائل، ولا يسرّع جميع أنواع الحسابات.']]},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (١): التقنية التي تضيف عناصر ورسومات رقمية إلى مشهد حقيقي تراه بالكاميرا هي:',opts:['أ) الحوسبة الطرفية','ب) الواقع الافتراضي','ج) الواقع المعزز','د) الحوسبة الكمومية'],a:2,ex:'الإجابة الصحيحة: (ج). الواقع المعزز يضيف معلومات رقمية إلى العالم الحقيقي، أما الواقع الافتراضي فيستبدله ببيئة مولَّدة.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٢): تصف الملاحظة التجريبية المعروفة باسم «قانون مور» تضاعف عدد الترانزستورات في الدائرة المتكاملة كل:',opts:['أ) عشر سنوات','ب) خمس سنوات','ج) ستة أشهر','د) عامين تقريبًا'],a:3,ex:'الإجابة الصحيحة: (د). الكتاب: عدد الترانزستورات يتضاعف تقريبًا كل عامين.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٣): بيع السلع والخدمات وتقديم العروض وإتمام عمليات الشراء عبر الإنترنت يُعرف بـ:',opts:['أ) التجارة الإلكترونية','ب) الحوسبة السحابية','ج) العمل عن بُعد','د) شبكات التواصل الاجتماعي'],a:0,ex:'الإجابة الصحيحة: (أ). هذا تعريف التجارة الإلكترونية في الكتاب.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٤): لمعالجة البيانات فورًا على متن السيارة ذاتية القيادة وتفادي بطء الشبكة نعتمد على:',opts:['أ) الحوسبة السحابية','ب) الحوسبة الطرفية','ج) البريد الإلكتروني','د) الحوسبة الكمومية'],a:1,ex:'الإجابة الصحيحة: (ب). الحوسبة الطرفية تعالج البيانات على الجهاز نفسه فورًا بدل إرسالها إلى السحابة.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٥): ظهرت الحواسيب الشخصية <bdi>(PCs)</bdi> وبدأ استخدام الأفراد للحواسيب في حقبة:',opts:['أ) الأربعينيات والستينيات','ب) التسعينيات','ج) السبعينيات والثمانينيات','د) بعد عام ٢٠١٠'],a:2,ex:'الإجابة الصحيحة: (ج). الكتاب: السبعينيات والثمانينيات هي حقبة الحواسيب الشخصية.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٦): إتاحة الإنترنت للاستخدام التجاري وظهور صفحات الويب كانتا العلامة البارزة لفترة:',opts:['أ) الأربعينيات','ب) التسعينيات','ج) العقد الثاني من الألفية','د) السبعينيات'],a:1,ex:'الإجابة الصحيحة: (ب). الكتاب: في التسعينيات أُتيح الإنترنت للاستخدام التجاري وظهرت صفحات الويب.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٧): من التحديات الفيزيائية التي تحدّ من الاستمرار في تصغير حجم الترانزستورات:',opts:['أ) قلّة سرعة الشبكة','ب) انتشار الهواتف','ج) زيادة سعة السحب','د) تيارات التسرب وظاهرة النفق الكمومي'],a:3,ex:'الإجابة الصحيحة: (د). الكتاب: ازدياد تيارات التسرب والتأثيرات الكمومية مثل النفق الكمومي تُبطئ التصغير.'},
+{type:'open',q:'النموذج الأول · السؤال الثالث (مقالي) <span class="tag">على نمط الامتحان</span><br>وضّح أثر استخدام الحوسبة الطرفية <bdi>(Edge Computing)</bdi> بدلًا من الحوسبة السحابية في تطبيقات القيادة الذاتية، من حيث الأمان وسرعة الاستجابة.',
+ ex:'<ul><li><b>سرعة الاستجابة:</b> المعالجة على المركبة نفسها تقلل زمن الاستجابة، فتُتخذ قرارات القيادة والتحكم في لحظتها.</li><li><b>الأمان:</b> إرسال بيانات القيادة إلى السحابة ثم انتظار الرد يضيف زمنًا، ويصبح القرار عرضة لبطء الشبكة أو انقطاع الاتصال، والتأخير في معالجة بيانات القيادة قد يؤثر في السلامة.</li><li><b>الخلاصة:</b> لذلك تُعالج بعض البيانات محليًا بالحوسبة الطرفية، ويبقى دور السحابة في ما لا يحتاج هذا القدر من السرعة.</li></ul>'}
+];
+
+const EX2=[
+{type:'tfset',q:'النموذج الثاني · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['التجارة الإلكترونية تقتصر فقط على شراء المنتجات العينية دون الخدمات.',false,'الكتاب: التجارة الإلكترونية تشمل بيع السلع والخدمات وشراءها عبر الإنترنت.'],
+ ['النفق الكمومي وتيارات التسرب من العوائق التي تواجه استمرار قانون مور.',true,'الكتاب يذكرها ضمن التحديات الفيزيائية للتصغير.'],
+ ['تقنية الواقع الافتراضي <bdi>(VR)</bdi> تتطلب ارتداء نظارة خاصة تفصل المستخدم عن واقعه المادي.',true,'الواقع الافتراضي يضع المستخدم داخل بيئة افتراضية مولَّدة، ومن صوره ارتداء نظارة تنقله إلى تلك البيئة.'],
+ ['مكّنت الحوسبة السحابية الشركات من معالجة البيانات الضخمة دون شراء خوادم باهظة الثمن.',true,'الكتاب: تكنولوجيا المعلومات تُقدَّم كخدمة عبر الإنترنت، فتقل الحاجة إلى شراء الأجهزة وتشغيلها.'],
+ ['الدفع بواسطة رموز <bdi>QR</bdi> والبطاقات المصرفية يندرج تحت منظومة الدفع غير النقدي.',true,'هذان مثالان على الدفع غير النقدي في الكتاب.'],
+ ['كان الحاسوب الإلكتروني الأول <bdi>ENIAC</bdi> صغير الحجم ومصممًا للاستخدام المكتبي المنزلي.',false,'<bdi>ENIAC</bdi> حاسوب ضخم استُخدم في الأغراض العسكرية، والحواسيب الشخصية ظهرت في السبعينيات والثمانينيات.'],
+ ['الحوسبة الطرفية تعني نقل جميع البيانات إلى خوادم بعيدة عبر الإنترنت لمعالجتها.',false,'هذا وصف الحوسبة السحابية. الحوسبة الطرفية تعالج البيانات على الجهاز نفسه فورًا.']]},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (١): أسلوب يعتمد على أجهزة ومستشعرات متقدمة لاتخاذ قرارات التحكم والسير دون سائق بشري:',opts:['أ) الحوسبة السحابية','ب) التجارة الإلكترونية','ج) التعلم عن بُعد','د) القيادة الذاتية'],a:3,ex:'الإجابة الصحيحة: (د). هذا تعريف الكتاب للقيادة الذاتية.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٢): منصات تتيح للأفراد التواصل الفوري وتبادل الوسائط وتكوين مجتمعات رقمية تُسمى:',opts:['أ) شبكات التواصل الاجتماعي','ب) الحوسبة الطرفية','ج) الواقع المعزز','د) الحوسبة الكمومية'],a:0,ex:'الإجابة الصحيحة: (أ). هذا تعريف شبكات التواصل الاجتماعي <bdi>(SNS)</bdi> في الكتاب.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٣): يعتمد تحسين أداء المعالجات الحديثة كبديل لتصغير الترانزستورات على:',opts:['أ) تصغير الشاشات','ب) تقليل سعة الذاكرة','ج) تعدد الأنوية والمعالجة المتوازية','د) الصمامات المفرغة'],a:2,ex:'الإجابة الصحيحة: (ج). الكتاب: مع اقتراب التصغير من حدوده، اتُجه إلى تعدد الأنوية والتصميمات المتخصصة.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٤): تمثل منصات مثل «أمازون» و«إيباي» نموذجًا عمليًا لـ:',opts:['أ) الحوسبة الكمومية','ب) التجارة الإلكترونية','ج) الواقع الافتراضي','د) الحوسبة الطرفية'],a:1,ex:'الإجابة الصحيحة: (ب). منصات البيع والشراء عبر الإنترنت مثال على التجارة الإلكترونية.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٥): الوحدة الأساسية لمعالجة المعلومات في الحوسبة الكمومية، والتي تستفيد من مبدأ التراكب:',opts:['أ) البت الكلاسيكي','ب) الصمام المفرغ','ج) الكيوبت <bdi>(qubit)</bdi>','د) الترانزستور'],a:2,ex:'الإجابة الصحيحة: (ج). البت التقليدي يحمل حالة واحدة، أما الكيوبت فيستخدم مبدأ التراكب الكمومي.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٦): يتميز الواقع الافتراضي عن الواقع المعزز بأنه:',opts:['أ) يدمج نصوصًا فوق العالم الواقعي','ب) يعتمد على الدفع بالهاتف','ج) لا يحتاج إلى حاسوب','د) يضع المستخدم بالكامل داخل بيئة رقمية مولَّدة'],a:3,ex:'الإجابة الصحيحة: (د). الخيار (أ) صفة الواقع المعزز. الواقع الافتراضي يستبدل المشهد الحقيقي ببيئة رقمية بالكامل.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٧): إنجاز الموظف لمهامه الوظيفية وتقديم تقاريره لشركته عبر الإنترنت من المنزل يُسمى:',opts:['أ) العمل عن بُعد','ب) الحوسبة السحابية','ج) القيادة الذاتية','د) الواقع المعزز'],a:0,ex:'الإجابة الصحيحة: (أ). هذا تعريف العمل عن بُعد <bdi>(Remote Work)</bdi>.'},
+{type:'open',q:'النموذج الثاني · السؤال الثالث (مقالي) <span class="tag">على نمط الامتحان</span><br>قارن باختصار بين أثر ظهور الحواسيب الشخصية <bdi>(PCs)</bdi> في السبعينيات والثمانينيات، وأثر انتشار الهواتف الذكية في العقد الأول من الألفية، على حياة الأفراد اليومية.',
+ ex:'<ul><li><b>الحواسيب الشخصية:</b> بدأ الأفراد يستخدمون الحاسوب في البيت والعمل، فانتقل الحاسوب من مؤسسة كبيرة أو غرض عسكري إلى جهاز شخصي.</li><li><b>الهواتف الذكية:</b> انتشر الإنترنت المحمول وتطبيقاته بسرعة وانتشار واسع، فأصبح الوصول إلى المعلومات والتواصل والدفع في متناول اليد وفي أي مكان.</li><li><b>وجه المقارنة:</b> الأولى جعلت الحاسوب في متناول الفرد في مكانه، والثانية جعلت الإنترنت نفسه في متناول الفرد أينما كان.</li></ul>'}
+];
+
+const EX3=[
+{type:'tfset',q:'النموذج الثالث · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['البت الكلاسيكي يمكنه أن يحمل القيمة (٠) والقيمة (١) في الوقت نفسه بفضل التراكب الكمي.',false,'البت التقليدي يحمل حالة واحدة، أما الكيوبت فيستخدم مبدأ التراكب الكمومي.'],
+ ['ساعدت شبكات التواصل الاجتماعي على تسريع انتشار وتداول الأخبار والمعلومات.',true,'الكتاب: منصات تتيح التواصل ونشر المحتوى ومشاركته بسرعة، فأصبح الخبر ينتشر في دقائق.'],
+ ['التوسع في الدفع غير النقدي يقلل الاعتماد على العملات الورقية ويزيد من الشمول المالي.',true,'الدفع غير النقدي يستخدم البطاقات وتطبيقات الهاتف ورموز <bdi>QR</bdi> بدل النقد، ومن فوائده تحفيز الدخول في الشمول المالي.'],
+ ['يقتصر تطبيق الحوسبة السحابية على الأفراد فقط ولا يفيد الشركات الكبرى ومراكز الأبحاث.',false,'الحوسبة السحابية تكنولوجيا المعلومات المقدَّمة كخدمة عبر الإنترنت، وقد أتاحت للشركات ومراكز الأبحاث تحليل البيانات الضخمة.'],
+ ['تستخدم الصمامات المفرغة حاليًا في تصنيع الهواتف الذكية الحديثة لزيادة سرعتها.',false,'الصمامات المفرغة كانت في الحواسيب الأولى في الأربعينيات والستينيات، ثم حلت الترانزستورات والدوائر المتكاملة محلها.'],
+ ['النفق الكمومي هو تأثير فيزيائي يظهر عند تصغير الترانزستورات إلى أحجام بالغة الصغر.',true,'الكتاب يذكره ضمن التحديات الفيزيائية التي تُبطئ التصغير.'],
+ ['أتاح ظهور الويب في التسعينيات النفاذ العالمي لمصادر المعلومات والبريد الإلكتروني للجمهور.',true,'الكتاب: في التسعينيات أُتيح الإنترنت للاستخدام التجاري وظهرت صفحات الويب، فتوسع الوصول العالمي إلى المعلومات.']]},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (١): نهج حوسبي يستفيد من قوانين ميكانيكا الكم لمعالجة مشكلات علمية وحسابية فائقة التعقيد:',opts:['أ) الحوسبة السحابية','ب) الحوسبة الطرفية','ج) الواقع المعزز','د) الحوسبة الكمومية'],a:3,ex:'الإجابة الصحيحة: (د). الحوسبة الكمومية نهج يستخدم خصائص ميكانيكا الكم لمعالجة المعلومات.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٢): التطبيقات التي تسمح بإجراء المعاملات المالية والمشتريات دون أوراق نقدية تمثل:',opts:['أ) الواقع الافتراضي','ب) الدفع غير النقدي','ج) الحوسبة الطرفية','د) العمل عن بُعد'],a:1,ex:'الإجابة الصحيحة: (ب). هذا تعريف الدفع غير النقدي في الكتاب.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٣): كان الدافع والهدف الأساسي لتطوير الحواسيب الإلكترونية الأولى في حقبة الأربعينيات هو:',opts:['أ) الألعاب الإلكترونية والتواصل','ب) التجارة والتسوق المنزلي','ج) الحسابات العلمية والأغراض العسكرية','د) التعلم عبر الإنترنت'],a:2,ex:'الإجابة الصحيحة: (ج). الكتاب: استُخدمت أساسًا للأغراض العسكرية والحسابات العلمية.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٤): من الأمثلة العملية على تطبيقات الواقع المعزز <bdi>(AR)</bdi>:',opts:['أ) قراءة بريد إلكتروني نصي','ب) تجربة موضع قطعة أثاث داخل غرفتك عبر كاميرا الهاتف','ج) الانغماس التام في لعبة ثلاثية الأبعاد تفصلك عن العالم','د) التعلم عبر الإنترنت'],a:1,ex:'الإجابة الصحيحة: (ب). الواقع المعزز يضيف معلومات رقمية إلى مشهد من العالم الحقيقي، بخلاف الخيار (ج) فهو وصف الواقع الافتراضي.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٥): تقنية الحوسبة التي وفرت البرمجيات وقواعد البيانات كخدمات مؤجرة عند الطلب عبر الشبكة هي:',opts:['أ) الحوسبة السحابية','ب) الحواسيب الشخصية','ج) الحوسبة الطرفية','د) الدوائر المتكاملة'],a:0,ex:'الإجابة الصحيحة: (أ). الحوسبة السحابية: تكنولوجيا المعلومات المقدَّمة كخدمة عبر الإنترنت.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٦): أي مما يلي يمثل التحدي الرئيسي لتعميم مجتمع غير نقدي بنسبة ١٠٠٪؟',opts:['أ) سرعة تحويل الأموال','ب) عدم قدرة أصحاب المتاجر على البيع','ج) انعدام الترانزستورات','د) استبعاد الفئات التي لا تمتلك هواتف ذكية أو حسابات بنكية'],a:3,ex:'الإجابة الصحيحة: (د). وهو مصدر القلق الذي يذكره دليل المعلم: الاستبعاد المالي للفئات التي لا تملك بطاقة أو هاتفًا ذكيًا.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٧): معالجة بيانات كاميرات السيارة داخل المعالج المدمج بالسيارة فورًا هو تطبيق مباشر لـ:',opts:['أ) الحوسبة الطرفية','ب) التجارة الإلكترونية','ج) الواقع الافتراضي','د) التعلم عبر الإنترنت'],a:0,ex:'الإجابة الصحيحة: (أ). الحوسبة الطرفية تعالج البيانات على الجهاز نفسه فورًا لتقليل زمن الاستجابة.'},
+{type:'open',q:'النموذج الثالث · السؤال الثالث (مقالي) <span class="tag">على نمط الامتحان</span><br>علّل: لم يعد قانون مور كافيًا وحده لتفسير ومواصلة تطوير أداء الحواسيب والمعالجات في العصر الحالي، وما الحلول البديلة التي لجأ إليها المهندسون؟',
+ ex:'<ul><li><b>حدود التصغير:</b> اقتراب الترانزستور من أحجام بالغة الصغر جعل التصغير المستمر أصعب، بسبب ازدياد تيارات التسرب والتأثيرات الكمومية مثل النفق الكمومي.</li><li><b>لماذا لم يعد كافيًا:</b> لأن قانون مور ملاحظة تجريبية عن اتجاه تضاعف عدد الترانزستورات، وليست قانونًا فيزيائيًا ثابتًا؛ وحين تصل المكونات إلى حدودها الفيزيائية يتوقف هذا الطريق عن كفايته وحده.</li><li><b>الحلول البديلة:</b> تعدد الأنوية والتصميمات المتخصصة بدل الاعتماد على التصغير وحده، والحوسبة السحابية والطرفية، والحوسبة الكمومية في فئات محددة من المسائل.</li></ul>'}
+];
+
+const EX4=[
+{type:'tfset',q:'النموذج الرابع · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['الحوسبة السحابية تعني بالضرورة وجود سحب حقيقية في السماء لمعالجة البيانات.',false,'السحابة في الحوسبة السحابية اسم مجازي؛ فهي أجهزة حقيقية في مكان حقيقي، وتُقدَّم خدماتها عبر الإنترنت.'],
+ ['تساعد المعالجة المتوازية وتعدد الأنوية في تعزيز كفاءة المعالجات والتغلب على قيود قانون مور.',true,'الكتاب: بدل تسريع نواة واحدة، تُوزَّع المهام على عدة أنوية تعمل معًا.'],
+ ['إرسال بيانات القيادة الذاتية بالكامل للسحابة يضمن أعلى معايير الأمان وتفادي الحوادث تمامًا.',false,'التأخير في معالجة بيانات القيادة قد يؤثر في السلامة، ولهذا تُعالج بعض البيانات محليًا بالحوسبة الطرفية.'],
+ ['إتاحة الدروس والمناهج التعليمية عبر منصات الويب يُعرف بنمط التعلم عبر الإنترنت.',true,'هذا تعريف الكتاب للتعلم عبر الإنترنت.'],
+ ['الكيوبت <bdi>(qubit)</bdi> في الحوسبة الكمومية يتميز بقدرته على تمثيل حالات مركبة في آن واحد.',true,'البت التقليدي يحمل حالة واحدة، والكيوبت يستخدم مبدأ التراكب الكمومي.'],
+ ['وفرت الحوسبة السحابية البنية الأساسية لتطوير نماذج الذكاء الاصطناعي الحديثة.',true,'الكتاب: مع انتشار الحوسبة السحابية أصبح تحليل البيانات الضخمة والذكاء الاصطناعي ممكنًا.'],
+ ['لا تتأثر سرعة استجابة التطبيقات في الحوسبة السحابية بجودة واستقرار الاتصال بالإنترنت.',false,'الخدمة تُقدَّم عبر الإنترنت، فجودة الاتصال واستقراره تؤثران في الاستجابة.']]},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (١): نمط تعليمي تتاح فيه المحاضرات والمواد العلمية تفاعليًا للطلاب عبر الشبكة العنكبوتية:',opts:['أ) الحوسبة الطرفية','ب) القيادة الذاتية','ج) التعلم عبر الإنترنت','د) الواقع الافتراضي'],a:2,ex:'الإجابة الصحيحة: (ج). هذا تعريف التعلم عبر الإنترنت.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٢): استخدام الهاتف المحمول لمسح رمز لدفع ثمن وجبة في مطعم هو تطبيق لـ:',opts:['أ) الدفع غير النقدي','ب) الحوسبة الكمومية','ج) العمل عن بُعد','د) الحوسبة السحابية'],a:0,ex:'الإجابة الصحيحة: (أ). الدفع بالبطاقات أو تطبيقات الهاتف أو رموز <bdi>QR</bdi> دفع غير نقدي.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٣): عندما يرتدي الطبيب نظارة تعرض له نبض المريض وصورته الإشعاعية أثناء إجراء الجراحة، فإن هذه التقنية تمثل:',opts:['أ) الحوسبة الطرفية','ب) الواقع الافتراضي','ج) الواقع المعزز','د) الحوسبة الكمومية'],a:2,ex:'الإجابة الصحيحة: (ج). لأن النظارة تضيف معلومات رقمية إلى المشهد الحقيقي، وهذا هو الواقع المعزز.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٤): الميزة الجوهرية للحوسبة الطرفية مقارنة بالحوسبة السحابية هي:',opts:['أ) تقليل زمن الاستجابة ومعالجة البيانات محليًا','ب) تخزين مليارات البيانات مجانًا','ج) إلغاء الحاجة لوجود معالجات في الأجهزة','د) تشغيل البرامج دون كهرباء'],a:0,ex:'الإجابة الصحيحة: (أ). المعالجة على الجهاز نفسه فورًا تقلل زمن الاستجابة.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٥): أدى دمج الكاميرات وأجهزة الاستشعار مع الذكاء الاصطناعي في قطاع النقل إلى ظهور:',opts:['أ) التجارة الإلكترونية','ب) شبكات التواصل','ج) الحواسيب الشخصية','د) المركبات ذاتية القيادة'],a:3,ex:'الإجابة الصحيحة: (د). القيادة الذاتية تستخدم كاميرات ومستشعرات وذكاءً اصطناعيًا لاتخاذ قرارات القيادة.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٦): في الفترة من الأربعينيات إلى الستينيات، كانت الحواسيب الإلكترونية:',opts:['أ) محمولة في الجيب','ب) متاحة تجاريًا في المنازل','ج) تشغل غرفًا بأكملها وتعتمد على الصمامات المفرغة','د) متصلة دائمًا بالسحابة'],a:2,ex:'الإجابة الصحيحة: (ج). الكتاب: حواسيب ضخمة تستخدم الصمامات المفرغة، واستُخدمت للأغراض العسكرية والحسابات العلمية.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٧): المفهوم الذي يعبر عن تقديم خدمات التخزين وقوة المعالجة عبر الإنترنت كخدمة سحابية يُعرف بـ:',opts:['أ) الحوسبة الكمومية','ب) الحوسبة السحابية','ج) الواقع الافتراضي','د) الحوسبة الطرفية'],a:1,ex:'الإجابة الصحيحة: (ب). الحوسبة السحابية: تكنولوجيا المعلومات المقدَّمة كخدمة عبر الإنترنت.'},
+{type:'open',q:'النموذج الرابع · السؤال الثالث (مقالي) <span class="tag">على نمط الامتحان</span><br>تخيّل أنك مهندس برمجيات مكلف بتصميم نظام ملاحة وتحكم لسيارة ذكية. وضّح أين ستستخدم «الحوسبة الطرفية» وأين ستستخدم «الحوسبة السحابية» في نظام السيارة، مع ذكر السبب لكل منهما.',
+ ex:'<ul><li><b>الحوسبة الطرفية:</b> في المعالج المدمج بالسيارة، لمعالجة بيانات الكاميرات والمستشعرات واتخاذ قرارات القيادة والتحكم فورًا؛ السبب: التأخير في معالجة بيانات القيادة قد يؤثر في السلامة، والمعالجة المحلية تقلل زمن الاستجابة.</li><li><b>الحوسبة السحابية:</b> لما لا يحتاج هذا القدر من السرعة، مثل تحديث الخرائط وتحليل البيانات المجمّعة من أسطول المركبات وتدريب النماذج؛ السبب: السحابة توفر قدرة تخزين وحساب كبيرة عبر الإنترنت.</li><li><b>الربط:</b> الجمع بين الاثنين يوضح أن الاختيار بين الطرفية والسحابة يعتمد على حاجة المهمة إلى سرعة الاستجابة وعلى أثر الخطأ.</li></ul>'}
+];
+
+F.exams=()=>{
+  [['#ex1',EX1],['#ex2',EX2],['#ex3',EX3],['#ex4',EX4]].forEach(([sel,list])=>{
+    const host=$(sel),sc=document.createElement('span');sc.className='tag';
+    const n=list.filter(q=>q.type!=='open').length;
+    sc.textContent=`النتيجة: 0 من ${n}`;
+    bind(host,list,sc);host.appendChild(sc);
+  });
+};
+
+/* ===== النماذج الشاملة للوحدة الأولى — دليل المعلم ص ٤١–٤٥ ===== */
+const C1=[
+{type:'tfset',q:'النموذج الشامل الأول · السؤال الأول: ضع علامة (✓) أو (✗):',items:[
+['يصف قانون مور اتجاهًا تاريخيًا لتضاعف عدد الترانسستورات في الشريحة كل عامين تقريبًا.',true,'هذا نص قانون مور: مضاعفة عدد الترانسستورات كل عامين تقريبًا.'],
+['يُعد التعلم الآلي والتعلم العميق تقنيتين متطابقتين تمامًا في المعنى والتركيب الداخلي.',false,'التعلم العميق فرع من التعلم الآلي يعتمد شبكات عصبية متعددة الطبقات، وليس مطابقًا له.'],
+['تُعالج بعض بيانات القيادة الذاتية محليًا بالحوسبة الطرفية لتقليل زمن الاستجابة وضمان السلامة.',true,'المعالجة قرب مصدر البيانات تقلل زمن الاستجابة، وهو ما تحتاجه السيارة للسلامة.'],
+['ظاهرة الهلوسة تعني إنتاج الذكاء الاصطناعي التوليدي لمعلومات تبدو معقولة لكنها غير صحيحة واقعيًا.',true,'هذا تعريف الهلوسة: محتوى مقنع الشكل غير مطابق للواقع.'],
+['يُعتبر الكشف عن الأمراض من صور الأشعة السينية من التطبيقات الصناعية في قطاع التصنيع.',false,'هذا تطبيق طبي في الرعاية الصحية، لا صناعي في التصنيع.'],
+['يتطلب اتخاذ القرارات الأخلاقية عالية الأثر تدخلًا وإشرافًا بشريًا مباشرًا.',true,'القرارات المصيرية تبقى تحت الحكم البشري، والنظام أداة مساعدة.'],
+['يُقصد بمبدأ الشفافية تحديد من يتحمل اللوم والمسؤولية القانونية عند صدور حكم خاطئ.',false,'تحديد المسؤول هو المساءلة؛ والشفافية بيان كيفية العمل والقرار.']]},
+{type:'mcq',q:'النموذج الشامل الأول · السؤال الثاني (١): تقنية رقمية تفرض مشهدًا من العالم الحقيقي فوقه:',opts:['أ) الواقع الافتراضي','ب) الواقع المعزز (AR)','ج) الحوسبة الكومية','د) الحوسبة السحابية'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> الواقع المعزز يضيف طبقة رقمية على المشهد الحقيقي. <b>ولماذا البقية خطأ:</b> الواقع الافتراضي يستبدل الواقع ببيئة مولدة، والحوسبة الكومية والسحابية نموذجا حوسبة لا عرضًا مرئيًا.'},
+{type:'mcq',q:'النموذج الشامل الأول · السؤال الثاني (٢): الأسلوب الذي يندرج ضمن التعلم الآلي ويعتمد على شبكات عصبية متعددة الطبقات:',opts:['أ) التعلم العميق','ب) التشفير المتماثل','ج) التجارة الإلكترونية','د) البرمجة الخطية'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> التعلم العميق يستخدم شبكات عصبية متعددة الطبقات. <b>ولماذا البقية خطأ:</b> التشفير أمن، والتجارة الإلكترونية قطاع أعمال، والبرمجة الخطية أسلوب تحسين رياضي.'},
+{type:'mcq',q:'النموذج الشامل الأول · السؤال الثاني (٣): استخدام الذكاء الاصطناعي للتنبؤ بأعطال الآلات والمعدات في المصانع قبل وقوعها يمثل:',opts:['أ) الترجمة الآلية','ب) التعرف على الوجه','ج) الصيانة التنبؤية','د) تحسين مسارات التوصيل'],a:2,ex:'الإجابة: (ج). <b>السبب:</b> التنبؤ بالأعطال قبل حدوثها هو الصيانة التنبؤية. <b>ولماذا البقية خطأ:</b> الترجمة والتعرف على الوجه تطبيقات لغوية وبصرية، وتحسين المسارات تطبيق لوجستي.'},
+{type:'mcq',q:'النموذج الشامل الأول · السؤال الثاني (٤): التقنية التي تتيح للبشر فهم العوامل والأسباب التي أدت إلى قرار الذكاء الاصطناعي تسمى:',opts:['أ) الحوسبة الطرفية','ب) الصندوق الأسود','ج) التعلم غير الخطي','د) الذكاء الاصطناعي القابل للتفسير (XAI)'],a:3,ex:'الإجابة: (د). <b>السبب:</b> XAI وظيفتها شرح أسباب القرار. <b>ولماذا البقية خطأ:</b> الحوسبة الطرفية موقع المعالجة، والصندوق الأسود نقيض التفسير، والتعلم غير الخطي وصف رياضي للنموذج.'},
+{type:'mcq',q:'النموذج الشامل الأول · السؤال الثاني (٥): ظهرت الحواسيب الإلكترونية الأولى مثل ENIAC واستخدمت أساسًا للأغراض العسكرية والعلمية في حقبة:',opts:['أ) التسعينيات','ب) السبعينيات والثمانينيات','ج) الأربعينيات إلى الستينيات','د) العقد الأول من الألفية'],a:2,ex:'الإجابة: (ج). <b>السبب:</b> الحواسيب الأولى ظهرت في الأربعينيات واستُخدمت عسكريًا وعلميًا حتى الستينيات. <b>ولماذا البقية خطأ:</b> التسعينيات عقد الإنترنت التجاري، والسبعينيات والثمانينيات عقد الحواسيب الشخصية، والعقد الأول من الألفية عقد الهواتف الذكية.'},
+{type:'mcq',q:'النموذج الشامل الأول · السؤال الثاني (٦): انحراف أو نمط في مخرجات الذكاء الاصطناعي يؤدي لنتائج غير عادلة بسبب بيانات التدريب يُعرف بـ:',opts:['أ) التحيز الخوارزمي','ب) التراكم الكمي','ج) التفكير التصميمي','د) استئصال التهديد'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> التحيز الخوارزمي انحراف في النتائج مصدره البيانات أو التصميم. <b>ولماذا البقية خطأ:</b> التراكم الكمي مفهوم فيزيائي، والتفكير التصميمي منهج تصميم، واستئصال التهديد مرحلة في الاستجابة للحوادث.'},
+{type:'mcq',q:'النموذج الشامل الأول · السؤال الثاني (٧): أي مما يلي يُعد نظامًا يتنبأ بتفضيلات المستخدم بناءً على سلوكه السابق ويعرض اقتراحات مخصصة؟',opts:['أ) جدار الحماية','ب) نظام التوصية','ج) واجهة برمجة التطبيقات','د) المخطط الهيكلي'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> نظام التوصية يقترح محتوى أو منتجات حسب السلوك السابق. <b>ولماذا البقية خطأ:</b> جدار الحماية ضابط أمني، وAPI وسيلة ربط برمجي، والمخطط الهيكلي تصميم معلوماتي.'},
+{type:'open',q:'النموذج الشامل الأول · السؤال الثالث: حلّل كيف ترتبط مفاهيم (الذكاء الاصطناعي، التعلم الآلي، التعلم العميق، الذكاء الاصطناعي التوليدي) ببعضها كفئات متداخلة، مع ذكر مثال تطبيقي واحد على كل منها.',
+ex:'<ul><li><b>الذكاء الاصطناعي:</b> المجال الأوسع، يضم كل الأنظمة التي تحاكي السلوك الذكي. مثال: المساعدات الصوتية.</li><li><b>التعلم الآلي:</b> فرع من الذكاء الاصطناعي يتعلم الأنماط من البيانات بدل برمجة كل قاعدة. مثال: تصنيف البريد المزعج.</li><li><b>التعلم العميق:</b> أسلوب داخل التعلم الآلي يعتمد شبكات عصبية متعددة الطبقات. مثال: التعرف على الوجوه والأصوات.</li><li><b>الذكاء الاصطناعي التوليدي:</b> يبني على التعلم العميق وينشئ محتوى جديدًا. مثال: أدوات توليد النصوص والصور.</li><li><b>العلاقة:</b> تداخل لا تساوٍ: كل توليدي عميق، وكل عميق تعلّم آلي، وكل تعلّم آلي ذكاء اصطناعي — والعكس غير صحيح.</li></ul>'}
+];
+
+const C2=[
+{type:'tfset',q:'النموذج الشامل الثاني · السؤال الأول: ضع علامة (✓) أو (✗):',items:[
+['ظهرت الهواتف الذكية وانتشر الإنترنت المحمول على نطاق واسع في العقد الأول من الألفية.',true,'هذه حقبة انتشار الهواتف الذكية والإنترنت المحمول.'],
+['تتعلم نماذج التعلم الآلي الأنماط من البيانات لإصدار الأحكام بدلًا من برمجة كل قاعدة صراحة.',true,'هذا تعريف التعلم الآلي في الكتاب.'],
+['تتيح تقنية الواقع الافتراضي (VR) وضع المستخدم داخل بيئة رقمية كاملة مولدة حاسوبيًا.',true,'VR يستبدل الواقع ببيئة رقمية كاملة، بخلاف AR الذي يضيف فوق الواقع.'],
+['يمكن الاعتماد على الذكاء الاصطناعي التوليدي في كتابة التقارير المدرسية دون التحقق من مصادره.',false,'الهلسة تجعل مخرجاته غير موثوقة بلا تحقق؛ ولهذا يبقى التحقق البشري لازمًا.'],
+['يبرع الذكاء الاصطناعي في إيجاد وتصنيف الأنماط المعقدة في الصور والنصوص والبيانات الضخمة.',true,'هذا من أبرز ما يبرع فيه.'],
+['تنشأ مشكلة الصندوق الأسود عندما يكون مسار اتخاذ القرار في الذكاء الاصطناعي واضحًا ومفهومًا للجميع.',false,'تنشأ عندما يتعذر فهم مسار القرار وشرحه.'],
+['يقضي مبدأ العدالة بعدم التمييز ظلمًا ضد أي شخص أو مجموعة بعينها في قرارات الأنظمة الذكية.',true,'هذا تعريف العدالة في الدرس.']]},
+{type:'mcq',q:'النموذج الشامل الثاني · السؤال الثاني (١): أداء الشخص لمهامه الوظيفية من المنزل أو من موقع بعيد بالاعتماد على الإنترنت يُسمى:',opts:['أ) التجارة الإلكترونية','ب) العمل عن بعد','ج) الحوسبة الطرفية','د) التعلم العميق'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> العمل عن بعد هو أداء المهام من موقع بعيد عبر الشبكة. <b>ولماذا البقية خطأ:</b> التجارة الإلكترونية بيع وشراء، والحوسبة الطرفية موقع معالجة، والتعلم العميق أسلوب تعلم آلي.'},
+{type:'mcq',q:'النموذج الشامل الثاني · السؤال الثاني (٢): النموذج الحاسوبي المستوحى من فكرة ترابط الخلايا العصبية وتتغير أوزانه أثناء التدريب هو:',opts:['أ) الصمام المفرغ','ب) المعالج أحادي النواة','ج) الشبكة العصبية الاصطناعية (ANN)','د) الكيوبت الكلاسيكي'],a:2,ex:'الإجابة: (ج). <b>السبب:</b> ANN مستوحاة من ترابط العصبونات وتتعلم بتعديل الأوزان. <b>ولماذا البقية خطأ:</b> الصمام المفرغ مكوّن حاسوب قديم، والمعالج أحادي النواة عتاد، والكيوبت وحدة حوسبة كمية.'},
+{type:'mcq',q:'النموذج الشامل الثاني · السؤال الثاني (٣): في مجال الرعاية الصحية، يُستخدم الذكاء الاصطناعي في:',opts:['أ) التشخيص بالصور ودعم اكتشاف الأدوية','ب) أتمتة فحص خطوط الإنتاج','ج) التنبؤ بمواعيد الحصاد','د) توجيه شاحنات النقل'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> التشخيص بالصور واكتشاف الأدوية تطبيقات صحية. <b>ولماذا البقية خطأ:</b> فحص خطوط الإنتاج صناعي، ومواعيد الحصاد زراعي، وتوجيه الشاحنات لوجستي.'},
+{type:'mcq',q:'النموذج الشامل الثاني · السؤال الثاني (٤): تحديد الجهات المسؤولة عن النظام وقراراته وأثاره وإمكان محاسبتها وفق أدوارها يُعبر عن مبدأ:',opts:['أ) الشفافية','ب) الخصوصية','ج) العدالة','د) المساءلة (Accountability)'],a:3,ex:'الإجابة: (د). <b>السبب:</b> المساءلة تحديد المسؤول وإمكان محاسبته. <b>ولماذا البقية خطأ:</b> الشفافية بيان كيفية العمل، والخصوصية حماية البيانات، والعدالة عدم التمييز.'},
+{type:'mcq',q:'النموذج الشامل الثاني · السؤال الثاني (٥): معالجة البيانات فورًا على الجهاز نفسه بدلًا من إرسالها إلى السحابة لتقليل زمن الاستجابة يُعرف بـ:',opts:['أ) الحوسبة الطرفية','ب) الحوسبة الكومية','ج) التجارة الإلكترونية','د) التعلم التوليدي'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> الحوسبة الطرفية تعالج البيانات قرب مصدرها. <b>ولماذا البقية خطأ:</b> الكومية نموذج حوسبة مختلف، والتجارة الإلكترونية قطاع، والتعلم التوليدي إنشاء محتوى.'},
+{type:'mcq',q:'النموذج الشامل الثاني · السؤال الثاني (٦): أي التطبيقات التالية يُعد مثالًا على الذكاء الاصطناعي التوليدي (GenAI)؟',opts:['أ) مرشح البريد المزعج','ب) أدوات ChatGPT وتوليد الصور','ج) قارئ الباركود','د) مستشعر الحرارة'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> التوليدي ينشئ محتوى جديدًا نصًا أو صورة. <b>ولماذا البقية خطأ:</b> مرشح البريد يصنف، وقارئ الباركود يقرأ، والمستشعر يقيس — ولا ينشئ أي منها محتوى.'},
+{type:'mcq',q:'النموذج الشامل الثاني · السؤال الثاني (٧): تُعد الملاحظة التجريبية الخاصة بتضاعف الترانسستورات كل عامين مقيدة بتحديات فيزيائية منها:',opts:['أ) قلة سرعة المعالجات','ب) ازدياد تيارات التسرب وتأثيرات النفق الكومي','ج) انعدام استخدام السحابة','د) انتشار الشاشات اللمسية'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> التصغير إلى حدود النانومتر يرفع التسرب ويُظهر تأثيرات النفق الكومي. <b>ولماذا البقية خطأ:</b> سرعة المعالجات ترتفع لا تقل، والسحابة والشاشات لا علاقة لها بحدود التصغير.'},
+{type:'open',q:'النموذج الشامل الثاني · السؤال الثالث: وضّح لماذا يجب أن يؤكد الطبيب البشري التشخيص النهائي عند استخدام الذكاء الاصطناعي للتشخيص بالصور في المستشفيات، مشيرًا إلى حدود النظام ومفهوم المسؤولية.',
+ex:'<ul><li><b>حدود النظام:</b> دقته تعتمد على بيانات التدريب، وقد تضعف مع حالات نادرة أو صور غير ممثلة، وقد يخطئ بثقة.</li><li><b>غموض القرار:</b> بعض النماذج صندوق أسود لا يبيّن أسباب ترجيحه، فلا يمكن التحقق من خطئه بسهولة.</li><li><b>المسؤولية:</b> لا يتحمل النظام مسؤولية قانونية أو أخلاقية؛ الطبيب والمؤسسة هما من يُسأل عن القرار، ولهذا يجب أن يكون القرار النهائي بشريًا.</li><li><b>السياق:</b> الطبيب يقرأ الصورة مع تاريخ المريض وفحوصه وسياقه، وهذا ما لا يفعله النموذج وحده.</li><li><b>الخلاصة:</b> النظام أداة مساعدة ترفع الكفاءة، والحكم البشري هو الضمانة — وهذا تطبيق لمبدأي المساءلة والشفافية.</li></ul>'}
+];
+
+const C3=[
+{type:'tfset',q:'النموذج الشامل الثالث · السؤال الأول: ضع علامة (✓) أو (✗):',items:[
+['تُعد الحوسبة الكومية بديلًا عامًا وسريعًا لكافة أنواع الحسابات في الحواسيب التقليدية.',false,'الحوسبة الكومية متخصصة في أنواع معينة من المسائل، وليست بديلًا عامًا لكل الحسابات.'],
+['تتكون الشبكة العصبية الاصطناعية من طبقة إدخال وطبقات مخفية وطبقة إخراج.',true,'هذا تركيبها كما في الكتاب.'],
+['يقتصر استخدام الحوسبة السحابية على تخزين الملفات الفردية دون تشغيل خوارزميات الذكاء الاصطناعي.',false,'السحابة توفر أيضًا قدرة معالجة وتدريب خوارزميات الذكاء الاصطناعي.'],
+['يُعتبر التحيز في بيانات التدريب أحد الأسباب الرئيسية لظهور مخرجات تمييزية في أنظمة الذكاء الاصطناعي.',true,'بيانات غير ممثلة أو متحيزة تنتقل نتائجها إلى المخرجات.'],
+['تُستخدم المساعدات الصوتية مثل Siri ومساعد Google تقنيات التعرف على الصوت وفهم الأوامر.',true,'التعرف على الكلام وفهم اللغة هما أساس عملها.'],
+['يضمن الذكاء الاصطناعي دائمًا صحة وموثوقية مخرجاته بنسبة ١٠٠٪ في جميع السياقات.',false,'لا ضمان مطلق؛ الهلوسة والأخطاء واردة، ولهذا يلزم التحقق.'],
+['التعامل مع البيانات الشخصية للمستخدمين وحمايتها من الجمع غير المصرح به يُحقق مبدأ حماية الخصوصية.',true,'هذا تعريف حماية الخصوصية عمليًا.']]},
+{type:'mcq',q:'النموذج الشامل الثالث · السؤال الثاني (١): إتاحة موارد تكنولوجيا المعلومات كخدمات برمجية وتخزينية عبر الإنترنت يُعرف بـ:',opts:['أ) الحوسبة السحابية','ب) الحوسبة الطرفية','ج) الشبكة العصبية','د) الواقع المعزز'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> تقديم الموارد كخدمة عبر الشبكة هو تعريف الحوسبة السحابية. <b>ولماذا البقية خطأ:</b> الطرفية معالجة قرب الجهاز، والشبكة العصبية نموذج تعلم، والواقع المعزز عرض مرئي.'},
+{type:'mcq',q:'النموذج الشامل الثالث · السؤال الثاني (٢): الأنظمة التي تُنشئ نصوصًا وصورًا ومقاطع صوتية جديدة بناءً على أنماط تدربت عليها تُصنف كـ:',opts:['أ) الحواسيب الشخصية','ب) الذكاء الاصطناعي التوليدي (GenAI)','ج) أنظمة التوصية البسيطة','د) مرشحات الرسائل'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> إنشاء محتوى جديد = توليدي. <b>ولماذا البقية خطأ:</b> الحواسيب الشخصية عتاد، وأنظمة التوصية تقترح موجودًا، والمرشحات تصنف.'},
+{type:'mcq',q:'النموذج الشامل الثالث · السؤال الثاني (٣): استخدام الذكاء الاصطناعي في الزراعة يفيد بشكل مباشر في:',opts:['أ) التنبؤ بموعد الحصاد والكشف عن الآفات والأمراض','ب) تشخيص كسور العظام','ج) فتح قفل الهاتف','د) ترجمة النصوص الفورية'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> الحصاد والآفات تطبيقات زراعية مباشرة. <b>ولماذا البقية خطأ:</b> تشخيص الكسور طبي، وفتح الهاتف تعرف حيوي، والترجمة لغوية.'},
+{type:'mcq',q:'النموذج الشامل الثالث · السؤال الثاني (٤): إتاحة معلومات واضحة ومناسبة للمستخدمين عن آلية عمل النظام وحدوده وعملية اتخاذ القرار يُسمى:',opts:['أ) المساءلة','ب) الشفافية (Transparency)','ج) الصندوق الأسود','د) التحيز الخوارزمي'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> إتاحة معلومات عن آلية العمل والحدود = الشفافية. <b>ولماذا البقية خطأ:</b> المساءلة محاسبة، والصندوق الأسود نقيض الشفافية، والتحيز انحراف في النتائج.'},
+{type:'mcq',q:'النموذج الشامل الثالث · السؤال الثاني (٥): نظام الدفع الذي يعتمد على البطاقات المصرفية أو تطبيقات الهاتف ورموز QR يُطلق عليه:',opts:['أ) الدفع غير النقدي','ب) العمل عن بعد','ج) الحوسبة الكومية','د) التجارة التقليدية'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> الدفع بلا نقد ورقي = الدفع غير النقدي. <b>ولماذا البقية خطأ:</b> العمل عن بعد نمط عمل، والحوسبة الكومية نموذج حوسبة، والتجارة التقليدية بيع في متجر فعلي.'},
+{type:'mcq',q:'النموذج الشامل الثالث · السؤال الثاني (٦): ما الذي يميز «الكيوبت» في الحوسبة الكومية عن «البت» الكلاسيكي؟',opts:['أ) يعمل فقط بقيمة صفر','ب) يمكنه الاستفادة من مبدأ التراكب الكمي لتمثيل مزيج من ٠ و ١ في نفس الوقت','ج) يتطلب صمامات مفرغة','د) يعمل كبرنامج تواصل اجتماعي'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> التراكب الكمي يميز الكيوبت عن البت. <b>ولماذا البقية خطأ:</b> الكيوبت ليس صفرًا دائمًا، ولا يحتاج صمامات مفرغة، وليس برنامجًا.'},
+{type:'mcq',q:'النموذج الشامل الثالث · السؤال الثاني (٧): عند اختيار متغير بديل يمثل بشكل غير مباشر سمة محمية (مثل العرق أو الجنس)، فإن هذا يؤدي إلى:',opts:['أ) زيادة سرعة المعالجة','ب) دخول التحيز الخوارزمي في مخرجات النظام','ج) تحسين دقة الشبكة العصبية','د) تفعيل الحوسبة الطرفية'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> المتغير البديل ينقل التمييز إلى النموذج بصورة مبطنة. <b>ولماذا البقية خطأ:</b> السرعة والدقة والحوسبة الطرفية مسائل تقنية لا علاقة لها بالإنصاف.'},
+{type:'open',q:'النموذج الشامل الثالث · السؤال الثالث: حلل كيف يمكن أن ينشأ التحيز الخوارزمي في نظام ذكاء اصطناعي مخصص لفرز طلبات التوظيف، وكيف يساهم تطبيق مبدئي (العدالة والشفافية) في معالجة هذه المشكلة.',
+ex:'<ul><li><b>من البيانات:</b> تاريخ توظيف سابق متحيز يجعل النموذج يتعلم أن أنماط الاختيار القديمة هي الصحيحة.</li><li><b>من التمثيل:</b> فئة قليلة التمثيل في بيانات التدريب تُقيَّم بدقة أقل.</li><li><b>من المتغيرات البديلة:</b> الرمز البريدي أو اسم الجامعة قد يمثل ضمنًا الجنس أو الأصل.</li><li><b>من التصميم:</b> اختيار المتغيرات ووزنها بيد المطور، فيدخل التمييز دون قصد.</li><li><b>العدالة:</b> اختبار النتائج عبر الفئات، وإزالة المتغيرات البديلة، ومراجعة بشرية للقرارات الحساسة، ومسار اعتراض.</li><li><b>الشفافية:</b> بيان المعايير التي يُستبعد بها المتقدم، وإمكان فحص القرار وتفسيره — وهو ما يجعل التصحيح ممكنًا.</li></ul>'}
+];
+
+const C4=[
+{type:'tfset',q:'النموذج الشامل الرابع · السؤال الأول: ضع علامة (✓) أو (✗):',items:[
+['بدأ انتشار استخدام الحواسيب الشخصية (PCs) بين الأفراد في حقبتي السبعينيات والثمانينيات.',true,'هذه حقبة انتشار الحواسيب الشخصية.'],
+['تُعد معظم أنظمة الذكاء الاصطناعي الحالية أنظمة عامة وخارقة قادرة على أداء كل المهام البشرية.',false,'معظمها أنظمة متخصصة في مهام محددة (نطاق ضيق)، لا عامة خارقة.'],
+['تساعد الصيانة التنبؤية في المصانع على أتمتة فحص الجودة وخفض تكاليف الأعطال المفاجئة.',true,'التنبؤ بالأعطال يقلل التوقف والتكلفة، وفحص الجودة يُؤتمت بالرؤية الحاسوبية.'],
+['لا تمثل كاميرات التعرف على الوجه في الأماكن العامة أي تهديد لخصوصية الأفراد.',false,'تتبع الأفراد وجمع بياناتهم بلا إعلام تهديد مباشر للخصوصية.'],
+['يعتمد التعلم العميق على معالجة البيانات الكبيرة لتعلم تمثيلات وأنماط دقيقة ومعقدة.',true,'حجم البيانات هو ما يمكّن الطبقات المتعددة من تعلم أنماط معقدة.'],
+['يُعد استخدام أعمال محمية بحقوق المؤلف لتدريب الذكاء الاصطناعي من القضايا التي تثير نزاعات حول الحقوق.',true,'استخدام الأعمال المحمية في التدريب يثير نزاعات حقوق المؤلف.'],
+['المساءلة تعني القدرة التقنية على شرح مسار القرار خطوة بخطوة داخل الخوارزمية.',false,'شرح مسار القرار هو التفسير/الشفافية؛ والمساءلة تحديد المسؤول ومحاسبته.']]},
+{type:'mcq',q:'النموذج الشامل الرابع · السؤال الثاني (١): إتاحة الإنترنت للاستخدام التجاري وظهور الويب والبريد الإلكتروني للجمهور كان في حقبة:',opts:['أ) الأربعينيات','ب) الستينيات','ج) التسعينيات','د) العقد الثاني من الألفية'],a:2,ex:'الإجابة: (ج). <b>السبب:</b> التسعينيات هي عقد الإنترنت التجاري والويب والبريد للجمهور. <b>ولماذا البقية خطأ:</b> الأربعينيات والستينيات حواسيب أولى وأغراض عسكرية وعلمية، والعقد الثاني من الألفية سحابة وهواتف ذكية.'},
+{type:'mcq',q:'النموذج الشامل الرابع · السؤال الثاني (٢): منصات تتيح للمستخدمين التواصل ونشر المحتوى ومشاركته والتفاعل السريع تُعرف بـ:',opts:['أ) شبكات التواصل الاجتماعي','ب) التجارة الإلكترونية','ج) الحوسبة السحابية','د) النظم الخبيرة'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> التواصل ونشر المحتوى والتفاعل هي وظيفة شبكات التواصل. <b>ولماذا البقية خطأ:</b> التجارة بيع وشراء، والسحابة موارد حوسبة، والنظم الخبيرة أنظمة استدلال متخصصة.'},
+{type:'mcq',q:'النموذج الشامل الرابع · السؤال الثاني (٣): تصنيف رسائل البريد الإلكتروني المزعجة تلقائيًا يُعد مثالًا على:',opts:['أ) التعلم الآلي','ب) الواقع الافتراضي','ج) الحوسبة الطرفية','د) التعلم التوليدي المعقد'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> التصنيف التلقائي بالتعلم من أمثلة سابقة = تعلم آلي. <b>ولماذا البقية خطأ:</b> VR عرض، والطرفية موقع معالجة، والتوليدي يُنشئ محتوى لا يصنفه.'},
+{type:'mcq',q:'النموذج الشامل الرابع · السؤال الثاني (٤): تحسين مسارات سيارات الشحن والتوصيل لتقليل زمن الرحلات يمثل استخدام الذكاء الاصطناعي في:',opts:['أ) الخدمات اللوجستية','ب) الرعاية الصحية','ج) التعليم الإلكتروني','د) الزراعة الحيوية'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> تخطيط المسارات والشحن عمل لوجستي. <b>ولماذا البقية خطأ:</b> الصحة والتعليم والزراعة قطاعات أخرى لها تطبيقاتها الخاصة.'},
+{type:'mcq',q:'النموذج الشامل الرابع · السؤال الثاني (٥): عندما يعجز المطورون عن توضيح وتفسير كيفية وصول النموذج إلى حكم معين، فإن هذه الحالة تُعرف بـ:',opts:['أ) مشكلة الصندوق الأسود','ب) الهلوسة','ج) التحيز المباشر','د) التراكب الكمي'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> تعذر تفسير القرار = الصندوق الأسود. <b>ولماذا البقية خطأ:</b> الهلوسة محتوى خاطئ مقنع، والتحيز انحراف نتائج، والتراكب مفهوم كمي.'},
+{type:'mcq',q:'النموذج الشامل الرابع · السؤال الثاني (٦): أي المبادئ الأخلاقية التالية يلزم المؤسسات بحماية البيانات الحساسة وعدم إساءة استخدامها؟',opts:['أ) حماية الخصوصية','ب) الشفافية','ج) تعدد الأنوية','د) المعالجة المتوازية'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> حماية الخصوصية هي التعامل المناسب مع البيانات الشخصية. <b>ولماذا البقية خطأ:</b> الشفافية مبدأ إفصاح، وتعدد الأنوية والمعالجة المتوازية مسألتان عتاديتان.'},
+{type:'mcq',q:'النموذج الشامل الرابع · السؤال الثاني (٧): تتفوق السيارات ذاتية القيادة في إدراك محيطها واتخاذ القرارات من خلال دمج الذكاء الاصطناعي مع:',opts:['أ) الكاميرات والمستشعرات والحوسبة الطرفية','ب) الصمامات المفرغة','ج) بطاقات الدفع الذكية','د) نصوص الويب'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> الإدراك يحتاج مستشعرات وكاميرات، وسرعة القرار تحتاج معالجة طرفية قريبة. <b>ولماذا البقية خطأ:</b> الصمامات المفرغة تقنية قديمة، وبطاقات الدفع ونصوص الويب لا علاقة لها بالقيادة.'},
+{type:'open',q:'النموذج الشامل الرابع · السؤال الثالث: اشرح أثر انتشار الحوسبة السحابية من العقد الثاني من الألفية فصاعدًا في تطوير واستخدام تكنولوجيا المعلومات، مشيرًا إلى تحليل البيانات الضخمة والذكاء الاصطناعي وتقديم الموارد كخدمة.',
+ex:'<ul><li><b>تقديم الموارد كخدمة:</b> أصبحت القدرة الحاسوبية والتخزين خدمات تُؤجَّر عبر الشبكة، فلم تعد المؤسسة تحتاج شراء خوادم.</li><li><b>البيانات الضخمة:</b> تجميع كميات هائلة من البيانات وتحليلها صار ممكنًا على نطاق واسع.</li><li><b>الذكاء الاصطناعي:</b> تدريب النماذج الكبيرة يحتاج قدرة معالجة ضخمة، وهي متاحة في السحابة.</li><li><b>الأثر الاقتصادي:</b> تحويل التكلفة من رأسمالية إلى تشغيلية، وسرعة الإطلاق والتوسع.</li><li><b>الأثر الاجتماعي:</b> انتشار الخدمات الرقمية والتعلم عن بعد والعمل عن بعد والخدمات الحكومية الرقمية.</li><li><b>التحديات:</b> الاعتماد على الاتصال، ومخاطر الخصوصية وأمن البيانات، والحاجة إلى حماية البيانات الحساسة.</li></ul>'}
+];
+
+const C5=[
+{type:'tfset',q:'النموذج الشامل الخامس · السؤال الأول: ضع علامة (✓) أو (✗):',items:[
+['التجارة الإلكترونية تعني حصر عمليات البيع والشراء داخل المتاجر الفعلية بالعملات الورقية.',false,'التجارة الإلكترونية بيع وشراء عبر الإنترنت، عكس حصرها في المتاجر الفعلية.'],
+['يُعد الاستدلال الاحتمالي والتنبؤ استنادًا إلى البيانات من أبرز ما يبرع فيه الذكاء الاصطناعي.',true,'الاستدلال والتنبؤ من البيانات من أقوى مجالاته.'],
+['تواجه زيادة عدد الترانسستورات صعوبات هندسية وفيزيائية مثل ظاهرة النفق الكومي.',true,'من حدود التصغير: تسرب التيار وتأثيرات النفق الكومي والحرارة.'],
+['يمكن للذكاء الاصطناعي أن يواجه صعوبة عند التعامل مع حالات نادرة لم ترد في بيانات التدريب.',true,'الحالات النادرة غير الممثلة تُضعف دقة النموذج.'],
+['يقتصر تطبيق الترجمة الآلية على الترجمة اليدوية التي ينفذها المترجمون البشريون عبر المتصفح.',false,'الترجمة الآلية تُنفَّذ بالبرنامج لا يدويًا.'],
+['يساعد الذكاء الاصطناعي القابل للتفسير (XAI) على فهم منطق ومبررات القرارات الذكية.',true,'هذه وظيفته الأساسية.'],
+['يتحمل الذكاء الاصطناعي بمفرده المسؤولية القانونية الكاملة عن الأخطاء الطبية والحوادث.',false,'المسؤولية على البشر والمؤسسات؛ النظام أداة لا شخصًا مسؤولًا.']]},
+{type:'mcq',q:'النموذج الشامل الخامس · السؤال الثاني (١): نمط تعليمي تقدم فيه المواد الدراسية والشرحات والاختبارات عبر شبكة الإنترنت يُعرف بـ:',opts:['أ) التعلم عبر الإنترنت','ب) الحوسبة الطرفية','ج) القيادة الذاتية','د) الواقع الافتراضي'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> تقديم المواد والاختبارات عبر الشبكة = التعلم عبر الإنترنت. <b>ولماذا البقية خطأ:</b> الطرفية معالجة، والقيادة الذاتية تطبيق نقل، والواقع الافتراضي بيئة عرض.'},
+{type:'mcq',q:'النموذج الشامل الخامس · السؤال الثاني (٢): المجال الشامل الذي يضم أنظمة حاسوبية قادرة على محاكاة السلوك البشري الذكي هو:',opts:['أ) التعلم العميق','ب) الذكاء الاصطناعي (AI)','ج) التعلم الآلي','د) الذكاء التوليدي'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> الذكاء الاصطناعي هو المجال الأوسع. <b>ولماذا البقية خطأ:</b> الثلاثة الأخرى فروع أو أساليب داخل هذا المجال.'},
+{type:'mcq',q:'النموذج الشامل الخامس · السؤال الثاني (٣): كشف وجوه الأشخاص والتعرف عليها تلقائيًا لفتح الهاتف أو التحقق من الهوية يُسمى:',opts:['أ) الصيانة التنبؤية','ب) التعرف على الوجه','ج) التوصية بالمحتوى','د) الترجمة الآلية'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> هذا هو التعرف على الوجه. <b>ولماذا البقية خطأ:</b> الصيانة التنبؤية أعطال، والتوصية محتوى، والترجمة لغة.'},
+{type:'mcq',q:'النموذج الشامل الخامس · السؤال الثاني (٤): من الممارسات التي تتطلب حذرًا شديدًا عند استخدام الذكاء الاصطناعي:',opts:['أ) تصنيف الصور والأنماط','ب) الاستدلال الاحتمالي','ج) القرارات الأخلاقية والتعامل مع البيانات الشخصية الحساسة','د) التنبؤ الرياضي البسيط'],a:2,ex:'الإجابة: (ج). <b>السبب:</b> القرارات الأخلاقية والبيانات الحساسة تمس البشر مباشرة، وخطؤها لا يُصلَح بسهولة. <b>ولماذا البقية خطأ:</b> التصنيف والاستدلال والتنبؤ مهام تقنية يبرع فيها النظام.'},
+{type:'mcq',q:'النموذج الشامل الخامس · السؤال الثاني (٥): يعتمد تحسين أداء المعالجات الحديثة كبديل لتصغير الترانسستورات على:',opts:['أ) الصمامات المفرغة','ب) تعدد الأنوية والمعالجة المتوازية','ج) تقليل سعة الذاكرة','د) إلغاء الكهرباء'],a:1,ex:'الإجابة: (ب). <b>السبب:</b> بدل تصغير الترانسستور، تُضاف أنوية وتُوزَّع المعالجة على التوازي. <b>ولماذا البقية خطأ:</b> الصمامات المفرغة قديمة، وتقليل الذاكرة يضر الأداء، وإلغاء الكهرباء تعطيل.'},
+{type:'mcq',q:'النموذج الشامل الخامس · السؤال الثاني (٦): عند استخدام نظام ذكاء اصطناعي في كاميرات المراقبة لتتبع المواطنين، فإن المبدأ الأكثر ارتباطًا بمخاوف الجمهور هو:',opts:['أ) حماية الخصوصية','ب) سرعة المعالجة','ج) قوة السحابة','د) التراكب الكمي'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> التتبع بالكاميرات جمع لبيانات شخصية، وأكبر المخاوف تتعلق بالخصوصية. <b>ولماذا البقية خطأ:</b> السرعة والسحابة والتراكب مسائل تقنية لا تمس حقوق الأفراد.'},
+{type:'mcq',q:'النموذج الشامل الخامس · السؤال الثاني (٧): ما الذي يجعل التحقق البشري إلزاميًا لمخرجات الذكاء الاصطناعي التوليدي؟',opts:['أ) خطر توليد معلومات خاطئة أو غير مدعومة تبدو مقنعة (الهلوسة)','ب) استهلاك النظام للطاقة','ج) عدم اتصال الحواسيب بالكهرباء','د) كفاءة لغات البرمجة'],a:0,ex:'الإجابة: (أ). <b>السبب:</b> الهلوسة تُنتج محتوى مقنع الشكل غير صحيح، فلا يُنشر بلا تحقق. <b>ولماذا البقية خطأ:</b> الطاقة والكهرباء ولغات البرمجة مسائل تشغيلية.'},
+{type:'open',q:'النموذج الشامل الخامس · السؤال الثالث: قارن بين «ما يبرع فيه الذكاء الاصطناعي» و«ما يتطلب الحذر عند استخدامه»، مع توضيح سبب ضرورة بقاء الحكم البشري أساسيًا في القرارات المصيرية.',
+ex:'<ul><li><b>ما يبرع فيه:</b> إيجاد الأنماط في البيانات الضخمة، والتصنيف، والاستدلال الاحتمالي، والتنبؤ، وتكرار المهام بدقة وسرعة.</li><li><b>ما يتطلب حذرًا:</b> القرارات الأخلاقية والقانونية، والتعامل مع البيانات الشخصية الحساسة، والقرارات الطبية أو المالية المصيرية، والحالات النادرة غير الممثلة في التدريب.</li><li><b>لماذا يبقى الحكم البشري:</b> لأن النموذج لا يحمل مسؤولية، ولا يفهم السياق الإنساني، وقد يخطئ بثقة (هلوسة) أو ينحاز (تحيز)، وقد يكون غامضًا (صندوق أسود).</li><li><b>الدور الصحيح:</b> النظام يقترح والبشر يقرر؛ مع الشفافية والتفسير والمساءلة ليكون القرار قابلًا للفحص والتصحيح.</li><li><b>الخلاصة:</b> أفضل نتيجة تأتي من تكامل: قوة الآلة في التحليل، ومسؤولية الإنسان في الحكم.</li></ul>'}
+];
+
+F.comp=()=>{
+  [['#c1',C1],['#c2',C2],['#c3',C3],['#c4',C4],['#c5',C5]].forEach(([sel,list])=>{
+    const host=$(sel),sc=document.createElement('span');sc.className='tag';
+    const n=list.filter(q=>q.type!=='open').length;
+    sc.textContent=`النتيجة: 0 من ${n}`;
+    bind(host,list,sc);host.appendChild(sc);
+  });
+};
+
+route();
+})();
+</script>
+</body></html>
