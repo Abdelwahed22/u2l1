@@ -545,6 +545,27 @@ summary{cursor:pointer;font-weight:600}
     <p class="kicker">TLS Handshake</p>
     <h1>مصافحة TLS</h1>
     <p class="lead">قبل أن يرسل المتصفح أي بيانات، يمرّ هو والخادم بثلاث مراحل لإنشاء اتصال آمن.</p>
+    <figure class="book-fig" style="margin:18px 0;padding:14px;background:var(--surface,#fff);border:1px solid var(--line,#d7dee8);border-radius:14px">
+<svg viewBox="0 0 620 300" width="100%" style="display:block;height:auto" role="img" aria-label="الشكل 2.1.1 — تدفق اتصال HTTPS">
+  <defs><marker id="ar211" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect x="430" y="30" width="170" height="80" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="515" y="66" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">المتصفح</text>
+  <text x="515" y="92" text-anchor="middle" font-size="16" fill="#1d4ed8">العميل</text>
+  <rect x="20" y="30" width="170" height="80" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="105" y="66" text-anchor="middle" font-size="19" font-weight="700" fill="#14532d">الخادم</text>
+  <text x="105" y="92" text-anchor="middle" font-size="16" fill="#15803d">الموقع</text>
+  <line x1="426" y1="70" x2="196" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#ar211)"/>
+  <text x="311" y="58" text-anchor="middle" font-size="16" fill="#334155">١ طلب <tspan direction="ltr">HTTPS</tspan></text>
+  <line x1="196" y1="140" x2="426" y2="140" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar211)"/>
+  <text x="311" y="128" text-anchor="middle" font-size="16" fill="#475569">٤ استجابة مشفّرة</text>
+  <rect x="200" y="170" width="220" height="110" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="310" y="198" text-anchor="middle" font-size="17" font-weight="700" fill="#713f12">مصافحة <tspan direction="ltr">TLS</tspan></text>
+  <text x="310" y="224" text-anchor="middle" font-size="15.5" fill="#854d0e">٢ الخادم يقدّم شهادته</text>
+  <text x="310" y="248" text-anchor="middle" font-size="15.5" fill="#854d0e">٣ التحقق ثم مفتاح جلسة</text>
+  <text x="310" y="272" text-anchor="middle" font-size="15.5" fill="#854d0e">به تُشفَّر البيانات</text>
+</svg>
+<figcaption style="margin-top:8px;font-size:.92rem;line-height:1.7;color:var(--muted,#475569)"><b>شكل 2.1.1 — تدفق اتصال <bdi>HTTPS</bdi></b> — مصافحة <bdi>TLS</bdi> تتحقق من الشهادة وتتفق على مفتاح جلسة، ثم تُشفَّر البيانات المتبادلة.</figcaption>
+</figure>
   </div>
   <div class="grid2">
     <div class="panel">
