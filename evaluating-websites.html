@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ٤ · الدرس 4-3: طرق تقييم المواقع الإلكترونية — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا. الدرس 4-3: طرق تقييم المواقع الإلكترونية — التقييم النوعي والكمي، وتحليلات الويب PV ومعدل الارتداد وCVR، والتقييم الإرشادي، مع أسئلة الكتاب ونماذج الامتحان ونماذج الإجابة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start;gap:8px}
+.era{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.9}
+@media (max-width:560px){
+ .q .row{flex-wrap:wrap}
+ .q .row>span{flex:1 1 100%;min-width:0}
+ .q .row select.inp,.q .row input.inp{max-width:100%;width:100%}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u4l3"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main class="g">
+
+<section class="view" id="v-intro">
+ <div class="vh"><p class="kicker">Unit 4 · Lesson 4-3 · Evaluating Websites</p><h1>طرق تقييم المواقع الإلكترونية</h1>
+ <p class="lead">بعد تخطيط الموقع من منظور المستخدم، نحتاج إلى أدلة لمعرفة ما إذا كان التصميم يعمل فعلًا.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أهداف التعلم</h3>
+  <ul>
+   <li>أميّز بين التقييم النوعي والتقييم الكمي، وأختار الطريقة المناسبة لسؤال تقييم محدد.</li>
+   <li>أفسّر مؤشرات تحليلات الويب مثل <bdi>PV</bdi> و<bdi>CVR</bdi> مع مراعاة حدود كل مؤشر.</li>
+   <li>أستخدم التقييم الإرشادي لتحديد مشكلة في واجهة المستخدم.</li>
+   <li>أجمع بين أكثر من نوع من الأدلة لتبرير توصية بتحسين موقع إلكتروني.</li>
+  </ul>
+ </div>
+ <aside class="panel">
+  <h3>السؤال الرئيسي</h3>
+  <p>كيف يمكن تقييم موقع إلكتروني، ولماذا من المفيد الجمع بين الأرقام وآراء المستخدمين؟</p>
+  <p class="muted">المفاهيم الأساسية: التقييم النوعي · التقييم الكمي · تحليلات الويب <bdi>PV</bdi> / معدل الارتداد / <bdi>CVR</bdi> · التقييم الإرشادي.</p>
+ </aside></div>
+ <div class="panel">
+  <h3>خريطة الدرس</h3>
+  <p>كيف تعرف ما إذا كان الموقع يعمل جيدًا لمستخدميه؟ يمكن مراقبة المستخدمين وسؤالهم عن تجربتهم للحصول على معلومات نوعية، ويمكن قياس السلوك والنتائج بالأرقام للحصول على معلومات كمية.</p>
+  <p>تساعد الأرقام على وصف ما يحدث، وتساعد الطرق النوعية على فهم التجربة والأسباب المحتملة. وغالبًا يكون الجمع بين أكثر من نوع من الأدلة، مع مراجعة الخبراء، أكثر فائدة.</p>
+  <p><b>الفكرة الأساسية:</b> تُقيَّم المواقع الإلكترونية نوعيًا (لماذا — اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) وكميًا (كم — تحليلات الويب، <bdi>PV</bdi>، معدل الارتداد، <bdi>CVR</bdi>)؛ والجمع بين الاثنين يعطي أوضح صورة.</p>
+ </div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات الأساسية</h1></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>المصطلح</th><th>التعريف كما في الكتاب</th></tr></thead>
+  <tbody>
+   <tr><td>التقييم النوعي</td><td>يستخدم الملاحظة والمقابلات والأدلة الوصفية لفهم تجربة المستخدم والأسباب المحتملة.</td></tr>
+   <tr><td>التقييم الكمي</td><td>يستخدم البيانات العددية والمقاييس المحددة لقياس السلوك والنتائج.</td></tr>
+   <tr><td><bdi>PV</bdi> (مشاهدات الصفحة)</td><td>العدد الإجمالي لمرات مشاهدة الصفحة.</td></tr>
+   <tr><td>معدل الارتداد <bdi>(Bounce Rate)</bdi></td><td>مؤشر للتفاعل يختلف تعريفه وطريقة حسابه بحسب أداة التحليل وإعداداتها؛ لذلك يجب تفسيره وفق تعريف الأداة المستخدمة.</td></tr>
+   <tr><td><bdi>CVR</bdi> (معدل التحويل)</td><td>نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفًا، مع تحديد المقام وطريقة الحساب.</td></tr>
+   <tr><td>تحليلات الويب</td><td>جمع وقياس وتحليل بيانات استخدام الموقع لفهم الوصول والتفاعل والنتائج.</td></tr>
+   <tr><td>التقييم الإرشادي</td><td>يفحص الخبراء واجهة المستخدم بقواعد عملية.</td></tr>
+  </tbody>
+ </table></div></div>
+</section>
+
+<section class="view" id="v-types" hidden>
+ <div class="vh"><p class="kicker">Qualitative vs Quantitative</p><h1>١. التقييم النوعي والكمي</h1>
+ <p class="lead">تنقسم طرق التقييم عمومًا إلى فئتين رئيسيتين: التقييم النوعي والتقييم الكمي. التقييم النوعي يركز على الفهم التفصيلي، والتقييم الكمي يركز على القياس بالأرقام.</p></div>
+ <div class="g2"><div class="panel">
+  <div class="tw"><table>
+   <thead><tr><th>طريقة التقييم</th><th>الوصف (الغرض)</th><th>تقنيات محددة</th></tr></thead>
+   <tbody>
+    <tr><td>التقييم النوعي</td><td>فهم تجربة المستخدم وأسباب السلوك والمشكلات من خلال الملاحظة والمقابلات وغيرها.</td><td>اختبار قابلية الاستخدام: مراقبة العمليات الفعلية لتحديد النقاط التي يصعب استخدامها · المقابلات: الاستماع إلى آراء المستخدمين المباشرة لفهم احتياجاتهم واستيائهم.</td></tr>
+    <tr><td>التقييم الكمي</td><td>قياس السلوك والنتائج باستخدام بيانات عددية ومقاييس محددة بوضوح.</td><td>تحليلات الويب: تحليل مؤشرات مثل عدد <bdi>PV</bdi> والوقت المستغرق · اختبار <bdi>A/B</bdi>: مقارنة خيارين للتحقق من أيهما يؤدي إلى نتائج أفضل.</td></tr>
+   </tbody>
+  </table></div>
+  <p>تستخدم الطرق النوعية لفهم تجربة المستخدم وأسباب السلوك، والطرق الكمية لقياس السلوك والنتائج بالأرقام، وقد تجمع الدراسة الواحدة بين النوعين.</p>
+ </div>
+ <aside class="panel">
+  <h3>جرّب: كم؟ ولا لماذا؟</h3>
+  <p class="try">اضغط على كل طريقة لترى: نوعية ولا كمية؟ وبتجاوب على أي سؤال؟</p>
+  <div class="flow" id="ty" role="group" aria-label="طرق التقييم"></div>
+  <div class="era" id="tyd" aria-live="polite"></div>
+ </aside></div>
+</section>
+
+<section class="view" id="v-metrics" hidden>
+ <div class="vh"><p class="kicker">Web Analytics</p><h1>٢. المؤشرات الرئيسية في تحليلات الويب</h1>
+ <p class="lead">تحليلات الويب: جمع وقياس وتحليل بيانات استخدام الموقع لفهم الوصول والتفاعل والنتائج. وهي إحدى أدوات التقييم الكمي، وتختلف أسماء المقاييس وطرق حسابها باختلاف الأداة وإعداداتها.</p></div>
+ <div class="g2"><div class="panel">
+  <div class="tw"><table>
+   <thead><tr><th>المؤشر</th><th>المعنى</th><th>الوصف</th></tr></thead>
+   <tbody>
+    <tr><td><bdi>PV</bdi> (مشاهدات الصفحة)</td><td>العدد الإجمالي لمرات مشاهدة الصفحة.</td><td>يقيس إجمالي مرات المشاهدة، وقد يشمل مشاهدات متكررة؛ ولا يساوي عدد الأشخاص الفريدين.</td></tr>
+    <tr><td>معدل الارتداد</td><td>مؤشر للتفاعل</td><td>تختلف طريقة حسابه بين أدوات التحليلات؛ لذلك يجب الرجوع إلى تعريف الأداة المستخدمة. وقد يساعد مع مؤشرات أخرى على ملاحظة ضعف التفاعل، لكنه لا يفسر السبب وحده.</td></tr>
+    <tr><td>معدل التحويل <bdi>(CVR)</bdi></td><td>نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفًا</td><td>مؤشر يساعد على قياس تحقيق هدف محدد، مثل التسجيل أو الشراء، بحسب هدف الموقع.</td></tr>
+   </tbody>
+  </table></div>
+  <p><b>توقف وفكّر:</b> هل يخبرك عدّ الزيارات لماذا يغادر الناس الصفحة؟ أي طريقة تخبرك بذلك؟</p>
+ </div>
+ <aside class="panel">
+  <h3>جرّب: إيه اللي بيقيسه كل مؤشر؟</h3>
+  <p class="try">اضغط على المؤشر لترى معناه وحدوده.</p>
+  <div class="flow" id="mt" role="group" aria-label="مؤشرات تحليلات الويب"></div>
+  <div class="era" id="mtd" aria-live="polite"></div>
+ </aside></div>
+</section>
+
+<section class="view" id="v-heur" hidden>
+ <div class="vh"><p class="kicker">Heuristic Evaluation</p><h1>٣. التقييم الإرشادي</h1></div>
+ <div class="g2"><div class="panel">
+  <p>التقييم الإرشادي <bdi>(Heuristic Evaluation)</bdi>: مراجعة يجريها خبراء لواجهة المستخدم <bdi>(UI)</bdi> استنادًا إلى قواعد أو مبادئ إرشادية عملية <bdi>(heuristics)</bdi>. وهي شكل من أشكال التقييم النوعي، تُستخدم إلى جانب اختبار قابلية الاستخدام وطرق أخرى لبحث أسباب مشكلات قابلية الاستخدام.</p>
+  <h3>ثلاثة أمثلة على قواعد إرشادية</h3>
+  <ol>
+   <li><b>الاتساق:</b> ما إذا كان التصميم والعمليات موحدة عبر الموقع.</li>
+   <li><b>منع الأخطاء:</b> ما إذا كان التصميم يجعل من الصعب على المستخدمين ارتكاب الأخطاء.</li>
+   <li><b>وضوح حالة النظام:</b> ما إذا كانت حالة النظام موضحة بوضوح للمستخدمين (مثل مؤشرات المعالجة، ورسائل أخطاء الإدخال).</li>
+  </ol>
+ </div>
+ <aside class="panel">
+  <h3>جرّب: أي قاعدة اتخرقت؟</h3>
+  <p class="try">اضغط على كل حالة لترى القاعدة الإرشادية المكسورة.</p>
+  <div class="flow" id="he" role="group" aria-label="حالات تقييم إرشادي"></div>
+  <div class="era" id="hed" aria-live="polite"></div>
+  <p class="muted"><b>الفكرة الرئيسة:</b> لتقييم موقع جيدًا، اجمع بين «كم» (PV، معدل الارتداد، CVR) و«لماذا» (اختبارات قابلية الاستخدام، المقابلات، التقييم الإرشادي) — فالأرقام تكشف ما يحدث، والمستخدمون يكشفون الأسباب.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-example" hidden>
+ <div class="vh"><p class="kicker">Worked Example</p><h1>مثال محلول من الكتاب</h1></div>
+ <div class="panel" id="ex"></div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Practice &amp; Exam</p><h1>الأسئلة</h1>
+ <p class="lead">كل أسئلة الكتاب: المثال المحلول، تدرب ١ وتدرب ٢، تمارين «اختبر فهمك» وملء الفراغات وتحديد الفئة، وسؤال على نمط الامتحان ٦ درجات، و«طبق ما تعلمته» (ضعف التفاعل في موقع مدرسة)، و«فكر كمهندس» (متجر كتب إلكتروني)، و«فكر وتحدّ نفسك». وفي تبويب <a href="#exams">نماذج الامتحان</a> أربعة نماذج كاملة من دليل المعلم. التصحيح فوري، ولكل سؤال نموذج إجابة.</p></div>
+ <div class="panel" id="qz"></div>
+</section>
+
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Teacher's Edition</p><h1>نماذج الامتحان</h1>
+ <p class="lead">أربعة نماذج على الدرس من دليل المعلم: العام والمتوسط، والفهم والتطبيق، والتحليل والمقارنة، والتفكير النقدي وحل المشكلات. في كل نموذج سبع عبارات صح أو خطأ، وسبعة أسئلة اختيار من متعدد، وسؤال مقالي، مع نموذج إجابة وتعليل.</p></div>
+ <div class="panel"><h3>النموذج الأول <span class="muted">(المستوى العام والمتوسط)</span></h3><div id="e1"></div></div>
+ <div class="panel"><h3>النموذج الثاني <span class="muted">(مستوى الفهم والتطبيق)</span></h3><div id="e2"></div></div>
+ <div class="panel"><h3>النموذج الثالث <span class="muted">(مستوى التحليل والمقارنة)</span></h3><div id="e3"></div></div>
+ <div class="panel"><h3>النموذج الرابع <span class="muted">(مستوى التفكير النقدي وحل المشكلات)</span></h3><div id="e4"></div></div>
+</section>
+</main>
+
+<script>
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=n=>`<span class="ico"><svg aria-hidden="true"><use href="#s-${n}"/></svg></span>`;
+const nz=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,'').toLowerCase();
+
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['types','نوعي وكمي'],['metrics','مؤشرات الويب'],['heur','التقييم الإرشادي'],['example','مثال محلول'],['quiz','اختبر نفسك'],['exams','نماذج الامتحان']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+
+const F={},inited={};
+function route(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(!TABS.some(t=>t[0]===h))h='intro';
+  $$('.view').forEach(v=>{v.hidden=v.id!=='v-'+h});
+  $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
+  if(F[h]&&!inited[h]){inited[h]=1;F[h]()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ===== question engine ===== */
+function cardHTML(o,i){
+  const head=`<p><b>${i+1}.</b> ${o.q}</p>`;
+  if(o.type==='mcq')return `<div class="q" data-i="${i}">${head}<div class="opts">${o.opts.map((t,k)=>`<button class="btn" type="button" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='tfset')return `<div class="q" data-i="${i}">${head}${o.items.map((it,k)=>`<div data-row="${k}" style="display:grid;gap:6px;padding-block:8px;border-top:1px dashed var(--line)"><p>${it[0]}</p><div class="opts"><button class="btn sm" type="button" data-tf="1">صح</button><button class="btn sm" type="button" data-tf="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`).join('')}</div>`;
+  if(o.type==='multi')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.opts.map((t,k)=>`<label class="row" style="gap:8px;align-items:flex-start"><input type="checkbox" data-k="${k}" style="margin-top:.45rem"><span>${t}</span></label>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='fill')return `<div class="q" data-i="${i}">${head}${o.blanks.map((b,k)=>`<label class="row" style="gap:8px"><span class="muted">(${k+1})</span><input class="inp" data-k="${k}" style="flex:1;min-width:8rem" autocomplete="off"></label>`).join('')}<div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='match')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:14rem"><option value="">اختر…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='classify')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:15rem"><option value="">اختر الفئة…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='open')return `<div class="q" data-i="${i}">${head}<textarea class="inp" rows="4" data-k="0" placeholder="اكتب إجابتك هنا ثم قارنها بالنموذج…"></textarea><div class="row"><button class="btn p" type="button" data-reveal="1">اعرض نموذج الإجابة</button></div><div class="fb" aria-live="polite"></div></div>`;
+  return '';
+}
+function okText(ok,ex){return `<span class="tag ${ok?'good':'bad'}">${ok?'إجابة صحيحة':'إجابة غير صحيحة'}</span> ${ex||''}`}
+function bind(host,list,scoreEl){
+  const update=()=>{
+    if(!scoreEl)return;
+    const cards=$$('.q',host).filter(c=>list[+c.dataset.i]&&list[+c.dataset.i].type!=='open');
+    const answered=cards.filter(c=>c.dataset.done==='1').length;
+    const right=cards.filter(c=>c.dataset.ok==='1').length;
+    scoreEl.textContent=`النتيجة: ${right} من ${cards.length}`+(answered===cards.length?' · انتهيت':' · أجبت عن '+answered);
+  };
+  host.addEventListener('click',e=>{
+    const card=e.target.closest('.q');if(!card)return;
+    const o=list[+card.dataset.i];if(!o)return;
+    const btn=e.target.closest('button');
+    if(btn&&o.type==='mcq'&&btn.dataset.k!==undefined){
+      if(card.dataset.done==='1')return;
+      const ok=+btn.dataset.k===o.a;
+      $$('button[data-k]',card).forEach(b=>b.disabled=true);
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&o.type==='tfset'&&btn.dataset.tf!==undefined){
+      const row=btn.closest('[data-row]'),k=+row.dataset.row;
+      if(row.dataset.done==='1')return;
+      const ok=(btn.dataset.tf==='1')===o.items[k][1];
+      row.dataset.done='1';
+      $$('button',row).forEach(b=>b.disabled=true);
+      row.querySelector('.fb').innerHTML=okText(ok,o.items[k][2]||'');
+      const all=$$('[data-row]',card).filter(r=>r.dataset.done==='1').length===o.items.length;
+      if(all){card.dataset.done='1';
+        const allOk=$$('[data-row]',card).every(r=>r.querySelector('.tag.good'));
+        card.dataset.ok=allOk?'1':'0';card.classList.add(allOk?'ok':'no');}
+      update();return;
+    }
+    if(btn&&btn.dataset.check==='1'){
+      if(card.dataset.done==='1')return;
+      let ok=true;
+      if(o.type==='fill'){
+        o.blanks.forEach((b,k)=>{
+          const inp=$(`input[data-k="${k}"]`,card);
+          const good=b.some(a=>nz(inp.value)&&(nz(inp.value).includes(nz(a))||nz(a).includes(nz(inp.value))));
+          inp.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='match'||o.type==='classify'){
+        o.items.forEach((it,k)=>{
+          const sel=$(`select[data-k="${k}"]`,card);
+          const want=o.a[k],v=+sel.value;
+          const good=Array.isArray(want)?want.includes(v):want===v;
+          sel.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='multi'){
+        o.a.forEach((want,k)=>{
+          const cb=$(`input[data-k="${k}"]`,card);
+          const good=!!cb.checked===!!want;
+          cb.parentElement.style.color=good?'':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $$('input,select',card).forEach(x=>x.disabled=true);
+      btn.disabled=true;
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&btn.dataset.reveal==='1'){
+      card.dataset.done='1';
+      const t=$('textarea',card);if(t)t.disabled=true;
+      $('.fb',card).innerHTML=`<div class="an"><b>نموذج الإجابة:</b> ${o.ex}</div>`;
+      btn.disabled=true;return;
+    }
+  });
+  host.innerHTML=list.map(cardHTML).join('');
+  update();
+}
+
+/* ===== qualitative vs quantitative ===== */
+const TY=[
+ ['اختبار قابلية الاستخدام','نوعي','لماذا: يراقب العمليات الفعلية للمستخدم لتحديد النقاط التي يصعب استخدامها.'],
+ ['المقابلات','نوعي','لماذا: يستمع إلى آراء المستخدمين المباشرة لفهم احتياجاتهم واستيائهم.'],
+ ['التقييم الإرشادي','نوعي','لماذا: مراجعة خبراء للواجهة بقواعد عملية، وهو شكل من التقييم النوعي.'],
+ ['تحليلات الويب','كمي','كم: تحليل مؤشرات مثل عدد PV والوقت المستغرق بأرقام.'],
+ ['اختبار A/B','كمي','كم: مقارنة خيارين بالأرقام للتحقق من أيهما يؤدي إلى نتائج أفضل.']
+];
+F.types=()=>{
+  const h=$('#ty'),d=$('#tyd');
+  h.innerHTML=TY.map((t,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%">${t[0]}</button>`).join('');
+  const show=k=>{$$('button',h).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    const t=TY[k];d.innerHTML=`<p><span class="tag ${t[1]==='نوعي'?'good':'bad'}">${t[1]}</span></p><p>${t[2]}</p>`;};
+  h.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== metrics ===== */
+const MT=[
+ ['PV — مشاهدات الصفحة','يقيس إجمالي مرات مشاهدة الصفحة، وقد يشمل مشاهدات متكررة؛ ولا يساوي عدد الأشخاص الفريدين.'],
+ ['معدل الارتداد (Bounce Rate)','مؤشر للتفاعل يختلف تعريفه وطريقة حسابه بحسب أداة التحليل وإعداداتها؛ يجب تفسيره وفق تعريف الأداة. وقد يساعد مع مؤشرات أخرى على ملاحظة ضعف التفاعل، لكنه لا يفسر السبب وحده.'],
+ ['معدل التحويل (CVR)','نسبة المستخدمين أو الجلسات التي حققت إجراءً مستهدفًا (مثل الشراء أو التسجيل)، مع تحديد المقام وطريقة الحساب.']
+];
+F.metrics=()=>{
+  const h=$('#mt'),d=$('#mtd');
+  h.innerHTML=MT.map((m,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%">${m[0]}</button>`).join('');
+  const show=k=>{$$('button',h).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));d.innerHTML=`<p>${MT[k][1]}</p>`;};
+  h.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== heuristic cases ===== */
+const HE=[
+ ['زر الحفظ في صفحة بلون وشكل، وفي صفحة أخرى بشكل مختلف تمامًا','الاتساق','التصميم والعمليات يجب أن تكون موحدة عبر الموقع، فيتعلم المستخدم النمط مرة واحدة.'],
+ ['نموذج يطلب تأكيد حذف الملف قبل الحذف','منع الأخطاء','التصميم يجعل من الصعب على المستخدم ارتكاب خطأ لا يمكن التراجع عنه.'],
+ ['بعد الضغط على «إرسال» لا يظهر أي مؤشر تحميل ولا رسالة نجاح','وضوح حالة النظام','حالة النظام يجب أن تكون موضحة للمستخدم (مؤشرات المعالجة ورسائل الأخطاء).']
+];
+F.heur=()=>{
+  const h=$('#he'),d=$('#hed');
+  h.innerHTML=HE.map((x,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%">${x[0]}</button>`).join('');
+  const show=k=>{$$('button',h).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    d.innerHTML=`<p><b>القاعدة المكسورة:</b> ${HE[k][1]}</p><p class="muted">${HE[k][2]}</p>`;};
+  h.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== worked example ===== */
+const EX=[
+{type:'tfset',q:'المثال المحلول (١): ضع علامة صح أو خطأ أمام كل عبارة (أ – د).',items:[
+ ['التقييم النوعي طريقة تستخدم بيانات عددية للتقييم كميًا.',false,'الإجابة: خطأ. التقييم النوعي يراقب آراء المستخدمين وسلوكهم؛ واستخدام البيانات العددية هو التقييم الكمي.'],
+ ['PV (مشاهدات الصفحة) مؤشر يوضح عدد مرات مشاهدة صفحة ما.',true,'الإجابة: صح. تعريف صحيح لـ PV.'],
+ ['معدل الارتداد مؤشر يوضح نسبة المستخدمين الذين حققوا إجراءً مستهدفًا.',false,'الإجابة: خطأ. يختلف تعريف معدل الارتداد بحسب الأداة، أما نسبة من حققوا الإجراء المستهدف فهي معدل التحويل.'],
+ ['التقييم الإرشادي طريقة يحدد فيها الخبراء مشكلات واجهة المستخدم استنادًا إلى قواعد عملية.',true,'الإجابة: صح. تعريف صحيح للتقييم الإرشادي.']]},
+{type:'match',q:'المثال المحلول (٢): طابق كل وصف (١–٣) بالمؤشر الأنسب.',
+ items:['عدد مرات مشاهدة صفحة ما','نسبة المستخدمين الذين غادروا الموقع بعد مشاهدة الصفحة الأولى فقط','نسبة المستخدمين الذين حققوا إجراءً مستهدفًا'],
+ opts:['أ) PV (مشاهدات الصفحة)','ب) معدل الارتداد','جـ) معدل التحويل'],
+ a:[0,1,2],
+ ex:'<ul><li><b>١ ← أ:</b> عدد مشاهدات الصفحة هو PV.</li><li><b>٢ ← ب:</b> هذا مثال مبسط على معدل الارتداد (الذي يختلف تعريفه بحسب الأداة).</li><li><b>٣ ← جـ:</b> نسبة من حققوا إجراءً مستهدفًا هي معدل التحويل.</li></ul>'}
+];
+
+/* ===== book question set ===== */
+const QZ=[
+{type:'open',q:'تدرب ١ (١): ما المصطلح الخاص بالطريقة التي تُقيّم نوعيًا من خلال مراقبة آراء المستخدمين وسلوكهم؟',ex:'<b>الإجابة:</b> التقييم النوعي.'},
+{type:'open',q:'تدرب ١ (٢): ما المصطلح الخاص بالطريقة التي تُقيّم كميًا باستخدام بيانات عددية؟',ex:'<b>الإجابة:</b> التقييم الكمي.'},
+{type:'open',q:'تدرب ١ (٣): ما الاختصار المكوّن من حرفين للمؤشر الذي يُظهر عدد مرات مشاهدة صفحة ما؟',ex:'<b>الإجابة:</b> <bdi>PV</bdi>.'},
+{type:'open',q:'تدرب ١ (٤): ما المصطلح الخاص بالطريقة التي يحدد فيها الخبراء مشكلات واجهة المستخدم استنادًا إلى قواعد عملية؟',ex:'<b>الإجابة:</b> التقييم الإرشادي <bdi>(Heuristic Evaluation)</bdi>.'},
+{type:'mcq',q:'تدرب ٢ (١): اختر جميع المصطلحات التي تُعد جزءًا من طرق التقييم الكمي.',opts:['أ) اختبار قابلية الاستخدام','ب) تحليلات الويب','جـ) المقابلات','د) اختبار A/B'],a:3,
+ ex:'الإجابة: (د) — و(ب) أيضًا من التقييم الكمي. <b>السبب:</b> تحليلات الويب واختبار <bdi>A/B</bdi> يستخدمان بيانات عددية. <b>ولماذا البقية خطأ:</b> اختبار قابلية الاستخدام والمقابلات من الطرق النوعية.'},
+{type:'mcq',q:'تدرب ٢ (٢): اختر الخيار الذي يصف معدل التحويل بأفضل شكل.',opts:['أ) نسبة مرات مشاهدة صفحة ما','ب) نسبة المستخدمين الذين غادروا الموقع بعد مشاهدة الصفحة الأولى فقط','جـ) نسبة المستخدمين الذين حققوا إجراءً مستهدفًا (شراء منتج، تسجيل عضوية، إلخ)','د) نسبة الصفحات المشاهدة إلى إجمالي عدد صفحات الموقع'],a:2,
+ ex:'الإجابة: (جـ). <b>السبب:</b> CVR يقيس تحقيق إجراء مستهدف. <b>ولماذا البقية خطأ:</b> (أ) وصف PV، و(ب) وصف مبسط لمعدل الارتداد، و(د) ليس تعريف أي مؤشر.'},
+{type:'fill',q:'تمارين (٢): أكمل الفراغات (١–٥). «تشمل طرق تقييم الموقع تقييمًا (1) يساعد على فهم تجربة المستخدم من خلال الملاحظة والمقابلات، وتقييمًا (2) يقيس السلوك والنتائج بالأرقام. ومن المقاييس الشائعة (3) لإجمالي مرات مشاهدة الصفحة، و(4) الذي يختلف تعريفه بحسب أداة التحليلات ويستخدم لمتابعة التفاعل، و(5) لنسبة المستخدمين أو الجلسات التي حققت هدفًا محددًا وفق طريقة الحساب.»',
+ blanks:[['نوعيًا','التقييم النوعي'],['كميًا','التقييم الكمي'],['PV','PV'],['معدل الارتداد','معدل الارتداد'],['معدل التحويل','معدل التحويل (CVR)']],
+ ex:'<ul><li><b>(١)</b> نوعيًا · <b>(٢)</b> كميًا · <b>(٣)</b> <bdi>PV</bdi> · <b>(٤)</b> معدل الارتداد · <b>(٥)</b> معدل التحويل <bdi>(CVR)</bdi>.</li></ul>'},
+{type:'classify',q:'تمارين (٣-١): لكل طريقة تقييم (١–٣) حدد الفئة: أ) التقييم النوعي، ب) التقييم الكمي.',
+ items:['جعل المستخدمين يستكشفون الموقع الإلكتروني فعليًا ومراقبة قابلية استخدامه','إحصاء عدد مرات الوصول ومشاهدات الصفحة للموقع الإلكتروني','إجراء مقابلات مع المستخدمين للاستماع إلى انطباعاتهم وطلبات التحسين'],
+ opts:['أ) التقييم النوعي','ب) التقييم الكمي'],
+ a:[0,1,0],
+ ex:'<ul><li><b>١ ← أ:</b> مراقبة قابلية الاستخدام نوعي.</li><li><b>٢ ← ب:</b> إحصاء المشاهدات كمي.</li><li><b>٣ ← أ:</b> المقابلات نوعي.</li></ul>'},
+{type:'mcq',q:'تمارين (٣-٢): اختر الخيار الذي يصف التقييم الإرشادي بأفضل شكل.',opts:['أ) طريقة يستكشف فيها المستخدمون الموقع وتُراقب قابلية الاستخدام','ب) طريقة يتم فيها إحصاء بيانات عددية وتحليل استخدام الموقع','جـ) طريقة يحدد فيها الخبراء مشكلات واجهة المستخدم استنادًا إلى قواعد عملية','د) طريقة يتم فيها إعداد نمطين ومقارنتهما بالبيانات لمعرفة أيهما أكثر فعالية'],a:2,
+ ex:'الإجابة: (جـ). <b>السبب:</b> التقييم الإرشادي مراجعة خبراء بقواعد عملية. <b>ولماذا البقية خطأ:</b> (أ) اختبار قابلية استخدام، و(ب) تحليلات ويب، و(د) اختبار A/B.'},
+{type:'open',q:'سؤال على نمط الامتحان <span class="tag">٦ درجات</span><br>اشرح لماذا ينبغي لفريق موقع إلكتروني استخدام كل من التقييم النوعي والكمي بدلًا من استخدام أحدهما فقط. راجع: ما تُظهره الأرقام، وما تُظهره آراء المستخدمين.',
+ ex:'<ul><li><b>١) ما تُظهره الأرقام (أهمية وحدود التقييم الكمي):</b> يوفر التقييم الكمي مؤشرات تحليلات الويب، وعدد المشاهدات <bdi>PV</bdi>، ونسبة التحويل <bdi>CVR</bdi>، واختبارات <bdi>A/B</bdi>؛ وهي قياسات عددية موضوعية ودقيقة لحجم الاستخدام وسلوك الزوار وحجم المشكلة (يحدد ماذا يحدث وكم مقداره وأين يقع الانخفاض). لكن الأرقام المجردة تعجز عن تفسير المشاعر والدوافع والأسباب الكامنة خلف تصرفات الزوار.</li><li><b>٢) ما تُظهره آراء المستخدمين (أهمية التقييم النوعي):</b> يقدم التقييم النوعي اختبارات قابلية الاستخدام، وملاحظة المستخدمين، والمقابلات، والتقييم الإرشادي؛ فهو فهمًا عميقًا وسياقيًا لتجربة الزائر، ويكشف لماذا واجه المستخدم صعوبة أو ارتباكًا أو لماذا غادر الصفحة دون إكمال هدفه.</li><li><b>٣) قيمة الجمع بين الأسلوبين (التكامل):</b> الاعتماد على الأسلوبين معًا يمنح الفريق الصورة الكاملة والموثوقة؛ فالأرقام الكمية ترشد الفريق إلى الصفحة التي بها الخلل، بينما الملاحظات النوعية تكشف السبب المباشر وتقدم الحل التصميمي القابل للاختبار والتحسين.</li></ul>'},
+{type:'open',q:'طبق ما تعلمته: إذا أظهرت أداة التحليلات مؤشرًا يشير إلى ضعف التفاعل في موقع مدرسة، اذكر مقياسًا كميًا يساعد على ملاحظة المشكلة، وطريقة نوعية لفهم سببها، وحلًا محتملًا يحتاج إلى اختبار.',
+ ex:'<ul><li><b>المقياس الكمي:</b> تتبّع معدل الارتداد <bdi>(Bounce Rate)</bdi> أو معدل التحويل <bdi>(CVR)</bdi> لاستمارات التسجيل الإلكتروني.</li><li><b>الطريقة النوعية:</b> إجراء اختبار قابلية الاستخدام مع أولياء الأمور أو مراجعة إرشادية <bdi>(Heuristic Evaluation)</bdi> من قبل خبراء واجهات لفحص رسائل الخطأ وسهولة الوصول للتعليمات.</li><li><b>الحل المحتمل للاختبار:</b> إعادة تصميم نموذج التسجيل ليكون أقصر، وإبراز زر التقديم بتباين واضح في الواجهة الرئيسية.</li></ul>'},
+{type:'open',q:'فكر كمهندس: متجر كتب إلكتروني صغير يريد معرفة ما إذا كان موقعه يعمل فعلًا لصالح العملاء. اذكر كيف تجمع البيانات وتحلل الإشارات وتقرر (مع ذكر صعوبة لا تظهر في إجمالي المشاهدات).',
+ ex:'<ul><li><b>١) جمع البيانات:</b> اطلب من خمسة زملاء استخدموا متجرًا إلكترونيًا من قبل زيارة أي متجر، وسجّل لكل منهم رقمًا واحدًا قابلًا للقياس (مثل عدد الصفحات التي شاهدوها) وشيئًا واحدًا قالوا إنه كان مربكًا، وضع النتائج في جدول صغير.</li><li><b>٢) تحليل الإشارات:</b> ارتفاع <bdi>PV</bdi> مع انخفاض <bdi>CVR</bdi> يعني أن كثيرين يصلون لكن لا يكملون الشراء، ولا يحدد السبب وحده؛ فاختر بيانات أخرى وطريقة نوعية للتحقق. وصعوبة لا تظهر في الإجمالي: مستخدم الهاتف أو الزائر لأول مرة قد يجد خطوات الدفع مربكة دون أن يظهر ذلك في عدد المشاهدات.</li><li><b>٣) القرار والتوصية:</b> استخدام الطرق الكمية والنوعية معًا؛ فالأرقام الدقيقة لمعدل التحويل تحدد حجم المشكلة، والمقابلات واختبار قابلية الاستخدام يكشفان الأسباب المباشرة، ثم تحسين المتجر وإعادة القياس.</li></ul>'},
+{type:'open',q:'فكر وتحدّ نفسك (١) — تأمّل: إذا كان بإمكانك رؤية مؤشر واحد فقط لموقع تستخدمه، فهل تختار PV أم معدل الارتداد أم CVR؟ ولماذا؟',
+ ex:'<b>نموذج إجابة:</b> أختار <bdi>CVR</bdi> لأنه يقيس تحقيق الهدف الذي أُسس الموقع من أجله (شراء أو تسجيل)، بينما <bdi>PV</bdi> قد يرتفع بمشاهدات متكررة دون أن يتحقق أي هدف، ومعدل الارتداد يختلف تعريفه بين الأدوات ولا يفسر السبب وحده.'},
+{type:'open',q:'فكر وتحدّ نفسك (٢) — تحدٍّ: صفحة ما لديها معدل ارتداد مرتفع. صمّم اختبارًا نوعيًا قصيرًا يكشف السبب، وحدّد ما الذي ستغيره أولًا.',
+ ex:'<b>نموذج إجابة:</b> اختبار قابلية استخدام قصير مع ٥ مستخدمين: اطلب منهم إنجاز المهمة الأساسية للصفحة وراقب أين يتوقفون، ثم اسأل كل واحد سؤالين: ماذا كنت تحاول أن تفعل؟ وما الذي أربكك؟ وأول ما أغيّره: موضع الإجراء الأساسي ووضوحه (تباين وعنوان) لأن ذلك أول ما يوقف الزائر، ثم أعيد القياس بمقارنة قبل/بعد.'}
+];
+
+F.example=()=>{bind($('#ex'),EX,null)};
+F.quiz=()=>{
+  const host=$('#qz'),sc=document.createElement('span');sc.className='tag';
+  const n=QZ.filter(q=>q.type!=='open').length;
+  sc.textContent=`النتيجة: 0 من ${n}`;
+  bind(host,QZ,sc);host.appendChild(sc);
+};
+
+/* ===== exam papers (TE p143-146) ===== */
+const EXAMS=[
+{name:'النموذج الأول',tf:[
+ ['يقيس مؤشر PV الإجمالي لمرات مشاهدة الصفحة حتى لو تكررت من نفس المستخدم.',true,'الإجابة: صح. PV يقيس إجمالي مرات المشاهدة وقد يشمل مشاهدات متكررة.'],
+ ['تقتصر المقابلات الشخصية مع المستخدمين على جمع البيانات الرقمية والإحصائية فقط.',false,'الإجابة: خطأ. المقابلات طريقة نوعية تستمع إلى آراء المستخدمين، لا تجمع بيانات رقمية فقط.'],
+ ['يساعد اختبار قابلية الاستخدام في ملاحظة الأماكن التي يتعثر فيها الزائر أثناء التصفح.',true,'الإجابة: صح. الاختبار يراقب العمليات الفعلية لتحديد النقاط التي يصعب استخدامها.'],
+ ['يوضح معدل التحويل (CVR) نسبة الزوار الذين حققوا الهدف المطلوب كالشراء أو التسجيل.',true,'الإجابة: صح. CVR نسبة من حققوا إجراءً مستهدفًا.'],
+ ['يمكن لعدد الزيارات المرتفع بمفرده أن يفسر أسباب مغادرة الزوار دون إتمام الشراء.',false,'الإجابة: خطأ. الأرقام لا تفسر السبب وحده؛ نحتاج طريقة نوعية.'],
+ ['يُعد التقييم الإرشادي مراجعة يقوم بها الخبراء استنادًا لقواعد ومبادئ عملية مجربة.',true,'الإجابة: صح. هذا تعريف التقييم الإرشادي.'],
+ ['يوفر الجمع بين التقييم النوعي والكمي صورة أوضح وأشمل عن أداء الموقع الإلكتروني.',true,'الإجابة: صح. الجمع يعطي أوضح صورة.']],
+ mcq:[
+ ['إحصاء عدد مرات تحميل الصفحة والوقت المستغرق بالدقائق يمثل طريقة تقييم:',['أ) فلسفية','ب) كمية','جـ) عشوائية','د) نوعية فقط'],1,'الإجابة: (ب). البيانات العددية والمقاييس المحددة = تقييم كمي.'],
+ ['مراجعة الخبراء لواجهة المستخدم للتحقق من وضوح رسائل الخطأ واتساق الأزرار تُسمى:',['أ) اختبار A/B','ب) التشفير المتماثل','جـ) التقييم الإرشادي (Heuristic)','د) تحليل السجلات النصية'],2,'الإجابة: (جـ). مراجعة خبراء بقواعد عملية = تقييم إرشادي.'],
+ ['ما المؤشر الذي يعبر عن نسبة المستخدمين الذين أتموا ملء استمارة التسجيل من إجمالي الزوار؟',['أ) PV','ب) HTML','جـ) معدل الارتداد','د) معدل التحويل (CVR)'],3,'الإجابة: (د). CVR يقيس نسبة من حققوا الإجراء المستهدف.'],
+ ['من الأمثلة البارزة على أدوات التقييم النوعي لتجربة المستخدم:',['أ) اختبار قابلية الاستخدام والمقابلات','ب) إحصائيات عدد النقرات الرقمية','جـ) جدول الترانزستورات','د) مقياس سرعة الخادم'],0,'الإجابة: (أ). هاتان طريقتان نوعيتان؛ الباقي قياسات تقنية أو كمية.'],
+ ['يُقصد بمبدأ «منع الأخطاء» كقاعدة إرشادية في واجهة المستخدم:',['أ) تصميم الواجهة بحيث تصعّب على المستخدم ارتكاب أخطاء أثناء الإدخال','ب) إغلاق المتصفح عند الخطأ','جـ) منع المستخدم من رؤية الشاشة','د) حذف قاعدة البيانات'],0,'الإجابة: (أ). منع الأخطاء يعني تصميمًا يجعل الخطأ صعبًا.'],
+ ['ما الاختصار المستخدم للتعبير عن إجمالي عدد مشاهدات الصفحة في تحليلات الويب؟',['أ) CVR','ب) PV','جـ) DNS','د) CPU'],1,'الإجابة: (ب). PV = Page Views.'],
+ ['يعتمد التقييم الكمي في جوهره على الإجابة عن سؤال:',['أ) «لماذا؟»','ب) «ما هي المشاعر؟»','جـ) «كم؟»','د) «كيف يشعر المستخدم؟»'],2,'الإجابة: (جـ). الكمي يجيب عن «كم»، والنوعي عن «لماذا».']],
+ open:['سؤال مقالي: وضّح دور «التقييم الإرشادي (Heuristic Evaluation)» كأداة نوعية يستعين بها خبراء الويب لتحسين واجهة المستخدم وتجربته.','<ul><li><b>التعريف:</b> مراجعة يجريها خبراء لواجهة المستخدم استنادًا إلى قواعد أو مبادئ إرشادية عملية، وهو شكل من التقييم النوعي.</li><li><b>الدور:</b> يكشف مشكلات الواجهة قبل الإطلاق (مثل عدم الاتساق، وسهولة وقوع الأخطاء، وغياب وضوح حالة النظام)، ويُستخدم إلى جانب اختبار قابلية الاستخدام وطرق أخرى لبحث أسباب مشكلات قابلية الاستخدام.</li><li><b>لماذا نوعي:</b> لأنه يعتمد على حكم خبير مفسَّر بقواعد، لا على أرقام؛ فيشرح السبب ويقترح حلًا، ثم يُختبر الحل لاحقًا بالطرق الكمية والنوعية.</li></ul>']},
+
+{name:'النموذج الثاني',tf:[
+ ['يتطابق تعريف وطريقة حساب معدل الارتداد (Bounce Rate) في كافة أدوات التحليل بنسبة ١٠٠٪.',false,'الإجابة: خطأ. تعريفه وطريقة حسابه يختلفان بحسب الأداة وإعداداتها.'],
+ ['تركز أساليب التقييم النوعي على فهم الدوافع وأسباب استياء ورضا المستخدمين.',true,'الإجابة: صح. النوعي يفهم التجربة والأسباب.'],
+ ['مقارنة تصميمين لصفحة بيع لمعرفة أيهما يحقق مبيعات أعلى يُعد تطبيقًا لاختبار A/B.',true,'الإجابة: صح. A/B يقارن خيارين بالأرقام.'],
+ ['يضمن ارتفاع عدد مشاهدات الصفحة (PV) دائمًا تحقيق أرباح ومبيعات عالية للمتجر.',false,'الإجابة: خطأ. PV يقيس المشاهدات فقط، ولا يعني بالضرورة تحقيق الهدف.'],
+ ['يُعد وضوح حالة النظام بإظهار مؤشر التحميل الدائري من القواعد الإرشادية المهمة.',true,'الإجابة: صح. وضوح حالة النظام من القواعد الإرشادية.'],
+ ['تتطلب مقابلات المستخدمين قياس زمن استجابة خوادم قواعد البيانات بالأجزاء من الثانية.',false,'الإجابة: خطأ. المقابلات نوعية تستمع إلى الآراء، وقياس زمن الاستجابة قياس تقني كمي.'],
+ ['تساعد معرفة نسبة إكمال التسجيل في معرفة مدى تحقيق الموقع لأهدافه الأساسية.',true,'الإجابة: صح. نسبة الإكمال مؤشر على تحقيق الهدف.']],
+ mcq:[
+ ['لاحظ متجر إلكتروني أن ٩٠٪ من الزوار يغادرون الصفحة الرئيسية فورًا؛ المؤشر الذي كشف هذا هو:',['أ) التقييم البصري','ب) لغة CSS','جـ) معدل الارتداد (Bounce Rate)','د) حجم الذاكرة'],2,'الإجابة: (جـ). معدل الارتداد مؤشر تفاعل يكشف المغادرة السريعة.'],
+ ['عندما يجلس الباحث بجوار مستخدم يراقبه وهو يحاول شراء منتج لتسجيل صعوباته، فهذا يُسمى:',['أ) اختبار قابلية الاستخدام','ب) تحليلات الويب','جـ) اختبار A/B','د) التشفير المتماثل'],0,'الإجابة: (أ). مراقبة مستخدم أثناء إنجاز مهمة = اختبار قابلية استخدام.'],
+ ['القاعدة الإرشادية التي تفحص توحيد أشكال الأزرار والألوان والخطوط عبر كامل الموقع هي:',['أ) سرعة المعالجة','ب) الاتساق (Consistency)','جـ) إخفاء الأخطاء','د) الحوسبة السحابية'],1,'الإجابة: (ب). توحيد التصميم والعمليات عبر الموقع = الاتساق.'],
+ ['أي الطرق الآتية تجمع بيانات عددية واضحة للمقارنة بين نسختين من الصفحة الرئيسية؟',['أ) المقابلات الفردية المفتوحة','ب) اختبار A/B','جـ) المخطط الهيكلي','د) شخصية المستخدم'],1,'الإجابة: (ب). A/B يقارن نسختين بالبيانات.'],
+ ['إذا قام ٢٠٠ شخص بزيارة صفحة دورة تدريبية، وسجل منهم ٥٠ شخصًا؛ فإن معدل التحويل (CVR) يساوي:',['أ) ٥٠٪','ب) ٤٪','جـ) ٢٥٪','د) ٢٠٠٪'],2,'الإجابة: (جـ). ٥٠ ÷ ٢٠٠ = ٢٥٪.'],
+ ['إظهار رسالة فورية حمراء للمستخدم توضح «كلمة المرور يجب أن تحتوي رقمًا» يُشكّل تطبيقًا لـ:',['أ) وضوح حالة النظام وتوجيه الخطأ','ب) معدل الارتداد','جـ) لغة HTML الخام','د) تشفير الجلسة'],0,'الإجابة: (أ). رسالة الخطأ الفورية توضح حالة النظام وتوجه المستخدم.'],
+ ['ما الفائدة الرئيسية لمؤشر مشاهدات الصفحة (PV)؟',['أ) قياس الحجم الإجمالي لمرات عرض وتصفح الصفحة','ب) معرفة أسماء وعناوين الزوار','جـ) كشف الأعطال البرمجية في الخادم','د) تقييم مدى رضا المستخدم نفسيًا'],0,'الإجابة: (أ). PV يقيس حجم المشاهدات، ولا يعطي أسماء ولا يكشف الأعطال ولا يقيس الرضا.']],
+ open:['سؤال مقالي: علل: ارتفاع إجمالي عدد مشاهدات الصفحة (PV) في متجر إلكتروني لا يعني بالضرورة نجاح المتجر أو رضا الزوار عنه.','<ul><li><b>PV يقيس الكم لا النتيجة:</b> هو إجمالي مرات مشاهدة الصفحة وقد يشمل مشاهدات متكررة لنفس المستخدم، ولا يساوي عدد الأشخاص الفريدين.</li><li><b>لا يدل على تحقيق الهدف:</b> يمكن أن يرتفع PV مع انخفاض CVR، أي أن الناس يصلون ولا يشترون؛ فالمؤشر الذي يقيس النجاح هو معدل التحويل.</li><li><b>لا يفسر السبب:</b> الأرقام تصف ما يحدث ولا تكشف لماذا غادر الزوار أو ما الذي أربكهم؛ ولهذا تُجمع مع معدل الارتداد وطرق نوعية (اختبار قابلية الاستخدام، المقابلات، التقييم الإرشادي).</li></ul>']},
+
+{name:'النموذج الثالث',tf:[
+ ['تُعد تحليلات الويب من أساليب التقييم الكمي التي توضح حركة ونشاط الزوار بالأرقام.',true,'الإجابة: صح. تحليلات الويب أداة تقييم كمي.'],
+ ['تتيح المقابلات الشخصية فرصة ممتازة لفهم المشاعر وتفاصيل الاحتياجات غير المعبر عنها بالأرقام.',true,'الإجابة: صح. هذا ما تقدمه الطرق النوعية.'],
+ ['يقتصر التقييم الإرشادي على فحص الأكواد البرمجية للواجهة الخلفية دون النظر لتجربة المستخدم.',false,'الإجابة: خطأ. التقييم الإرشادي يراجع واجهة المستخدم بقواعد عملية.'],
+ ['يمكن لمؤشر معدل التحويل (CVR) أن يقيس أهدافًا متنوعة مثل تنزيل ملف، أو التسجيل، أو الشراء.',true,'الإجابة: صح. CVR يقيس تحقيق أي إجراء مستهدف بحسب هدف الموقع.'],
+ ['يُعتبر اختبار A/B طريقة نوعية تعتمد على الاستماع لوصف المستخدمين بكلماتهم.',false,'الإجابة: خطأ. A/B طريقة كمية تقارن خيارين بالبيانات.'],
+ ['يساعد مبدأ وضوح حالة النظام في طمأنة الزائر بأن العملية جارية ويتم معالجتها.',true,'الإجابة: صح. مؤشرات المعالجة تطمئن المستخدم.'],
+ ['لا يمكن تطبيق التقييم النوعي والكمي معًا في دراسة بحثية واحدة لنفس الموقع.',false,'الإجابة: خطأ. قد تجمع الدراسة الواحدة بين النوعين.']],
+ mcq:[
+ ['ما الفارق الجوهري في الهدف بين «تحليلات الويب» و«المقابلات مع المستخدمين»؟',['أ) تحليلات الويب للمظهر، والمقابلات للبنية','ب) تحليلات الويب تقيس «كم وماذا يحدث» عدديًا، والمقابلات تفسر «لماذا» نوعيًا','جـ) تحليلات الويب للكتابة، والمقابلات للقراءة','د) لا يوجد أي فارق في الهدف بينهما'],1,'الإجابة: (ب). الكمي يقيس كم، والنوعي يفسر لماذا.'],
+ ['عند تقييم موقع حجز عيادات، أي المقاييس التالية يمثل معدل التحويل (CVR) الفعلي؟',['أ) عدد الذين فتحوا الصفحة الرئيسية','ب) نسبة الزوار الذين أتموا حجز موعد فعلي','جـ) عدد الأطباء المسجلين','د) سرعة خادم الويب'],1,'الإجابة: (ب). من أتم الإجراء المستهدف (حجز موعد) = CVR.'],
+ ['قيام الخبراء بفحص شاشات تطبيق لمعرفة ما إذا كانت أزرار الحذف تطلب تأكيدًا لمنع الحذف بالخطأ يخدم قاعدة:',['أ) منع الأخطاء (Error Prevention)','ب) معدل الارتداد','جـ) الحوسبة الطرفية','د) الاتصال الأحادي'],0,'الإجابة: (أ). تصميم يجعل الخطأ صعبًا = منع الأخطاء.'],
+ ['أي مما يلي يُعد من أوجه القصور عند الاعتماد على التقييم النوعي (مثل المقابلات) بمفرده؟',['أ) تقديم معلومات وصفية قليلة','ب) قلة عدد العينة وصعوبة تعميم النتائج على ملايين الزوار دون إثبات عددي','جـ) عدم معرفة رأي المستخدم','د) كونه أسلوبًا تحليليًا'],1,'الإجابة: (ب). العينة الصغيرة تصعب التعميم، ولهذا تُجمع مع الأرقام.'],
+ ['أداة كمية تعرض نسختين مختلفتين من زر الشراء لزوار عشوائيين لقياس أيهما يحصل على نقرات أعلى:',['أ) اختبار A/B','ب) التقييم الإرشادي','جـ) بطاقة IC','د) المخطط الهيكلي'],0,'الإجابة: (أ). A/B يقارن نسختين ببيانات.'],
+ ['عندما ينقر المستخدم على «تحميل الملف» فيظهر شريط تقدم يوضح النسبة المئوية للتحميل، فهذا يجسد:',['أ) وضوح حالة النظام','ب) التباين الحاد','جـ) معدل الارتداد','د) التشفير بالمفتاح العام'],0,'الإجابة: (أ). مؤشر التقدم يوضح حالة النظام.'],
+ ['أي المجموعات التالية تضم أدوات تقييم كمية فقط؟',['أ) تحليلات الويب، وعدد PV، واختبار A/B','ب) المقابلات، وملاحظة المستخدم، والتقييم الإرشادي','جـ) المخطط الهيكلي، وشخصية المستخدم','د) لغات HTML، وCSS، وJavaScript'],0,'الإجابة: (أ). كلها قياسات عددية.']],
+ open:['سؤال مقالي: قارن بين «التقييم النوعي» و«التقييم الكمي» من حيث: نوع البيانات الناتجة، وطريقة جمعها، والغرض الأساسي من استخدامها في تحسين المواقع.','<ul><li><b>نوع البيانات:</b> النوعي بيانات وصفية (آراء، ملاحظات، أسباب)، والكمي بيانات عددية ومقاييس محددة.</li><li><b>طريقة الجمع:</b> النوعي عبر الملاحظة والمقابلات واختبار قابلية الاستخدام والتقييم الإرشادي، والكمي عبر تحليلات الويب (PV، معدل الارتداد، CVR) واختبار A/B.</li><li><b>الغرض:</b> النوعي يفهم التجربة والأسباب الكامنة ويقترح حلولًا، والكمي يقيس السلوك والنتائج ويحدد حجم المشكلة وموضعها.</li><li><b>التكامل:</b> تُستخدم معًا لأن الأرقام تكشف ما يحدث، والمستخدمون يكشفون الأسباب.</li></ul>']},
+
+{name:'النموذج الرابع',tf:[
+ ['توفر لوحات تحليلات الويب أرقامًا دقيقة ومؤشرات لحظية حول مسارات الزوار داخل الموقع.',true,'الإجابة: صح. تحليلات الويب تعطي مؤشرات عددية.'],
+ ['يساعد التقييم الإرشادي في اكتشاف عيوب واجهة المستخدم مبكرًا قبل إطلاق الموقع للجمهور.',true,'الإجابة: صح. مراجعة الخبراء تكشف المشكلات قبل الإطلاق.'],
+ ['إذا زار شخص صفحة ١٠ مرات تُحسب في مؤشر PV كـ ١ فقط لأن الزائر شخص واحد.',false,'الإجابة: خطأ. PV يحسب مرات المشاهدة وقد يشمل مشاهدات متكررة.'],
+ ['يساهم توحيد لغة وأيقونات الأزرار في تقليل التشتت البصري لدى المستخدمين (الاتساق).',true,'الإجابة: صح. الاتساق يقلل التشتت.'],
+ ['يُعتبر انخفاض معدل التحويل دليلًا كافيًا بمفرده لمعرفة تفاصيل الخلل البرمجي في الصفحة.',false,'الإجابة: خطأ. انخفاض CVR يشير إلى وجود مشكلة ولا يحدد سببها.'],
+ ['يعتمد اختبار قابلية الاستخدام على مراقبة أداء وتصرفات المستخدمين الفعليين أثناء أداء مهام محددة.',true,'الإجابة: صح. الاختبار يراقب العمليات الفعلية.'],
+ ['يمثل التقييم التكراري المستمر للموقع ضمانًا لرفع كفاءة وسهولة الاستخدام للزوار.',true,'الإجابة: صح. التقييم المستمر يحسن الكفاءة وسهولة الاستخدام.']],
+ mcq:[
+ ['أظهرت التحليلات أن نسبة إتمام الشراء في متجر انخفضت فجأة من ١٥٪ إلى ٢٪ بعد تحديث الواجهة؛ الإجراء الأنسب لمعرفة السبب هو:',['أ) حذف الموقع بالكامل','ب) زيادة الإعلانات على التلفزيون','جـ) إجراء اختبار قابلية استخدام نوعي مع مستخدمين لمعرفة أين يتعثرون','د) خفض سعة الخادم'],2,'الإجابة: (جـ). الأرقام تحدد أين تنظر، والطريقة النوعية تكشف السبب.'],
+ ['المؤشر الذي يقيس نسبة الجلسات التي غادر أصحابها الموقع دون اتخاذ أي تفاعل مع الصفحة يُسمى:',['أ) PV','ب) معدل الارتداد (Bounce Rate)','جـ) لغة البرمجة','د) التشفير المتماثل'],1,'الإجابة: (ب). معدل الارتداد مؤشر تفاعل.'],
+ ['فحص الخبراء لسهولة تراجع المستخدم عن خطوة غير مقصودة بالضغط على «تراجع» يُعد تطبيقًا لقاعدة:',['أ) تحسين محركات البحث','ب) منع الأخطاء والتحكم','جـ) التباين اللوني','د) الحوسبة الحكومية'],1,'الإجابة: (ب). إتاحة التراجع تحمي من الخطأ = منع الأخطاء.'],
+ ['الميزة الاستراتيجية للجمع بين اختبارات قابلية الاستخدام (نوعي) وتحليلات الويب (كمي) هي:',['أ) تحديد موضع المشكلة بالأرقام ومعرفة تفسيرها وعلاجها بالملاحظة','ب) زيادة سرعة الشراء مرتين','جـ) إلغاء تكاليف الإنترنت','د) تقليل عدد صفحات الموقع'],0,'الإجابة: (أ). الأرقام تحدد الموضع، والملاحظة تفسر السبب.'],
+ ['ما الذي يقيسه مؤشر CVR في موقع تعليمي يتيح تحميل الكتب الدراسية مجانًا؟',['أ) عدد المشاهدات الكلية','ب) نوع شاشة المستخدم','جـ) نسبة الزوار الذين نجحوا في تحميل الكتاب','د) مساحة الذاكرة'],2,'الإجابة: (جـ). CVR يقيس من حقق الإجراء المستهدف.'],
+ ['عرض رسالة تأكيدية تسأل المستخدم «هل أنت متأكد من حذف هذا الملف؟» يُعد تطبيقًا لقاعدة:',['أ) منع الأخطاء (Error Prevention)','ب) التكرار البصري','جـ) معدل الارتداد','د) تشفير البيانات'],0,'الإجابة: (أ). التأكيد قبل الحذف يمنع الخطأ.'],
+ ['أي مما يلي يصف بشكل سليم التقييم الإرشادي (Heuristic Evaluation)؟',['أ) مراجعة متخصصة وسريعة لواجهة المستخدم يجريها خبراء مقابل مبادئ تفاعلية مجربة','ب) استطلاع رأي لألاف المستخدمين عبر الهاتف','جـ) عد النقرات التلقائي بالسيرفر','د) كتابة الأكواد بلغة بايثون'],0,'الإجابة: (أ). هذا تعريفه.']],
+ open:['سؤال مقالي: تخطط إدارة منصة تدريبية إلكترونية لتحسين صفحة التسجيل في الدورات؛ اقترح خطة تقييم متكاملة تجمع بين (مؤشر كمي، وطريقة تقييم نوعية، وقاعدة إرشادية واحدة) مع توضيح الفائدة المنتظرة من كل منها.','<ul><li><b>مؤشر كمي:</b> تتبّع معدل التحويل <bdi>(CVR)</bdi> لصفحة التسجيل، أي نسبة الزوار الذين أتموا التسجيل؛ الفائدة: يقيس حجم المشكلة ويحدد أثر أي تحسين بالأرقام.</li><li><b>طريقة نوعية:</b> اختبار قابلية استخدام قصير مع عدد من المتدربين لمراقبة خطوات التسجيل ومعرفة أين يتوقفون ويسألون؛ الفائدة: يكشف السبب المباشر وراء عدم إكمال التسجيل.</li><li><b>قاعدة إرشادية:</b> وضوح حالة النظام (رسائل الخطأ ومؤشرات المعالجة) أو منع الأخطاء (تأكيد وتصحيح فوري للإدخال)؛ الفائدة: مراجعة الخبراء تكشف عيوب الواجهة مبكرًا قبل الإطلاق.</li><li><b>التكامل:</b> الأرقام ترشد إلى الصفحة والمشكلة، والملاحظة تفسر السبب، والقاعدة الإرشادية تقدم الحل، ثم تُعاد القياسات للتحقق من التحسن.</li></ul>']}
+];
+F.exams=()=>{
+  const hosts=['#e1','#e2','#e3','#e4'];
+  EXAMS.forEach((e,i)=>{
+    const host=$(hosts[i]);
+    const list=[
+      {type:'tfset',q:`النموذج ${i+1} · السؤال الأول: ضع علامة صح أو خطأ أمام كل عبارة.`,items:e.tf},
+      ...e.mcq.map((m,k)=>({type:'mcq',q:`النموذج ${i+1} · السؤال الثاني (${k+1}): ${m[0]}`,opts:m[1],a:m[2],ex:m[3]})),
+      {type:'open',q:`النموذج ${i+1} · السؤال الثالث (مقالي): ${e.open[0]}`,ex:e.open[1]}
+    ];
+    const sc=document.createElement('span');sc.className='tag';
+    const n=list.filter(q=>q.type!=='open').length;
+    sc.textContent=`النتيجة: 0 من ${n}`;
+    bind(host,list,sc);host.appendChild(sc);
+  });
+};
+
+route();
+})();
+</script>
+</body></html>
