@@ -325,14 +325,15 @@ F.quiz=()=>{
 
 
 F.exams=()=>{
+ const _P=PAPERS.map((p,i)=>({k:'p'+i,title:p.title,note:p.note,items:[].concat(p.items||[],(p.tf||[]).map(x=>({t:'tf',q:x.q,v:x.v,fb:x.fb})),(p.mcq||[]).map(x=>({t:'mcq',q:x.q,o:x.o,c:x.c,ex:x.ex})),(p.open?[{t:'open',q:p.open.q,a:p.open.a}]:[]))}));
  const host=document.getElementById('ex');
  if(!host) return;
- host.innerHTML=PAPERS.map(p=>`<section class="panel te-sec" data-k="${p.k}" style="margin-bottom:14px"><h2>${esc(p.title)}</h2>${p.note?`<p class="lead sm muted">${esc(p.note)}</p>`:''}<div class="qwrap" style="display:grid;gap:10px">${p.items.map((it,i)=>{const k=p.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):cardOpen(k,it);}).join('')}</div><span class="tag info">النتيجة: 0 من ${p.items.length}</span></section>`).join('');
+ host.innerHTML=_P.map(p=>`<section class="panel te-sec" data-k="${p.k}" style="margin-bottom:14px"><h2>${esc(p.title)}</h2>${p.note?`<p class="lead sm muted">${esc(p.note)}</p>`:''}<div class="qwrap" style="display:grid;gap:10px">${p.items.map((it,i)=>{const k=p.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):cardOpen(k,it);}).join('')}</div><span class="tag info">النتيجة: 0 من ${p.items.length}</span></section>`).join('');
  host.onclick=e=>{
   const card=e.target.closest('.q');if(!card)return;
   if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
   if(card.dataset.done)return;
-  const sec=card.closest('.te-sec');const p=PAPERS.find(x=>x.k===sec.dataset.k);
+  const sec=card.closest('.te-sec');const p=_P.find(x=>x.k===sec.dataset.k);
   const it=p.items[+card.dataset.k.split('-')[1]];
   let ok=null;
   if(e.target.dataset.v!==undefined) ok=(e.target.dataset.v==='1')===(it.v===true);
