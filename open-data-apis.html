@@ -178,7 +178,7 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;backgro
  <div class="vh"><p class="kicker">API</p><h1>الوصول عبر واجهة برمجة التطبيقات</h1><p class="lead">قد توفر API وصولًا برمجيًا إلى بيانات أو وظائف؛ ومدى حداثة البيانات يعتمد على الخدمة.</p></div>
  <div class="g2"><div class="panel">
   <h3>تسلسل الحصول على البيانات</h3>
-  <div class="flow" id="api" role="group" aria-label="خطوات استدعاء واجهة برمجة التطبيقات"></div>
+  <div class="flow" id="apiFlow" role="group" aria-label="خطوات استدعاء واجهة برمجة التطبيقات"></div>
   <div class="era" id="apid" aria-live="polite"></div>
  </div>
  <aside class="panel"><h3>توقف وفكّر</h3>
@@ -329,7 +329,8 @@ function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch
  $$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);
  $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});
  if(F[h]&&!init[h]){init[h]=1;F[h]()}
- window.scrollTo(0,0)}
+ window.scrollTo(0,0);
+ requestAnimationFrame(()=>window.scrollTo(0,0));}
 addEventListener('hashchange',route);
 
 /* ---------- interactions ---------- */
@@ -349,7 +350,7 @@ const API=[
  {t:'٢. الاستجابة',d:'يعالج الخادم الطلب، ثم يعيد استجابة قد تحتوي على بيانات أو رسالة خطأ، بصيغة تحددها الخدمة.'},
  {t:'٣. الاستخدام',d:'يقرأ البرنامج الاستجابة، ثم يستخدم البيانات أو يتعامل مع الخطأ بحسب الحالة.'}
 ];
-F.api=()=>{let k=0;const tr=$('#api'),d=$('#apid');
+F.api=()=>{let k=0;const tr=$('#apiFlow'),d=$('#apid');
  tr.innerHTML=API.map((x,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${esc(x.t)}</button>`).join('');
  const r=()=>{$$('button',tr).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));d.innerHTML=`<b>${esc(API[k].t)}</b><p>${esc(API[k].d)}</p>`;};
  tr.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){k=+b.dataset.i;r()}};
