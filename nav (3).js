@@ -82,6 +82,13 @@
           title: 'البنية العامة لتطبيقات الويب',
           desc: 'الواجهة الأمامية، الواجهة الخلفية، وقاعدة البيانات',
           href: 'web-applications-architecture.html'
+        },
+        {
+          id: 'u3l2',
+          num: '٢',
+          title: 'طرق اتصال تطبيقات الويب',
+          desc: 'نموذج العميل والخادم ودورة الطلب والاستجابة، وHTTP وHTTPS، وطرق GET وPOST، ورموز الحالة، وAPI وJSON',
+          href: 'web-app-communication.html'
         }
       ]
     }
