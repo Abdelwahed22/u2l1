@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ٧ · الدرس 7-1: أساسيات التعلم الآلي — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني الثانوي. الدرس 7-1 أساسيات التعلم الآلي: البرمجة مقابل التعلم، والتعلم الخاضع للإشراف وغير الخاضع والمعزز، والتصنيف والتجميع، والتحيز ومشكلة الصندوق الأسود.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start;gap:8px}
+.era{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.9}
+.era dl{margin:0;display:grid;gap:4px}
+.era dt{font-weight:700;font-family:var(--f-d);font-size:.92rem;color:var(--accent)}
+.era dd{margin:0 0 6px}
+@media (max-width:560px){
+ .q .row{flex-wrap:wrap}
+ .q .row>span{flex:1 1 100%;min-width:0}
+ .q .row select.inp,.q .row input.inp{max-width:100%;width:100%}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u4l1"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main>
+<section class="view" id="v-intro" hidden>
+ <div class="vh"><p class="kicker">Machine Learning</p><h1>أساسيات التعلم الآلي</h1>
+ <p class="lead">كيف نُدرّب نظامًا على التمييز بين قطة وكلب عندما يصعب كتابة كل القواعد يدويًا؟ نزوّده ببيانات تدريب، ونستخدم خوارزمية تعدّل معلمات نموذج ليتعلم أنماطًا تساعده على التنبؤ في أمثلة جديدة. هذا هو التعلم الآلي، وهو جزء مهم من كثير من أنظمة الذكاء الاصطناعي الحديثة.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أهداف التعلم</h3>
+  <ul>
+   <li>كيف يختلف التعلم الآلي عن البرمجة.</li>
+   <li>التصنيف والتجميع وحدود التعلم الآلي.</li>
+  </ul>
+  <p class="muted">يحدد البشر المهمة والبيانات ودالة الهدف وطريقة التقييم؛ لذلك لا يعمل النموذج بمعزل عن اختياراتهم. وتتأثر النتائج بالبيانات والتدريب والتقييم، ويزداد الاحتياج إلى رقابة بشرية كلما ارتفعت خطورة القرار.</p>
+ </div>
+ <aside class="panel"><h3>السؤال الرئيس</h3>
+  <p>كيف يحل التعلم الآلي المشكلات بشكل مختلف عن البرمجة العادية، وما هي أنواعه الرئيسية وحدوده؟</p>
+  <p class="try"><b>لاحظ:</b> التعلم الآلي يستخرج القواعد من البيانات بدلًا من أن تُعطى له، ويأتي في ثلاثة أشكال — خاضع للإشراف، وغير خاضع، ومعزز — لكن نتائجه تعتمد على البيانات، لذا فإن التحيز ومشكلة الصندوق الأسود تجعلانه دعمًا للحكم البشري لا بديلًا عنه.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات</h1><p class="lead">مصطلحات الدرس كما وردت في الكتاب.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead>
+  <tbody>
+   <tr><th>التعلم الآلي</th><td>تعلم القواعد من البيانات للحكم على بيانات جديدة؛ مجال يستخدم خوارزميات تتعلم أنماطًا من البيانات لبناء نموذج يؤدي مهمة محددة، مثل التنبؤ أو التصنيف أو دعم قرار.</td></tr>
+   <tr><th>التعلم الخاضع للإشراف</th><td>يتعلم من أمثلة موسومة (مدخلات مع قيم أو فئات مستهدفة معروفة).</td></tr>
+   <tr><th>التعلم غير الخاضع للإشراف</th><td>يجد مجموعات أو أنماطًا أو بنية محتملة في بيانات بلا قيم مستهدفة معروفة.</td></tr>
+   <tr><th>التعلم المعزز</th><td>يتعلم الإجراءات من المكافآت؛ يتعلم سياسة تهدف إلى زيادة مجموع المكافآت المتوقعة مع الزمن.</td></tr>
+   <tr><th>الوسم</th><td>الإجابة الصحيحة المعروفة في بيانات التدريب (المرفقة بالبيانات).</td></tr>
+   <tr><th>التصنيف</th><td>التنبؤ بالفئة التي ينتمي إليها الإدخال.</td></tr>
+   <tr><th>السمة</th><td>دليل في البيانات مفيد للتنبؤ.</td></tr>
+   <tr><th>التجميع</th><td>تجميع العناصر المتشابهة بدون وسوم؛ تقسيم البيانات إلى عناقيد وفق السمات ومقياس التشابه والإعدادات المستخدمة.</td></tr>
+   <tr><th>المكافأة</th><td>قيمة تقيس مدى جودة إجراء ما؛ إشارة عددية يحصل عليها الوكيل من البيئة لتوجيه التعلم.</td></tr>
+   <tr><th>التحيز</th><td>بيانات منحرفة تؤدي إلى أحكام منحرفة.</td></tr>
+   <tr><th>مشكلة الصندوق الأسود</th><td>يصعب رؤية أساس الحكم.</td></tr>
+   <tr><th>الإنسان في الحلقة</th><td>شخص يراجع أو يوافق على ناتج النموذج.</td></tr>
+  </tbody>
+ </table></div></div>
+</section>
+
+<section class="view" id="v-kinds" hidden>
+ <div class="vh"><p class="kicker">Programming vs Learning</p><h1>البرمجة والتعلم الآلي وأنواعه</h1><p class="lead">يختلف النهجان اختلافًا كبيرًا في كيفية حل المشكلات.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>النهج</th><th>ما يقدمه البشر</th><th>ما يفعله الحاسوب</th></tr></thead>
+  <tbody>
+   <tr><th>البرمجة التقليدية</th><td>قواعد القرار (الإجراءات) وبيانات الإدخال</td><td>ينتج الإجابات باتباع القواعد</td></tr>
+   <tr><th>التعلم الآلي</th><td>كميات كبيرة من البيانات وأمثلة على الإجابات الصحيحة</td><td>يكتشف قواعد القرار من البيانات بنفسه</td></tr>
+  </tbody>
+ </table></div>
+ <p class="muted">يُستخدم التعلم الآلي في المشكلات التي يصعب فيها على البشر التعبير عن القواعد بالكلمات: الحكم على صورة كلب أو قطة، تمييز البريد المزعج، تحويل الصوت إلى نص.</p></div>
+ <div class="panel"><h3>الأنواع الثلاثة والبيانات التي يستخدمها كل منها</h3><div class="tw"><table>
+  <thead><tr><th>طريقة التعلم</th><th>البيانات المعطاة</th><th>ما يُتعلم</th></tr></thead>
+  <tbody>
+   <tr><th>الخاضع للإشراف</th><td>أمثلة من المدخلات مع قيم أو فئات مستهدفة معروفة (وسوم)</td><td>نموذج يربط المدخلات بالقيمة أو الفئة المستهدفة</td></tr>
+   <tr><th>غير الخاضع للإشراف</th><td>بيانات بلا قيم مستهدفة معروفة</td><td>أنماط أو بنية أو مجموعات محتملة</td></tr>
+   <tr><th>المعزز</th><td>حالات وأفعال ومكافآت ناتجة عن التفاعل مع البيئة</td><td>سياسة تحدد كيفية اختيار الأفعال للحصول على أفضل النتائج مع الزمن</td></tr>
+  </tbody>
+ </table></div>
+ <p class="muted">يتحدد اختيار الطريقة بنوع البيانات المتوفرة وطبيعة المشكلة: الخاضع للإشراف عندما توجد قيم أو فئات مستهدفة معروفة ونريد التنبؤ بقيم جديدة؛ وغير الخاضع عندما تريد استكشاف بنية أو أنماط في بيانات بلا أهداف معروفة؛ والمعزز عندما تستطيع تعريف هدف أو مكافأة ويمكن للوكيل التفاعل المتكرر مع بيئة مناسبة.</p></div>
+
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-7-1-p53.png" alt="شكل 7.1.1 — الأنواع الثلاثة للتعلم الآلي والبيانات التي يستخدمها كل منها" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.1.1 — الأنواع الثلاثة للتعلم الآلي والبيانات التي يستخدمها كل منها</b><br>التعلم الخاضع للإشراف (بيانات موسومة)، وغير الخاضع (بيانات بلا وسوم)، والمعزز (بيانات وأفعال ومكافآت).</figcaption></figure>
+</section>
+
+<section class="view" id="v-classify" hidden>
+ <div class="vh"><p class="kicker">Classification &amp; Clustering</p><h1>التصنيف والتجميع</h1><p class="lead">يكمن الفرق بينهما في ما إذا كانت الإجابات الصحيحة (الوسوم) معطاة.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>الطريقة</th><th>الإجابات الصحيحة (الوسوم)</th><th>الغرض</th></tr></thead>
+  <tbody>
+   <tr><th>التصنيف</th><td>معطاة مسبقًا</td><td>التنبؤ بالفئة التي تنتمي إليها بيانات جديدة</td></tr>
+   <tr><th>التجميع</th><td>غير معطاة</td><td>البحث عن بنية تجميعية محتملة وفق مقياس التشابه المستخدم</td></tr>
+  </tbody>
+ </table></div>
+ <p>التصنيف يتعلم من أمثلة ذات فئات مستهدفة، ثم يتنبأ بفئة مثال جديد. وقد يختلف حجم البيانات المطلوب بحسب المهمة وجودة البيانات والنموذج. وتسمى المعلومات في بيانات التدريب التي تعمل كدليل مفيد للتنبؤ (السمة): أنواع الكلمات وعنوان المرسل وطول النص في تصنيف البريد المزعج. وقد يؤثر اختيار أو تعلم تمثيل مناسب للسمات في أداء النموذج، ويجب تجنب تسرب البيانات والتحيز غير الضروري.</p>
+ <p>أما التجميع فيقسم البيانات إلى عناقيد وفق السمات ومقياس التشابه والإعدادات المستخدمة، وقد يكشف بنية تجميعية محتملة، لكنه لا يثبت وجود مجموعات «طبيعية» حقيقية؛ ويفسر الإنسان معنى كل مجموعة. وبعض الخوارزميات مثل <bdi>k-means</bdi> تتطلب تحديد عدد العناقيد مسبقًا، وبعد التشغيل يجب تفسير النتائج وفحص معقوليتها.</p>
+ </div>
+ <div class="panel"><h3>جرّب: أي طريقة لهذا الموقف؟</h3><div class="qwrap" id="pick" style="display:grid;gap:10px"></div></div>
+
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-7-1-p54.png" alt="شكل 7.1.2 — التصنيف: تعلم حد فاصل من بيانات موسومة، ثم تصنيف بيانات جديدة" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.1.2 — التصنيف: تعلم حد فاصل من بيانات موسومة، ثم تصنيف بيانات جديدة</b><br>الشكل يوضح تعلم خط فاصل من البيانات الموسومة، ثم استخدامه في تصنيف مثال جديد.</figcaption></figure>
+</section>
+
+<section class="view" id="v-limits" hidden>
+ <div class="vh"><p class="kicker">Limits</p><h1>حدود التعلم الآلي</h1><p class="lead">النتائج جيدة وعادلة بقدر جودة البيانات فقط، وقد يكون المنطق صندوقًا أسود.</p></div>
+ <div class="panel">
+  <p><b>التحيز:</b> إذا كانت بيانات التدريب متحيزة فقد تكون أحكام النموذج متحيزة أيضًا. وزيادة البيانات وحدها لا تضمن التحسن؛ قد يتحسن النموذج ببيانات أكثر إذا كانت مناسبة وعالية الجودة.</p>
+  <p><b>مشكلة الصندوق الأسود:</b> قد يصعب رؤية أساس الحكم، لذا تصبح المراجعة البشرية ضرورية للأحكام المهمة.</p>
+  <p><b>الإنسان في الحلقة:</b> التعلم الآلي أداة تدعم الحكم البشري. وكلما ارتفعت خطورة القرار، زاد الاحتياج إلى رقابة بشرية.</p>
+  <p class="muted">لذلك يحدد البشر المهمة والبيانات ودالة الهدف وطريقة التقييم، ثم تتعلم الخوارزمية معلمات النموذج — ولا يعمل النموذج بمعزل عن اختياراتهم.</p>
+ </div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Book Questions</p><h1>أسئلة الكتاب</h1><p class="lead">كل أسئلة الدرس من كتاب الوزارة — توقف وفكّر، والمثال المحلول، وتدرب، وفكر كمهندس، وطبق ما تعلمته، وتمارين — بتصحيح فوري وإجابة معلَّلة.</p></div>
+ <div id="qb"></div>
+</section>
+
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Model Exams</p><h1>نماذج الامتحان</h1><p class="lead">أربعة نماذج على الدرس في المستويات الأربعة: العام والمتوسط، الفهم والتطبيق، التحليل والمقارنة، والتفكير النقدي — كل نموذج ٧ صح/خطأ و٧ اختيار وسؤال مقالي، بإجابة معلَّلة لكل سؤال.</p></div>
+ <div id="ex"></div>
+</section>
+</main>
+<script>
+const PAPERS=[{"title": "النموذج الأول — العام والمتوسط", "tf": [{"q": "التعلم الآلي مجال يستخدم خوارزميات تتعلم أنماطًا من البيانات لبناء نموذج يؤدي مهمة محددة.", "v": true, "fb": "صح. تعريف الكتاب."}, {"q": "في التعلم الخاضع للإشراف تكون القيم أو الفئات المستهدفة معروفة في بيانات التدريب.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "التجميع يتطلب وسومًا معروفة مسبقًا.", "v": false, "fb": "خطأ. التجميع يعمل على بيانات بلا وسوم."}, {"q": "الوسم هو الإجابة الصحيحة المعروفة في بيانات التدريب.", "v": true, "fb": "صح. من المصطلحات."}, {"q": "التعلم المعزز يتعلم من أزواج الإدخال والإجابة الصحيحة فقط.", "v": false, "fb": "خطأ. يتعلم من المكافآت عبر التفاعل."}, {"q": "السمة دليل في البيانات مفيد للتنبؤ.", "v": true, "fb": "صح. تعريف السمة."}, {"q": "زيادة البيانات وحدها تضمن تحسن النموذج دائمًا.", "v": false, "fb": "خطأ. الكتاب: قد يتحسن ببيانات أكثر إن كانت مناسبة وعالية الجودة، لكن الزيادة وحدها لا تضمن."}], "mcq": [{"q": "ما الذي يقدمه البشر في التعلم الآلي؟", "o": ["قواعد القرار فقط", "كميات كبيرة من البيانات وأمثلة على الإجابات الصحيحة", "لا شيء", "المكافآت فقط"], "c": 1, "ex": "الإجابة: البيانات وأمثلة الإجابات الصحيحة."}, {"q": "التصنيف مثال تمثيلي لـ:", "o": ["التعلم غير الخاضع للإشراف", "التعلم الخاضع للإشراف", "التعلم المعزز", "البرمجة التقليدية"], "c": 1, "ex": "الإجابة: التعلم الخاضع للإشراف."}, {"q": "التجميع مثال تمثيلي لـ:", "o": ["التعلم غير الخاضع للإشراف", "التعلم الخاضع للإشراف", "التعلم المعزز", "البرمجة التقليدية"], "c": 0, "ex": "الإجابة: التعلم غير الخاضع للإشراف."}, {"q": "أي مما يلي ليس موقفًا مناسبًا للتعلم الآلي؟", "o": ["تمييز كلب من قطة", "تحويل الصوت إلى نص", "حساب مجموع عددين صحيحين", "تمييز البريد المزعج"], "c": 2, "ex": "الإجابة: حساب مجموع عددين، قاعدته بسيطة ومكتوبة."}, {"q": "«مشكلة الصندوق الأسود» تعني:", "o": ["يصعب رؤية أساس الحكم", "البيانات قليلة", "النموذج بطيء", "غياب المكافأة"], "c": 0, "ex": "الإجابة: يصعب رؤية أساس الحكم."}, {"q": "التحيز في التعلم الآلي يعني:", "o": ["بيانات منحرفة تؤدي إلى أحكام منحرفة", "نموذجًا سريعًا", "بيانات كثيرة", "نموذجًا معززًا"], "c": 0, "ex": "الإجابة: بيانات منحرفة تؤدي إلى أحكام منحرفة."}, {"q": "في التعلم المعزز، المكافأة هي:", "o": ["قيمة تقيس مدى جودة إجراء", "نوع من الوسوم", "سمة في البيانات", "قاعدة قرار"], "c": 0, "ex": "الإجابة: قيمة تقيس مدى جودة إجراء."}], "open": {"q": "ما هو التعلم الآلي؟ واذكر ثلاثة أمثلة لمشكلات يُستخدم فيها، وسبب استخدامه فيها.", "a": "<ul><li><b>التعلم الآلي:</b> مجال يستخدم خوارزميات تتعلم أنماطًا من البيانات لبناء نموذج يؤدي مهمة محددة، مثل التنبؤ أو التصنيف أو دعم قرار على بيانات جديدة.</li><li><b>أمثلة:</b> الحكم على صورة كلب أو قطة، تمييز البريد المزعج، تحويل الصوت إلى نص.</li><li><b>السبب:</b> يصعب على البشر التعبير عن القواعد بالكلمات في هذه المشكلات، فيكتشف الحاسوب القواعد من البيانات.</li></ul>"}}, {"title": "النموذج الثاني — الفهم والتطبيق", "tf": [{"q": "التعلم المعزز يتفاعل فيه وكيل مع بيئة ويختار أفعالًا ويتلقى مكافآت.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "بعض الخوارزميات مثل k-means تتطلب تحديد عدد العناقيد مسبقًا.", "v": true, "fb": "صح. من الكتاب."}, {"q": "التجميع يثبت وجود مجموعات طبيعية حقيقية.", "v": false, "fb": "خطأ. قد يكشف بنية محتملة لكنه لا يثبت وجود مجموعات طبيعية."}, {"q": "يفسر الإنسان معنى كل مجموعة بعد التجميع.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "اختيار تمثيل السمات لا يؤثر في أداء النموذج.", "v": false, "fb": "خطأ. قد يؤثر، ويجب تجنب تسرب البيانات والتحيز غير الضروري."}, {"q": "في التعلم المعزز توجد حالات وأفعال ومكافآت ناتجة عن التفاعل مع البيئة.", "v": true, "fb": "صح. من جدول الكتاب."}, {"q": "الإنسان في الحلقة يعني أن النموذج يقرر بمفرده.", "v": false, "fb": "خطأ. يعني شخصًا يراجع أو يوافق على ناتج النموذج."}], "mcq": [{"q": "الطريقة المناسبة عندما توجد قيم مستهدفة معروفة ونريد التنبؤ بقيم جديدة:", "o": ["غير خاضع للإشراف", "خاضع للإشراف", "معزز", "تجميع"], "c": 1, "ex": "الإجابة: خاضع للإشراف."}, {"q": "الطريقة المناسبة لاستكشاف بنية في بيانات بلا أهداف معروفة:", "o": ["خاضع للإشراف", "غير خاضع للإشراف", "معزز", "تصنيف"], "c": 1, "ex": "الإجابة: غير خاضع للإشراف."}, {"q": "الطريقة المناسبة عندما يمكن تعريف مكافأة والتفاعل المتكرر مع بيئة:", "o": ["معزز", "خاضع للإشراف", "تجميع", "تصنيف"], "c": 0, "ex": "الإجابة: معزز."}, {"q": "في تصنيف البريد المزعج، أي مما يلي سمة؟", "o": ["عنوان المرسل وطول النص", "الفئة «مزعج»", "الوسم", "المكافأة"], "c": 0, "ex": "الإجابة: السمة دليل في البيانات مثل عنوان المرسل وطول النص."}, {"q": "بعد تدريب نموذج التصنيف:", "o": ["يتنبأ بفئة بيانات جديدة", "يعيد تدريب نفسه", "يجمّع البيانات", "يحذف الوسوم"], "c": 0, "ex": "الإجابة: يتنبأ بفئة بيانات جديدة."}, {"q": "أي مما يلي ليس من عناصر التعلم المعزز؟", "o": ["الحالة", "الإجراء", "المكافأة", "الوسم"], "c": 3, "ex": "الإجابة: الوسم ليس من عناصره."}, {"q": "لتجنب التحيز غير الضروري:", "o": ["اختيار تمثيل سمات مناسب وتجنب تسرب البيانات", "زيادة عدد السمات فقط", "إخفاء البيانات", "حذف التقييم"], "c": 0, "ex": "الإجابة: اختيار تمثيل مناسب وتجنب التسرب."}], "open": {"q": "اشرح الفرق بين التصنيف والتجميع من حيث البيانات والغرض.", "a": "<ul><li><b>البيانات:</b> التصنيف يتعلم من بيانات ذات إجابات صحيحة (وسوم)؛ والتجميع من بيانات بلا وسوم.</li><li><b>الغرض:</b> التصنيف يتنبأ بالفئة التي تنتمي إليها بيانات جديدة؛ والتجميع يبحث عن بنية تجميعية محتملة وفق مقياس التشابه والإعدادات.</li><li><b>ملاحظة:</b> التجميع قد يكشف بنية محتملة لكنه لا يثبت وجود مجموعات «طبيعية»، ويفسر الإنسان معنى كل مجموعة.</li></ul>"}}, {"title": "النموذج الثالث — التحليل والمقارنة", "tf": [{"q": "البرمجة التقليدية تنتج الإجابات باتباع قواعد يكتبها البشر.", "v": true, "fb": "صح. من جدول الكتاب."}, {"q": "التعلم الآلي يحتاج قواعد مكتوبة مسبقًا بدل البيانات.", "v": false, "fb": "خطأ. العكس: يحتاج بيانات وأمثلة على الإجابات الصحيحة."}, {"q": "اختيار طريقة التعلم يتحدد بنوع البيانات وطبيعة المشكلة.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "التعلم المعزز والإشراف يعتمدان على إجابة صحيحة ثابتة لكل إدخال.", "v": false, "fb": "خطأ. المعزز يتعلم تدريجيًا خيارات أفضل، والإجابة الصحيحة ليست ثابتة."}, {"q": "المحاكيات والألعاب تُستخدم في التعلم المعزز لتكرار التجربة دون مخاطر العالم الحقيقي.", "v": true, "fb": "صح. من الكتاب."}, {"q": "يمكن استبدال المراجعة البشرية إذا كان النموذج دقيقًا.", "v": false, "fb": "خطأ. الصندوق الأسود يجعل المراجعة ضرورية للأحكام المهمة."}, {"q": "المطورون يحددون المهمة والبيانات ودالة الهدف وطريقة التقييم.", "v": true, "fb": "صح. نص الكتاب."}], "mcq": [{"q": "الفرق الجوهري بين البرمجة والتعلم الآلي:", "o": ["من ينتج قواعد القرار", "لغة البرمجة", "عدد الأسطر", "نوع الحاسوب"], "c": 0, "ex": "الإجابة: من ينتج قواعد القرار."}, {"q": "أي مما يلي يميز التعلم المعزز؟", "o": ["الإجابة الصحيحة ثابتة", "لا توجد إجابة صحيحة ثابتة، بل تعلم تدريجي من نتائج الإجراءات", "لا يحتاج بيانات", "يعمل بلا هدف"], "c": 1, "ex": "الإجابة: لا إجابة ثابتة، تعلم تدريجي."}, {"q": "«المعلمة» في نموذج التعلم الآلي:", "o": ["قيمة تعدلها الخوارزمية أثناء التدريب", "وسم في البيانات", "سمة يدوية", "مكافأة"], "c": 0, "ex": "الإجابة: قيمة تعدلها الخوارزمية."}, {"q": "أي مما يلي مثال على تعلم خاضع للإشراف؟", "o": ["فرز الصور الطبية إلى طبيعية وغير طبيعية", "تجميع عملاء", "روبوت يتعلم المشي", "لعبة بالتجربة"], "c": 0, "ex": "الإجابة: فرز الصور بفئات معروفة."}, {"q": "أي مما يلي مثال على تعلم معزز؟", "o": ["تصنيف البريد", "تجميع العملاء", "روبوت يتعلم المشي بالتجربة والخطأ", "حساب المتوسط"], "c": 2, "ex": "الإجابة: روبوت يتعلم بالتجربة."}, {"q": "أي مما يلي مثال على تعلم غير خاضع للإشراف؟", "o": ["تجميع عملاء متجر وفق أنماط الشراء", "تصنيف صور طبية", "تحويل الصوت إلى نص", "لعبة"], "c": 0, "ex": "الإجابة: تجميع العملاء."}, {"q": "لتقييم نموذج تعلم آلي، الأهم:", "o": ["بيانات لم تستخدم في التدريب وفحص التحيز", "عدد السمات فقط", "سرعة الحاسوب", "حجم الملف"], "c": 0, "ex": "الإجابة: بيانات جديدة وفحص التحيز."}], "open": {"q": "قارن بين الأنواع الثلاثة للتعلم الآلي من حيث البيانات وما يتعلمه كل نوع، مع مثال لكل منها.", "a": "<ul><li><b>الخاضع للإشراف:</b> بيانات موسومة بقيم أو فئات معروفة، ويتعلم نموذجًا يربط المدخلات بالهدف؛ مثال: فرز الصور الطبية إلى طبيعية وغير طبيعية.</li><li><b>غير الخاضع للإشراف:</b> بيانات بلا أهداف معروفة، ويتعلم أنماطًا أو بنية أو مجموعات؛ مثال: تجميع عملاء المتجر وفق أنماط الشراء.</li><li><b>المعزز:</b> حالات وأفعال ومكافآت من التفاعل، ويتعلم سياسة تزيد المكافأة المتوقعة؛ مثال: روبوت يتعلم المشي أو لعبة في محاكاة.</li><li><b>الاختيار:</b> بنوع البيانات المتوفرة وطبيعة المشكلة.</li></ul>"}}, {"title": "النموذج الرابع — التفكير النقدي", "tf": [{"q": "نتائج التعلم الآلي جيدة وعادلة بقدر جودة البيانات.", "v": true, "fb": "صح. من الفكرة الرئيسة."}, {"q": "إذا كانت بيانات التدريب متحيزة فالنموذج سيكون محايدًا.", "v": false, "fb": "خطأ. قد تكون أحكامه متحيزة أيضًا."}, {"q": "كلما ارتفعت خطورة القرار زاد الاحتياج إلى رقابة بشرية.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "التعلم الآلي بديل عن الحكم البشري.", "v": false, "fb": "خطأ. الكتاب: دعم للحكم البشري لا بديل عنه."}, {"q": "قد يتحسن النموذج ببيانات أكثر إن كانت مناسبة وعالية الجودة.", "v": true, "fb": "صح. مع التنبيه أن الزيادة وحدها لا تضمن."}, {"q": "غياب التفسير لا يهم إذا كانت الدقة عالية.", "v": false, "fb": "خطأ. الصندوق الأسود يجعل المراجعة البشرية ضرورية للأحكام المهمة."}, {"q": "قرارات مثل منح قرض أو دعم طالب تحتاج إنسانًا مسؤولًا.", "v": true, "fb": "صح. خطورة عالية."}], "mcq": [{"q": "بنك يستخدم نموذجًا يشير إلى طلبات القروض الخطرة. الأسلم:", "o": ["ترك النموذج يقرر", "مراجعة موظف بشري قبل القرار", "حذف البيانات", "إخفاء الإشارة"], "c": 1, "ex": "الإجابة: مراجعة بشرية."}, {"q": "نموذج وجوه دُرّب على مجموعة واحدة وفشل مع أخرى. السبب:", "o": ["تحيز بيانات التدريب", "قلة الألوان", "سرعة النموذج", "خطأ في الشاشة"], "c": 0, "ex": "الإجابة: تحيز البيانات."}, {"q": "أي عبارة تصف التعلم الآلي بدقة؟", "o": ["يستبدل البشر", "يستخرج القواعد من البيانات ويدعم الحكم البشري", "يعمل بلا بيانات", "لا يحتاج تقييمًا"], "c": 1, "ex": "الإجابة: يستخرج القواعد ويدعم الحكم البشري."}, {"q": "زيادة البيانات وحدها:", "o": ["تضمن التحسن", "لا تضمن التحسن", "تلغي التحيز", "تغني عن التقييم"], "c": 1, "ex": "الإجابة: لا تضمن التحسن."}, {"q": "إذا لم نفهم أساس إشارة النموذج، فالخطر:", "o": ["لا شيء", "قرارات لا يمكن تفسيرها أو تصحيحها", "بطء الحساب", "زيادة الدقة"], "c": 1, "ex": "الإجابة: قرارات لا تُفسَّر."}, {"q": "أي إجراء يقلل التحيز؟", "o": ["تدريب على بيانات متنوعة وإعادة التقييم", "حذف بيانات المجموعات الصغيرة", "زيادة عدد الطبقات فقط", "إخفاء النتائج"], "c": 0, "ex": "الإجابة: بيانات متنوعة وتقييم."}, {"q": "أي جملة تعبر عن فلسفة الدرس؟", "o": ["التعلم الآلي دعم للحكم البشري", "التعلم الآلي بديل عن الإنسان", "البيانات لا تحتاج فحصًا", "الدقة تكفي"], "c": 0, "ex": "الإجابة: دعم للحكم البشري."}], "open": {"q": "اقترح سياسة لاستخدام نموذج تعلم آلي في مدرستك، تبين فيها دور الإنسان وضمانات التحيز والتقييم.", "a": "<ul><li><b>الدور البشري:</b> النموذج يرتب الحالات ويقترح، والقرار النهائي لمعلم أو إداري مسؤول.</li><li><b>التحيز:</b> تدريب على بيانات تمثل كل الطلاب، وفحص دوري للأحكام تجاه الفئات الأقل تمثيلًا، وتوثيق مصادر البيانات.</li><li><b>التقييم:</b> اختبار على بيانات لم تستخدم في التدريب، وقياس الأخطاء، ومراجعة أثر القرارات.</li><li><b>الشفافية:</b> توضيح حدود النموذج وأن الإشارة ليست حكمًا، وإتاحة اعتراض الطالب ومراجعة بشري.</li><li><b>الضمانة الثابتة:</b> لا قرار فردي على أساس إشارة النموذج وحدها.</li></ul>"}}];
+
+const QB=[
+{k:'tf1',title:'توقف وفكّر',items:[
+ {t:'open',q:'١. وسوم مُعطاة أو غير مُعطاة — أي كلمة واحدة تفصل بين التصنيف والتجميع؟',a:'<b>الوسوم.</b> التصنيف يتعلم من بيانات تحمل إجابات صحيحة معروفة (وسوم)، والتجميع يعمل على بيانات بلا وسوم فيبحث عن بنية تجميعية محتملة وفق مقياس التشابه.'},
+ {t:'open',q:'٢. التعلم من المكافآت من خلال التجربة والخطأ — أي نوع من الأنواع الثلاثة هو ذلك؟',a:'<b>التعلم المعزز.</b> يتفاعل وكيل مع بيئة ويختار أفعالًا ويتلقى إشارات مكافأة، فيتعلم سياسة تزيد مجموع المكافآت المتوقعة مع الزمن.'},
+ {t:'open',q:'٣. أي مهمة لديها قاعدة بسيطة يمكن للإنسان كتابتها بالفعل، بحيث لا تحتاج إلى تعلم؟',a:'<b>البرمجة التقليدية.</b> عندما يستطيع البشر التعبير عن القواعد بالكلمات، يكتبونها وينتج الحاسوب الإجابات باتباعها؛ والتعلم الآلي يُستخدم حين يصعب ذلك.'},
+ {t:'open',q:'٤. وسوم مُعطاة أم غير مُعطاة — ما الذي يتعلمه النموذج في حالة البيانات بلا قيم مستهدفة؟',a:'<b>أنماطًا أو بنية أو مجموعات محتملة</b> (تعلم غير خاضع للإشراف). وقد يكشف التجميع بنية محتملة لكنه لا يثبت وجود مجموعات «طبيعية» حقيقية؛ ويفسر الإنسان معنى كل مجموعة.'}
+]},
+{k:'ex',title:'المثال المحلول — ضع علامة صح أو خطأ',items:[
+ {t:'tf',q:'أ) التعلم الآلي تقنية تتعلم الأنماط والانتظامات من كميات كبيرة من البيانات بحيث يمكن إصدار أحكام وتنبؤات على بيانات جديدة.',v:true,fb:'صح. تعريف صحيح للتعلم الآلي.'},
+ {t:'tf',q:'ب) في التعلم الخاضع للإشراف، يتعلم النموذج من بيانات بدون إجابات صحيحة (وسوم).',v:false,fb:'خطأ. البيانات بدون وسوم هي التعلم غير الخاضع للإشراف؛ وفي الخاضع للإشراف تُعطى الإجابات الصحيحة.'},
+ {t:'tf',q:'جـ) التجميع طريقة تجمع البيانات وفقًا لوسوم مُعطاة مسبقًا.',v:false,fb:'خطأ. التجميع يجد مجموعات في بيانات بدون وسوم مُعطاة.'},
+ {t:'tf',q:'د) التعلم المعزز طريقة يُتعلم فيها كيفية اختيار إجراءات أفضل بناءً على المكافأة المحصَّلة نتيجة إجراء ما.',v:true,fb:'صح. وصف صحيح للتعلم المعزز.'}
+]},
+{k:'map',title:'المثال المحلول — طابق كل وصف',items:[
+ {t:'mcq',q:'١. طريقة تعلم تتعلم قواعد للتنبؤ بالإجابات الصحيحة للمدخلات من أزواج الإدخال والإجابة الصحيحة:',o:['أ) سمة','ب) تعلم خاضع للإشراف','جـ) تجميع'],c:1,ex:'الإجابة: (ب). التعلم من أزواج الإدخال والإجابة الصحيحة هو التعلم الخاضع للإشراف.'},
+ {t:'mcq',q:'٢. طريقة تجد مجموعات من العناصر المتشابهة من بيانات بدون إجابات صحيحة:',o:['أ) سمة','ب) تعلم خاضع للإشراف','جـ) تجميع'],c:2,ex:'الإجابة: (جـ). إيجاد مجموعات من بيانات غير موسومة هو التجميع.'},
+ {t:'mcq',q:'٣. معلومات في بيانات الإدخال تعمل كدليل للتنبؤ في التصنيف:',o:['أ) سمة','ب) تعلم خاضع للإشراف','جـ) تجميع'],c:0,ex:'الإجابة: (أ). المعلومات التي تعمل كدليل للتنبؤ هي السمة.'}
+]},
+{k:'dr',title:'تدرب — أسئلة قصيرة',items:[
+ {t:'open',q:'١. ما هو مصطلح التقنية التي تتعلم الأنماط والانتظامات من كميات كبيرة من البيانات بحيث يمكن إصدار أحكام وتنبؤات على بيانات جديدة؟',a:'<b>التعلم الآلي.</b>'},
+ {t:'open',q:'٢. في التعلم الآلي، ما هو مصطلح المعلومات في بيانات الإدخال التي تعمل كدليل مفيد للتنبؤ؟',a:'<b>السمة.</b> مثل أنواع الكلمات وعنوان المرسل وطول النص في تصنيف البريد المزعج.'},
+ {t:'open',q:'٣. ما هو مصطلح الطريقة التمثيلية للتعلم غير الخاضع للإشراف التي تجمع العناصر المتشابهة معًا؟',a:'<b>التجميع</b> (Clustering).'},
+ {t:'open',q:'٤. في التعلم المعزز، ما هو مصطلح القيمة العددية التي تمثل التقييم المُعطى نتيجة لإجراء ما؟',a:'<b>المكافأة.</b> إشارة عددية يحصل عليها الوكيل من البيئة لتوجيه التعلم نحو هدف محدد.'}
+]},
+{k:'dr2',title:'تدرب ٢ — اختر الإجابة الصحيحة',items:[
+ {t:'mcq',q:'(١) اختر الذي ليس موقفًا مناسبًا يُستخدم فيه التعلم الآلي.',o:['أ) التمييز بين نوع الحيوان في صورة.','ب) تحويل الصوت إلى نص.','جـ) حساب مجموع عددين صحيحين.','د) التمييز بين ما إذا كانت رسالة بريد إلكتروني مزعجة.'],c:2,ex:'الإجابة: (جـ). <b>السبب:</b> حساب مجموع عددين له قاعدة بسيطة يمكن كتابتها، فلا يحتاج تعلمًا. <b>ولماذا البقية:</b> الثلاثة مشكلات يصعب فيها التعبير عن القواعد بالكلمات.'},
+ {t:'mcq',q:'(٢) التنبؤ، من بيانات سجل الشراء السابقة وما إذا كان قد تم الشراء أم لا، بما إذا كان عميل جديد سيشتري المنتج — الطريقة الأنسب:',o:['أ) تعلم غير خاضع للإشراف','ب) تعلم خاضع للإشراف','جـ) تعلم معزز'],c:1,ex:'الإجابة: (ب). توجد إجابات صحيحة معروفة (تم الشراء أم لا).'},
+ {t:'mcq',q:'(٢) إيجاد مجموعات من العملاء ذوي اتجاهات الشراء المتشابهة من بيانات شراء العملاء — الطريقة الأنسب:',o:['أ) تعلم غير خاضع للإشراف','ب) تعلم خاضع للإشراف','جـ) تعلم معزز'],c:0,ex:'الإجابة: (أ). لا توجد وسوم، والمطلوب بنية تجميعية.'},
+ {t:'mcq',q:'(٢) جعل روبوت يمشي ويتعلم حركات تسمح له بالتقدم دون السقوط من خلال التجربة والخطأ — الطريقة الأنسب:',o:['أ) تعلم غير خاضع للإشراف','ب) تعلم خاضع للإشراف','جـ) تعلم معزز'],c:2,ex:'الإجابة: (جـ). تفاعل مع بيئة ومكافأة من التجربة.'},
+ {t:'mcq',q:'(٣) اختر الذي يصف بأنسب طريقة الفرق بين التصنيف والتجميع.',o:['أ) التصنيف يقسم البيانات إلى مجموعات قليلة والتجميع إلى كثيرة.','ب) التصنيف للبيانات العددية والتجميع للنصية.','جـ) التصنيف يتعلم من بيانات ذات إجابات صحيحة (وسوم)، والتجميع من بيانات بدون إجابات صحيحة.','د) التصنيف غير خاضع للإشراف والتجميع خاضع للإشراف.'],c:2,ex:'الإجابة: (جـ). الفرق الجوهري هو وجود الوسوم من عدمه.'},
+ {t:'mcq',q:'(٤) اختر الذي ليس نقطة تحذير مناسبة عند استخدام التعلم الآلي.',o:['أ) إذا كانت بيانات التدريب متحيزة فقد تكون الأحكام متحيزة.','ب) قد يصعب رؤية أساس الأحكام، لذا المراجعة البشرية ضرورية للأحكام المهمة.','جـ) التعلم الآلي حل سحري لكل شيء ويمكنه إصدار أحكام أدق من البشر في أي مشكلة.','د) من المهم استخدامه كأداة تدعم الحكم البشري.'],c:2,ex:'الإجابة: (جـ). <b>السبب:</b> الكتاب: النتائج بقدر جودة البيانات، والمنطق قد يكون صندوقًا أسود، فيبقى دعمًا للحكم البشري.'}
+]},
+{k:'eng',title:'فكر كمهندس — مدرستك والبيانات',items:[
+ {t:'open',q:'(١) حدد الطريقة: (i) الإشارة مبكرًا إلى الطلاب الذين قد يحتاجون دعمًا إضافيًا، و(ii) اكتشاف مجموعات طبيعية من عادات الدراسة لم تكن معروفة. سمِّ نوع التعلم المناسب لكل مهمة، وعنصر بيانات واحدًا ستحتاج المدرسة إلى جمعه، ونوع طالب واحد قد تفوته تلك البيانات.',a:'<ul><li><b>(i) الإشارة المبكرة:</b> تعلم <b>خاضع للإشراف</b> (تصنيف)، لأن لدينا سجلًا لطلاب احتاجوا دعمًا فعلًا (وسوم). عنصر بيانات: درجات الاختبارات القصيرة وحضور الحصص. وقد يفوت البيانات طالب يتغيّب كثيرًا فلا تُسجَّل درجاته.</li><li><b>(ii) عادات الدراسة:</b> تعلم <b>غير خاضع للإشراف</b> (تجميع)، لأننا نبحث عن بنية دون وسوم. عنصر بيانات: ساعات الدراسة الأسبوعية ومكان الدراسة. وقد يفوت البيانات طالب لا يستخدم المنصة فلا تُسجَّل ساعاته.</li></ul>'},
+ {t:'open',q:'(٢) حلل المخاطر: سمِّ طريقة واحدة يمكن أن تكون بها بيانات التدريب للمهمة (i) متحيزة، وقل الضرر الذي يمكن أن تسببه مشكلة الصندوق الأسود إذا تصرف معلم بناءً على إشارة دون فهمها.',a:'<ul><li><b>تحيز محتمل:</b> إذا شملت بيانات التدريب فقط الطلاب الذين طلبوا المساعدة بالفعل، فسيتعلم النموذج أن «من يطلب المساعدة هو من يحتاجها»، ويغفل من يحتاجها ولا يطلبها.</li><li><b>ضرر الصندوق الأسود:</b> إذا تصرف المعلم على إشارة لا يفهم أساسها فقد يوجّه الدعم لطالب في غير حاجة، أو يصنّف طالبًا بالضعف فيتأثر تعامله معه، دون أن يستطيع أحد تفسير سبب الإشارة.</li><li><b>العلاج:</b> بيانات تمثل كل الطلاب، ومراجعة بشرية للإشارات قبل أي قرار، وتوضيح حدود النموذج.</li></ul>'},
+ {t:'open',q:'(٣) حدد دور الإنسان: اذكر القرارات التي ستبقى فيها إنسانًا مسؤولًا، والقرارات التي ستسمح فيها للنموذج بالمساعدة، ولماذا. وما الضمانة الواحدة التي لن تُزيلها أبدًا؟',a:'<ul><li><b>قرارات تبقى بشرية:</b> منح الدعم، وتصنيف الطالب، وأي قرار يؤثر على مساره — لأنها عالية الخطر ولا يجوز أن يقررها نموذج لا يُفهم أساسه.</li><li><b>قرارات يساعد فيها النموذج:</b> ترتيب قائمة الطلاب للمراجعة، وتنبيه المعلم إلى نمط في الدرجات.</li><li><b>لماذا:</b> كلما ارتفعت خطورة القرار زاد الاحتياج إلى رقابة بشرية، والنموذج دعم لا بديل.</li><li><b>الضمانة:</b> مراجعة بشرية قبل أي إجراء يخص طالبًا — لا يُتخذ قرار فردي على أساس إشارة النموذج وحدها.</li></ul>'}
+]},
+{k:'apply',title:'طبق ما تعلمته',items:[
+ {t:'open',q:'يريد بنك برنامجًا يقرأ كل طلب قرض ويشير إلى الطلبات التي تبدو محفوفة بالمخاطر ليراجعها موظف بشري. سمِّ نوع التعلم، وسمة واحدة قد يستخدمها النموذج، واشرح لماذا يجب أن يبقى الموظف في الحلقة.',a:'<ul><li><b>نوع التعلم:</b> تعلم خاضع للإشراف — تصنيف، لأن لدينا طلبات سابقة معروفة النتيجة (سُدّدت أو تعثّرت).</li><li><b>سمة:</b> نسبة الالتزام الشهري إلى الدخل، أو تاريخ السداد السابق، أو مدة العمل الحالية.</li><li><b>لماذا يبقى الموظف:</b> القرار عالي الخطورة ومكلف، ومنطق النموذج قد يكون صندوقًا أسود؛ والبيانات قد تكون متحيزة ضد فئة من العملاء. فالإشارة توجّه المراجعة، والقرار يبقى لإنسان مسؤول.</li></ul>'}
+]},
+{k:'ex2',title:'تمارين',items:[
+ {t:'open',q:'(١) املأ الفراغات: يبني التعلم الآلي نماذج تتعلم أنماطًا من البيانات لتؤدي مهمة على بيانات جديدة. يركز الدرس على التعلم (١) من أمثلة ذات أهداف معروفة، و(٢) للبحث عن بنية بلا أهداف معروفة، و(٣) الذي يتعلم من (٤) خلال التفاعل. وفي (٥) نتنبأ بالفئة باستخدام (٦) أو تمثيلات مناسبة، بينما يقسم (٧) البيانات إلى عناقيد وفق مقياس تشابه وإعدادات محددة.',a:'<ul><li>(١) <b>الخاضع للإشراف</b>.</li><li>(٢) <b>غير الخاضع للإشراف</b>.</li><li>(٣) <b>التعلم المعزز</b>.</li><li>(٤) <b>المكافآت</b> (خلال التفاعل).</li><li>(٥) <b>التصنيف</b>.</li><li>(٦) <b>السمات</b>.</li><li>(٧) <b>التجميع</b>.</li></ul>'},
+ {t:'open',q:'(٢) تم تدريب نموذج للتعرف على الوجوه بشكل أساسي على مجموعة واحدة من الأشخاص ويعمل بشكل سيء مع مجموعات أخرى. اشرح كيف تسببت بيانات التدريب المتحيزة في ذلك، واذكر تغييرًا واحدًا في البيانات من شأنه أن يقلل التحيز.',a:'<ul><li><b>كيف:</b> النموذج تعلم الأنماط الموجودة في عينة واحدة فقط، فصار يراها «المعيار»، ولا يجد في غيرها ما تعلمه؛ وزيادة البيانات وحدها لا تكفي إن كانت من النوع نفسه.</li><li><b>التغيير:</b> أن تشمل بيانات التدريب مجموعات متنوعة من الأشخاص (أعمار، ملامح، إضاءة، زوايا) بجودة مناسبة، ثم إعادة التقييم على مجموعات لم تظهر في التدريب.</li></ul>'},
+ {t:'mcq',q:'(٣-١) اختر الذي يصف بأنسب طريقة الفرق بين البرمجة التقليدية والتعلم الآلي.',o:['أ) في البرمجة التقليدية يقدم البشر قواعد القرار؛ وفي التعلم الآلي يكتشف الحاسوب قواعد القرار من البيانات بنفسه.','ب) البرمجة التقليدية تتطلب كميات كبيرة من البيانات، والتعلم الآلي يتطلب قواعد فقط.','جـ) البرمجة التقليدية تندرج ضمن الذكاء الاصطناعي لكن التعلم الآلي لا يندرج.','د) البرمجة التقليدية تتعامل مع مشكلات جديدة والتعلم الآلي مع مشكلات ثابتة فقط.'],c:0,ex:'الإجابة: (أ). <b>ولماذا البقية خطأ:</b> العكس هو الصحيح في (ب) و(د)، و(جـ) عكس العلاقة الصحيحة.'},
+ {t:'mcq',q:'(٣-٢) توجد كميات كبيرة من نصوص المقالات الإخبارية وفئاتها، وتريد تحديد فئة المقالات الجديدة تلقائيًا. الأنسب:',o:['أ) تعلم معزز','ب) تجميع','جـ) تصنيف'],c:2,ex:'الإجابة: (جـ). توجد فئات معروفة (وسوم) فالمهمة تصنيف.'},
+ {t:'mcq',q:'(٣-٢) لديك سجلات للمنتجات التي اشتراها المستخدمون وتريد إيجاد مجموعات من المستخدمين ذوي اتجاهات الشراء المتشابهة. الأنسب:',o:['أ) تعلم معزز','ب) تجميع','جـ) تصنيف'],c:1,ex:'الإجابة: (ب). لا وسوم، والمطلوب بنية تجميعية.'},
+ {t:'mcq',q:'(٣-٢) تريد أن يلعب حاسوب لعبة ويتعلم العمليات التي تؤدي إلى درجات عالية بالتجربة والخطأ. الأنسب:',o:['أ) تعلم معزز','ب) تجميع','جـ) تصنيف'],c:0,ex:'الإجابة: (أ). مكافأة من التفاعل مع البيئة.'},
+ {t:'open',q:'سؤال على نمط الامتحان [٦ درجات]: اشرح لماذا يجب أن يدعم التعلم الآلي الحكم البشري بدلًا من استبداله.',a:'<ul><li><b>البيانات قد تكون متحيزة:</b> التحيز في بيانات التدريب ينتقل إلى أحكام النموذج، فيظلم فئات لم تُمثَّل جيدًا.</li><li><b>المنطق قد يكون صندوقًا أسود:</b> يصعب رؤية أساس الحكم، فلا يستطيع أحد تفسير القرار أو تصحيحه.</li><li><b>النتائج تعتمد على الاختيارات البشرية:</b> البشر يحددون المهمة والبيانات ودالة الهدف وطريقة التقييم، فلا يعمل النموذج بمعزل عنهم.</li><li><b>خطورة القرار:</b> كلما ارتفعت تكلفة الخطأ زاد الاحتياج إلى رقابة بشرية ومراجعة قبل الإجراء.</li><li><b>الخلاصة:</b> التعلم الآلي أداة تزيد السرعة وتكشف الأنماط، والإنسان في الحلقة يبقى مسؤولًا عن القرار.</li></ul>'}
+]}
+];
+
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['kinds','البرمجة والأنواع'],['classify','التصنيف والتجميع'],['limits','الحدود'],['quiz','أسئلة الكتاب'],['exams','نماذج الامتحان']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+const init={},F={};
+function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+ if(!TABS.some(t=>t[0]===h))h='intro';
+ $$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);
+ $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});
+ if(F[h]&&!init[h]){init[h]=1;F[h]()}
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- interactions ---------- */
+const PK=[
+ {q:'١. فرز رسائل البريد إلى «مزعجة» أو «عادية»، وبيانات التدريب تحمل الفئة الصحيحة لكل رسالة.',o:['تصنيف','تجميع','تعلم معزز'],c:0,ex:'تصنيف: تعلم خاضع للإشراف من أمثلة موسومة بفئات معروفة.'},
+ {q:'٢. إيجاد مجموعات من العملاء ذوي اتجاهات الشراء المتشابهة من بيانات شراء بلا تصنيفات.',o:['تصنيف','تجميع','تعلم معزز'],c:1,ex:'تجميع: بيانات بلا وسوم، والبحث عن بنية تجميعية وفق مقياس التشابه.'},
+ {q:'٣. جعل روبوت يمشي ويتعلم الحركات من التجربة والخطأ.',o:['تصنيف','تجميع','تعلم معزز'],c:2,ex:'تعلم معزز: وكيل يتفاعل مع بيئة ويتلقى مكافأة.'},
+ {q:'٤. تحديد فئة مقال إخباري جديد بعد التدريب على مقالات مصنفة (سياسة، اقتصاد، رياضة).',o:['تصنيف','تجميع','تعلم معزز'],c:0,ex:'تصنيف: التنبؤ بالفئة بعد التدريب على أمثلة موسومة.'},
+ {q:'٥. لعبة يلعبها الحاسوب ويتعلم العمليات التي تؤدي إلى درجات عالية بالتجربة.',o:['تصنيف','تجميع','تعلم معزز'],c:2,ex:'تعلم معزز: المكافأة هي الدرجة.'},
+ {q:'٦. مهمة لها قاعدة بسيطة يمكن للإنسان كتابتها بالفعل (مثل مجموع عددين صحيحين).',o:['تعلم آلي','برمجة تقليدية'],c:1,ex:'برمجة تقليدية: القاعدة مكتوبة أصلًا، فلا حاجة لتعلم.'}
+];
+F.classify=()=>{const host=$('#pick');
+ host.innerHTML=PK.map((x,i)=>`<div class="q" data-i="${i}"><p>${esc(x.q)}</p><div class="opts">${x.o.map((o,j)=>`<button class="btn" type="button" data-k="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
+ host.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;
+  const card=b.closest('.q');if(card.dataset.done)return;card.dataset.done='1';
+  const x=PK[+card.dataset.i],ok=+b.dataset.k===x.c;
+  card.classList.add(ok?'done-good':'done-bad');
+  card.querySelector('.fb').textContent=(ok?'صحيح. ':'غير صحيح. ')+x.ex;
+  $$('.opts button',card).forEach(z=>z.disabled=true);};};
+
+/* ---------- question bank ---------- */
+function cardTF(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><div class="opts"><button class="btn" type="button" data-v="1">صح</button><button class="btn" type="button" data-v="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`}
+function cardMCQ(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><div class="opts">${it.o.map((o,i)=>`<button class="btn" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`}
+function cardOpen(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><textarea class="inp" rows="3" placeholder="اكتب إجابتك هنا قبل أن تعرض الإجابة النموذجية…" aria-label="إجابتك"></textarea><div><button class="btn primary" type="button" data-a="reveal">أظهر الإجابة النموذجية</button></div><div class="model" hidden>${it.a}</div></div>`}
+function cardFill(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p>${it.blanks.map(b=>`<div class="row" style="display:flex;gap:8px;align-items:center;margin:6px 0"><span class="tag">(${b.n})</span><input class="inp" data-b="${b.n}" aria-label="الفراغ ${b.n}" style="flex:1"></div>`).join('')}<div><button class="btn primary" type="button" data-a="check">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`}
+
+F.quiz=()=>{
+ const host=$('#qb');
+ host.innerHTML=QB.map(s=>`<section class="panel te-sec" data-k="${s.k}" style="margin-bottom:14px"><h2>${esc(s.title)}</h2><div class="qwrap" style="display:grid;gap:10px">${s.items.map((it,i)=>{const k=s.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):it.t==='fill'?cardFill(k,it):cardOpen(k,it);}).join('')}</div></section>`).join('');
+ host.onclick=e=>{
+  const card=e.target.closest('.q');if(!card)return;
+  const s=QB.find(x=>x.k===card.closest('.te-sec').dataset.k);
+  const it=s.items[+card.dataset.k.split('-')[1]];
+  if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
+  if(e.target.dataset.a==='check'){
+    let ok=0,tot=it.blanks.length;
+    it.blanks.forEach(b=>{const inp=card.querySelector(`input[data-b="${b.n}"]`);const val=(inp.value||'').trim();
+      const good=val===b.a||(b.alt||[]).includes(val);
+      inp.style.borderColor=good?'#12813f':'#c02626';if(good)ok++;});
+    card.querySelector('.fb').textContent=ok===tot?'إجابة صحيحة كاملة.':`أصبت ${ok} من ${tot}. راجع الإجابة الصحيحة: ${it.blanks.map(b=>`(${b.n}) ${b.a}`).join(' · ')}`;
+    return}
+  if(e.target.dataset.v!==undefined||e.target.dataset.i!==undefined){
+    if(card.dataset.done)return;card.dataset.done='1';
+    const ok=e.target.dataset.v!==undefined?(e.target.dataset.v==='1')===(it.v===true):(+e.target.dataset.i===it.c);
+    card.classList.add(ok?'done-good':'done-bad');
+    card.querySelector('.fb').innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+(it.ex||it.fb||'');
+    $$('.opts button',card).forEach(z=>z.disabled=true);}
+ };
+};
+
+
+F.exams=()=>{
+ const _P=PAPERS.map((p,i)=>({k:'p'+i,title:p.title,note:p.note,items:[].concat(p.items||[],(p.tf||[]).map(x=>({t:'tf',q:x.q,v:x.v,fb:x.fb})),(p.mcq||[]).map(x=>({t:'mcq',q:x.q,o:x.o,c:x.c,ex:x.ex})),(p.open?[{t:'open',q:p.open.q,a:p.open.a}]:[]))}));
+ const host=document.getElementById('ex');
+ if(!host) return;
+ host.innerHTML=_P.map(p=>`<section class="panel te-sec" data-k="${p.k}" style="margin-bottom:14px"><h2>${esc(p.title)}</h2>${p.note?`<p class="lead sm muted">${esc(p.note)}</p>`:''}<div class="qwrap" style="display:grid;gap:10px">${p.items.map((it,i)=>{const k=p.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):cardOpen(k,it);}).join('')}</div><span class="tag info">النتيجة: 0 من ${p.items.length}</span></section>`).join('');
+ host.onclick=e=>{
+  const card=e.target.closest('.q');if(!card)return;
+  if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
+  if(card.dataset.done)return;
+  const sec=card.closest('.te-sec');const p=_P.find(x=>x.k===sec.dataset.k);
+  const it=p.items[+card.dataset.k.split('-')[1]];
+  let ok=null;
+  if(e.target.dataset.v!==undefined) ok=(e.target.dataset.v==='1')===(it.v===true);
+  else if(e.target.dataset.i!==undefined) ok=(+e.target.dataset.i===it.c);
+  if(ok===null) return;
+  card.dataset.done='1';
+  card.classList.add(ok?'done-good':'done-bad');
+  card.querySelector('.fb').innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+(it.ex||it.fb||'');
+  $$('.opts button',card).forEach(z=>z.disabled=true);
+ };
+};
+
+route();
+})();
+
+</script>
+
+
