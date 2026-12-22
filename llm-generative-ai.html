@@ -213,7 +213,23 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;backgro
   <p class="muted">قد يحسن <bdi>RLHF</bdi> اتباع التعليمات والأسلوب وبعض جوانب السلامة، لكنه لا يضمن الحقيقة أو الأمان أو ملاءمة كل مخرج. وتعود جودة المساعد أيضًا إلى التدريب المسبق وطرق الضبط الأخرى وتصميم النظام والأدوات والتقييم المستمر.</p>
  </div>
 
- <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-7-3-p71.png" alt="شكل 7.3.2 — RLHF: تصبح التقييمات البشرية مكافآت تضبط النموذج" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.3.2 — RLHF: تصبح التقييمات البشرية مكافآت تضبط النموذج</b><br>المراحل الثلاث: التدريب الأولي، ثم التقييم البشري، ثم الضبط عبر التعلم المعزز.</figcaption></figure>
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><svg viewBox="0 0 620 256" width="100%" style="display:block;height:auto" role="img" aria-label="الشكل 7.3.2 — RLHF: تصبح التقييمات البشرية مكافآت تضبط النموذج">
+  <defs><marker id="ar732" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect x="430" y="34" width="170" height="86" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="515" y="70" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1e3a8a">النموذج</text>
+  <text x="515" y="96" text-anchor="middle" font-size="14.5" fill="#1d4ed8">ينتج إجابات</text>
+  <rect x="225" y="34" width="170" height="86" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="310" y="70" text-anchor="middle" font-size="16.5" font-weight="700" fill="#713f12">تقييم بشري</text>
+  <text x="310" y="96" text-anchor="middle" font-size="14.5" fill="#854d0e">ترتيب الإجابات</text>
+  <rect x="20" y="34" width="170" height="86" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="105" y="70" text-anchor="middle" font-size="16.5" font-weight="700" fill="#14532d">نموذج المكافأة</text>
+  <text x="105" y="96" text-anchor="middle" font-size="14.5" fill="#15803d">يحوّل التقييم رقمًا</text>
+  <line x1="426" y1="77" x2="399" y2="77" stroke="#475569" stroke-width="2" marker-end="url(#ar732)"/>
+  <line x1="221" y1="77" x2="194" y2="77" stroke="#475569" stroke-width="2" marker-end="url(#ar732)"/>
+  <path d="M105 126 C105 190, 515 190, 515 126" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar732)"/>
+  <text x="310" y="182" text-anchor="middle" font-size="14.5" fill="#475569">المكافأة تعود لتضبط أوزان النموذج</text>
+  <text x="310" y="232" text-anchor="middle" font-size="15.5" fill="#334155">الدورة تتكرر حتى تصبح الإجابات أقرب لما يفضّله البشر</text>
+</svg><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.3.2 — RLHF: تصبح التقييمات البشرية مكافآت تضبط النموذج</b><br>المراحل الثلاث: التدريب الأولي، ثم التقييم البشري، ثم الضبط عبر التعلم المعزز.</figcaption></figure>
 </section>
 
 <section class="view" id="v-multi" hidden>

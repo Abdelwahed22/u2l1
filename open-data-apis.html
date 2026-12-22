@@ -191,7 +191,23 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;backgro
   <p class="muted">JSON صيغة نصية شائعة لتمثيل البيانات المهيكلة باستخدام كائنات ومصفوفات وقيم مختلفة. تدعمها لغات وأدوات كثيرة، لكنها ليست الصيغة الوحيدة التي قد تستخدمها API.</p>
  </div>
 
- <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-5-3-p22.png" alt="شكل 5.3.1 — استرجاع البيانات عبر واجهة برمجة التطبيقات (API): الطلب والاستجابة" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 5.3.1 — استرجاع البيانات عبر واجهة برمجة التطبيقات (API): الطلب والاستجابة</b><br>يوضح الشكل العميل يرسل طلبًا إلى نقطة نهاية، والخادم يعيد استجابة قد تكون JSON أو رسالة خطأ.</figcaption></figure>
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><svg viewBox="0 0 620 322" width="100%" style="display:block;height:auto" role="img" aria-label="الشكل 5.3.1 — استرجاع البيانات عبر واجهة برمجة التطبيقات (API): الطلب والاستجابة">
+  <defs><marker id="ar53" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect x="410" y="40" width="190" height="110" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="505" y="82" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">العميل</text>
+  <text x="505" y="110" text-anchor="middle" font-size="15.5" fill="#1d4ed8">تطبيق أو متصفح</text>
+  <rect x="20" y="40" width="190" height="110" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="115" y="82" text-anchor="middle" font-size="19" font-weight="700" fill="#14532d">الخادم</text>
+  <text x="115" y="110" text-anchor="middle" font-size="15.5" fill="#15803d">واجهة <tspan direction="ltr">API</tspan></text>
+  <line x1="406" y1="78" x2="216" y2="78" stroke="#475569" stroke-width="2" marker-end="url(#ar53)"/>
+  <text x="311" y="66" text-anchor="middle" font-size="15.5" fill="#334155">١ طلب <tspan direction="ltr">HTTPS GET</tspan></text>
+  <line x1="216" y1="126" x2="406" y2="126" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar53)"/>
+  <text x="311" y="150" text-anchor="middle" font-size="15.5" fill="#475569">٢ استجابة <tspan direction="ltr">JSON</tspan></text>
+  <rect x="120" y="172" width="380" height="88" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="310" y="200" text-anchor="middle" font-size="14.5" fill="#334155" direction="ltr" style="unicode-bidi:isolate">GET https://api.example.com/data</text>
+  <text x="310" y="228" text-anchor="middle" font-size="14.5" fill="#334155" direction="ltr" style="unicode-bidi:isolate">200 OK - {"temp": 24, "city": "Cairo"}</text>
+  <text x="310" y="292" text-anchor="middle" font-size="15" fill="#64748b">الطلب يحدد المورد، والاستجابة تعيد البيانات بصيغة منظمة</text>
+</svg><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 5.3.1 — استرجاع البيانات عبر واجهة برمجة التطبيقات (API): الطلب والاستجابة</b><br>يوضح الشكل العميل يرسل طلبًا إلى نقطة نهاية، والخادم يعيد استجابة قد تكون JSON أو رسالة خطأ.</figcaption></figure>
 </section>
 
 <section class="view" id="v-licence" hidden>

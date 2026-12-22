@@ -207,7 +207,28 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;backgro
   <p class="muted">يهدف التدريب إلى إيجاد معلمات تقلل الخسارة وتحسن الأداء، لكن انخفاض خطأ التدريب وحده لا يكفي؛ فقد يحدث فرط التخصيص، لذلك نقيّم النموذج على بيانات منفصلة لم تستخدم في تعديل معلماته.</p>
  </div>
 
- <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-7-2-p62.png" alt="شكل 7.2.2 — تقوم الخلية العصبية بترجيح مدخلاتها، وجمعها، وتمرير النتيجة" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.2.2 — تقوم الخلية العصبية بترجيح مدخلاتها، وجمعها، وتمرير النتيجة</b><br>مثال الكتاب: أربعة مدخلات لكل منها وزن (كبير/متوسط/صغير) يُضرب فيها ثم تُجمع، والناتج ينتقل إلى الطبقة التالية.</figcaption></figure>
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><svg viewBox="0 0 620 250" width="100%" style="display:block;height:auto" role="img" aria-label="الشكل 7.2.2 — تقوم الخلية العصبية بترجيح مدخلاتها، وجمعها، وتمرير النتيجة">
+  <defs><marker id="ar722" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <g font-size="15" fill="#334155">
+    <text x="60" y="70">مدخل ١</text><text x="60" y="130">مدخل ٢</text><text x="60" y="190">مدخل ٣</text>
+  </g>
+  <g stroke="#475569" stroke-width="2">
+    <line x1="110" y1="64" x2="250" y2="120" marker-end="url(#ar722)"/>
+    <line x1="110" y1="124" x2="250" y2="124" marker-end="url(#ar722)"/>
+    <line x1="110" y1="184" x2="250" y2="128" marker-end="url(#ar722)"/>
+  </g>
+  <g font-size="13.5" fill="#64748b">
+    <text x="170" y="80">وزن ١</text><text x="170" y="118">وزن ٢</text><text x="170" y="172">وزن ٣</text>
+  </g>
+  <circle cx="290" cy="124" r="40" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="290" y="120" text-anchor="middle" font-size="14" fill="#1e3a8a">جمع</text>
+  <text x="290" y="140" text-anchor="middle" font-size="13" fill="#1d4ed8">+ دالة تنشيط</text>
+  <line x1="332" y1="124" x2="430" y2="124" stroke="#475569" stroke-width="2" marker-end="url(#ar722)"/>
+  <text x="381" y="112" text-anchor="middle" font-size="13.5" fill="#64748b">النتيجة</text>
+  <rect x="436" y="96" width="160" height="56" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="516" y="130" text-anchor="middle" font-size="16" fill="#14532d">مخرج الخلية</text>
+  <text x="310" y="228" text-anchor="middle" font-size="15" fill="#475569">كل مدخل يُضرب بوزنه، ثم تُجمع النتائج وتمرّر عبر دالة التنشيط</text>
+</svg><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.2.2 — تقوم الخلية العصبية بترجيح مدخلاتها، وجمعها، وتمرير النتيجة</b><br>مثال الكتاب: أربعة مدخلات لكل منها وزن (كبير/متوسط/صغير) يُضرب فيها ثم تُجمع، والناتج ينتقل إلى الطبقة التالية.</figcaption></figure>
 </section>
 
 <section class="view" id="v-deep" hidden>
@@ -235,7 +256,25 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;backgro
   <p class="muted">وقد يقارب أداء البشر أو يتفوق عليه في اختبار محدد، لكنه قد يفشل خارج ظروف التقييم ولا يعني امتلاك ذكاء عام.</p>
  </div>
 
- <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-7-2-p63.png" alt="شكل 7.2.3 — التعلم العميق: البناء الهرمي للسمات" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.2.3 — التعلم العميق: البناء الهرمي للسمات</b><br>من الحواف وتغيرات اللون (الطبقة الضحلة) إلى الأجزاء (الوسطى) إلى الجسم كله (العميقة).</figcaption></figure>
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><svg viewBox="0 0 620 226" width="100%" style="display:block;height:auto" role="img" aria-label="الشكل 7.2.3 — التعلم العميق: البناء الهرمي للسمات">
+  <defs><marker id="ar723" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+  <rect x="20" y="40" width="120" height="120" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="80" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">الصورة</text>
+  <text x="80" y="108" text-anchor="middle" font-size="14" fill="#475569">بكسلات</text>
+  <line x1="144" y1="100" x2="176" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#ar723)"/>
+  <rect x="182" y="40" width="120" height="120" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="242" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1e3a8a">الحواف</text>
+  <text x="242" y="108" text-anchor="middle" font-size="14" fill="#1d4ed8">خطوط وزوايا</text>
+  <line x1="306" y1="100" x2="338" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#ar723)"/>
+  <rect x="344" y="40" width="120" height="120" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="404" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#713f12">الأجزاء</text>
+  <text x="404" y="108" text-anchor="middle" font-size="14" fill="#854d0e">عيون وأنف وفم</text>
+  <line x1="468" y1="100" x2="500" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#ar723)"/>
+  <rect x="506" y="40" width="100" height="120" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="556" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#14532d">الوجه</text>
+  <text x="556" y="108" text-anchor="middle" font-size="14" fill="#15803d">الكائن</text>
+  <text x="310" y="204" text-anchor="middle" font-size="15" fill="#475569">الطبقات تبني السمات من البسيط إلى المركّب</text>
+</svg><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.2.3 — التعلم العميق: البناء الهرمي للسمات</b><br>من الحواف وتغيرات اللون (الطبقة الضحلة) إلى الأجزاء (الوسطى) إلى الجسم كله (العميقة).</figcaption></figure>
 </section>
 
 <section class="view" id="v-quiz" hidden>

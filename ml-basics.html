@@ -186,7 +186,27 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;backgro
  </table></div>
  <p class="muted">يتحدد اختيار الطريقة بنوع البيانات المتوفرة وطبيعة المشكلة: الخاضع للإشراف عندما توجد قيم أو فئات مستهدفة معروفة ونريد التنبؤ بقيم جديدة؛ وغير الخاضع عندما تريد استكشاف بنية أو أنماط في بيانات بلا أهداف معروفة؛ والمعزز عندما تستطيع تعريف هدف أو مكافأة ويمكن للوكيل التفاعل المتكرر مع بيئة مناسبة.</p></div>
 
- <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-7-1-p53.png" alt="شكل 7.1.1 — الأنواع الثلاثة للتعلم الآلي والبيانات التي يستخدمها كل منها" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.1.1 — الأنواع الثلاثة للتعلم الآلي والبيانات التي يستخدمها كل منها</b><br>التعلم الخاضع للإشراف (بيانات موسومة)، وغير الخاضع (بيانات بلا وسوم)، والمعزز (بيانات وأفعال ومكافآت).</figcaption></figure>
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><svg viewBox="0 0 620 270" width="100%" style="display:block;height:auto" role="img" aria-label="الشكل 7.1.1 — الأنواع الثلاثة للتعلم الآلي والبيانات التي يستخدمها كل منها">
+  <rect x="410" y="30" width="190" height="180" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="505" y="64" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">التعلم بإشراف</text>
+  <text x="505" y="96" text-anchor="middle" font-size="16" fill="#1d4ed8">بيانات موسومة</text>
+  <text x="505" y="124" text-anchor="middle" font-size="15.5" fill="#1e40af">المدخل + الإجابة</text>
+  <text x="505" y="152" text-anchor="middle" font-size="15.5" fill="#1e40af">الهدف: التنبؤ</text>
+  <text x="505" y="184" text-anchor="middle" font-size="15.5" fill="#1e40af">تصنيف · انحدار</text>
+  <rect x="215" y="30" width="190" height="180" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="310" y="64" text-anchor="middle" font-size="19" font-weight="700" fill="#14532d">بدون إشراف</text>
+  <text x="310" y="96" text-anchor="middle" font-size="16" fill="#15803d">بيانات غير موسومة</text>
+  <text x="310" y="124" text-anchor="middle" font-size="15.5" fill="#166534">المدخل فقط</text>
+  <text x="310" y="152" text-anchor="middle" font-size="15.5" fill="#166534">الهدف: كشف البنية</text>
+  <text x="310" y="184" text-anchor="middle" font-size="15.5" fill="#166534">تجميع · تقليل أبعاد</text>
+  <rect x="20" y="30" width="190" height="180" rx="12" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="115" y="64" text-anchor="middle" font-size="19" font-weight="700" fill="#713f12">بالتعزيز</text>
+  <text x="115" y="96" text-anchor="middle" font-size="16" fill="#854d0e">تجربة ومكافأة</text>
+  <text x="115" y="124" text-anchor="middle" font-size="15.5" fill="#a16207">الوكيل يتصرف</text>
+  <text x="115" y="152" text-anchor="middle" font-size="15.5" fill="#a16207">الهدف: أقصى مكافأة</text>
+  <text x="115" y="184" text-anchor="middle" font-size="15.5" fill="#a16207">لعبة · روبوت</text>
+  <text x="310" y="246" text-anchor="middle" font-size="15.5" fill="#475569">الفرق الأساسي: نوع البيانات المتاحة وطريقة التعلم</text>
+</svg><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.1.1 — الأنواع الثلاثة للتعلم الآلي والبيانات التي يستخدمها كل منها</b><br>التعلم الخاضع للإشراف (بيانات موسومة)، وغير الخاضع (بيانات بلا وسوم)، والمعزز (بيانات وأفعال ومكافآت).</figcaption></figure>
 </section>
 
 <section class="view" id="v-classify" hidden>
@@ -203,7 +223,49 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;backgro
  </div>
  <div class="panel"><h3>جرّب: أي طريقة لهذا الموقف؟</h3><div class="qwrap" id="pick" style="display:grid;gap:10px"></div></div>
 
- <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-7-1-p54.png" alt="شكل 7.1.2 — التصنيف: تعلم حد فاصل من بيانات موسومة، ثم تصنيف بيانات جديدة" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.1.2 — التصنيف: تعلم حد فاصل من بيانات موسومة، ثم تصنيف بيانات جديدة</b><br>الشكل يوضح تعلم خط فاصل من البيانات الموسومة، ثم استخدامه في تصنيف مثال جديد.</figcaption></figure>
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><svg viewBox="0 0 620 300" width="100%" style="display:block;height:auto" role="img" aria-label="الشكل 7.1.2 — التصنيف: تعلم حد فاصل من بيانات موسومة، ثم تصنيف بيانات جديدة">
+  <rect x="20" y="26" width="180" height="200" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="110" y="18" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">بيانات موسومة</text>
+  <circle cx="119" cy="125" r="5" fill="#2563eb"/>
+  <circle cx="134" cy="151" r="5" fill="#2563eb"/>
+  <circle cx="141" cy="195" r="5" fill="#2563eb"/>
+  <circle cx="43" cy="179" r="5" fill="#f97316"/>
+  <circle cx="139" cy="123" r="5" fill="#2563eb"/>
+  <circle cx="123" cy="73" r="5" fill="#f97316"/>
+  <circle cx="155" cy="100" r="5" fill="#2563eb"/>
+  <circle cx="54" cy="155" r="5" fill="#f97316"/>
+  <circle cx="100" cy="123" r="5" fill="#f97316"/>
+  <circle cx="88" cy="199" r="5" fill="#2563eb"/>
+  <circle cx="53" cy="123" r="5" fill="#f97316"/>
+  <circle cx="41" cy="115" r="5" fill="#f97316"/>
+  <circle cx="92" cy="131" r="5" fill="#f97316"/>
+  <circle cx="63" cy="159" r="5" fill="#f97316"/>
+  <circle cx="60" cy="78" r="5" fill="#f97316"/>
+  <circle cx="57" cy="173" r="5" fill="#f97316"/>
+  <line x1="40" y1="196" x2="180" y2="66" stroke="#334155" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="110" y="252" text-anchor="middle" font-size="15" fill="#475569">التعلم يجد حدًا فاصلًا</text>
+  <rect x="320" y="26" width="180" height="200" rx="12" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="410" y="18" text-anchor="middle" font-size="16.5" font-weight="700" fill="#0f172a">بيانات جديدة</text>
+  <circle cx="399" cy="155" r="5" fill="#2563eb"/>
+  <circle cx="374" cy="95" r="5" fill="#f97316"/>
+  <circle cx="363" cy="61" r="5" fill="#f97316"/>
+  <circle cx="383" cy="188" r="5" fill="#2563eb"/>
+  <circle cx="399" cy="80" r="5" fill="#f97316"/>
+  <circle cx="382" cy="70" r="5" fill="#f97316"/>
+  <circle cx="433" cy="157" r="5" fill="#2563eb"/>
+  <circle cx="361" cy="175" r="5" fill="#f97316"/>
+  <circle cx="432" cy="168" r="5" fill="#2563eb"/>
+  <circle cx="360" cy="103" r="5" fill="#f97316"/>
+  <circle cx="370" cy="73" r="5" fill="#f97316"/>
+  <circle cx="354" cy="93" r="5" fill="#f97316"/>
+  <circle cx="404" cy="76" r="5" fill="#f97316"/>
+  <circle cx="439" cy="158" r="5" fill="#2563eb"/>
+  <circle cx="441" cy="86" r="5" fill="#f97316"/>
+  <circle cx="457" cy="134" r="5" fill="#2563eb"/>
+  <line x1="340" y1="196" x2="480" y2="66" stroke="#334155" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="410" y="252" text-anchor="middle" font-size="15" fill="#475569">الحد نفسه يصنّفها</text>
+  <text x="310" y="286" text-anchor="middle" font-size="15.5" fill="#334155">التصنيف يتعلم من الأمثلة الموسومة ثم يطبّق ما تعلمه</text>
+</svg><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.1.2 — التصنيف: تعلم حد فاصل من بيانات موسومة، ثم تصنيف بيانات جديدة</b><br>الشكل يوضح تعلم خط فاصل من البيانات الموسومة، ثم استخدامه في تصنيف مثال جديد.</figcaption></figure>
 </section>
 
 <section class="view" id="v-limits" hidden>
