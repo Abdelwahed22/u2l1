@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ١ · الدرس 1-3: الذكاء الاصطناعي في الحياة اليومية والصناعة — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا. الدرس 1-3: الذكاء الاصطناعي في الحياة اليومية والصناعة، الخدمات اليومية والقطاعات الصناعية، وما يبرع فيه الذكاء الاصطناعي وما يتطلب الحذر، ومشكلة الصندوق الأسود، مع أسئلة الكتاب ونماذج الامتحان ونماذج الإجابة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start;gap:8px}
+.era{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.9}
+.era dl{margin:0;display:grid;gap:4px}
+.era dt{font-weight:700;font-family:var(--f-d);font-size:.92rem;color:var(--accent)}
+.era dd{margin:0 0 6px}
+
+@media (max-width:560px){
+ .q .row{flex-wrap:wrap}
+ .q .row>span{flex:1 1 100%;min-width:0}
+ .q .row select.inp,.q .row input.inp{max-width:100%;width:100%}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u1l3"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main class="g">
+
+<section class="view" id="v-intro">
+ <div class="vh"><p class="kicker">Unit 1 · Lesson 1-3 · AI in Life and Industry</p><h1>الذكاء الاصطناعي في الحياة اليومية والصناعة</h1>
+ <p class="lead">أصبح الذكاء الاصطناعي جزءًا من خدمات يومية كثيرة: فقد تقترح منصة فيديو مقاطع تناسب اهتماماتك، ويجيب مساعد صوتي عن أسئلتك، وتترجم أداة نصًا إلى لغة أخرى. وفي الصناعة يمكن استخدامه لتحليل الصور الطبية، والتنبؤ بأعطال الآلات، وتحسين مسارات التوصيل.</p></div>
+
+ <div class="g2"><div class="panel">
+  <h3>أهداف الدرس</h3>
+  <ul>
+   <li>أعطي أمثلة على كيفية استخدام الذكاء الاصطناعي في الحياة اليومية ومختلف الصناعات.</li>
+   <li>أشرح ما يبرع فيه الذكاء الاصطناعي وما يتطلب الحذر عند استخدامه.</li>
+   <li>أقيّم استخدامًا للذكاء الاصطناعي في سياق محدد، وأبرّر الحاجة إلى الإشراف البشري عندما يكون أثر الخطأ أو القرار مرتفعًا.</li>
+  </ul>
+  <h3>السؤال الرئيسي</h3>
+  <p>أين يُستخدم الذكاء الاصطناعي في الحياة اليومية والصناعة، وما الذي يبرع فيه، وما الذي يتطلب الحذر؟</p>
+  <p class="muted">المفهوم: الأنظمة والقوة · المحتوى: الذكاء الاصطناعي · السياق: اقتصادي واجتماعي.</p>
+ </div>
+ <aside class="panel">
+  <h3>خريطة الدرس</h3>
+  <p><b>الفكرة الأساسية:</b> الذكاء الاصطناعي بارع في إيجاد الأنماط في البيانات، لكن الحكم البشري يبقى ضروريًا عندما يتعلق الأمر بالأخلاق والخصوصية والمسؤولية.</p>
+  <h3>المفاهيم الأساسية</h3>
+  <div class="row">
+   <span class="tag">نظام التوصية</span>
+   <span class="tag">المساعد الصوتي</span>
+   <span class="tag">الترجمة الآلية</span>
+   <span class="tag">التعرف على الوجه</span>
+   <span class="tag">التشخيص بالصور</span>
+   <span class="tag">الصيانة التنبؤية</span>
+   <span class="tag">مشكلة الصندوق الأسود</span>
+   <span class="tag">الهلوسة</span>
+  </div>
+  <h3>مسار التعلم</h3>
+  <ul class="muted">
+   <li>في القسم السابق <bdi>(1-2)</bdi> تعلمت ما هو الذكاء الاصطناعي وكيف يرتبط التعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي ببعضهم.</li>
+   <li>في هذا القسم <bdi>(1-3)</bdi> تتعلم أين تُستخدم هذه التقنيات في الحياة اليومية والصناعة.</li>
+   <li>في القسم التالي <bdi>(1-4)</bdi> تتعلم القضايا الأخلاقية التي تنشأ مع انتشار الذكاء الاصطناعي في المجتمع.</li>
+  </ul>
+ </aside></div>
+
+ <div class="panel">
+  <h3>استكشف (في ثنائيات)</h3>
+  <p>مع زميل، اذكرا ثلاث خدمات استُخدمت هذا الأسبوع تعتقدان أنها استخدمت الذكاء الاصطناعي (مثل توصية فيديو، أو مساعد صوتي، أو ترجمة). ولكل واحدة، توقّعا البيانات التي احتاجها الذكاء الاصطناعي لأداء مهمته. ثم قررا معًا: أي واحدة ستكون الأهم إذا ارتكبت خطأ؟</p>
+  <details><summary>لماذا يهم هذا السؤال الأخير؟</summary><p>لأن أثر الخطأ يختلف من خدمة إلى أخرى؛ فخطأ في توصية فيديو ليس كخطأ في تشخيص طبي. ولهذا يزيد الإشراف البشري كلما ارتفع أثر الخطأ أو خطورة القرار.</p></details>
+ </div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات الأساسية</h1><p class="lead">هذه التعريفات بصياغة الكتاب المدرسي نفسه.</p></div>
+ <div class="panel">
+  <div class="tw"><table>
+   <thead><tr><th>المصطلح</th><th>التعريف كما في الكتاب</th></tr></thead>
+   <tbody>
+    <tr><th>نظام التوصية</th><td>نظام يتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض التوصيات.</td></tr>
+    <tr><th>المساعد الصوتي</th><td>تقنية ذكاء اصطناعي تتعرف على الصوت، وتفهم الأوامر، وتنفذها.</td></tr>
+    <tr><th>الترجمة الآلية</th><td>ترجمة النص تلقائيًا إلى لغات مختلفة.</td></tr>
+    <tr><th>التعرف على الوجه</th><td>الكشف عن وجوه الأشخاص في الصور والتعرف عليها تلقائيًا.</td></tr>
+    <tr><th>الصيانة التنبؤية</th><td>استخدام البيانات للتنبؤ بأعطال الآلات أو المعدات قبل وقوعها.</td></tr>
+    <tr><th>مشكلة الصندوق الأسود</th><td>عندما يكون من غير الواضح كيف توصل الذكاء الاصطناعي إلى حكمه، فيفقد الوضوح حول كيفية اتخاذ الحكم.</td></tr>
+    <tr><th>الهلوسة</th><td>توليد معلومات غير صحيحة أو غير مدعومة تبدو مقنعة.</td></tr>
+   </tbody>
+  </table></div>
+  <p class="try"><b>نصيحة للمراجعة:</b> أربعة مصطلحات من هذه القائمة أسماء خدمات يومية، وثلاثة أسماء مخاطر. افصل بينهما في ذهنك قبل أن تحل أسئلة التصنيف.</p>
+ </div>
+</section>
+
+<section class="view" id="v-daily" hidden>
+ <div class="vh"><p class="kicker">Everyday Life</p><h1>١. الذكاء الاصطناعي في الحياة اليومية</h1>
+ <p class="lead">العديد من تقنيات الذكاء الاصطناعي مستخدمة بالفعل من حولنا. هذه أربع خدمات من الكتاب، ولكل خدمة دور محدد للذكاء الاصطناعي.</p></div>
+ <div class="g2"><div class="panel">
+  <p class="try"><b>جرّب:</b> اضغط على كل خدمة لترى دور الذكاء الاصطناعي فيها والأمثلة التي يذكرها الكتاب.</p>
+  <div class="flow" id="svc" role="group" aria-label="خدمات يومية تستخدم الذكاء الاصطناعي"></div>
+  <div class="era" id="svcd" aria-live="polite"></div>
+ </div>
+ <aside class="panel">
+  <h3>توقف وفكّر</h3>
+  <p>غالبًا ما تستخدم خدمات الذكاء الاصطناعي بياناتك الشخصية — ما تشاهده، وتشتريه، أو تقوله. لماذا يثير هذا مخاوف بشأن الخصوصية، ومن ينبغي أن يقرر كيفية استخدام بياناتك؟</p>
+  <details><summary>اعرض الإجابة</summary><p>لأن هذه البيانات تُستخدم في التنبؤ بالتفضيلات وعرض التوصيات، فتتحول تفاصيل سلوكك إلى مادة يستفيد منها النظام. والسؤال الأخلاقي هو: من ينبغي أن يقرر كيفية استخدام هذه البيانات؟ والكتاب يضع التعامل مع المعلومات الشخصية والبيانات الحساسة ضمن ما يتطلب الحذر، ويؤكد أن الحكم البشري ضروري عند الأخلاق والخصوصية والمسؤولية.</p></details>
+ </aside></div>
+</section>
+
+<section class="view" id="v-industry" hidden>
+ <div class="vh"><p class="kicker">Industry</p><h1>٢. الذكاء الاصطناعي في الصناعة</h1>
+ <p class="lead">يجري أيضًا إدخال تقنيات الذكاء الاصطناعي في مختلف الصناعات. هذه أربعة قطاعات من الكتاب.</p></div>
+ <div class="g2"><div class="panel">
+  <p class="try"><b>جرّب:</b> اضغط على كل قطاع لترى استخدامات الذكاء الاصطناعي فيه.</p>
+  <div class="flow" id="ind" role="group" aria-label="قطاعات صناعية تستخدم الذكاء الاصطناعي"></div>
+  <div class="era" id="indd" aria-live="polite"></div>
+ </div>
+ <aside class="panel">
+  <h3>ملاحظة من الكتاب</h3>
+  <p>في الصناعة، يكشف الذكاء الاصطناعي ما قد يفوت على البشر ملاحظته.</p>
+  <h3>توقف وفكّر</h3>
+  <p>يفكر مستشفى في استخدام الذكاء الاصطناعي للتشخيص بالصور للكشف عن الأمراض من صور الأشعة السينية. اشرح لماذا ينبغي أن يؤكد التشخيص النهائي طبيب بشري بدلًا من تركه للذكاء الاصطناعي وحده.</p>
+  <details><summary>اعرض الإجابة</summary><p>لأن الذكاء الاصطناعي قد يخطئ أو ينتج نتائج متحيزة، ولأن القرار الطبي عالي الأثر في حياة الأشخاص وحقوقهم. والكتاب يضع القرارات عالية الأثر وتحديد المسؤولية عن نتائجها ضمن ما يتطلب الحذر، ويؤكد أن الحكم البشري يبقى ضروريًا.</p></details>
+  <h3>توقف وفكّر آخر</h3>
+  <p>في الزراعة، اذكر ميزة واقعية واحدة لإدخال الذكاء الاصطناعي ومصدر قلق واحد ينبغي مراعاته قبل الإدخال، واشرح باختصار السبب لكل منهما.</p>
+  <details><summary>اعرض إجابة مقترحة</summary><p><b>ميزة:</b> التنبؤ بموعد الحصاد والكشف عن الآفات والأمراض، فيكشف النظام ما قد يفوت على البشر ملاحظته. <b>مصدر قلق:</b> دقة النتائج عندما تكون بيانات التدريب غير كافية أو غير ممثلة أو متحيزة، فيجب التحقق من المخرجات قبل الاعتماد عليها.</p></details>
+ </aside></div>
+</section>
+
+<section class="view" id="v-limits" hidden>
+ <div class="vh"><p class="kicker">Strengths &amp; Cautions</p><h1>٣. ما يبرع فيه الذكاء الاصطناعي وما يتطلب الحذر</h1>
+ <p class="lead">هذا هو قلب الدرس: الذكاء الاصطناعي بارع في إيجاد الأنماط، لكن الحكم البشري يبقى ضروريًا عندما يتعلق الأمر بالأخلاق والخصوصية والمسؤولية.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>ما يبرع فيه</h3>
+  <ul>
+   <li>إيجاد وتصنيف الأنماط في البيانات المعقدة مثل الصور والنصوص.</li>
+   <li>التعرف على الصور والأصوات والنصوص، وتوليد بعض أنواع المحتوى.</li>
+   <li>الاستدلال الاحتمالي والتنبؤ استنادًا إلى البيانات.</li>
+  </ul>
+ </div>
+ <div class="panel">
+  <h3>ما يتطلب الحذر</h3>
+  <ul>
+   <li>القرارات ذات البعد الأخلاقي التي قد تؤدي إلى تمييز أو تحيز.</li>
+   <li>التعامل مع المعلومات الشخصية والبيانات الحساسة.</li>
+   <li>القرارات عالية الأثر وتحديد المسؤولية عن نتائجها.</li>
+   <li>دقة النتائج عندما تكون بيانات التدريب غير كافية أو غير ممثلة أو متحيزة.</li>
+   <li>توليد معلومات غير صحيحة أو غير مدعومة تبدو مقنعة (الهلوسة).</li>
+   <li>قضايا الحقوق عند استخدام أعمال محمية بحقوق المؤلف كبيانات تدريب.</li>
+   <li>فقدان الوضوح حول كيفية اتخاذ الحكم (مشكلة الصندوق الأسود).</li>
+  </ul>
+ </div></div>
+ <div class="panel">
+  <h3>مشكلة الصندوق الأسود</h3>
+  <p>تحدث عندما يكون من غير الواضح كيف توصل الذكاء الاصطناعي إلى حكمه، فيفقد الوضوح حول كيفية اتخاذ الحكم.</p>
+  <p class="try"><b>جرّب:</b> اضغط على الزر لترى الفرق بين نتيجة تظهر بلا تفسير، ونتيجة يمكن تفسيرها.</p>
+  <div class="row"><button class="btn p" id="bb1" type="button" aria-pressed="true">حكم بلا تفسير</button><button class="btn" id="bb2" type="button" aria-pressed="false">حكم بتفسير</button></div>
+  <div class="era" id="bbd" aria-live="polite"></div>
+ </div>
+ <div class="panel">
+  <h3>الخلاصة</h3>
+  <p>الذكاء الاصطناعي بارع في إيجاد الأنماط في البيانات وتصنيفها — التوصيات، والصوت، والترجمة، والتعرف على الوجه، والعديد من مهام الصناعة — لكن الحكم البشري لا يزال ضروريًا عندما يتعلق الأمر بالأخلاق والخصوصية والمسؤولية.</p>
+ </div>
+</section>
+
+<section class="view" id="v-example" hidden>
+ <div class="vh"><p class="kicker">Worked Example</p><h1>مثال محلول من الكتاب</h1>
+ <p class="lead">هذا هو المثال المحلول في الكتاب، وحلّه كما ورد فيه.</p></div>
+ <div class="panel" id="ex"></div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Practice &amp; Exam</p><h1>الأسئلة</h1>
+ <p class="lead">أسئلة الكتاب كاملة في هذا الدرس: اختيار من متعدد، وأكمل الفراغ، وأسئلة المصطلحات، وتصنيف القطاعات، ثم سؤال على نمط الامتحان بدرجاته ونموذج إجابته، ونشاطا «طبق ما تعلمته» و«فكر كمهندس». التصحيح فوري، ولكل سؤال نموذج إجابة وتعليل.</p></div>
+ <div class="panel" id="qz"></div>
+</section>
+
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Teacher's Edition Exams</p><h1>نماذج الامتحان</h1>
+ <p class="lead">أربعة نماذج كاملة على الدرس من دليل المعلم: المستوى العام والمتوسط، ومستوى الفهم والتطبيق، ومستوى التحليل والمقارنة، ومستوى التفكير النقدي وحل المشكلات. في كل نموذج سبع عبارات صح أو خطأ، وسبعة أسئلة اختيار من متعدد، وسؤال مقالي. ولكل سؤال نموذج إجابة: التصحيح فوري، ومع كل إجابة تعليل يبيّن لماذا هي صحيحة.</p></div>
+ <div class="panel"><h3>النموذج الأول <span class="muted">(المستوى العام والمتوسط)</span></h3><div id="e1"></div></div>
+ <div class="panel"><h3>النموذج الثاني <span class="muted">(مستوى الفهم والتطبيق)</span></h3><div id="e2"></div></div>
+ <div class="panel"><h3>النموذج الثالث <span class="muted">(مستوى التحليل والمقارنة)</span></h3><div id="e3"></div></div>
+ <div class="panel"><h3>النموذج الرابع <span class="muted">(مستوى التفكير النقدي وحل المشكلات)</span></h3><div id="e4"></div></div>
+</section>
+</main>
+
+<script>
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=n=>`<span class="ico"><svg aria-hidden="true"><use href="#s-${n}"/></svg></span>`;
+const nz=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,'').toLowerCase();
+
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['daily','الحياة اليومية'],['industry','الصناعة'],['limits','ما يبرع فيه والحذر'],['example','مثال محلول'],['quiz','اختبر نفسك'],['exams','نماذج الامتحان']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+
+const F={},inited={};
+function route(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(!TABS.some(t=>t[0]===h))h='intro';
+  $$('.view').forEach(v=>{v.hidden=v.id!=='v-'+h});
+  $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
+  if(F[h]&&!inited[h]){inited[h]=1;F[h]()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ===== question engine ===== */
+function cardHTML(o,i){
+  const head=`<p><b>${i+1}.</b> ${o.q}</p>`;
+  if(o.type==='mcq')return `<div class="q" data-i="${i}">${head}<div class="opts">${o.opts.map((t,k)=>`<button class="btn" type="button" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='tfset')return `<div class="q" data-i="${i}">${head}${o.items.map((it,k)=>`<div data-row="${k}" style="display:grid;gap:6px;padding-block:8px;border-top:1px dashed var(--line)"><p>${it[0]}</p><div class="opts"><button class="btn sm" type="button" data-tf="1">صح</button><button class="btn sm" type="button" data-tf="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`).join('')}</div>`;
+  if(o.type==='multi')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.opts.map((t,k)=>`<label class="row" style="gap:8px;align-items:flex-start"><input type="checkbox" data-k="${k}" style="margin-top:.45rem"><span>${t}</span></label>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='fill')return `<div class="q" data-i="${i}">${head}${o.blanks.map((b,k)=>`<label class="row" style="gap:8px"><span class="muted">(${k+1})</span><input class="inp" data-k="${k}" style="flex:1;min-width:8rem" autocomplete="off"></label>`).join('')}<div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='match')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:14rem"><option value="">اختر…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='classify')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:15rem"><option value="">اختر الفئة…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='open')return `<div class="q" data-i="${i}">${head}<textarea class="inp" rows="4" data-k="0" placeholder="اكتب إجابتك هنا ثم قارنها بالنموذج…"></textarea><div class="row"><button class="btn p" type="button" data-reveal="1">اعرض نموذج الإجابة</button></div><div class="fb" aria-live="polite"></div></div>`;
+  return '';
+}
+function okText(ok,ex){return `<span class="tag ${ok?'good':'bad'}">${ok?'إجابة صحيحة':'إجابة غير صحيحة'}</span> ${ex||''}`}
+function bind(host,list,scoreEl){
+  const update=()=>{
+    if(!scoreEl)return;
+    const cards=$$('.q',host).filter(c=>list[+c.dataset.i]&&list[+c.dataset.i].type!=='open');
+    const answered=cards.filter(c=>c.dataset.done==='1').length;
+    const right=cards.filter(c=>c.dataset.ok==='1').length;
+    scoreEl.textContent=`النتيجة: ${right} من ${cards.length}`+(answered===cards.length?' · انتهيت':' · أجبت عن '+answered);
+  };
+  host.addEventListener('click',e=>{
+    const card=e.target.closest('.q');if(!card)return;
+    const o=list[+card.dataset.i];if(!o)return;
+    const btn=e.target.closest('button');
+    if(btn&&o.type==='mcq'&&btn.dataset.k!==undefined){
+      if(card.dataset.done==='1')return;
+      const ok=+btn.dataset.k===o.a;
+      $$('button[data-k]',card).forEach(b=>b.disabled=true);
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&o.type==='tfset'&&btn.dataset.tf!==undefined){
+      const row=btn.closest('[data-row]'),k=+row.dataset.row;
+      if(row.dataset.done==='1')return;
+      const ok=(btn.dataset.tf==='1')===o.items[k][1];
+      row.dataset.done='1';
+      $$('button',row).forEach(b=>b.disabled=true);
+      row.querySelector('.fb').innerHTML=okText(ok,o.items[k][2]||'');
+      const all=$$('[data-row]',card).filter(r=>r.dataset.done==='1').length===o.items.length;
+      if(all){card.dataset.done='1';
+        const allOk=$$('[data-row]',card).every(r=>r.querySelector('.tag.good'));
+        card.dataset.ok=allOk?'1':'0';card.classList.add(allOk?'ok':'no');}
+      update();return;
+    }
+    if(btn&&btn.dataset.check==='1'){
+      if(card.dataset.done==='1')return;
+      let ok=true;
+      if(o.type==='fill'){
+        o.blanks.forEach((b,k)=>{
+          const inp=$(`input[data-k="${k}"]`,card);
+          const good=b.some(a=>nz(inp.value)&&(nz(inp.value).includes(nz(a))||nz(a).includes(nz(inp.value))));
+          inp.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='match'||o.type==='classify'){
+        o.items.forEach((it,k)=>{
+          const sel=$(`select[data-k="${k}"]`,card);
+          const want=o.a[k],v=+sel.value;
+          const good=Array.isArray(want)?want.includes(v):want===v;
+          sel.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='multi'){
+        o.a.forEach((want,k)=>{
+          const cb=$(`input[data-k="${k}"]`,card);
+          const good=!!cb.checked===!!want;
+          cb.parentElement.style.color=good?'':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $$('input,select',card).forEach(x=>x.disabled=true);
+      btn.disabled=true;
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&btn.dataset.reveal==='1'){
+      card.dataset.done='1';
+      const t=$('textarea',card);if(t)t.disabled=true;
+      $('.fb',card).innerHTML=`<div class="an"><b>نموذج الإجابة:</b> ${o.ex}</div>`;
+      btn.disabled=true;return;
+    }
+  });
+  host.innerHTML=list.map(cardHTML).join('');
+  update();
+}
+
+/* ===== daily-life services ===== */
+const SVC=[
+ {t:'أنظمة التوصية',role:'التنبؤ بالتفضيلات من بيانات السلوك السابق، وعرض التوصيات.',ex:'يوتيوب، وأمازون، وسوبتيفاي، وغيرها.',note:'توصيات المقاطع والمنتجات التي تناسب تفضيلات المستخدم تأتي من نظام توصية.'},
+ {t:'المساعدات الصوتية',role:'التعرف على الصوت، وفهم الأوامر، وتنفيذها.',ex:'سيري <bdi>(Siri)</bdi>، ومساعد جوجل، وغيرهما.',note:'التشغيل عن طريق التحدث إلى الهاتف الذكي هو عمل مساعد صوتي.'},
+ {t:'الترجمة الآلية',role:'ترجمة النص تلقائيًا إلى لغات مختلفة.',ex:'<bdi>Google Translate</bdi>، و<bdi>DeepL</bdi>، وغيرهما.',note:'ترجمة موقع بلغة أجنبية إلى اللغة الأم عمل ترجمة آلية.'},
+ {t:'التعرف على الوجه',role:'الكشف عن وجوه الأشخاص في الصور والتعرف عليها تلقائيًا.',ex:'فتح الهاتف الذكي، وغيره.',note:'كاميرا الهاتف التي تكتشف وجه الشخص تلقائيًا تستخدم التعرف على الوجه.'}
+];
+F.daily=()=>{
+  const h=$('#svc'),d=$('#svcd');
+  h.innerHTML=SVC.map((s,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%">${ico(i===0?'cart':i===1?'phone':i===2?'globe':'vr')}<span>${s.t}</span></button>`).join('');
+  const show=k=>{
+    $$('button',h).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    const s=SVC[k];
+    d.innerHTML=`<p><b>${s.t}</b></p><dl><dt>دور الذكاء الاصطناعي</dt><dd>${s.role}</dd><dt>أمثلة من الكتاب</dt><dd>${s.ex}</dd></dl><p class="muted">${s.note}</p>`;
+  };
+  h.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== industry sectors ===== */
+const IND=[
+ {t:'الرعاية الصحية',u:'الذكاء الاصطناعي للتشخيص بالصور (الكشف عن الأمراض من صور الأشعة السينية والتصوير المقطعي)، ودعم اكتشاف الأدوية.'},
+ {t:'الزراعة',u:'التنبؤ بموعد الحصاد، والكشف عن الآفات والأمراض.'},
+ {t:'التصنيع',u:'أتمتة فحص جودة المنتج، والصيانة التنبؤية.'},
+ {t:'الخدمات اللوجستية',u:'تحسين مسارات التوصيل.'}
+];
+F.industry=()=>{
+  const h=$('#ind'),d=$('#indd');
+  h.innerHTML=IND.map((s,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%"><span>${s.t}</span></button>`).join('');
+  const show=k=>{
+    $$('button',h).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    d.innerHTML=`<p><b>${IND[k].t}</b></p><p>${IND[k].u}</p>`;
+  };
+  h.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== black box demo ===== */
+F.limits=()=>{
+  const d=$('#bbd');
+  const paint=k=>{
+    ['#bb1','#bb2'].forEach((s,i)=>$(s).setAttribute('aria-pressed',String(i===k)));
+    d.innerHTML=k===0
+      ? `<p><b>النظام رفض طلب القرض.</b></p><p class="muted">هذا حكم بلا تفسير: لا نعرف أي عامل حسم القرار، ولا كيف وصل النظام إليه. هذا هو ما يسمى مشكلة الصندوق الأسود.</p>`
+      : `<p><b>النظام رفض طلب القرض.</b></p><dl><dt>لماذا؟</dt><dd>لأن نسبة الالتزام الشهري إلى الدخل تجاوزت الحد المعتمد، ولأن تاريخ السداد قصير.</dd></dl><p class="muted">هنا يمكن تفسير مسار القرار، فيقلّ الغموض حول كيفية اتخاذ الحكم.</p>`;
+  };
+  $('#bb1').onclick=()=>paint(0);
+  $('#bb2').onclick=()=>paint(1);
+  paint(0);
+};
+
+/* ===== worked example (book) ===== */
+const EX=[
+{type:'match',q:'المثال المحلول (١): لكل من ١-٤ طابق تقنية الذكاء الاصطناعي المستخدمة في الخدمة مع أنسب مصطلح من الخيارات أدناه.',
+ items:['يوتيوب يوصي بمقاطع فيديو تناسب تفضيلات المستخدم','التحدث إلى هاتف ذكي للتحقق من الطقس','ترجمة موقع إلكتروني بلغة أجنبية إلى اللغة الأم','كاميرا الهاتف الذكي تكتشف وجه الشخص تلقائيًا'],
+ opts:['أ) نظام التوصية','ب) المساعد الصوتي','جـ) الترجمة الآلية','د) التعرف على الوجه'],
+ a:[0,1,2,3],
+ ex:'<ul><li><b>١ ← أ:</b> التوصيات المطابقة للتفضيلات تأتي من نظام توصية، لأنه يتنبأ بالتفضيلات من بيانات السلوك السابق.</li><li><b>٢ ← ب:</b> التشغيل عن طريق التحدث هو مساعد صوتي، لأنه يتعرف على الصوت ويفهم الأوامر وينفذها.</li><li><b>٣ ← جـ:</b> ترجمة لغة أجنبية إلى اللغة الأم هي ترجمة آلية، لأنها تحوّل النص تلقائيًا.</li><li><b>٤ ← د:</b> الكشف عن وجه شخص هو تعرف على الوجه، لأنه يكشف الوجوه في الصور ويتعرف عليها تلقائيًا.</li></ul>'},
+{type:'tfset',q:'المثال المحلول (٢): ضع علامة صح إذا كانت العبارة صحيحة أو خطأ إذا كانت خاطئة لكل من (أ - د).',items:[
+ ['الذكاء الاصطناعي بارع في الاستدلال الاحتمالي والتنبؤ استنادًا إلى البيانات.',true,'الإجابة: صح. لأن الاستدلال الاحتمالي والتنبؤ استنادًا إلى البيانات من صميم «ما يبرع فيه الذكاء الاصطناعي» في الكتاب.'],
+ ['الذكاء الاصطناعي بارع في التعرف على الصور والصوت.',true,'الإجابة: صح. الكتاب يذكر التعرف على الصور والأصوات والنصوص وتوليد بعض المحتوى ضمن ما يبرع فيه.'],
+ ['لا بأس بترك الأحكام الأخلاقية بالكامل للذكاء الاصطناعي.',false,'الإجابة: خطأ. يمكن أن تؤدي أحكامه إلى التمييز أو التحيز، ولذلك لا ينبغي ترك الأحكام الأخلاقية بالكامل للذكاء الاصطناعي؛ فالأخلاق والحكم البشري مما يتطلب الحذر.'],
+ ['يمكن أن تصبح أحكام الذكاء الاصطناعي غير دقيقة عندما تكون بيانات التدريب متحيزة.',true,'الإجابة: صح. التحيز في بيانات التدريب يؤثر على دقة أحكام الذكاء الاصطناعي، والكتاب يذكر دقة النتائج عندما تكون البيانات غير كافية أو غير ممثلة أو متحيزة.']]}
+];
+
+/* ===== book question set ===== */
+const QZ=[
+{type:'fill',q:'أسئلة المصطلحات (قسم «تدرب»): اكتب المصطلح المناسب لكل سؤال.<br>١) ما المصطلح الخاص بالنظام الذي يتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض التوصيات؟<br>٢) ما المصطلح الخاص بتقنية الذكاء الاصطناعي التي تتعرف على الصوت، وتفهم الأوامر، وتنفذها؟<br>٣) في أي صناعة تستخدم أنظمة الذكاء الاصطناعي للتشخيص بالصور؟<br>٤) في التصنيع، ما المصطلح الذي يصف استخدام البيانات للتنبؤ بأعطال الآلات أو المعدات قبل وقوعها؟',
+ blanks:[['نظام التوصية','نظام توصية','التوصية','نظام التوصيات'],['المساعد الصوتي','مساعد صوتي','المساعدات الصوتية'],['الرعاية الصحية','الرعاية الصحيه','الصحة','الطب'],['الصيانة التنبؤية','صيانة تنبؤية']],
+ ex:'<ul><li><b>(١) نظام التوصية:</b> تعريف الكتاب: نظام يتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض التوصيات.</li><li><b>(٢) المساعد الصوتي:</b> تقنية ذكاء اصطناعي تتعرف على الصوت، وتفهم الأوامر، وتنفذها.</li><li><b>(٣) الرعاية الصحية:</b> القطاع الذي يُستخدم فيه التشخيص بالصور للكشف عن الأمراض من صور الأشعة السينية والتصوير المقطعي.</li><li><b>(٤) الصيانة التنبؤية:</b> استخدام البيانات للتنبؤ بأعطال الآلات أو المعدات قبل وقوعها.</li></ul>'},
+{type:'mcq',q:'من الخيارات التالية (أ - د)، اختر الخيار الذي لا ينتمي إلى «ما يتطلب الحذر عند استخدام الذكاء الاصطناعي».',opts:['أ) الأحكام الأخلاقية','ب) إيجاد الأنماط وتصنيفها','جـ) الأحكام التي تشمل المعلومات الشخصية أو الخصوصية','د) اتخاذ القرار النهائي'],a:1,
+ ex:'الإجابة: (ب). <b>السبب:</b> إيجاد الأنماط وتصنيفها هو ما <i>يبرع</i> فيه الذكاء الاصطناعي، لا ما يتطلب الحذر؛ فالسؤال يطلب الخيار الذي لا ينتمي إلى قائمة الحذر. <b>ولماذا بقية الخيارات تنتمي:</b> (أ) الأحكام الأخلاقية، و(جـ) الأحكام التي تشمل المعلومات الشخصية أو الخصوصية، و(د) اتخاذ القرار النهائي — كلها بنود وردت في الكتاب ضمن «ما يتطلب الحذر عند استخدام الذكاء الاصطناعي».'},
+{type:'classify',q:'تدرب (٢): لكل مثال من أمثلة استخدام الذكاء الاصطناعي (١-٤) حدد الصناعة الأكثر ارتباطًا.',
+ items:['تحسين مسارات التوصيل','الكشف عن الأمراض من صور الأشعة السينية','الكشف عن الآفات والأمراض','أتمتة فحص جودة المنتج'],
+ opts:['أ) الرعاية الصحية','ب) الزراعة','جـ) التصنيع','د) الخدمات اللوجستية'],
+ a:[3,0,1,2],
+ ex:'<ul><li><b>١ ← د (الخدمات اللوجستية):</b> تحسين مسارات التوصيل هو ما يذكره الكتاب تحت الخدمات اللوجستية.</li><li><b>٢ ← أ (الرعاية الصحية):</b> الكشف عن الأمراض من صور الأشعة السينية هو التشخيص بالصور في الرعاية الصحية.</li><li><b>٣ ← ب (الزراعة):</b> الكشف عن الآفات والأمراض من استخدامات الذكاء الاصطناعي في الزراعة.</li><li><b>٤ ← جـ (التصنيع):</b> أتمتة فحص جودة المنتج بند من بنود التصنيع في جدول الكتاب.</li></ul>'},
+{type:'multi',q:'تمارين (١): اختر كل الخيارات التي يبرع فيها الذكاء الاصطناعي.',opts:['أ) الأحكام الأخلاقية','ب) إيجاد السمات في الصور والنصوص وتصنيفها','جـ) الأحكام التي تشمل المعلومات الشخصية','د) الاستدلال الاحتمالي والتنبؤ استنادًا إلى البيانات','هـ) اتخاذ القرار الذي يتحمل مسؤولية النتائج','و) التعرف على الصور والصوت والنص وتوليدها'],a:[false,true,false,true,false,true],
+ ex:'الإجابة: (ب) و(د) و(و). <b>القاعدة:</b> اسأل عن كل خيار: هل هو إيجاد أنماط أو تعرف أو تنبؤ؟ فذاك ما يبرع فيه الذكاء الاصطناعي. <b>ولماذا الباقي لا:</b> (أ) و(جـ) و(هـ) أحكام أخلاقية وقرارات تمس المعلومات الشخصية والمسؤولية النهائية، وهي من «ما يتطلب الحذر»، لأن الذكاء الاصطناعي لا يتحمل مسؤولية نتائجها.'},
+{type:'mcq',q:'تمارين (٢): من الخيارات التالية (أ - د)، اختر الخيار الذي ليس وصفًا مناسبًا للخدمات التي تستخدم الذكاء الاصطناعي.',opts:['أ) نظام التوصية يتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض التوصيات.','ب) المساعد الصوتي يتعرف على الصوت، ويفهم الأوامر، وينفذها.','جـ) الترجمة الآلية هي نظام يترجم فيه البشر اللغات الأجنبية يدويًا.','د) التعرف على الوجه يكتشف وجوه الأشخاص في الصور ويتعرف عليها تلقائيًا.'],a:2,
+ ex:'الإجابة: (جـ). <b>السبب:</b> الترجمة الآلية تحوّل النص <i>تلقائيًا</i> إلى لغات مختلفة، أما أن يترجم البشر يدويًا فليس ترجمة آلية أصلًا، فالتعريف مناقض للمصطلح. <b>ولماذا البقية مناسبة:</b> (أ) و(ب) و(د) مطابقة لتعريفات الكتاب لنظام التوصية والمساعد الصوتي والتعرف على الوجه.'},
+{type:'fill',q:'تمارين (٣): اقرأ الفقرة ثم املأ الفراغات (١-٣).<br>«يُستخدم الذكاء الاصطناعي على نطاق واسع في حياتنا اليومية. على سبيل المثال، توصيات مقاطع الفيديو التي تناسب تفضيلات المرء على موقع فيديو تأتي من نظام ( ). كذلك تُستخدم تقنية الذكاء الاصطناعي في ( ) التي يمكن للمرء من خلالها التحدث إلى هاتف ذكي لتشغيله، وفي ( ) التي تحوّل نصًا بلغة أجنبية إلى اللغة الأم.»',
+ blanks:[['نظام توصية','التوصية','نظام التوصية'],['المساعد الصوتي','مساعد صوتي'],['الترجمة الآلية','ترجمة آلية']],
+ ex:'<ul><li><b>(١) نظام توصية:</b> لأنه يتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض التوصيات.</li><li><b>(٢) المساعد الصوتي:</b> لأنه يتعرف على الصوت ويفهم الأوامر وينفذها، وهو ما يحدث عند التحدث إلى الهاتف.</li><li><b>(٣) الترجمة الآلية:</b> لأنها تحوّل النص تلقائيًا من لغة إلى أخرى.</li></ul>'},
+{type:'multi',q:'تمارين (٣): من بين (١-٤) التالية، اختر كل ما يتطلب الحذر عند استخدام الذكاء الاصطناعي.',opts:['١) المعالجة عالية السرعة لكميات كبيرة من البيانات','٢) الأحكام الأخلاقية','٣) الأحكام التي تشمل المعلومات الشخصية أو الخصوصية','٤) التعرف على الصور والصوت'],a:[false,true,true,false],
+ ex:'الإجابة: (٢) و(٣). <b>القاعدة:</b> ابحث عن البنود التي تمس الأخلاق أو الخصوصية أو المسؤولية؛ فهذه هي قائمة «ما يتطلب الحذر» في الكتاب. <b>ولماذا الباقي لا:</b> (١) المعالجة عالية السرعة و(٤) التعرف على الصور والصوت من قدرات النظام وما يبرع فيه، لا من مواضع الحذر.'},
+{type:'open',q:'سؤال على نمط الامتحان <span class="tag">٦ درجات</span><br>حلّل لماذا يناسب الذكاء الاصطناعي بعض المهام بينما يتطلب الحذر في مهام أخرى. في إجابتك: أشر إلى ما يبرع فيه الذكاء الاصطناعي (إيجاد الأنماط، التعرف، التنبؤ)، وإلى ما يتطلب الحذر (الأحكام الأخلاقية، الخصوصية، اتخاذ القرار النهائي).',
+ ex:'<ul><li><b>١) ما يبرع فيه الذكاء الاصطناعي:</b> إيجاد الأنماط المعقدة وتصنيفها: يتفوق في فحص كميات ضخمة من البيانات غير المنظمة في ثوانٍ، كاستخراج ملامح الأورام من صور طبية أو تصنيف عيوب التصنيع بدقة فائقة.</li><li><b>التعرف والتوليد:</b> يمتلك كفاءة عالية في معالجة الإشارات الصوتية والنصوص والتعرف الفوري على الوجوه وتوليد المحتويات المساعدة.</li><li><b>الاستدلال الاحتمالي والتنبؤ:</b> بارع في التنبؤ بالسلوك المستقبلي مثل أعطال الآلات ومواعيد الحصاد والمسارات المرورية استنادًا إلى التاريخ الإحصائي للبيانات.</li><li><b>٢) ما يتطلب الحذر الشديد والتدخل البشري:</b> الأحكام والقرارات الأخلاقية: يفتقر الذكاء الاصطناعي إلى الضمير الإنساني والقيم المعنوية، وترك القرارات له قد يكرر تحيزات مجتمعية أو يمارس تمييزًا غير عادل ضد فئات محددة.</li><li><b>حماية الخصوصية والمعلومات الشخصية:</b> جمعه وتحليله المستمر لبيانات المستخدمين يهدد بسرعة الهوية واختراق الحياة الخاصة.</li><li><b>القرارات النهائية عالية الأثر وتحديد المسؤولية:</b> في مجالات كالطب والقضاء والقيادة الذاتية، لا يمكن تحميل النظام الحسابي المسؤولية الجنائية أو الأخلاقية عند وقوع أخطاء مميتة، فضلًا عن وجود «مشكلة الصندوق الأسود» التي تعيق تفسير كيفية اتخاذ القرار.</li></ul>'},
+{type:'open',q:'طبق ما تعلمته: ترغب مكتبة مدرسية في استخدام الذكاء الاصطناعي للتوصية بكتب للطلاب بناءً على ما استعاروه سابقًا. باستخدام ما تعلمته عن أنظمة التوصية وما يبرع فيه الذكاء الاصطناعي، اشرح كيف سيعمل الذكاء الاصطناعي، وحدد احتياطًا واحدًا ينبغي أن تراعيه المدرسة.',
+ ex:'<ul><li><b>كيف سيعمل النظام:</b> يجمع سجلات استعارة الطالب، ويحلل موضوعات الكتب والكلمات المفتاحية للمؤلفين، ثم يطابقها بأنماط قراءة الطلاب الآخرين المشابهين ليقترح قائمة بالكتب الأكثر ملاءمة لاهتماماته (نظام توصية).</li><li><b>الاحتياط الواجب مراعاته:</b> حماية خصوصية بيانات الطلاب وسجلات قراءاتهم، وتجنب حصر الطالب في نوعية واحدة من الكتب، وضمان مراجعة المحتوى ليتناسب مع القيم والمرحلة العمرية.</li></ul>'},
+{type:'open',q:'فكر كمهندس: اختر صناعة واحدة من الدرس غير الزراعة — الرعاية الصحية، أو التصنيع، أو الخدمات اللوجستية. ابحث عن مثال حقيقي وموثق واحد لاستخدام الذكاء الاصطناعي فيها، وسجّل المصدر، ودوّن فائدة واحدة واحتياطًا واحدًا، ثم قرر: هل ينبغي الاعتماد على النظام وحده أم يجب أن تتضمن العملية مراجعة بشرية؟ أوص بنهج واحد وقدّم سببين.',
+ ex:'<ul><li><b>استقص:</b> مثال موثق في الرعاية الصحية مثل نظام <bdi>IBM Watson</bdi> أو خوارزميات فحص أورام الجلد؛ ويُسجَّل المصدر الذي استُخدم.</li><li><b>وازن — الفائدة:</b> فحص آلاف الصور الإشعاعية والتحاليل في ثوانٍ معدودة واكتشاف أدق التغيرات الميكروسكوبية التي قد يغفل عنها الإنسان بسبب الإجهاد.</li><li><b>الاحتياط:</b> احتمالية التشخيص الخاطئ بنسبة ضئيلة أو عدم قدرة النظام على تبرير سبب قراره (مشكلة الصندوق الأسود).</li><li><b>قرر:</b> لا يجوز الاعتماد على النظام وحده في اتخاذ القرار الطبي؛ والنهج الأمثل هو جعله أداة مساعدة وتشخيص داعم <bdi>(Co-pilot)</bdi> للطبيب، بحيث يراجع الطبيب البشري التقرير ويتحمل المسؤولية الطبية الكاملة عن العلاج.</li></ul>'}
+];
+
+F.example=()=>{bind($('#ex'),EX,null)};
+F.quiz=()=>{
+  const host=$('#qz'),sc=document.createElement('span');sc.className='tag';
+  const n=QZ.filter(q=>q.type!=='open').length;
+  sc.textContent=`النتيجة: 0 من ${n}`;
+  bind(host,QZ,sc);host.appendChild(sc);
+};
+
+/* ===== teacher's-edition models ===== */
+const E1=[
+{type:'tfset',q:'النموذج الأول · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['يعتمد نظام التوصية في يوتيوب على بيانات المشاهدة السابقة للمستخدم لاقتراح فيديوهات جديدة.',true,'الإجابة: صح. نظام التوصية يتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض التوصيات.'],
+ ['يعتبر الذكاء الاصطناعي مؤهلًا بشكل كامل لاتخاذ القرارات الأخلاقية والقضائية دون إشراف بشري.',false,'الإجابة: خطأ. الأحكام الأخلاقية والقرارات النهائية من «ما يتطلب الحذر»، ولا يجوز تركها بالكامل للذكاء الاصطناعي.'],
+ ['تفيد الصيانة التنبؤية في المصانع في توقع أعطال المعدات والآلات قبل حدوثها.',true,'الإجابة: صح. هذا تعريف الكتاب للصيانة التنبؤية.'],
+ ['تعبر مشكلة الصندوق الأسود عن صعوبة معرفة المسار التفصيلي الذي اتبعه النموذج للوصول إلى حكمه.',true,'الإجابة: صح. مشكلة الصندوق الأسود: أن يكون من غير الواضح كيف توصل الذكاء الاصطناعي إلى حكمه.'],
+ ['يعتبر فتح الهاتف عبر بصمة الوجه من تطبيقات الرعاية الصحية للذكاء الاصطناعي.',false,'الإجابة: خطأ. فتح الهاتف بالوجه تطبيق للتعرف على الوجه في الحياة اليومية، لا في الرعاية الصحية.'],
+ ['يستطيع الذكاء الاصطناعي فحص صور الأشعة السينية بدقة للمساعدة في التشخيص الطبي.',true,'الإجابة: صح. التشخيص بالصور في الرعاية الصحية يذكر الكشف عن الأمراض من صور الأشعة السينية والتصوير المقطعي.'],
+ ['لا توجد أي مخاوف متعلقة بالخصوصية عند جمع تطبيقات الذكاء الاصطناعي لبيانات وسلوك المستخدمين.',false,'الإجابة: خطأ. التعامل مع المعلومات الشخصية والبيانات الحساسة من أهم ما يتطلب الحذر.']]},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (١): تستخدم شركات الشحن والخدمات اللوجستية الذكاء الاصطناعي بشكل رئيسي من أجل:',opts:['أ) فحص نبضات القلب','ب) تحسين مسارات التوصيل وتقليل زمن الرحلات','جـ) تغيير لغات البرمجة','د) تصنيع الأوراق النقدية'],a:1,ex:'الإجابة: (ب). السبب: جدول الكتاب يضع «تحسين مسارات التوصيل» تحت الخدمات اللوجستية، وهو ما يقلل زمن الرحلات. والخيارات الأخرى لا ترد في هذا القطاع: (أ) من الرعاية الصحية، و(جـ) و(د) لا علاقة لهما بالموضوع.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٢): المساعدات الصوتية مثل <bdi>Siri</bdi> ومساعد جوجل تقوم بـ:',opts:['أ) الترجمة الورقية فقط','ب) قيادة الشاحنات آليًا','جـ) فهم الأوامر الصوتية وتحليلها وتنفيذها','د) صناعة الرقائق الإلكترونية'],a:2,ex:'الإجابة: (جـ). السبب: تعريف المساعد الصوتي في الكتاب: يتعرف على الصوت، ويفهم الأوامر، وينفذها. أما (أ) فترجمة ورقية لا صلة لها، و(ب) قيادة ذاتية، و(د) تصنيع.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٣): يُطلق مصطلح «الصيانة التنبؤية» على استخدام الذكاء الاصطناعي في قطاع:',opts:['أ) التعليم','ب) التجارة الورقية','جـ) التصنيع','د) الفنون'],a:2,ex:'الإجابة: (جـ). السبب: الكتاب يذكر «أتمتة فحص جودة المنتج، والصيانة التنبؤية» تحت التصنيع، لأنها تستخدم بيانات الآلات للتنبؤ بالأعطال قبل وقوعها.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٤): أي مما يلي يمثل ما يبرع فيه الذكاء الاصطناعي بامتياز؟',opts:['أ) اتخاذ القرارات الأخلاقية المعقدة','ب) تحمل المسؤولية القانونية في المحاكم','جـ) وضع القوانين والتشريعات','د) إيجاد الأنماط والاستدلال الاحتمالي من البيانات'],a:3,ex:'الإجابة: (د). السبب: قائمة «ما يبرع فيه» في الكتاب ثلاث: إيجاد الأنماط وتصنيفها، والتعرف والتوليد، والاستدلال الاحتمالي والتنبؤ. والخيارات (أ) و(ب) و(جـ) من الأحكام والمسؤوليات التي تتطلب حذرًا بشريًا.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٥): عند استخدام الذكاء الاصطناعي للتشخيص بالصور الطبية، فإن القرار النهائي يجب أن يتخذه:',opts:['أ) الطبيب البشري المتخصص','ب) خوارزمية التعلم العميق وحدها','جـ) مهندس البرمجيات','د) موظف الاستقبال'],a:0,ex:'الإجابة: (أ). السبب: القرارات عالية الأثر وتحديد المسؤولية من «ما يتطلب الحذر»، والنظام أداة مساعدة لا تتحمل المسؤولية؛ فيبقى القرار النهائي للطبيب البشري المتخصص.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٦): تطبيق الذكاء الاصطناعي الذي يتعرف على وجوه الأفراد في الصور يسمى:',opts:['أ) الصيانة التنبؤية','ب) التعرف على الوجه','جـ) التشفير المتماثل','د) جدار الحماية'],a:1,ex:'الإجابة: (ب). السبب: تعريف الكتاب: الكشف عن وجوه الأشخاص في الصور والتعرف عليها تلقائيًا. و(أ) من التصنيع، و(جـ) و(د) مصطلحات أمن معلومات لا علاقة لها بالدرس.'},
+{type:'mcq',q:'النموذج الأول · السؤال الثاني (٧): التنبؤ بموعد حصاد المحاصيل ومراقبة انتشار الآفات يمثل استخدام الذكاء الاصطناعي في:',opts:['أ) قطاع الزراعة','ب) الملاحة الجوية','جـ) أجهزة الصراف الآلي','د) تصميم المباني السكنية'],a:0,ex:'الإجابة: (أ). السبب: الكتاب يضع «التنبؤ بموعد الحصاد، والكشف عن الآفات والأمراض» تحت الزراعة نصًا.'},
+{type:'open',q:'النموذج الأول · السؤال الثالث (سؤال مقالي على نمط الامتحان): وضّح المقصود بـ«مشكلة الصندوق الأسود <bdi>(Black Box Problem)</bdi>» في خوارزميات الذكاء الاصطناعي، ولماذا تمثل قلقًا كبيرًا في التطبيقات الطبية والقضائية؟',
+ ex:'<ul><li><b>المقصود:</b> حالة يكون فيها من غير الواضح كيف توصل الذكاء الاصطناعي إلى حكمه، فيفقد الوضوح حول كيفية اتخاذ الحكم؛ فنرى النتيجة ولا نرى مسار القرار.</li><li><b>لماذا تقلق في الطب:</b> القرار الطبي عالي الأثر في حياة الأشخاص وحقوقهم، ولا يستطيع النظام أن يتحمل المسؤولية القانونية والأخلاقية عن الخطأ، ويحتاج الطبيب إلى تفسير سبب التشخيص ليبني عليه قرار العلاج.</li><li><b>لماذا تقلق في القضاء:</b> الحكم على الأشخاص يحتاج تعليلًا يمكن مراجعته والطعن فيه، والقرارات القضائية تتطلب قيمًا وضميرًا وإدراكًا للظروف الإنسانية، وهي مما لا يملكه النظام.</li><li><b>الخلاصة:</b> غياب التفسير يمنع التحقق البشري ويضعف المساءلة، ولذلك تزداد الحاجة إلى الشفافية كلما ارتفع أثر القرار.</li></ul>'}
+];
+
+const E2=[
+{type:'tfset',q:'النموذج الثاني · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['يقدم نظام الترجمة الآلية مساعدة فورية في تحويل النصوص بين اللغات باستخدام الذكاء الاصطناعي.',true,'الإجابة: صح. الترجمة الآلية: ترجمة النص تلقائيًا إلى لغات مختلفة.'],
+ ['يعتبر استخلاص العيوب في خطوط الإنتاج بالمصانع من المهام التي يتفوق فيها الذكاء الاصطناعي.',true,'الإجابة: صح. أتمتة فحص جودة المنتج من استخدامات التصنيع، وإيجاد الأنماط مما يبرع فيه النظام.'],
+ ['يضمن الذكاء الاصطناعي دائمًا مخرجات عادلة وغير متحيزة حتى لو كانت بيانات التدريب غير مكتملة.',false,'الإجابة: خطأ. الكتاب يذكر دقة النتائج عندما تكون بيانات التدريب غير كافية أو غير ممثلة أو متحيزة، فقد ينتج نتائج متحيزة.'],
+ ['يعتبر التنبؤ بالطقس وحركة المرور من تطبيقات الاستدلال الاحتمالي للذكاء الاصطناعي.',true,'الإجابة: صح. الاستدلال الاحتمالي والتنبؤ استنادًا إلى البيانات من «ما يبرع فيه».'],
+ ['يمكن تحميل خوارزمية الذكاء الاصطناعي المسؤولية القانونية المباشرة عند التسبب في وفاة مريض.',false,'الإجابة: خطأ. تحديد المسؤولية عن نتائج القرارات عالية الأثر مما يتطلب الحذر، والمسؤولية تبقى على البشر.'],
+ ['يساعد الذكاء الاصطناعي في قطاع الأدوية على تسريع اكتشاف وتطوير العقاقير الجديدة.',true,'الإجابة: صح. الكتاب يذكر دعم اكتشاف الأدوية ضمن استخدامات الرعاية الصحية.'],
+ ['لا تتطلب أنظمة التوصية في المتاجر الإلكترونية أي بيانات سابقة عن تصفح العميل لتعمل بكفاءة.',false,'الإجابة: خطأ. نظام التوصية يتنبأ بالتفضيلات من بيانات السلوك السابق، فبدونها لا يجد ما يتنبأ به.']]},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (١): التقنية التي تمكن المتجر الإلكتروني من اقتراح سلع مخصصة تناسب رغبة كل مشتر هي:',opts:['أ) نظام التوصية','ب) جدار الحماية','جـ) الصيانة الدورية','د) واجهة برمجة التطبيقات'],a:0,ex:'الإجابة: (أ). السبب: نظام التوصية يتنبأ بالتفضيلات من بيانات السلوك السابق ويعرض التوصيات، ومنها اقتراح السلع. أما (ب) فحماية، و(جـ) صيانة معدات، و(د) واجهة برمجية لا تقترح شيئًا بنفسها.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٢): تنشأ مخاوف الخصوصية عند استخدام تطبيقات الذكاء الاصطناعي نتيجة:',opts:['أ) قلة سعة تخزين الهواتف','ب) الجمع والتحليل المكثف لبيانات وسلوكيات الأفراد دون إذن واضح','جـ) بطء سرعة معالجة الأجهزة','د) استخدام شاشات عالية الدقة'],a:1,ex:'الإجابة: (ب). السبب: الكتاب يضع التعامل مع المعلومات الشخصية والبيانات الحساسة ضمن ما يتطلب الحذر؛ فالجمع والتحليل المكثف للسلوك هو مصدر القلق، لا سعة التخزين ولا سرعة المعالجة ولا دقة الشاشة.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٣): في مجال الزراعة الذكية، يساعد الذكاء الاصطناعي في تقليل استخدام المبيدات عن طريق:',opts:['أ) منع هطول الأمطار','ب) الكشف المبكر والدقيق عن أماكن الآفات الحشرية فقط','جـ) حظر الاستيراد والتصدير','د) إيقاف نمو الحشائش يدويًا'],a:1,ex:'الإجابة: (ب). السبب: الكتاب يذكر الكشف عن الآفات والأمراض؛ فحين يحدد النظام موضع الإصابة بدقة يُرشّ الموضع المصاب فقط، فتقل كمية المبيد. أما (أ) و(جـ) و(د) فليست من عمل النظام.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٤): من الأمثلة على المهام التي تتطلب «حذرًا شديدًا» وإشرافًا بشريًا صارمًا:',opts:['أ) ترتيب نتائج البحث العامة','ب) القرارات المصيرية مثل التوظيف والتشخيص الطبي والأحكام الجنائية','جـ) تصفية الرسائل المزعجة','د) حساب عدد الكلمات في النص'],a:1,ex:'الإجابة: (ب). السبب: القرارات عالية الأثر وتحديد المسؤولية مما يتطلب الحذر. أما (أ) و(جـ) و(د) فمهام روتينية منخفضة الأثر يبرع فيها النظام.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٥): يعتمد الذكاء الاصطناعي للتشخيص بالصور في الرعاية الصحية على فحص:',opts:['أ) صور الأشعة السينية والمقطعية','ب) الرسائل الصوتية فقط','جـ) خطوط اليد النظرية','د) مستندات الدفع البنكي'],a:0,ex:'الإجابة: (أ). السبب: نص الكتاب: الكشف عن الأمراض من صور الأشعة السينية والتصوير المقطعي.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٦): عندما يقدم الذكاء الاصطناعي استنتاجات مستندة إلى نسب الترجيح والاحتمال، فإن ذلك يسمى:',opts:['أ) البرمجة الخطية','ب) الصيانة العلاجية','جـ) الاستدلال الاحتمالي','د) الإلغاء التلقائي'],a:2,ex:'الإجابة: (جـ). السبب: الاستدلال الاحتمالي هو استنتاج مبني على الاحتمالات والترجيحات، وهو من «ما يبرع فيه الذكاء الاصطناعي» في الكتاب.'},
+{type:'mcq',q:'النموذج الثاني · السؤال الثاني (٧): أي الخدمات التالية تعتمد على الذكاء الاصطناعي لفهم اللغة المنطوقة للمستخدم وتنفيذ طلبه؟',opts:['أ) المساعدات الصوتية','ب) بطاقات الائتمان البلاستيكية','جـ) كابلات الإنترنت','د) برامج معالجة النصوص البسيطة'],a:0,ex:'الإجابة: (أ). السبب: المساعد الصوتي يتعرف على الصوت ويفهم الأوامر وينفذها، وهذا هو فهم اللغة المنطوقة.'},
+{type:'open',q:'النموذج الثاني · السؤال الثالث (سؤال مقالي على نمط الامتحان): تعتمد الصيانة التنبؤية في المصانع على الذكاء الاصطناعي؛ اشرح كيف تعمل هذه التقنية وما الميزة الاقتصادية التي توفرها لخطوط الإنتاج مقارنة بالصيانة التقليدية.',
+ ex:'<ul><li><b>كيف تعمل:</b> تُركّب مستشعرات على الآلات تقيس الحرارة والاهتزاز وغيرها، ويحلل الذكاء الاصطناعي هذه القراءات باستمرار، فيتوقع أن المحرك مثلًا سيتلف بعد أسبوعين بناءً على تغير طفيف في الاهتزازات.</li><li><b>الميزة الاقتصادية:</b> بدلًا من انتظار تعطل الماكينة في المصنع وتوقف الإنتاج (صيانة علاجية)، أو تغيير القطع في مواعيد ثابتة حتى لو كانت سليمة (صيانة دورية)، يتيح الإصلاح قبل وقوع العطل وبتكلفة أقل.</li><li><b>الخلاصة:</b> تقليل زمن التوقف وتقليل تكلفة الصيانة واستخدام قطع الغيار في موعدها الحقيقي.</li></ul>'}
+];
+
+const E3=[
+{type:'tfset',q:'النموذج الثالث · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['تزداد الحاجة للإشراف البشري على الذكاء الاصطناعي كلما كانت عواقب الخطأ والقرار ذات أثر مرتفع.',true,'الإجابة: صح. القرارات عالية الأثر وتحديد المسؤولية من «ما يتطلب الحذر»، فيزيد الإشراف البشري مع ارتفاع الأثر.'],
+ ['يتميز الذكاء الاصطناعي بقدرته على الإحساس بالتعاطف والمشاعر الإنسانية أثناء اتخاذ القرارات.',false,'الإجابة: خطأ. الأحكام الأخلاقية والتعاطف من الأحكام الإنسانية التي لا يملكها النظام، ولهذا تتطلب حذرًا بشريًا.'],
+ ['تساعد أنظمة تحسين المسارات اللوجستية في تقليل الانبعاثات الكربونية واستهلاك الوقود للشاحنات.',true,'الإجابة: صح. تحسين مسارات التوصيل يقلل زمن الرحلات والمسافة، فيقل استهلاك الوقود.'],
+ ['تنشأ مشكلة التحيز الخوارزمي في مخرجات الذكاء الاصطناعي إذا كانت بيانات تدريبه متحيزة أو ناقصة.',true,'الإجابة: صح. الكتاب يذكر دقة النتائج عندما تكون بيانات التدريب غير كافية أو غير ممثلة أو متحيزة.'],
+ ['تستخدم أنظمة التعرف على الوجه لمراقبة جودة المحاصيل الزراعية داخل الصوب.',false,'الإجابة: خطأ. التعرف على الوجه يكشف وجوه الأشخاص ويتعرف عليها؛ ومراقبة المحاصيل من الكشف عن الآفات والأمراض في الزراعة.'],
+ ['يبرع الذكاء الاصطناعي في كشف أدق التفاصيل والأنماط البصرية الخفية داخل الصور الرقمية المعقدة.',true,'الإجابة: صح. إيجاد وتصنيف الأنماط في البيانات المعقدة مثل الصور من «ما يبرع فيه».'],
+ ['تعتبر حقوق الملكية الفكرية محمية بالكامل تلقائيًا عند تدريب نماذج الذكاء الاصطناعي على الإنترنت.',false,'الإجابة: خطأ. الكتاب يذكر قضايا الحقوق عند استخدام أعمال محمية بحقوق المؤلف كبيانات تدريب ضمن ما يتطلب الحذر.']]},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (١): ما السبب الرئيسي الذي يمنع جعل الذكاء الاصطناعي متخذ القرار الوحيد في المحاكم الجنائية؟',opts:['أ) تكلفة شراء الحواسيب','ب) افتقاره للقيم الأخلاقية، والضمير، وإمكانية وقوعه في التحيز','جـ) سرعته الكبيرة في معالجة القضايا','د) عدم قدرته على قراءة النصوص المكتوبة'],a:1,ex:'الإجابة: (ب). السبب: الأحكام الأخلاقية والقرارات النهائية من «ما يتطلب الحذر»، لأن النظام لا يملك قيمًا ولا ضميرًا وقد يقع في التحيز. أما (جـ) فميزة لا مانعًا، و(أ) و(د) غير صحيحين أصلًا.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٢): فحص المنتجات على سير المصنع واستبعاد القطع التالفة آليًا يمثل تطبيقًا لـ:',opts:['أ) الترجمة الآلية','ب) تحسين المسارات','جـ) أتمتة فحص جودة المنتج','د) المساعد الصوتي'],a:2,ex:'الإجابة: (جـ). السبب: الكتاب يذكر «أتمتة فحص جودة المنتج» تحت التصنيع، وهو وصف مباشر لفحص القطع واستبعاد التالف.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٣): يوصي تطبيق «<bdi>Spotify</bdi>» بقوائم أغاني جديدة للمستخدمين بناءً على تقنية:',opts:['أ) التشفير بالمفتاح العام','ب) الصيانة التنبؤية','جـ) أنظمة التوصية الذكية','د) الحوسبة الكمومية'],a:2,ex:'الإجابة: (جـ). السبب: الكتاب يذكر سوبتيفاي في أمثلة أنظمة التوصية، التي تتنبأ بالتفضيلات من بيانات السلوك السابق.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٤): إذا تم تدريب نظام توظيف بالذكاء الاصطناعي على بيانات تاريخية لشركة كانت تفضل فئة معينة، فإن النظام:',opts:['أ) سيكتشف التحيز ويصححه تلقائيًا','ب) سيكرر هذا التحيز ضد الفئة الأخرى بشكل آلي','جـ) سيتوقف عن العمل فورًا','د) سيعين جميع المتقدمين دون استثناء'],a:1,ex:'الإجابة: (ب). السبب: النظام يتعلم من بيانات التدريب؛ فإذا كانت متحيزة صارت مخرجاته متحيزة، وهو ما يجعله من «ما يتطلب الحذر» في القرارات عالية الأثر مثل التوظيف.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٥): قيام خوارزميات الملاحة باقتراح طريق بديل أثناء القيادة بسبب حادث مروري يمثل تطبيقًا لـ:',opts:['أ) تحسين المسارات','ب) التعرف على الصوت','جـ) فحص جودة المحاصيل','د) التشخيص بالرنين'],a:0,ex:'الإجابة: (أ). السبب: اقتراح طريق بديل لتقليل الزمن هو تحسين مسارات التوصيل، وهو بند الخدمات اللوجستية في الكتاب.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٦): أي مما يلي يُعد من المخاطر المرتبطة بتدريب نماذج الذكاء الاصطناعي التوليدي؟',opts:['أ) انتهاك حقوق المؤلف عند استخدام أعمال فنية محمية دون إذن','ب) انخفاض سرعة الكهرباء في المنازل','جـ) توقف عمل الشاشات الذكية','د) زيادة مساحة التخزين تلقائيًا'],a:0,ex:'الإجابة: (أ). السبب: قضايا الحقوق عند استخدام أعمال محمية بحقوق المؤلف كبيانات تدريب بند من بنود «ما يتطلب الحذر» في الكتاب.'},
+{type:'mcq',q:'النموذج الثالث · السؤال الثاني (٧): تعتمد الترجمة الآلية الفورية مثل «<bdi>DeepL</bdi>» على:',opts:['أ) القواميس الورقية التقليدية فقط','ب) التعلم من مليارات النصوص المترجمة لاكتشاف السياق اللغوي','جـ) مترجمين بشريين متفرغين خلف الشاشة لكل مستخدم','د) تشفير الرسائل المرسلة'],a:1,ex:'الإجابة: (ب). السبب: الترجمة الآلية تحوّل النص تلقائيًا إلى لغات مختلفة، وهو ما يتحقق بتعلم الأنماط من نصوص كثيرة، لا بقاموس ورقي ولا بمترجم لكل مستخدم.'},
+{type:'open',q:'النموذج الثالث · السؤال الثالث (سؤال مقالي على نمط الامتحان): قارن بين دور الطبيب البشري ودور نظام الذكاء الاصطناعي في منظومة «التشخيص بالصور الطبية» من حيث: نقاط القوة، وحدود المسؤولية.',
+ ex:'<ul><li><b>نقاط قوة النظام:</b> فحص كميات ضخمة من الصور في وقت قصير، واكتشاف أنماط بصرية دقيقة قد تفوت على العين البشرية، والعمل دون تعب أو إجهاد.</li><li><b>نقاط قوة الطبيب:</b> يفهم حالة المريض ككل: التاريخ المرضي والأعراض والسياق الإنساني، ويحكم بالقيم والضمير، ويستطيع تفسير قراره وشرحه.</li><li><b>حدود المسؤولية:</b> النظام لا يتحمل مسؤولية قانونية أو أخلاقية عن الخطأ، وقد يقع في التحيز أو يعمل كصندوق أسود لا يُفسّر؛ أما الطبيب فيتحمل المسؤولية الطبية الكاملة ويبقى القرار النهائي له.</li><li><b>الخلاصة:</b> العلاقة تكامل لا استبدال: النظام أداة مساعدة، والقرار والمسؤولية للطبيب البشري.</li></ul>'}
+];
+
+const E4=[
+{type:'tfset',q:'النموذج الرابع · السؤال الأول: ضع علامة صح أمام العبارة الصحيحة، وعلامة خطأ أمام العبارة الخاطئة.',items:[
+ ['يمكن لنظام الذكاء الاصطناعي أن يتوصل لتشخيص دقيق لمرض نادر حتى لو لم يسبق له رؤية أي عينة له في بيانات التدريب.',false,'الإجابة: خطأ. دقة النتائج تتأثر عندما تكون بيانات التدريب غير كافية أو غير ممثلة؛ فما لم يتعلمه من أمثلة لا يستطيع الحكم فيه بثقة.'],
+ ['يساعد الذكاء الاصطناعي المزارعين في تحديد التوقيت الأمثل لحصاد المحاصيل لتحقيق أعلى ربحية.',true,'الإجابة: صح. الكتاب يذكر التنبؤ بموعد الحصاد ضمن استخدامات الزراعة.'],
+ ['تعتبر الشفافية وإمكانية تفسير القرارات من أهم متطلبات استخدام الذكاء الاصطناعي المسؤول.',true,'الإجابة: صح. مشكلة الصندوق الأسود تجعل غياب التفسير خطرًا، فوجود التفسير شرط لاستخدام مسؤول.'],
+ ['يبرع الذكاء الاصطناعي في التعامل مع الأحكام التقديرية التي تتطلب فهمًا عميقًا للمشاعر والظروف الإنسانية.',false,'الإجابة: خطأ. الأحكام الأخلاقية والمشاعر مما يتطلب الحذر، والحكم البشري يبقى ضروريًا.'],
+ ['تستخدم كاميرات التعرف على الوجه في المطارات لتسهيل إجراءات السفر والتحقق الأمني من الهوية.',true,'الإجابة: صح. التعرف على الوجه يكشف الوجوه في الصور ويتعرف عليها تلقائيًا، ومن تطبيقاته التحقق من الهوية.'],
+ ['يعتبر التحيز في مخرجات الذكاء الاصطناعي دليلًا على وجود خطأ برمجي في نظام التشغيل دائمًا.',false,'الإجابة: خطأ. التحيز قد يأتي من بيانات التدريب غير الممثلة أو المتحيزة، لا من نظام التشغيل.'],
+ ['تكديس المستشعرات على المعدات الصناعية يتيح للذكاء الاصطناعي تحليل إشارات الأعطال المبكرة بدقة.',true,'الإجابة: صح. الصيانة التنبؤية تقوم على تحليل بيانات المستشعرات للتنبؤ بالعطل قبل وقوعه.']]},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (١): عند استخدام الذكاء الاصطناعي لتصفية طلبات التوظيف في بنك، ما الإجراء الواجب اتخاذه لضمان العدالة؟',opts:['أ) إلغاء التدخل البشري وقبول نتائج الآلة نهائيًا','ب) فحص ومراجعة بيانات التدريب للتأكد من خلوها من التحيز','جـ) إخفاء النتائج عن المتقدمين تمامًا','د) استخدام الحواسيب القديمة فقط'],a:1,ex:'الإجابة: (ب). السبب: النظام يتعلم من بيانات التدريب، فإذا كانت متحيزة صارت مخرجاته متحيزة؛ فمراجعة البيانات هي الطريق إلى عدالة النتيجة، مع بقاء المراجعة البشرية.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٢): إحدى المزايا البارزة للذكاء الاصطناعي في قطاع الأدوية هي:',opts:['أ) توزيع الأدوية مجانًا على المواطنين','ب) التنبؤ بتفاعلات الجزيئات الكيميائية وتسريع اكتشاف العقاقير','جـ) إلغاء الحاجة للاختبارات المعملية نهائيًا','د) منع الأمراض الفيروسية من الانتشار تمامًا'],a:1,ex:'الإجابة: (ب). السبب: الكتاب يذكر دعم اكتشاف الأدوية ضمن استخدامات الرعاية الصحية؛ فيساعد النظام في فرز التفاعلات المحتملة بسرعة. أما إلغاء الاختبارات أو منع الانتشار فليس مما ورد.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٣): عندما يقدم روبوت الدردشة معلومات خالية عن شخصية مشهورة وكأنها حقائق موثقة، فإن ذلك يسمى:',opts:['أ) الصندوق الأسود','ب) الهلوسة <bdi>(Hallucination)</bdi>','جـ) الصيانة التنبؤية','د) الاستدلال الرقمي'],a:1,ex:'الإجابة: (ب). السبب: الهلوسة: توليد معلومات غير صحيحة أو غير مدعومة تبدو مقنعة. أما الصندوق الأسود فعدم وضوح كيفية الوصول إلى الحكم، لا صحة المعلومة.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٤): يُقصد بمفهوم «القرارات عالية الأثر» التي تتطلب حذرًا بشريًا:',opts:['أ) القرارات التي يترتب عليها تأثير مصيري في حياة البشر','ب) اختيار لون خلفية شاشة الهاتف','جـ) اقتراح مقطع فيديو ترفيهي','د) تحديد درجة سطوع الشاشة'],a:0,ex:'الإجابة: (أ). السبب: القرارات عالية الأثر هي التي يترتب عليها تأثير مصيري في حياة الأشخاص وحقوقهم، كالقرار الطبي أو القضائي، ولهذا تتطلب حذرًا وإشرافًا بشريًا.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٥): التقنية التي تمكن الهواتف الذكية من تجميع صور شخص معين في ألبوم مخصص تلقائيًا هي:',opts:['أ) التعرف على الوجه','ب) الصيانة التنبؤية','جـ) تحسين مسارات الشحن','د) الترجمة الآلية للغات القديمة'],a:0,ex:'الإجابة: (أ). السبب: التعرف على الوجه يكشف الوجوه في الصور ويتعرف عليها تلقائيًا، فيستطيع تجميع صور الشخص نفسه.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٦): ما الدور الذي تقوم به المستشعرات الرقمية في تطبيقات التصنيع والزراعة الذكية؟',opts:['أ) تغذية نماذج الذكاء الاصطناعي بالبيانات اللحظية والبيئية','ب) تشغيل الشاشات دون تيار كهربائي','جـ) مسح الفيروسات البرمجية من السحابة','د) ترجمة الأوامر للغات القديمة'],a:0,ex:'الإجابة: (أ). السبب: الصيانة التنبؤية والتنبؤ بموعد الحصاد يعتمدان على بيانات مستمرة من المستشعرات: حرارة واهتزاز ورطوبة وغيرها.'},
+{type:'mcq',q:'النموذج الرابع · السؤال الثاني (٧): أي مما يلي يصف السلوك المسؤول لمؤسسة تتبنى الذكاء الاصطناعي في خدماتها؟',opts:['أ) إعطاء النظام الصلاحية المطلقة في معاقبة الموظفين','ب) احترام خصوصية المستخدمين ووضع آليات للتحقق البشري من القرارات الحساسة','جـ) بيع بيانات العملاء للشركات الإعلانية دون علمهم','د) منع المستخدمين من مراجعة حساباتهم'],a:1,ex:'الإجابة: (ب). السبب: الخصوصية والقرارات عالية الأثر مما يتطلب الحذر، فالسلوك المسؤول يجمع بين حماية البيانات ومراجعة بشرية للقرارات الحساسة. والخيارات الأخرى كلها انتهاكات صريحة لهذين المبدأين.'},
+{type:'open',q:'النموذج الرابع · السؤال الثالث (سؤال مقالي على نمط الامتحان): ترغب إحدى الشركات الكبرى في استخدام نظام ذكاء اصطناعي لتقييم الموظفين وتحديد من يستحق الترقية؛ اذكر فائدتين محتملتين لتطبيق هذا النظام، ومصدرين للقلق يجب على إدارة الشركة مراعاتهما قبل تفعيله.',
+ ex:'<ul><li><b>فائدة ١:</b> تحليل كميات كبيرة من بيانات الأداء بسرعة وبشكل منتظم، فيقل الاعتماد على الانطباع الشخصي في التقييم.</li><li><b>فائدة ٢:</b> كشف أنماط قد تفوت على المدير البشري، مثل تراجع الأداء المبكر أو تفوق غير ملحوظ.</li><li><b>قلق ١ — التحيز:</b> إذا كانت بيانات التدريب التاريخية متحيزة ضد فئة من الموظفين كرر النظام التحيز نفسه؛ فيجب فحص البيانات ومراجعتها.</li><li><b>قلق ٢ — الشفافية والمسؤولية:</b> مشكلة الصندوق الأسود تجعل الموظف لا يعرف سبب القرار ولا يستطيع الاعتراض عليه؛ فيلزم تفسير القرار وبقاء مراجعة بشرية للمسؤولية.</li><li><b>الخلاصة:</b> النظام أداة مساعدة في التقييم، والقرار النهائي بشري ومسؤول.</li></ul>'}
+];
+
+F.exams=()=>{
+  [['#e1',E1],['#e2',E2],['#e3',E3],['#e4',E4]].forEach(([sel,list])=>{
+    const host=$(sel),sc=document.createElement('span');sc.className='tag';
+    const n=list.filter(q=>q.type!=='open').length;
+    sc.textContent=`النتيجة: 0 من ${n}`;
+    bind(host,list,sc);host.appendChild(sc);
+  });
+};
+
+route();
+})();
+</script>
+</body></html>
