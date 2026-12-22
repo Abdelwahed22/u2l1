@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ٤ · الدرس 4-1: أنواع الوسائط وخصائصها — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا. الدرس 4-1: أنواع الوسائط وخصائصها — مقارنة التلفزيون والراديو والصحيفة والموقع الإلكتروني ووسائل التواصل، ونقاط قوة المواقع وقيودها، واختيار الوسيلة حسب الغرض والجمهور، مع أسئلة الكتاب ونماذج الامتحان ونماذج الإجابة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start;gap:8px}
+.era{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.9}
+.era dl{margin:0;display:grid;gap:4px}
+.era dt{font-weight:700;font-family:var(--f-d);font-size:.92rem;color:var(--accent)}
+.era dd{margin:0 0 6px}
+@media (max-width:560px){
+ .q .row{flex-wrap:wrap}
+ .q .row>span{flex:1 1 100%;min-width:0}
+ .q .row select.inp,.q .row input.inp{max-width:100%;width:100%}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u4l1"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main class="g">
+
+<section class="view" id="v-intro">
+ <div class="vh"><p class="kicker">Unit 4 · Lesson 4-1 · Media Types &amp; Their Properties</p><h1>أنواع الوسائط وخصائصها</h1>
+ <p class="lead">قبل بناء موقع إلكتروني، من المفيد أن تسأل: لماذا نختار هذه الوسيلة؟ لكل وسيلة إعلامية نقاط قوة وقيود مختلفة؛ ويعتمد اختيار الوسيلة المناسبة — وغالبًا عدة وسائل مجتمعة — على الغرض والجمهور المستهدف.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أهداف الدرس</h3>
+  <ul>
+   <li>أقارن بين خصائص الوسائط المختلفة، وأشرح نقاط القوة والقيود المتعلقة بمواقع الويب.</li>
+   <li>أختار الوسيلة المناسبة لغرض وجمهور محددين، وأبرّر هذا الاختيار.</li>
+  </ul>
+ </div>
+ <aside class="panel">
+  <h3>السؤال الرئيسي</h3>
+  <p>ما هي نقاط القوة والقيود في الوسائط المختلفة، وكيف تختار الوسيلة المناسبة لغرض وجمهور معينين؟</p>
+  <p class="muted">المفاهيم الأساسية: التلفزيون / الراديو / الصحيفة / الموقع الإلكتروني / وسائل التواصل الاجتماعي · اتجاه واحد / اتجاهين.</p>
+ </aside></div>
+ <div class="panel">
+  <h3>خريطة الدرس</h3>
+  <p><b>الفكرة الأساسية:</b> لكل وسيلة إعلامية نقاط قوة وقيود مختلفة؛ ويعتمد اختيار الوسيلة المناسبة — وغالبًا عدة وسائل مجتمعة — على الغرض والجمهور المستهدف.</p>
+  <p>يمكن للتلفزيون الوصول إلى جمهور كبير في وقت واحد، وعادة يكون الاتصال فيه باتجاه واحد. ويمكن الاستماع إلى الراديو أثناء التنقل أو أداء مهام أخرى بحسب التغطية ووسيلة الاستقبال. وتبقى الصحيفة متاحة على الورق دون اتصال. ويجمع الموقع النص والصور والصوت والفيديو، ويمكن تحديثه وإضافة التفاعل إليه. كما يمكن لوسائل التواصل نشر المعلومات بسرعة وتشجيع المشاركة.</p>
+ </div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات الأساسية</h1></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>المصطلح</th><th>التعريف كما في الكتاب</th></tr></thead>
+  <tbody>
+   <tr><td>اتجاه واحد</td><td>من المُرسِل إلى المُستقبِل فقط.</td></tr>
+   <tr><td>اتجاهين</td><td>يمكن للمستخدمين الاستجابة والمشاركة.</td></tr>
+   <tr><td>نقاط قوة الموقع الإلكتروني</td><td>متنوع، قابل للتحديث، عالمي، ثنائي الاتجاه.</td></tr>
+   <tr><td>قيود الموقع الإلكتروني</td><td>يحتاج إلى إنترنت؛ يجب على المستخدم فتح الموقع للوصول إلى محتواه؛ وقد تختلف سرعة العرض حسب الجهاز والشبكة.</td></tr>
+  </tbody>
+ </table></div></div>
+</section>
+
+<section class="view" id="v-media" hidden>
+ <div class="vh"><p class="kicker">Comparing Media</p><h1>١. مقارنة خصائص الوسائط المختلفة</h1>
+ <p class="lead">لكل وسيلة لنقل المعلومات خصائص مختلفة. عند التخطيط لموقع إلكتروني، من المهم فهم الاختلافات عن الوسائط الأخرى.</p></div>
+ <div class="g2"><div class="panel">
+  <p class="try"><b>جرّب:</b> اضغط على كل وسيلة لترى المعلومات التي تنقلها وخصائصها واتجاه الاتصال فيها.</p>
+  <div class="flow" id="med" role="group" aria-label="وسائل نقل المعلومات"></div>
+  <div class="era" id="medd" aria-live="polite"></div>
+ </div>
+ <aside class="panel">
+  <h3>توقف وفكّر</h3>
+  <p>أي وسيلة قد تختارها للوصول إلى أكبر عدد من الناس في آن واحد — وأيها لتتيح لهم الاستجابة إليك؟</p>
+  <details><summary>اعرض الإجابة</summary><p>للوصول إلى أكبر عدد في آن واحد: التلفزيون أو وسائل التواصل الاجتماعي (انتشار واسع). ولإتاحة الاستجابة: وسائل التواصل الاجتماعي والموقع الإلكتروني، لأنهما يتيحان التفاعل ثنائي الاتجاه عبر التعليقات والنماذج.</p></details>
+ </aside></div>
+</section>
+
+<section class="view" id="v-web" hidden>
+ <div class="vh"><p class="kicker">Website Strengths &amp; Limits</p><h1>٢. نقاط قوة المواقع الإلكترونية وقيودها</h1></div>
+ <div class="g2"><div class="panel">
+  <h3>نقاط القوة</h3>
+  <ol>
+   <li>يمكن الجمع بين معلومات متنوعة مثل النص والصور والفيديو وعرضها معًا.</li>
+   <li>يمكن تحديث المعلومات في أي وقت.</li>
+   <li>يمكن الوصول إليه من أي مكان يتوفر فيه اتصال مناسب بالشبكة.</li>
+   <li>التفاعل ثنائي الاتجاه مع المستخدمين ممكن من خلال النماذج والتعليقات وغيرها.</li>
+   <li>يمكن استخدامه من المتصفح، وقد تسمح بعض تطبيقات الويب أيضًا بالتثبيت.</li>
+  </ol>
+ </div>
+ <aside class="panel">
+  <h3>القيود</h3>
+  <ol>
+   <li>تحتاج معظم وظائف المواقع إلى اتصال بالشبكة، لكن يمكن تصميم بعض المواقع أو تطبيقات الويب لتوفير محتوى أو وظائف محدودة دون اتصال.</li>
+   <li>غالبًا يحتاج المستخدم إلى فتح الموقع للوصول إلى محتواه، ما لم تستخدم الخدمة إشعارات أو قنوات أخرى.</li>
+   <li>قد تختلف سرعة العرض والتحميل حسب جهاز المستخدم وبيئة الشبكة.</li>
+  </ol>
+  <p class="try"><b>جرّب:</b> اضغط لترى مثالًا على كل نقطة قوة وقيد.</p>
+  <div class="row" id="wl" role="group" aria-label="نقاط القوة والقيود"></div>
+  <div class="era" id="wld" aria-live="polite"></div>
+ </aside></div>
+</section>
+
+<section class="view" id="v-choose" hidden>
+ <div class="vh"><p class="kicker">Choosing Media</p><h1>٣. اختيار الوسائط وفقًا للغرض</h1>
+ <p class="lead">عند نقل المعلومات، من المهم اختيار الوسيلة الأنسب وفقًا للغرض والجمهور المستهدف.</p></div>
+ <div class="panel">
+  <p class="try"><b>جرّب:</b> اقرأ كل غرض، فكّر في الوسيلة الأنسب، ثم اضغط لترى الإجابة والسبب.</p>
+  <div class="flow" id="purp" role="group" aria-label="أغراض والوسيلة المناسبة"></div>
+  <div class="era" id="purpd" aria-live="polite"></div>
+ </div>
+ <div class="panel">
+  <h3>الفكرة الرئيسة</h3>
+  <p>لا توجد وسيلة واحدة هي الأفضل لكل شيء: اختر بناءً على الغرض والجمهور، واجمع بين الوسائط — التلفزيون أو وسائل التواصل الاجتماعي لانتشار واسع، وموقع إلكتروني للتعمق، والبريد الإلكتروني للأفراد — بحيث تقوم كل وسيلة بما تُجيده.</p>
+  <p>في الواقع العملي، غالبًا ما تُستخدم عدة وسائط معًا. على سبيل المثال، يوجّه إعلان تلفزيوني المشاهدين إلى موقع إلكتروني، ويشجع الموقع الإلكتروني على نشر المعلومات عبر وسائل التواصل الاجتماعي.</p>
+ </div>
+</section>
+
+<section class="view" id="v-example" hidden>
+ <div class="vh"><p class="kicker">Worked Example</p><h1>مثال محلول من الكتاب</h1></div>
+ <div class="panel" id="ex"></div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Practice &amp; Exam</p><h1>الأسئلة</h1>
+ <p class="lead">أسئلة الكتاب كاملة في هذا الدرس: أسئلة نقاط القوة والقيود، وتحديد الوسيلة الأنسب لكل موقف، والاختيار من متعدد، ثم سؤال على نمط الامتحان بدرجاته ونموذج إجابته، ونشاطا «طبق ما تعلمته» و«فكر كمهندس». وفي تبويب <a href="#exams">نماذج الامتحان</a> أربعة نماذج كاملة من دليل المعلم. التصحيح فوري، ولكل سؤال نموذج إجابة وتعليل.</p></div>
+ <div class="panel" id="qz"></div>
+</section>
+
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Teacher's Edition</p><h1>نماذج الامتحان</h1>
+ <p class="lead">أربعة نماذج على الدرس من دليل المعلم: أسئلة اختيار من متعدد، ثم أسئلة إجابة قصيرة، ثم سؤال إجابة ممتدة، مع نموذج إجابة وتعليل لكل سؤال. التصحيح فوري.</p></div>
+ <div class="panel"><h3>النموذج الأول <span class="muted">(اختيار من متعدد)</span></h3><div id="e1"></div></div>
+ <div class="panel"><h3>النموذج الثاني <span class="muted">(إجابة قصيرة)</span></h3><div id="e2"></div></div>
+ <div class="panel"><h3>النموذج الثالث <span class="muted">(إجابة قصيرة — تحليل ومقارنة)</span></h3><div id="e3"></div></div>
+ <div class="panel"><h3>النموذج الرابع <span class="muted">(إجابة ممتدة)</span></h3><div id="e4"></div></div>
+</section>
+</main>
+
+<script>
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=n=>`<span class="ico"><svg aria-hidden="true"><use href="#s-${n}"/></svg></span>`;
+const nz=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,'').toLowerCase();
+
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['media','مقارنة الوسائط'],['web','الموقع: قوة وقيود'],['choose','اختيار الوسيلة'],['example','مثال محلول'],['quiz','اختبر نفسك'],['exams','نماذج الامتحان']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+
+const F={},inited={};
+function route(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(!TABS.some(t=>t[0]===h))h='intro';
+  $$('.view').forEach(v=>{v.hidden=v.id!=='v-'+h});
+  $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
+  if(F[h]&&!inited[h]){inited[h]=1;F[h]()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+/* ===== question engine ===== */
+function cardHTML(o,i){
+  const head=`<p><b>${i+1}.</b> ${o.q}</p>`;
+  if(o.type==='mcq')return `<div class="q" data-i="${i}">${head}<div class="opts">${o.opts.map((t,k)=>`<button class="btn" type="button" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='tfset')return `<div class="q" data-i="${i}">${head}${o.items.map((it,k)=>`<div data-row="${k}" style="display:grid;gap:6px;padding-block:8px;border-top:1px dashed var(--line)"><p>${it[0]}</p><div class="opts"><button class="btn sm" type="button" data-tf="1">صح</button><button class="btn sm" type="button" data-tf="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`).join('')}</div>`;
+  if(o.type==='multi')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.opts.map((t,k)=>`<label class="row" style="gap:8px;align-items:flex-start"><input type="checkbox" data-k="${k}" style="margin-top:.45rem"><span>${t}</span></label>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='fill')return `<div class="q" data-i="${i}">${head}${o.blanks.map((b,k)=>`<label class="row" style="gap:8px"><span class="muted">(${k+1})</span><input class="inp" data-k="${k}" style="flex:1;min-width:8rem" autocomplete="off"></label>`).join('')}<div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='match')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:14rem"><option value="">اختر…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='classify')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:15rem"><option value="">اختر الفئة…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='open')return `<div class="q" data-i="${i}">${head}<textarea class="inp" rows="4" data-k="0" placeholder="اكتب إجابتك هنا ثم قارنها بالنموذج…"></textarea><div class="row"><button class="btn p" type="button" data-reveal="1">اعرض نموذج الإجابة</button></div><div class="fb" aria-live="polite"></div></div>`;
+  return '';
+}
+function okText(ok,ex){return `<span class="tag ${ok?'good':'bad'}">${ok?'إجابة صحيحة':'إجابة غير صحيحة'}</span> ${ex||''}`}
+function bind(host,list,scoreEl){
+  const update=()=>{
+    if(!scoreEl)return;
+    const cards=$$('.q',host).filter(c=>list[+c.dataset.i]&&list[+c.dataset.i].type!=='open');
+    const answered=cards.filter(c=>c.dataset.done==='1').length;
+    const right=cards.filter(c=>c.dataset.ok==='1').length;
+    scoreEl.textContent=`النتيجة: ${right} من ${cards.length}`+(answered===cards.length?' · انتهيت':' · أجبت عن '+answered);
+  };
+  host.addEventListener('click',e=>{
+    const card=e.target.closest('.q');if(!card)return;
+    const o=list[+card.dataset.i];if(!o)return;
+    const btn=e.target.closest('button');
+    if(btn&&o.type==='mcq'&&btn.dataset.k!==undefined){
+      if(card.dataset.done==='1')return;
+      const ok=+btn.dataset.k===o.a;
+      $$('button[data-k]',card).forEach(b=>b.disabled=true);
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&o.type==='tfset'&&btn.dataset.tf!==undefined){
+      const row=btn.closest('[data-row]'),k=+row.dataset.row;
+      if(row.dataset.done==='1')return;
+      const ok=(btn.dataset.tf==='1')===o.items[k][1];
+      row.dataset.done='1';
+      $$('button',row).forEach(b=>b.disabled=true);
+      row.querySelector('.fb').innerHTML=okText(ok,o.items[k][2]||'');
+      const all=$$('[data-row]',card).filter(r=>r.dataset.done==='1').length===o.items.length;
+      if(all){card.dataset.done='1';
+        const allOk=$$('[data-row]',card).every(r=>r.querySelector('.tag.good'));
+        card.dataset.ok=allOk?'1':'0';card.classList.add(allOk?'ok':'no');}
+      update();return;
+    }
+    if(btn&&btn.dataset.check==='1'){
+      if(card.dataset.done==='1')return;
+      let ok=true;
+      if(o.type==='fill'){
+        o.blanks.forEach((b,k)=>{
+          const inp=$(`input[data-k="${k}"]`,card);
+          const good=b.some(a=>nz(inp.value)&&(nz(inp.value).includes(nz(a))||nz(a).includes(nz(inp.value))));
+          inp.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='match'||o.type==='classify'){
+        o.items.forEach((it,k)=>{
+          const sel=$(`select[data-k="${k}"]`,card);
+          const want=o.a[k],v=+sel.value;
+          const good=Array.isArray(want)?want.includes(v):want===v;
+          sel.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='multi'){
+        o.a.forEach((want,k)=>{
+          const cb=$(`input[data-k="${k}"]`,card);
+          const good=!!cb.checked===!!want;
+          cb.parentElement.style.color=good?'':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $$('input,select',card).forEach(x=>x.disabled=true);
+      btn.disabled=true;
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&btn.dataset.reveal==='1'){
+      card.dataset.done='1';
+      const t=$('textarea',card);if(t)t.disabled=true;
+      $('.fb',card).innerHTML=`<div class="an"><b>نموذج الإجابة:</b> ${o.ex}</div>`;
+      btn.disabled=true;return;
+    }
+  });
+  host.innerHTML=list.map(cardHTML).join('');
+  update();
+}
+
+/* ===== media comparison ===== */
+const MED=[
+ {t:'التلفزيون',info:'فيديو + صوت',props:'يمكنه الوصول إلى جمهور كبير في وقت واحد، ويجمع الصورة والصوت، وعادة يكون الاتصال فيه من المرسل إلى المتلقي.',dir:'اتجاه واحد'},
+ {t:'الراديو',info:'صوت',props:'يعتمد على الصوت، ويمكن الاستماع إليه أثناء التنقل أو أداء مهام أخرى بحسب التغطية ووسيلة الاستقبال؛ وعادة يكون الاتصال فيه باتجاه واحد.',dir:'اتجاه واحد'},
+ {t:'الصحيفة',info:'نص + صور',props:'تبقى موجودة ماديًا كوسيلة مطبوعة، ويمكن قراءتها دون اتصال بالإنترنت.',dir:'اتجاه واحد'},
+ {t:'الموقع الإلكتروني',info:'نص + صور + صوت + فيديو',props:'يمكن الجمع بين معلومات متنوعة، ويمكن تحديثه في أي وقت، ويتيح التفاعل ثنائي الاتجاه.',dir:'اتجاهان'},
+ {t:'وسائل التواصل الاجتماعي',info:'نص + صور + فيديو + مشاركة',props:'يمكن للمستخدمين مشاركة المعلومات ونشرها بسرعة وتشجيع المشاركة.',dir:'اتجاهان'}
+];
+F.media=()=>{
+  const h=$('#med'),d=$('#medd');
+  h.innerHTML=MED.map((m,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%">${m.t}</button>`).join('');
+  const show=k=>{$$('button',h).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    const m=MED[k];
+    d.innerHTML=`<p><b>${m.t}</b></p><dl><dt>المعلومات المنقولة</dt><dd>${m.info}</dd><dt>الخصائص</dt><dd>${m.props}</dd><dt>اتجاه الاتصال</dt><dd>${m.dir}</dd></dl>`;};
+  h.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== website strengths / limits ===== */
+const WL=[
+ ['قوة','يمكن الجمع بين معلومات متنوعة مثل النص والصور والفيديو وعرضها معًا.'],
+ ['قوة','يمكن تحديث المعلومات في أي وقت.'],
+ ['قوة','يمكن الوصول إليه من أي مكان يتوفر فيه اتصال مناسب بالشبكة.'],
+ ['قوة','التفاعل ثنائي الاتجاه ممكن عبر النماذج والتعليقات.'],
+ ['قوة','يمكن استخدامه من المتصفح، وقد تسمح بعض تطبيقات الويب بالتثبيت.'],
+ ['قيد','تحتاج معظم وظائفه إلى اتصال بالشبكة، مع إمكان توفير محتوى محدود دون اتصال.'],
+ ['قيد','غالبًا يحتاج المستخدم إلى فتح الموقع للوصول إلى محتواه، ما لم تستخدم الخدمة إشعارات أو قنوات أخرى.'],
+ ['قيد','قد تختلف سرعة العرض والتحميل حسب جهاز المستخدم وبيئة الشبكة.']
+];
+F.web=()=>{
+  const h=$('#wl'),d=$('#wld');let k=0;
+  h.innerHTML=`<button class="btn p" type="button" id="wlp" aria-pressed="true">نقاط القوة</button><button class="btn" type="button" id="wlq" aria-pressed="false">القيود</button>`;
+  const show=q=>{const items=WL.filter(x=>(q?x[0]==='قيد':x[0]==='قوة'));
+    $('#wlp').setAttribute('aria-pressed',String(!q));$('#wlq').setAttribute('aria-pressed',String(q));
+    d.innerHTML=`<ul>${items.map(x=>`<li>${x[1]}</li>`).join('')}</ul>`;};
+  $('#wlp').onclick=()=>show(0);$('#wlq').onclick=()=>show(1);show(0);
+};
+
+/* ===== choosing by purpose ===== */
+const PURP=[
+ {g:'إعلام عدد كبير من الناس في آن واحد',m:'التلفزيون، ووسائل التواصل الاجتماعي',why:'لأنهما يحققان انتشارًا واسعًا.'},
+ {g:'تقديم معلومات تفصيلية وتحديثها',m:'الموقع الإلكتروني',why:'يمكن للموقع تقديم كمية كبيرة من المعلومات وتنظيمها في صفحات وأقسام وتحديثها.'},
+ {g:'إيصال المعلومات مباشرة لأشخاص محددين',m:'البريد الإلكتروني، والرسائل المباشرة',why:'يمكن التوصيل بشكل فردي مباشر.'},
+ {g:'الانتشار عن طريق التناقل الشفهي',m:'وسائل التواصل الاجتماعي',why:'يمكن للمستخدمين مشاركة المعلومات ونشرها طوعًا.'}
+];
+F.choose=()=>{
+  const h=$('#purp'),d=$('#purpd');
+  h.innerHTML=PURP.map((p,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false" style="justify-content:flex-start;text-align:start;width:100%"><span>${p.g}</span></button>`).join('');
+  const show=k=>{$$('button',h).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    const p=PURP[k];
+    d.innerHTML=`<p><b>الغرض:</b> ${p.g}</p><p><b>الوسيلة الأنسب:</b> ${p.m}</p><p class="muted">${p.why}</p>`;};
+  h.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== worked example ===== */
+const EX=[
+{type:'tfset',q:'المثال المحلول (١): ضع علامة صح إذا كانت العبارة صحيحة أو خطأ إذا كانت خاطئة لكل من (أ - د).',items:[
+ ['يمكن للموقع الإلكتروني عرض معلومات متنوعة مثل النص والصور والفيديو مجتمعة.',true,'الإجابة: صح. من نقاط قوة المواقع الإلكترونية الجمع بين معلومات متنوعة وعرضها معًا.'],
+ ['التلفزيون وسيلة تتيح التفاعل ثنائي الاتجاه مع المستخدمين.',false,'الإجابة: خطأ. التلفزيون عادة وسيلة أحادية الاتجاه من المُرسِل إلى المُستقبِل.'],
+ ['وسائل التواصل الاجتماعي وسيلة فعّالة للغاية في نشر المعلومات بسرعة.',true,'الإجابة: صح. وصف صحيح لخصائص وسائل التواصل الاجتماعي.'],
+ ['يمكن عادةً مشاهدة الموقع الإلكتروني حتى دون اتصال بالإنترنت.',false,'الإجابة: خطأ. يحتاج الموقع الإلكتروني اتصالًا بالإنترنت، وإن أمكن توفير محتوى محدود دون اتصال في بعض الحالات.']]},
+{type:'match',q:'المثال المحلول (٢): اربط كل غرض (١-٣) بالوسيلة الأنسب من الخيارات أدناه.',
+ items:['إتاحة معلومات تفصيلية للاطلاع عليها في أي وقت','جعل المستخدمين ينشرون المعلومات عن طريق التناقل الشفهي','إعلام عدد كبير من الناس في آن واحد بالفيديو'],
+ opts:['أ) التلفزيون','ب) الموقع الإلكتروني','جـ) وسائل التواصل الاجتماعي'],
+ a:[1,2,0],
+ ex:'<ul><li><b>١ ← ب:</b> يتيح الموقع الإلكتروني الاطلاع على معلومات تفصيلية في أي وقت.</li><li><b>٢ ← جـ:</b> تنتشر وسائل التواصل الاجتماعي بسهولة عن طريق التناقل الشفهي.</li><li><b>٣ ← أ:</b> يصل التلفزيون إلى عدد كبير من الناس بالفيديو.</li></ul>'}
+];
+
+/* ===== book question set ===== */
+const QZ=[
+{type:'open',q:'تدرب (١): اذكر نقطتي قوة للمواقع الإلكترونية، واذكر قيدين لها.',
+ ex:'<ul><li><b>نقطتا قوة:</b> يمكن الجمع بين معلومات متنوعة (نص وصور وفيديو) وعرضها معًا؛ ويمكن تحديث المعلومات في أي وقت. (ومنهما أيضًا: الوصول من أي مكان باتصال مناسب، والتفاعل ثنائي الاتجاه عبر النماذج والتعليقات.)</li><li><b>قيدان:</b> تحتاج معظم وظائف الموقع إلى اتصال بالشبكة؛ وغالبًا يحتاج المستخدم إلى فتح الموقع للوصول إلى محتواه ما لم تستخدم الخدمة إشعارات أو قنوات أخرى. (ومنها أيضًا: اختلاف سرعة العرض والتحميل حسب الجهاز وبيئة الشبكة.)</li></ul>'},
+{type:'classify',q:'تدرب (٢): لكل موقف (١-٤) حدد الوسيلة الأنسب: التلفزيون، أو الموقع الإلكتروني، أو وسائل التواصل الاجتماعي، أو البريد الإلكتروني.',
+ items:['استخدامات منتج جديد في أي وقت.','التفاصيل الكاملة عن منتج جديد.','النشر عن طريق التناقل الشفهي.','توصيل فيديو منتج جديد إلى عدد كبير من الناس في آن واحد.','إرسال معلومات حملة ترويجية مباشرة إلى العملاء الحاليين.'],
+ opts:['أ) التلفزيون','ب) الموقع الإلكتروني','جـ) وسائل التواصل الاجتماعي','د) البريد الإلكتروني'],
+ a:[1,1,2,0,3],
+ ex:'<ul><li><b>استخدامات المنتج في أي وقت ← ب:</b> الموقع متاح للاطلاع في أي وقت.</li><li><b>التفاصيل الكاملة ← ب:</b> الموقع ينظّم كمًا كبيرًا من المعلومات في صفحات وأقسام.</li><li><b>التناقل الشفهي ← جـ:</b> وسائل التواصل تشجع المشاركة والنشر.</li><li><b>فيديو لعدد كبير في آن واحد ← أ:</b> التلفزيون يجمع الصورة والصوت ويصل لجمهور كبير في وقت واحد.</li><li><b>رسالة مباشرة للعملاء الحاليين ← د:</b> البريد الإلكتروني يوصّل المعلومات بشكل فردي مباشر.</li></ul>'},
+{type:'mcq',q:'تمارين (٣-١): من بين الخيارات التالية (أ - د)، اختر الخيار الذي يصف خصائص الوسائط بأنسب شكل.',opts:['أ) الراديو وسيلة تنقل المعلومات من خلال الفيديو والصوت.','ب) الصحف وسائل فعّالة للغاية في نشر المعلومات بسرعة.','جـ) وسائل التواصل الاجتماعي وسيلة تتيح للمستخدمين نشر المعلومات ومشاركتها.','د) التلفزيون وسيلة تتيح التفاعل ثنائي الاتجاه مع المستخدمين.'],a:2,
+ ex:'الإجابة: (جـ). <b>السبب:</b> الكتاب يذكر أن وسائل التواصل الاجتماعي يمكن للمستخدمين مشاركة المعلومات ونشرها. <b>ولماذا البقية خطأ:</b> (أ) الراديو يعتمد على الصوت لا الفيديو؛ و(ب) السرعة في النشر صفة وسائل التواصل الاجتماعي لا الصحف المطبوعة؛ و(د) التلفزيون عادة أحادي الاتجاه.'},
+{type:'mcq',q:'تمارين (٣-٢): من بين الخيارات التالية (أ - د)، اختر الخيار الذي يصف اختيار الوسائط بأنسب شكل.',opts:['أ) يجب أن يستخدم نشر المعلومات دائمًا وسيلة واحدة فقط.','ب) بغض النظر عن الغرض أو الجمهور المستهدف، يكفي الموقع الإلكتروني.','جـ) من المهم اختيار الوسيلة الأنسب وفقًا للغرض والجمهور المستهدف.','د) مع وسائل التواصل الاجتماعي، لا حاجة إلى التلفزيون والمواقع الإلكترونية.'],a:2,
+ ex:'الإجابة: (جـ). <b>السبب:</b> لا توجد وسيلة واحدة أفضل لكل شيء، والاختيار يتبع الغرض والجمهور. <b>ولماذا البقية خطأ:</b> (أ) و(ب) و(د) كلها تختار وسيلة واحدة بغض النظر عن الغرض، وهو خلاف الفكرة الرئيسة في الدرس.'},
+{type:'open',q:'سؤال على نمط الامتحان <span class="tag">٦ درجات</span><br>اشرح لماذا قد تستخدم مؤسسة ما موقعًا إلكترونيًا وتلفزيونًا ووسائل تواصل اجتماعي معًا بدلًا من وسيلة واحدة فقط، للترويج لخدمة جديدة. راجع: الانتشار، العمق، والنشر عن طريق التناقل الشفهي.',
+ ex:'<ul><li><b>١) دور التلفزيون (الانتشار الواسع والسريع):</b> يوفر وصولًا عريضًا وفوريًا لملايين الجماهير المتنوعة في آن واحد عبر الجمع بين الصورة الحية والصوت المؤثر، مما يخلق وعيًا أوليًا سريعًا واهتمامًا عامًا بالخدمة الجديدة.</li><li><b>٢) دور الموقع الإلكتروني (العمق وتفاصيل الخدمة والتنفيذ):</b> يستقبل المهتمين الذين شاهدوا الإعلان ليقدم لهم معلومات تفصيلية كاملة ومنظمة في أقسام ومقالات، ويوفر الأدوات التفاعلية مثل نماذج التسجيل، والدفع، وتنزيل الأدلة الإرشادية في أي وقت.</li><li><b>٣) دور وسائل التواصل الاجتماعي (التناقل الشفهي والمشاركة والتفاعل):</b> تحفز المستخدمين على التفاعل المباشر وإبداء الآراء والتعليقات، وتشجعهم على مشاركة روابط وتجارب الخدمة طوعًا مع أصدقائهم ومجتمعاتهم، مما يحقق انتشارًا فيروسيًا بتكلفة منخفضة وثقة مجتمعية عالية.</li></ul>'},
+{type:'open',q:'طبق ما تعلمته: مستشفى يريد إبلاغ المرضى بمواعيد العمل الجديدة والسماح لهم بطرح الأسئلة. اذكر وسيلة واحدة للوصول إلى عدد كبير من الناس بسرعة، ووسيلة أخرى تتيح لهم طرح الأسئلة، واشرح الاختيار.',
+ ex:'<ul><li><b>للوصول السريع إلى عدد كبير:</b> التلفزيون أو وسائل التواصل الاجتماعي، لأن كليهما يحقق انتشارًا واسعًا في وقت قصير.</li><li><b>لطرح الأسئلة:</b> الموقع الإلكتروني (أو وسائل التواصل الاجتماعي)، لأنهما يتيحان التفاعل ثنائي الاتجاه عبر النماذج والتعليقات.</li><li><b>الشرح:</b> الاختيار يتبع الغرض والجمهور: الإعلان يحتاج انتشارًا، والأسئلة تحتاج قناة تفاعلية، ولذلك تُجمع الوسائل بحيث تقوم كل واحدة بما تُجيده.</li></ul>'},
+{type:'open',q:'فكر كمهندس: مكتبة عامة في مدينتك تريد إخبار الناس عن برنامج قراءة مجاني جديد، وأنت تقدّم المشورة حول الوسائط. صمّم استطلاعًا بسيطًا لمعرفة أين يلاحظ الناس الإعلانات المحلية، ثم اقترح خطة إعلامية تذكر أي وسائط وبأي أدوار، واذكر سببين، وبين أي وسيلة وحيدة تختارها للوصول إلى العائلات التي قد لا تكون متصلة بالإنترنت.',
+ ex:'<ul><li><b>الاستطلاع:</b> سؤال عشرة من الزملاء أو أفراد العائلة: أين تلاحظون فعلًا الإعلانات المحلية — ملصق مطبوع، فيسبوك، واتساب، أم راديو محلي؟ ثم تسجيل النتائج في جدول وتحديد القناة الأكثر شيوعًا.</li><li><b>تحليل الجمهور:</b> لكل مجموعة (عائلة بلا إنترنت منزلي، وطالب، وأمين المكتبة) تُدوّن فائدة واحدة وعبء واحد لاستخدام موقع إلكتروني كقناة رئيسية.</li><li><b>الخطة المقترحة:</b> وسائل التواصل الاجتماعي والواتساب للانتشار السريع، وموقع إلكتروني لتفاصيل البرنامج ومواعيده والتسجيل، وملصق مطبوع أو راديو محلي للعائلات غير المتصلة.</li><li><b>الوسيلة الوحيدة للعائلات غير المتصلة:</b> الملصق المطبوع أو الراديو المحلي، لأنهما لا يحتاجان إنترنت.</li><li><b>السببان:</b> أن كل وسيلة تؤدي الدور الذي تُجيده (انتشار أو تفاصيل أو وصول لمن لا يستخدم الإنترنت)، وأن الاعتماد على وسيلة واحدة يترك جمهورًا كاملًا خارج التغطية.</li></ul>'}
+];
+
+F.example=()=>{bind($('#ex'),EX,null)};
+F.quiz=()=>{
+  const host=$('#qz'),sc=document.createElement('span');sc.className='tag';
+  const n=QZ.filter(q=>q.type!=='open').length;
+  sc.textContent=`النتيجة: 0 من ${n}`;
+  bind(host,QZ,sc);host.appendChild(sc);
+};
+
+/* ===== exam papers E1-E4 (TE models) ===== */
+const EXAMS=[
+{name:'E1',q:'النموذج ١ — سؤال الاختيار من متعدد (٦ درجات)',
+ intro:'أجب عن السؤال الآتي. لكل سؤال اختيار واحد صحيح، وللإجابة الصحيحة درجة واحدة.',
+ items:[
+  {q:'أي مما يأتي يصف قيدًا من قيود الموقع الإلكتروني؟',opts:['أ) يحتاج المستخدم عادة إلى فتح الموقع للوصول إلى محتواه.','ب) يمكن للمستخدم عرض الصور والفيديو معًا.','جـ) يمكن تحديث معلوماته في أي وقت.','د) يمكن الوصول إليه من أي مكان باتصال بالشبكة.'],a:0,ex:'(أ) — يحتاج المستخدم عادةً إلى فتح الموقع للوصول إلى محتواه ما لم تستخدم الخدمة إشعارات أو قنوات أخرى. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) كلها نقاط قوة للموقع لا قيود.'},
+  {q:'أي مما يأتي يعتبر قيدًا للمواقع الإلكترونية؟',opts:['أ) تحتاج معظم وظائفها إلى اتصال بالشبكة.','ب) يمكن الجمع بين أنواع مختلفة من المعلومات.','جـ) تتيح التفاعل ثنائي الاتجاه.','د) يمكن تحديث المعلومات في أي وقت.'],a:0,ex:'(أ) — تحتاج معظم وظائف الموقع إلى اتصال بالشبكة. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) نقاط قوة.'},
+  {q:'أي مما يأتي يعد قيدًا للموقع الإلكتروني؟',opts:['أ) قد تختلف سرعة العرض والتحميل حسب الجهاز والشبكة.','ب) يمكن استخدامه من المتصفح.','جـ) يمكن تحديث المعلومات في أي وقت.','د) يمكن أن يجمع بين النص والصور والفيديو.'],a:0,ex:'(أ) — اختلاف سرعة العرض والتحميل حسب جهاز المستخدم وبيئة الشبكة قيد. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) ميزات.'},
+  {q:'أي مما يأتي يعتبر قيدًا للمواقع الإلكترونية؟',opts:['أ) يتطلب اتصالًا بالشبكة في معظم الوظائف.','ب) يجمع بين معلومات متنوعة.','جـ) يمكن تحديثه في أي وقت.','د) يتيح التفاعل ثنائي الاتجاه.'],a:0,ex:'(أ) — القيد هو حاجة معظم الوظائف لاتصال بالشبكة. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) من نقاط القوة.'},
+  {q:'أي مما يأتي يعد قيدًا للمواقع الإلكترونية؟',opts:['أ) غالبًا يحتاج المستخدم إلى فتح الموقع للوصول إلى محتواه.','ب) يمكن الوصول إليه من أي مكان باتصال بالشبكة.','جـ) يمكن أن يجمع بين النص والصور والفيديو.','د) يمكن تحديث المعلومات في أي وقت.'],a:0,ex:'(أ) — يحتاج المستخدم غالبًا إلى فتح الموقع، ما لم تُستخدم الإشعارات أو قنوات أخرى. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) نقاط قوة.'},
+  {q:'أي مما يأتي يعد قيدًا للمواقع الإلكترونية؟',opts:['أ) تعتمد معظم الوظائف على الاتصال بالشبكة.','ب) يمكن عرض الصور والفيديو معًا.','جـ) يمكن الوصول إليه من أي مكان.','د) يمكن تحديث المعلومات في أي وقت.'],a:0,ex:'(أ) — الاعتماد على اتصال الشبكة قيد. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) مزايا.'},
+ ]},
+{name:'E2',q:'النموذج ٢ — أسئلة الإجابة القصيرة (٦ درجات)',
+ intro:'أجب عن السؤال الآتي في صورة جُمل قليلة. استخدم عباراتك الخاصة.',
+ items:[
+  {q:'اذكر اثنتين من نقاط قوة المواقع الإلكترونية.',opts:['أ) يمكن الجمع بين النص والصور والفيديو، ويمكن تحديث المعلومات في أي وقت.','ب) تحتاج إلى اتصال بالشبكة، وتختلف سرعة تحميلها.','جـ) لا يمكن تحديثها، وتحتاج إلى فتح الموقع.','د) لا تتيح التفاعل مع المستخدمين.'],a:0,ex:'(أ) — من نقاط القوة: جمع أنواع مختلفة من المعلومات (نص وصور وفيديو) وعرضها معًا، وتحديث المعلومات في أي وقت. <b>ولماذا البقية خطأ:</b> (ب) قيود لا قوة، و(جـ) و(د) مخالفتان لما يذكره الكتاب.'},
+  {q:'اذكر قيدين من قيود المواقع الإلكترونية.',opts:['أ) تحتاج إلى اتصال بالشبكة، وغالبًا إلى فتح الموقع للوصول إلى محتواه.','ب) يمكن تحديثها في أي وقت، وتجمع بين أنواع المعلومات.','جـ) تتيح التفاعل ثنائي الاتجاه، ويمكن الوصول إليها من أي مكان.','د) لا تحتاج إلى إنترنت أبدًا.'],a:0,ex:'(أ) — القيدان: حاجة معظم الوظائف للشبكة، وحاجة المستخدم لفتح الموقع غالبًا. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) نقاط قوة، و(د) غير صحيحة.'},
+  {q:'ما الميزة الرئيسة لاستخدام موقع إلكتروني بدلًا من نشرة مطبوعة؟',opts:['أ) يمكن تحديث المعلومات في أي وقت.','ب) لا يحتاج إلى أي جهاز.','جـ) لا يمكن الوصول إليه إلا في المكتبة.','د) لا يتيح عرض الصور.'],a:0,ex:'(أ) — التحديث في أي وقت ميزة أساسية للموقع. <b>ولماذا البقية خطأ:</b> (ب) يحتاج جهازًا ومتصفحًا، و(جـ) متاح من أي مكان، و(د) يعرض الصور.'},
+  {q:'لماذا قد تكون وسائل التواصل الاجتماعي مناسبة للتواصل عن منتج جديد؟',opts:['أ) لأنها تتيح مشاركة المعلومات ونشرها بسرعة.','ب) لأنها أحادية الاتجاه.','جـ) لأنها تحتاج إلى الطباعة والتوزيع.','د) لأنها لا تتيح التعليقات.'],a:0,ex:'(أ) — يمكن للمستخدمين مشاركة المعلومات ونشرها وتشجيع المشاركة. <b>ولماذا البقية خطأ:</b> (ب) هي ثنائية الاتجاه، و(جـ) صفة المطبوع، و(د) تتيح التعليقات.'},
+  {q:'اذكر سببًا يجعل التلفزيون مناسبًا لإعلان موجه إلى جمهور عريض.',opts:['أ) لأنه يصل إلى جمهور كبير في وقت واحد ويجمع الصورة والصوت.','ب) لأنه يحتاج إلى فتح صفحة ويب.','جـ) لأنه لا يعرض فيديو.','د) لأنه يتيح نماذج تعليق تفاعلية.'],a:0,ex:'(أ) — التلفزيون يصل لجمهور كبير في وقت واحد ويجمع الصورة والصوت. <b>ولماذا البقية خطأ:</b> (ب) و(د) صفات الموقع، و(جـ) التلفزيون وسيلة فيديو.'},
+  {q:'اذكر سببًا يجعل الصحيفة مختلفة عن الموقع الإلكتروني.',opts:['أ) الصحيفة مطبوعة ويمكن قراءتها دون اتصال بالإنترنت.','ب) الصحيفة تُحدَّث في أي وقت.','جـ) الصحيفة تتيح نماذج تفاعلية.','د) الصحيفة تحتاج إلى متصفح.'],a:0,ex:'(أ) — الصحيفة موجودة ماديًا وتُقرأ دون اتصال. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) صفات الموقع لا الصحيفة.'},
+ ]},
+{name:'E3',q:'النموذج ٣ — أسئلة الإجابة القصيرة (٦ درجات)',
+ intro:'أجب عن السؤال الآتي في صورة جُمل قليلة. استخدم عباراتك الخاصة.',
+ items:[
+  {q:'اشرح لماذا يعتبر التلفزيون وسيلة جيدة للوصول إلى عدد كبير من الناس في وقت واحد.',opts:['أ) لأنه يصل إلى جمهور كبير في وقت واحد ويجمع الصورة والصوت.','ب) لأنه يتيح نماذج تعليق تفاعلية.','جـ) لأنه لا يحتاج إلى كهرباء.','د) لأنه وسيلة مطبوعة.'],a:0,ex:'(أ) — التلفزيون يوصل الصورة والصوت إلى جمهور كبير في آن واحد. <b>ولماذا البقية خطأ:</b> (ب) صفة الموقع، و(جـ) يحتاج كهرباء، و(د) التلفزيون ليس مطبوعًا.'},
+  {q:'اذكر ميزتين للموقع الإلكتروني تجعله مناسبًا لمعلومات تفصيلية.',opts:['أ) يمكن الجمع بين معلومات متنوعة وتنظيمها في صفحات وتحديثها.','ب) لا يمكن تحديثه.','جـ) يحتاج دائمًا إلى الطباعة.','د) لا يمكن الوصول إليه إلا من مكان واحد.'],a:0,ex:'(أ) — الجمع بين معلومات متنوعة وتنظيمها وتحديثها. <b>ولماذا البقية خطأ:</b> (ب) قابل للتحديث، و(جـ) لا يُطبع، و(د) متاح من أي مكان باتصال.'},
+  {q:'لماذا قد تحتاج مؤسسة إلى استخدام عدة وسائط معًا؟',opts:['أ) لأن لكل وسيلة نقاط قوة وقيود، فتُستخدم معًا لتغطية الجمهور.', 'ب) لأن وسيلة واحدة تكفي دائمًا.','جـ) لأن الوسائط لا تختلف في خصائصها.','د) لأن التلفزيون يتيح نماذج تفاعلية.'],a:0,ex:'(أ) — لكل وسيلة نقاط قوة وقيود، والجمع يغطي الاحتياجات. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) تخالفان الدرس، و(د) غير صحيح.'},
+  {q:'اذكر قيدًا واحدًا لوسائل التواصل الاجتماعي.',opts:['أ) تعتمد على اتصال بالشبكة وجهاز مناسب.','ب) لا تتيح مشاركة المعلومات.','جـ) لا يمكن تحديث المعلومات عليها.','د) لا تصل إلى جمهور واسع.'],a:0,ex:'(أ) — تحتاج اتصالًا بالشبكة وجهازًا. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) تخالفان خصائصها، و(د) تصل إلى جمهور واسع.'},
+  {q:'لماذا قد يكون الراديو مناسبًا للاستماع أثناء التنقل؟',opts:['أ) لأنه يعتمد على الصوت ويمكن الاستماع إليه أثناء أداء مهام أخرى.','ب) لأنه يعرض فيديو عالي الدقة.','جـ) لأنه يحتاج إلى فتح صفحة ويب.','د) لأنه يتيح نماذج تفاعلية.'],a:0,ex:'(أ) — الراديو صوتي ويمكن الاستماع إليه أثناء التنقل أو أداء مهام أخرى. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) لا تصف الراديو.'},
+  {q:'لماذا يُعد البريد الإلكتروني مناسبًا لتوصيل المعلومات إلى أفراد محددين؟',opts:['أ) لأنه يوصّل المعلومات بشكل فردي مباشر إلى مستلمين بعينهم.','ب) لأنه يبث إلى جمهور عريض في وقت واحد.','جـ) لأنه مطبوع.','د) لأنه لا يحتاج إلى إنترنت.'],a:0,ex:'(أ) — البريد يوصّل المعلومات فرديًا مباشرًا. <b>ولماذا البقية خطأ:</b> (ب) صفة البث، و(جـ) البريد ليس مطبوعًا، و(د) يحتاج إنترنت.'},
+ ]},
+{name:'E4',q:'النموذج ٤ — أسئلة الإجابة الممتدة (٦ درجات)',
+ intro:'أجب عن السؤال الآتي في صورة فقرة. استخدم عباراتك الخاصة.',
+ items:[
+  {q:'مؤسسة تريد الترويج لخدمة جديدة. اشرح كيف يمكنها استخدام موقع إلكتروني وتلفزيون معًا، ولماذا قد يكون الجمع أفضل من وسيلة واحدة.',opts:['أ) التلفزيون للانتشار الواسع السريع، والموقع للتفاصيل والتفاعل، والجمع يغطي الجمهور كله.','ب) استخدام وسيلة واحدة فقط لتوفير الجهد.','جـ) استخدام الموقع فقط لأنه يغني عن كل الوسائل.','د) استخدام التلفزيون فقط لأنه يصل للجميع.'],a:0,ex:'(أ) — التلفزيون يوصل الرسالة إلى جمهور كبير بسرعة، والموقع يقدم التفاصيل ويتيح التفاعل والتحديث؛ والجمع يغطي ما لا تغطيه وسيلة واحدة. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) تتجاهل أن لكل وسيلة نقاط قوة وقيودًا.'},
+  {q:'اشرح كيف يمكن لموقع إلكتروني أن يتيح التفاعل مع الزوار، ولماذا يعد ذلك نقطة قوة.',opts:['أ) عبر النماذج والتعليقات، فيستجيب المستخدم ويتفاعل بدلًا من مجرد القراءة.','ب) عبر الطباعة والتوزيع الورقي.','جـ) عبر البث التلفزيوني.','د) لا يمكن للمواقع أن تتيح تفاعلًا.'],a:0,ex:'(أ) — النماذج والتعليقات تتيح تفاعلًا ثنائي الاتجاه، وهي نقطة قوة لأن المستخدم يستجيب ويشارك. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) وسائط أخرى، و(د) يخالف الدرس.'},
+  {q:'قارن بين التلفزيون والموقع الإلكتروني من حيث اتجاه الاتصال والقدرة على التحديث.',opts:['أ) التلفزيون عادة أحادي الاتجاه ولا يُحدَّث بعد البث، والموقع ثنائي الاتجاه ويمكن تحديثه في أي وقت.','ب) كلاهما أحادي الاتجاه.','جـ) كلاهما لا يمكن تحديثه.','د) الموقع أحادي الاتجاه والتلفزيون ثنائي الاتجاه.'],a:0,ex:'(أ) — التلفزيون عادة من المرسل إلى المتلقي، والموقع يتيح التفاعل ويُحدَّث في أي وقت. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) تعكس الخصائص الصحيحة.'},
+  {q:'اشرح كيف تساعد معرفة الجمهور المستهدف في اختيار الوسيلة.',opts:['أ) الجمهور الذي لا يستخدم الإنترنت مثلًا يحتاج إلى وسيلة مطبوعة أو راديو.','ب) الجمهور لا يؤثر في اختيار الوسيلة أبدًا.','جـ) كل الجماهير تستخدم وسيلة واحدة فقط.','د) الوسيلة تُختار عشوائيًا.'],a:0,ex:'(أ) — اختيار الوسيلة يتبع الغرض والجمهور؛ فمن لا يستخدم الإنترنت يحتاج مطبوعًا أو راديو. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) تخالف الفكرة الرئيسة في الدرس.'},
+  {q:'لماذا يعد جمع عدة وسائط معًا (نص وصور وفيديو) في الموقع الإلكتروني مفيدًا للجمهور؟',opts:['أ) لأنه يلائم أنماط تعلم مختلفة ويفهم الجمهور الرسالة بشكل أوضح.','ب) لأنه يجعل الموقع أبطأ دائمًا.','جـ) لأنه يمنع التفاعل.','د) لأنه يلغي الحاجة إلى الإنترنت.'],a:0,ex:'(أ) — تنوّع الوسائط يخاطب أنماط تعلم مختلفة ويوضح الرسالة. <b>ولماذا البقية خطأ:</b> (ب) ليس شرطًا، و(جـ) التنوّع لا يمنع التفاعل، و(د) الموقع يحتاج إنترنت.'},
+  {q:'اشرح كيف يمكن أن يتكامل التلفزيون والموقع الإلكتروني في حملة إعلانية واحدة.',opts:['أ) يوجّه الإعلان التلفزيوني المشاهدين إلى الموقع، ويقدم الموقع التفاصيل والتسجيل والتفاعل.','ب) يمنع الإعلان التلفزيوني زيارة الموقع.','جـ) الموقع يبث نفسه على التلفزيون.','د) لا يمكن استخدامهما معًا.'],a:0,ex:'(أ) — التكامل: التلفزيون يخلق الوعي ويوجّه إلى الموقع، والموقع يقدم التفاصيل والتفاعل. <b>ولماذا البقية خطأ:</b> (ب) و(جـ) و(د) تخالف فكرة الجمع بين الوسائط.'},
+ ]}
+];
+F.exams=()=>{
+  [['#e1',EXAMS[0]],['#e2',EXAMS[1]],['#e3',EXAMS[2]],['#e4',EXAMS[3]]].forEach(([sel,e])=>{
+    const host=$(sel),sc=document.createElement('span');sc.className='tag';
+    const n=e.items.filter(q=>q.type!=='open').length;
+    sc.textContent=`النتيجة: 0 من ${n}`;
+    bind(host,e.items.map(q=>({...q,type:q.type||'mcq'})),sc);host.appendChild(sc);
+  });
+};
+
+route();
+})();
+</script>
+</body></html>
