@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ٧ · الدرس 7-2: الشبكات العصبية والتعلم العميق — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني الثانوي. الدرس 7-2 الشبكات العصبية والتعلم العميق: الطبقات والوزن والانحياز ودالة التنشيط، والتدريب والخسارة والتعميم، والسمات الهرمية.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start;gap:8px}
+.era{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.9}
+.era dl{margin:0;display:grid;gap:4px}
+.era dt{font-weight:700;font-family:var(--f-d);font-size:.92rem;color:var(--accent)}
+.era dd{margin:0 0 6px}
+@media (max-width:560px){
+ .q .row{flex-wrap:wrap}
+ .q .row>span{flex:1 1 100%;min-width:0}
+ .q .row select.inp,.q .row input.inp{max-width:100%;width:100%}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u4l1"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main>
+<section class="view" id="v-intro" hidden>
+ <div class="vh"><p class="kicker">Neural Networks</p><h1>الشبكات العصبية والتعلم العميق</h1>
+ <p class="lead">كيف يمكن لآلة أن تميّز كلبًا من قطة، أو أن تحوّل الكلام إلى نص؟ الشبكات العصبية نماذج رياضية استوحت اسمها تاريخيًا من فكرة الخلايا العصبية، لكنها ليست نسخة من الدماغ.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أهداف التعلم</h3>
+  <ul>
+   <li>بنية الشبكات العصبية وكيفية عملها، والتدريب بواسطة الأوزان.</li>
+   <li>التعلم العميق وأثره في تطور تطبيقات الذكاء الاصطناعي.</li>
+  </ul>
+  <p class="muted">في نموذج مبسط، تنظم وحدات حسابية في طبقات، وتحوّل كل طبقة تمثيل البيانات إلى تمثيل جديد. تحسب الوحدة مجموعًا موزونًا للمدخلات، وتضيف حد انحياز، ثم تطبق غالبًا دالة تنشيط. وأثناء التدريب تُعدَّل المعلمات لتقليل دالة الخسارة.</p>
+ </div>
+ <aside class="panel"><h3>السؤال الموجِّه</h3>
+  <p>كيف تعمل بنية مبسطة لشبكة عصبية، وكيف تتغير معلماتها أثناء التدريب، وماذا قد يضيف العمق؟</p>
+  <p class="try"><b>لاحظ:</b> يمكن للطبقات المتتابعة أن تتعلم تمثيلات معقدة يصعب وصفها بقواعد يدوية؛ وفي بعض شبكات الصور قد تنتقل التمثيلات من أنماط بسيطة مثل الحواف إلى أشكال أكثر تركيبًا.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات</h1><p class="lead">مصطلحات الدرس كما وردت في الكتاب.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead>
+  <tbody>
+   <tr><th>عقدة (خلية عصبية)</th><td>وحدة معالجة واحدة؛ تحسب مجموعًا موزونًا للمدخلات وتضيف انحيازًا وتطبق دالة تنشيط.</td></tr>
+   <tr><th>طبقة</th><td>مجموعة من الخلايا العصبية في مرحلة واحدة.</td></tr>
+   <tr><th>طبقة الإدخال</th><td>تستقبل القيم التي تدخل إلى النموذج، مثل قيم بكسلات صورة.</td></tr>
+   <tr><th>الطبقة المخفية</th><td>تحول تمثيل البيانات إلى تمثيلات جديدة تتعلمها الشبكة.</td></tr>
+   <tr><th>طبقة الإخراج</th><td>تنتج قيمًا مناسبة للمهمة، مثل درجات احتمالية الفئات.</td></tr>
+   <tr><th>الوزن</th><td>مقدار التركيز على أحد المدخلات؛ معامل عددي يحدد مقدار واتجاه مساهمة قيمة ما في الحساب.</td></tr>
+   <tr><th>الانحياز</th><td>حد يُضاف إلى المجموع الموزون قبل دالة التنشيط.</td></tr>
+   <tr><th>دالة التنشيط</th><td>دالة تُطبق غالبًا على ناتج الخلية لتحديد قيمتها الخارجة.</td></tr>
+   <tr><th>التدريب</th><td>ضبط الأوزان بناءً على البيانات؛ تعديل المعلمات تدريجيًا لتقليل دالة خسارة.</td></tr>
+   <tr><th>دالة الخسارة</th><td>مقياس للفرق بين المخرجات والقيم المستهدفة يُقلَّل أثناء التدريب.</td></tr>
+   <tr><th>الانتشار العكسي</th><td>غالبًا يحسب التدرجات اللازمة لتعديل المعلمات.</td></tr>
+   <tr><th>التعلم العميق</th><td>تعلم باستخدام شبكات عصبية متعددة الطبقات قادرة على تعلم تمثيلات متتابعة.</td></tr>
+   <tr><th>السمات الهرمية</th><td>بناء التمثيلات تدرجيًا: حواف ← أجزاء ← كل.</td></tr>
+   <tr><th>التعميم</th><td>العمل بشكل صحيح على بيانات جديدة لم تُشاهد من قبل.</td></tr>
+  </tbody>
+ </table></div></div>
+</section>
+
+<section class="view" id="v-structure" hidden>
+ <div class="vh"><p class="kicker">Architecture</p><h1>بنية الشبكة</h1><p class="lead">تتكون الشبكة العصبية من وحدات حسابية وروابط تحددها بنية النموذج. وفي المثال التعليمي المبسط تُنظَّم الوحدات في طبقات وتتصل الطبقات المتجاورة، لكن شكل الاتصال يختلف باختلاف نوع الشبكة.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>نوع الطبقة</th><th>الدور</th></tr></thead>
+  <tbody>
+   <tr><th>طبقة الإدخال</th><td>تمثل القيم التي تدخل إلى النموذج، مثل قيم بكسلات صورة</td></tr>
+   <tr><th>الطبقة المخفية (الوسطى)</th><td>تحول تمثيل البيانات إلى تمثيلات جديدة تتعلمها الشبكة</td></tr>
+   <tr><th>طبقة الإخراج</th><td>تنتج قيمًا مناسبة للمهمة، مثل درجات احتمالية الفئات</td></tr>
+  </tbody>
+ </table></div>
+ <p class="muted">يختار المصمم بنية النموذج وفق المهمة والبيانات والموارد ونتائج التجارب. وقد يفيد عمق أو عدد وحدات أكبر في بعض المسائل، لكنه يزيد الكلفة ولا يضمن تحسن الأداء أو التعميم.</p></div>
+ <div class="panel"><h3>تدفق البيانات</h3>
+  <div class="flow" role="group" aria-label="طبقات الشبكة" style="display:flex;gap:8px;flex-wrap:wrap">
+   <span class="btn" aria-pressed="true">طبقة الإدخال</span><span class="btn">الطبقات المخفية</span><span class="btn">طبقة الإخراج</span>
+  </div>
+  <p style="margin-top:10px">تدخل البيانات عند طبقة الإدخال، وتتم معالجتها أثناء مرورها بالطبقات المخفية، وتصل إلى طبقة الإخراج وفق هذا التدفق.</p>
+ </div>
+</section>
+
+<section class="view" id="v-neuron" hidden>
+ <div class="vh"><p class="kicker">How a Neuron Works</p><h1>الخلية العصبية والتدريب</h1><p class="lead">تحسب الوحدة مجموعًا موزونًا للمدخلات، وتضيف انحيازًا، ثم تطبق دالة تنشيط.</p></div>
+ <div class="panel"><h3>جرّب: احسب خلية عصبية</h3>
+  <p class="muted">ثلاثة مدخلات، لكل منها وزن. غيّر الأوزان والانحياز وشاهد الناتج بعد دالة التنشيط.</p>
+  <div id="neur" style="display:grid;gap:10px"></div>
+  <div class="era" id="neurOut" aria-live="polite"></div>
+ </div>
+ <div class="panel">
+  <p><b>الوزن</b> معامل عددي يحدد مقدار واتجاه مساهمة قيمة ما في الحساب؛ فقد تكون مساهمته موجبة أو سالبة. ولا يعني الوزن وحده أن كلمة أو سمة بعينها ستقرر النتيجة، لأن التنبؤ ينتج من تفاعل معلمات عديدة عبر الشبكة.</p>
+  <div class="tw"><table>
+   <thead><tr><th>المرحلة</th><th>ما يحدث</th></tr></thead>
+   <tbody>
+    <tr><th>قبل التدريب</th><td>تبدأ المعلمات غالبًا بتهيئة عشوائية أو شبه عشوائية محسوبة، فتكون التنبؤات عادة ضعيفة</td></tr>
+    <tr><th>أثناء التدريب</th><td>تقاس الخسارة بين المخرجات والقيم المستهدفة، ثم تعدل المعلمات تدريجيًا لتقليلها</td></tr>
+    <tr><th>بعد التدريب</th><td>يقاس الأداء على بيانات تحقق أو اختبار منفصلة لمعرفة مدى التعميم؛ ولا يضمن التدريب صحة كل تنبؤ</td></tr>
+   </tbody>
+  </table></div>
+  <p class="muted">يهدف التدريب إلى إيجاد معلمات تقلل الخسارة وتحسن الأداء، لكن انخفاض خطأ التدريب وحده لا يكفي؛ فقد يحدث فرط التخصيص، لذلك نقيّم النموذج على بيانات منفصلة لم تستخدم في تعديل معلماته.</p>
+ </div>
+
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-7-2-p62.png" alt="شكل 7.2.2 — تقوم الخلية العصبية بترجيح مدخلاتها، وجمعها، وتمرير النتيجة" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.2.2 — تقوم الخلية العصبية بترجيح مدخلاتها، وجمعها، وتمرير النتيجة</b><br>مثال الكتاب: أربعة مدخلات لكل منها وزن (كبير/متوسط/صغير) يُضرب فيها ثم تُجمع، والناتج ينتقل إلى الطبقة التالية.</figcaption></figure>
+</section>
+
+<section class="view" id="v-deep" hidden>
+ <div class="vh"><p class="kicker">Deep Learning</p><h1>التعلم العميق</h1><p class="lead">تقوم الطبقات العميقة ببناء التمثيلات بشكل تدرجي: بدءًا من الحواف إلى الكائنات الكاملة.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>موضع الطبقة</th><th>أمثلة على السمات المستخرجة</th></tr></thead>
+  <tbody>
+   <tr><th>الطبقات الضحلة</th><td>سمات بسيطة مثل الخطوط وتغيرات اللون</td></tr>
+   <tr><th>الطبقات الوسطى</th><td>أشكال الأجزاء مثل العينين والأنف والأذنين</td></tr>
+   <tr><th>الطبقات العميقة</th><td>بنية الوجه أو الجسم بأكمله</td></tr>
+  </tbody>
+ </table></div>
+ <p class="muted">«عميق» تشير إلى عمق البنية، ولا يوجد عدد عالمي واحد من الطبقات يفصل كل نموذج عميق عن غيره. وزيادة العمق وحدها لا تضمن أداءً أفضل.</p></div>
+ <div class="panel"><h3>لماذا أحدث قفزة؟</h3>
+  <p>أسهم اجتماع عوامل متعددة في انتشار التعلم العميق: تحسن المعماريات والخوارزميات ودوال التنشيط والتحسين، وتوافر بيانات وأدوات برمجية أفضل، وزيادة القدرة الحاسوبية. وتسّرع وحدات مثل <bdi>GPU</bdi> و<bdi>TPU</bdi> عمليات كثيرة، لكنها ليست شرطًا لكل استخدام أو استدلال.</p>
+  <div class="tw"><table>
+   <thead><tr><th>المجال</th><th>أمثلة</th></tr></thead>
+   <tbody>
+    <tr><th>التعرف على الصور</th><td>أنظمة التعرف على الوجه، الدعم التشخيصي للصور الطبية، الكشف عن الأجسام للسيارات ذاتية القيادة</td></tr>
+    <tr><th>التعرف على الصوت</th><td>التشغيل الصوتي للسماعات الذكية، تحويل الكلام إلى نص، الترجمة الآلية</td></tr>
+    <tr><th>معالجة اللغة الطبيعية</th><td>الترجمة الآلية، تلخيص النصوص، الإجابة عن الأسئلة</td></tr>
+   </tbody>
+  </table></div>
+  <p>في أساليب تقليدية كثيرة صمم البشر سمات يدويًا؛ أما شبكات التعلم العميق فيمكنها تعلم تمثيلات كثيرة من البيانات، مع بقاء اختيار المهمة والبيانات والبنية والهدف والتقييم مسؤولية بشرية.</p>
+  <p class="muted">وقد يقارب أداء البشر أو يتفوق عليه في اختبار محدد، لكنه قد يفشل خارج ظروف التقييم ولا يعني امتلاك ذكاء عام.</p>
+ </div>
+
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-7-2-p63.png" alt="شكل 7.2.3 — التعلم العميق: البناء الهرمي للسمات" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 7.2.3 — التعلم العميق: البناء الهرمي للسمات</b><br>من الحواف وتغيرات اللون (الطبقة الضحلة) إلى الأجزاء (الوسطى) إلى الجسم كله (العميقة).</figcaption></figure>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Book Questions</p><h1>أسئلة الكتاب</h1><p class="lead">كل أسئلة الدرس من كتاب الوزارة — توقف وفكّر، والمثال المحلول، وتدرب، وفكر كمهندس، وطبق ما تعلمته، وتمارين — بتصحيح فوري وإجابة معلَّلة.</p></div>
+ <div id="qb"></div>
+</section>
+
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Model Exams</p><h1>نماذج الامتحان</h1><p class="lead">أربعة نماذج على الدرس في المستويات الأربعة: العام والمتوسط، الفهم والتطبيق، التحليل والمقارنة، والتفكير النقدي — كل نموذج ٧ صح/خطأ و٧ اختيار وسؤال مقالي، بإجابة معلَّلة لكل سؤال.</p></div>
+ <div id="ex"></div>
+</section>
+</main>
+<script>
+const PAPERS=[{"title": "النموذج الأول — العام والمتوسط", "tf": [{"q": "الشبكات العصبية نماذج رياضية استوحت اسمها من فكرة الخلايا العصبية لكنها ليست نسخة من الدماغ.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "طبقة الإدخال تستقبل القيم التي تدخل إلى النموذج مثل قيم بكسلات صورة.", "v": true, "fb": "صح. من جدول الطبقات."}, {"q": "الطبقة المخفية تنتج القيم النهائية للمهمة.", "v": false, "fb": "خطأ. طبقة الإخراج هي التي تنتج قيمًا مناسبة للمهمة."}, {"q": "الوزن معامل عددي يحدد مقدار واتجاه مساهمة قيمة ما في الحساب.", "v": true, "fb": "صح. تعريف الوزن."}, {"q": "التدريب يزيد عدد الخلايا العصبية.", "v": false, "fb": "خطأ. التدريب يضبط الأوزان (المعلمات) لتقليل الخسارة."}, {"q": "التعلم العميق يستخدم شبكات عصبية متعددة الطبقات.", "v": true, "fb": "صح. تعريف التعلم العميق."}, {"q": "زيادة العمق وحدها تضمن تحسن الأداء.", "v": false, "fb": "خطأ. الكتاب: زيادة العمق وحدها لا تضمن ذلك."}], "mcq": [{"q": "ما أنواع طبقات الشبكة العصبية؟", "o": ["الإدخال والمخفية والإخراج", "الإدخال والإخراج فقط", "المخفية فقط", "الخسارة والتنشيط"], "c": 0, "ex": "الإجابة: الإدخال والمخفية والإخراج."}, {"q": "دالة التنشيط تُطبق:", "o": ["غالبًا بعد جمع المدخلات الموزونة وإضافة الانحياز", "قبل قراءة البيانات", "بدلًا من الأوزان", "في طبقة الإدخال فقط"], "c": 0, "ex": "الإجابة: بعد المجموع الموزون والانحياز."}, {"q": "ما الذي يحدث قبل التدريب غالبًا؟", "o": ["الأوزان مضبوطة تمامًا", "تهيئة عشوائية أو شبه عشوائية محسوبة", "لا توجد معلمات", "تحذف البيانات"], "c": 1, "ex": "الإجابة: تهيئة عشوائية أو شبه عشوائية."}, {"q": "دالة الخسارة تقيس:", "o": ["الفرق بين المخرجات والقيم المستهدفة", "سرعة الحاسوب", "عدد الطبقات", "حجم الصورة"], "c": 0, "ex": "الإجابة: الفرق بين المخرجات والقيم المستهدفة."}, {"q": "الانتشار العكسي:", "o": ["يحسب التدرجات اللازمة لتعديل المعلمات", "يزيد عدد الطبقات", "يحذف الخلايا", "يثبت الأوزان"], "c": 0, "ex": "الإجابة: يحسب التدرجات."}, {"q": "لماذا نقيس الأداء على بيانات منفصلة؟", "o": ["لمعرفة مدى التعميم", "لتقليل البيانات", "لتسريع التدريب", "لحذف المعلمات"], "c": 0, "ex": "الإجابة: لمعرفة التعميم."}, {"q": "في شبكات الصور، الطبقات الضحلة تلتقط عادة:", "o": ["بنية الجسم كاملة", "سمات بسيطة مثل الخطوط وتغيرات اللون", "الفئة النهائية", "المكافأة"], "c": 1, "ex": "الإجابة: سمات بسيطة."}], "open": {"q": "اشرح بنية الشبكة العصبية في النموذج المبسط ودور كل نوع من طبقاتها.", "a": "<ul><li><b>طبقة الإدخال:</b> تستقبل القيم الداخلة مثل بكسلات الصورة.</li><li><b>الطبقات المخفية:</b> تحوّل تمثيل البيانات إلى تمثيلات جديدة تتعلمها الشبكة وتستخرج السمات.</li><li><b>طبقة الإخراج:</b> تنتج قيمًا مناسبة للمهمة مثل درجات احتمالية الفئات.</li><li><b>الوحدة:</b> تضرب مدخلاتها في أوزان وتجمعها وتضيف انحيازًا وتطبق دالة تنشيط.</li></ul>"}}, {"title": "النموذج الثاني — الفهم والتطبيق", "tf": [{"q": "اختيار بنية النموذج يعتمد على المهمة والبيانات والموارد ونتائج التجارب.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "انخفاض خطأ التدريب وحده لا يكفي للحكم على النموذج.", "v": true, "fb": "صح. قد يحدث فرط التخصيص."}, {"q": "فرط التخصيص يعني أن النموذج يعمم بشكل أفضل.", "v": false, "fb": "خطأ. يعني أن انخفاض خطأ التدريب لا يكفي، فيضعف التعميم."}, {"q": "التعلم العميق يشير إلى عمق البنية ولا يوجد عدد عالمي واحد من الطبقات.", "v": true, "fb": "صح. من الكتاب."}, {"q": "GPU وTPU شرط لكل استخدام أو استدلال.", "v": false, "fb": "خطأ. تسرّع عمليات كثيرة لكنها ليست شرطًا."}, {"q": "التعلم العميق حقق تقدمًا في تصنيف الصور والتعرف على الكلام ومعالجة اللغة.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "تفوق النموذج في اختبار محدد يعني امتلاك ذكاء عام.", "v": false, "fb": "خطأ. قد يفشل خارج ظروف التقييم."}], "mcq": [{"q": "في الخلية العصبية، بعد جمع المدخلات الموزونة نضيف:", "o": ["وزنًا آخر", "انحيازًا ثم دالة تنشيط", "طبقة جديدة", "خسارة"], "c": 1, "ex": "الإجابة: انحيازًا ثم دالة تنشيط."}, {"q": "الوزن السالب يعني:", "o": ["مساهمة في الاتجاه المعاكس", "خطأً في البيانات", "عدم تأثير", "حذف المدخل"], "c": 0, "ex": "الإجابة: مساهمة في الاتجاه المعاكس."}, {"q": "لتقليل الخسارة أثناء التدريب نستخدم:", "o": ["خوارزمية تحسين", "زيادة الطبقات", "حذف البيانات", "تغيير المهمة"], "c": 0, "ex": "الإجابة: خوارزمية تحسين."}, {"q": "الطبقات الوسطى في شبكة صور تلتقط عادة:", "o": ["أشكال الأجزاء مثل العينين والأنف", "بنية الجسم كاملة", "الفئة النهائية", "الخسارة"], "c": 0, "ex": "الإجابة: أشكال الأجزاء."}, {"q": "«عميق» في التعلم العميق تشير إلى:", "o": ["عدد الطبقات في البنية", "حجم الصورة", "عدد المستخدمين", "طول الكود"], "c": 0, "ex": "الإجابة: عمق البنية."}, {"q": "أي مما يلي ليس من عوامل انتشار التعلم العميق؟", "o": ["تحسن الخوارزميات والمعماريات", "توافر بيانات كبيرة", "زيادة القدرة الحاسوبية", "إلغاء التقييم"], "c": 3, "ex": "الإجابة: إلغاء التقييم ليس عاملًا."}, {"q": "بعد التدريب، لمعرفة الأداء على أمثلة جديدة:", "o": ["نقيس على بيانات تحقق أو اختبار منفصلة", "نعيد التدريب", "نحذف الأوزان", "نغير الفئات"], "c": 0, "ex": "الإجابة: بيانات منفصلة."}], "open": {"q": "اشرح كيف يعمل التدريب في الشبكة العصبية، ولماذا لا يكفي انخفاض خطأ التدريب.", "a": "<ul><li><b>قبل التدريب:</b> تهيئة عشوائية أو شبه عشوائية محسوبة، فالتنبؤات ضعيفة.</li><li><b>أثناء التدريب:</b> تقاس الخسارة بين المخرجات والقيم المستهدفة، وتعدل المعلمات تدريجيًا لتقليلها بخوارزمية تحسين، وغالبًا يحسب الانتشار العكسي التدرجات.</li><li><b>بعد التدريب:</b> يقاس الأداء على بيانات منفصلة لمعرفة التعميم.</li><li><b>لماذا لا يكفي:</b> لأن انخفاض خطأ التدريب قد يخفي فرط التخصيص؛ فالمهم هو العمل على بيانات جديدة لم تستخدم في تعديل المعلمات.</li></ul>"}}, {"title": "النموذج الثالث — التحليل والمقارنة", "tf": [{"q": "في أساليب تقليدية كثيرة صمم البشر السمات يدويًا، أما شبكات التعلم العميق فيمكنها تعلم تمثيلات كثيرة.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "اختيار المهمة والبيانات والتقييم يصبح مسؤولية النموذج في التعلم العميق.", "v": false, "fb": "خطأ. يبقى مسؤولية بشرية."}, {"q": "السمات الهرمية تعني بناء التمثيلات تدرجيًا من الحواف إلى الكائنات الكاملة.", "v": true, "fb": "صح. من الكتاب."}, {"q": "كل شبكة تتعلم السمات بالمسار نفسه بالضبط.", "v": false, "fb": "خطأ. الكتاب: مثال تقريبي وليس مسارًا ثابتًا لكل شبكة."}, {"q": "قد يفيد عمق أو عدد وحدات أكبر في بعض المسائل لكنه يزيد الكلفة.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "الشبكة العصبية نسخة من الدماغ البشري.", "v": false, "fb": "خطأ. استوحت الاسم تاريخيًا وليست نسخة."}, {"q": "التدريب لا يضمن صحة كل تنبؤ.", "v": true, "fb": "صح. من الكتاب."}], "mcq": [{"q": "الفرق بين الطبقة المخفية وطبقة الإخراج:", "o": ["المخفية تحول التمثيلات والإخراج ينتج قيمًا للمهمة", "لا فرق", "الإخراج تستقبل البيانات", "المخفية تخزن البيانات"], "c": 0, "ex": "الإجابة: تحول التمثيلات مقابل إنتاج قيم المهمة."}, {"q": "فرط التخصيص يظهر عندما:", "o": ["ينخفض خطأ التدريب دون تعميم جيد", "تزيد البيانات", "تقل الطبقات", "يُحذف الانحياز"], "c": 0, "ex": "الإجابة: انخفاض خطأ التدريب دون تعميم."}, {"q": "أي مما يلي يميز التعلم العميق عن الشبكة البسيطة؟", "o": ["عمق البنية بطبقات مخفية عديدة", "غياب الأوزان", "غياب التدريب", "غياب الإدخال"], "c": 0, "ex": "الإجابة: عمق البنية."}, {"q": "مقارنة نموذجين: أيهما أفضل؟", "o": ["الذي يعمم أفضل على بيانات منفصلة", "الذي خطأ تدريبه أقل فقط", "الذي طبقاته أكثر دائمًا", "الذي أوزانه أكبر"], "c": 0, "ex": "الإجابة: الأفضل تعميمًا."}, {"q": "زيادة العمق مع ثبات البيانات والتدريب:", "o": ["تضمن أداءً أفضل", "لا تضمن أداءً أفضل وقد تزيد الكلفة", "تلغي الحاجة للتقييم", "تحذف التحيز"], "c": 1, "ex": "الإجابة: لا تضمن وتحتمل كلفة."}, {"q": "«التعميم» يعني:", "o": ["العمل بشكل صحيح على بيانات جديدة", "حفظ بيانات التدريب", "زيادة الطبقات", "تقليل الأوزان"], "c": 0, "ex": "الإجابة: العمل على بيانات جديدة."}, {"q": "أي مما يلي ليس من طبقات الشبكة؟", "o": ["الإدخال", "المخفية", "الإخراج", "دالة الخسارة"], "c": 3, "ex": "الإجابة: دالة الخسارة ليست طبقة."}], "open": {"q": "قارن بين الشبكة العصبية البسيطة والتعلم العميق من حيث البنية والسمات والأداء والحدود.", "a": "<ul><li><b>البنية:</b> الشبكة البسيطة طبقات قليلة (إدخال، مخفية، إخراج)؛ والتعلم العميق طبقات مخفية عديدة مكدسة.</li><li><b>السمات:</b> البسيطة تتعلم تمثيلات محدودة؛ والعميقة تبني سمات هرمية (حواف ← أجزاء ← كل).</li><li><b>الأداء:</b> العميقة قد تحقق أداءً مرتفعًا في مهام محددة بشرط مناسبة البيانات والبنية والتدريب والتقييم.</li><li><b>الحدود:</b> زيادة العمق وحدها لا تضمن الأداء، وتزيد الكلفة، وتبقى مسؤولية المهمة والبيانات والتقييم بشرية.</li></ul>"}}, {"title": "النموذج الرابع — التفكير النقدي", "tf": [{"q": "قد يقارب التعلم العميق أداء البشر في اختبار محدد دون أن يعني فهمًا عامًا.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "إذا كان النموذج دقيقًا في الاختبار فلا حاجة لتقييمه على بيانات جديدة.", "v": false, "fb": "خطأ. التقييم على بيانات منفصلة ضروري."}, {"q": "ضعف تمثيل بعض أنماط البيانات في التدريب قد يؤدي إلى أداء غير عادل.", "v": true, "fb": "صح. تحيز البيانات."}, {"q": "زيادة البيانات وحدها تضمن أداءً أفضل.", "v": false, "fb": "خطأ. تحتاج تنوعًا وجودة."}, {"q": "الشبكات العميقة تتعلم تمثيلات كثيرة من البيانات بدل تصميم السمات يدويًا.", "v": true, "fb": "صح. نص الكتاب."}, {"q": "المسؤولية عن المهمة والتقييم تنتقل إلى النموذج بعد التدريب.", "v": false, "fb": "خطأ. تبقى مسؤولية بشرية."}, {"q": "قد يفشل النموذج خارج ظروف التقييم.", "v": true, "fb": "صح. من الكتاب."}], "mcq": [{"q": "فريق يريد تحويل أرقام مكتوبة بخط اليد إلى نص. أخطر ما يجب التحقق منه:", "o": ["تنوع أنماط الخط في البيانات وتقييم كل فئة", "سرعة الشاشة", "لون الواجهة", "حجم الملف"], "c": 0, "ex": "الإجابة: تنوع البيانات وتقييم كل فئة."}, {"q": "إذا توقف التحسن عند زيادة العمق، الأسلم:", "o": ["إضافة طبقات أكثر", "فحص البيانات والتدريب والتقييم أولًا", "حذف التقييم", "تغيير المهمة"], "c": 1, "ex": "الإجابة: التحقق من البيانات والتدريب والتقييم."}, {"q": "أي عبارة صحيحة عن فهم النموذج؟", "o": ["الأداء العالي يعني الفهم الكامل", "الأداء العالي في اختبار محدد لا يعني فهمًا عامًا", "الفهم يتحقق بالطبقات", "الفهم يأتي من البيانات فقط"], "c": 1, "ex": "الإجابة: الأداء العالي لا يعني فهمًا عامًا."}, {"q": "نموذج صوتي يعمل جيدًا لكنه يخطئ في لهجة قليلة التمثيل. السبب:", "o": ["تحيز البيانات", "خطأ في الحاسوب", "زيادة الطبقات", "نقص الأوزان"], "c": 0, "ex": "الإجابة: تحيز البيانات."}, {"q": "«الرقابة البشرية» في التعلم العميق تعني:", "o": ["مراجعة البشر للمهمة والبيانات والبنية والهدف والتقييم", "ترك كل شيء للنموذج", "حذف البيانات", "زيادة الطبقات"], "c": 0, "ex": "الإجابة: مسؤولية بشرية عن الاختيارات والتقييم."}, {"q": "لماذا قد يكون فرط التخصيص خطرًا؟", "o": ["يجعل النموذج يحفظ بيانات التدريب ويضعف على الجديدة", "يزيد البيانات", "يقلل الطبقات", "يزيد الأوزان"], "c": 0, "ex": "الإجابة: حفظ التدريب وضعف التعميم."}, {"q": "أي جملة تعبر عن حدود التعلم العميق؟", "o": ["زيادة العمق أو البيانات وحدها لا تضمن أداءً أفضل", "كل زيادة تحسن الأداء", "لا حدود له", "يغني عن التقييم"], "c": 0, "ex": "الإجابة: لا ضمان بالزيادة وحدها."}], "open": {"q": "اكتب تقييمًا نقديًا لاستخدام شبكة عميقة في تصحيح أوراق الطلاب، واذكر مخاطرها وضماناتها.", "a": "<ul><li><b>المخاطر:</b> تحيز البيانات إن غلب نمط خط أو فئة، وصعوبة تفسير أساس الحكم، وفرط تخصيص على عينة صغيرة، وإمكان تفويت حالات صحيحة.</li><li><b>الضمانات:</b> بيانات متنوعة ومتوازنة، وتقييم على بيانات لم تُستخدم في التدريب مع تقرير لكل فئة، ومراجعة بشرية للقرارات، وتوضيح حدود النموذج.</li><li><b>الحدود:</b> الأداء العالي في اختبار محدد لا يعني فهمًا عامًا، وزيادة العمق وحدها لا تضمن أداءً أفضل.</li></ul>"}}];
+
+const QB=[
+{k:'tf1',title:'توقف وفكّر',items:[
+ {t:'open',q:'١. لماذا يتيح تكديس المزيد من الطبقات المخفية للشبكة التقاط سمات أكثر تعقيدًا؟',a:'<b>لأن التمثيلات تُبنى تدرجيًا.</b> الطبقات الضحلة تلتقط سمات بسيطة مثل الخطوط وتغيرات اللون، والوسطى أشكال الأجزاء مثل العينين والأنف، والعميقة بنية الوجه أو الجسم بأكمله. لكن زيادة العمق وحدها لا تضمن تحسن الأداء.'},
+ {t:'open',q:'٢. ما هما الأمران اللذان كان يجب أن يتوفرا قبل أن يعمل التعلم العميق بشكل عملي؟',a:'<ul><li><b>بيانات كبيرة</b> وأدوات برمجية أفضل.</li><li><b>قدرة حاسوبية عالية</b> (مثل GPU وTPU)، مع تحسن المعماريات والخوارزميات ودوال التنشيط والتحسين.</li></ul>'},
+ {t:'open',q:'٣. أي طبقة تستقبل البيانات، وأيها تعطي الإجابة النهائية؟',a:'<b>طبقة الإدخال</b> تستقبل البيانات، و<b>طبقة الإخراج</b> تعطي الإجابة النهائية، وبينهما الطبقات المخفية التي تحول التمثيلات.'},
+ {t:'open',q:'٤. هل مجرد إضافة المزيد من الطبقات المخفية يتيح دائمًا للشبكة حل مشكلات أصعب؟',a:'<b>لا.</b> قد تسمح زيادة العمق بتمثيل علاقات أكثر تعقيدًا، لكنها لا تضمن تحسن الأداء، وتزيد الكلفة، وقد يحدث فرط تخصيص؛ فالتقييم على بيانات منفصلة هو ما يبين التعميم.'},
+ {t:'open',q:'٥. قبل التدريب، هل الأوزان صحيحة بالفعل؟ ما الذي يغيّرها؟',a:'<b>لا.</b> تبدأ المعلمات غالبًا بتهيئة عشوائية أو شبه عشوائية محسوبة فتكون التنبؤات ضعيفة. و<b>التدريب</b> يعدّل الأوزان تدريجيًا لتقليل دالة الخسارة، وغالبًا يحسب الانتشار العكسي التدرجات اللازمة لذلك.'}
+]},
+{k:'ex',title:'المثال المحلول — ضع علامة صح أو خطأ',items:[
+ {t:'tf',q:'أ) تحتوي الشبكة العصبية على ثلاثة أنواع من الطبقات: طبقة الإدخال، والطبقة المخفية، وطبقة الإخراج.',v:true,fb:'صح. هناك ثلاثة أنواع من الطبقات بهذا الترتيب الوظيفي.'},
+ {t:'tf',q:'ب) طبقة الإدخال هي الطبقة التي تُخرج نتائج المعالجة كإجابة إلى الخارج.',v:false,fb:'خطأ. طبقة الإخراج هي التي تُخرج النتائج؛ طبقة الإدخال تستقبل البيانات.'},
+ {t:'tf',q:'جـ) التعلم العميق هو تقنية تستخدم شبكة عصبية بطبقة مخفية واحدة فقط.',v:false,fb:'خطأ. التعلم العميق يستخدم شبكات ذات طبقات مخفية عديدة مكدسة بعمق.'},
+ {t:'tf',q:'د) تدريب الشبكة العصبية هو عملية ضبط الأوزان بين الخلايا العصبية باستخدام كمية كبيرة من البيانات.',v:true,fb:'صح. وصف صحيح للتدريب.'}
+]},
+{k:'map',title:'المثال المحلول — طابق كل وصف',items:[
+ {t:'mcq',q:'١. في الشبكة العصبية، الطبقة التي تستقبل البيانات من الخارج:',o:['أ) الطبقة المخفية','ب) الوزن','جـ) طبقة الإدخال'],c:2,ex:'الإجابة: (جـ). التي تستقبل البيانات هي طبقة الإدخال.'},
+ {t:'mcq',q:'٢. في الشبكة العصبية، قيمة عددية تمثل مقدار التركيز على كل مدخل:',o:['أ) الطبقة المخفية','ب) الوزن','جـ) طبقة الإدخال'],c:1,ex:'الإجابة: (ب). القيمة التي تمثل مقدار التركيز على مدخل هي الوزن.'},
+ {t:'mcq',q:'٣. في الشبكة العصبية، الطبقة التي تعالج معلومات الإدخال وتستخرج السمات:',o:['أ) الطبقة المخفية','ب) الوزن','جـ) طبقة الإدخال'],c:0,ex:'الإجابة: (أ). الطبقة المخفية تحول التمثيلات وتستخرج السمات.'}
+]},
+{k:'dr',title:'تدرب — أسئلة قصيرة',items:[
+ {t:'open',q:'١. ما هو مصطلح وحدة المعالجة الفردية التي تتكون منها الشبكة العصبية؟',a:'<b>العقدة (الخلية العصبية).</b>'},
+ {t:'open',q:'٢. ما هو مصطلح الطبقة التي تعالج معلومات الإدخال وتستخرج السمات؟',a:'<b>الطبقة المخفية</b> (الطبقة الوسطى).'},
+ {t:'open',q:'٣. ما هو مصطلح القيمة العددية التي تمثل مقدار التركيز على كل مدخل؟',a:'<b>الوزن.</b> معامل عددي يحدد مقدار واتجاه المساهمة.'},
+ {t:'open',q:'٤. ما هو مصطلح التقنية التي تستخدم شبكات عصبية ذات طبقات مخفية عديدة مكدسة بعمق؟',a:'<b>التعلم العميق.</b>'}
+]},
+{k:'dr2',title:'تدرب ٢ — اختر الإجابة الصحيحة',items:[
+ {t:'mcq',q:'(١) اختر الخيار الذي يصف طبقات الشبكة العصبية بأنسب شكل.',o:['أ) طبقة الإدخال تخرج نتائج المعالجة إلى الخارج.','ب) الطبقة المخفية تستقبل البيانات من الخارج.','جـ) طبقة الإخراج تعالج معلومات الإدخال وتستخرج السمات.','د) تدخل البيانات عند طبقة الإدخال، وتُعالج أثناء مرورها بالطبقات المخفية، وتصل إلى طبقة الإخراج وفق هذا التدفق.'],c:3,ex:'الإجابة: (د). <b>ولماذا البقية خطأ:</b> كل واحدة نسبت وظيفة طبقة إلى غيرها.'},
+ {t:'mcq',q:'(٢) اختر الخيار الذي يصف تدريب الشبكة العصبية بأنسب شكل.',o:['أ) قبل بدء التدريب تُضبط الأوزان على قيم صحيحة.','ب) مع تقدم التدريب تُوجد تركيبة أوزان تتيح للشبكة ككل إنتاج إجابات صحيحة.','جـ) يتم التدريب بزيادة عدد الخلايا العصبية.','د) بمجرد اكتمال التدريب تصبح الشبكة غير قادرة على التعامل مع بيانات جديدة.'],c:1,ex:'الإجابة: (ب). <b>ولماذا البقية خطأ:</b> الأوزان تبدأ عشوائية، والتدريب يضبط الأوزان لا يزيد الخلايا، والشبكة بعد التدريب تُقيَّم على بيانات جديدة.'},
+ {t:'mcq',q:'(٣) اختر الخيار الذي لا يمثل خاصية مناسبة للتعلم العميق.',o:['أ) له بنية بها العديد من الطبقات المخفية مكدسة بعمق.','ب) يمكنه بناء سمات البيانات خطوة بخطوة.','جـ) قد تسمح زيادة العمق بتمثيل علاقات أكثر تعقيدًا لكنها لا تضمن تحسن الأداء.','د) حتى مع زيادة عدد الطبقات المخفية لا تتغير صعوبة المشكلات التي يمكن التعامل معها.'],c:3,ex:'الإجابة: (د). زيادة العمق تتيح تمثيلات أعقد (وإن لم تضمن الأداء)، فلا يصح أن صعوبة المشكلات لا تتغير.'},
+ {t:'open',q:'(٤) أعد ترتيب السمات التالية بالترتيب الذي تُستخرج به من الطبقات الضحلة إلى العميقة: (أ) بنية الوجه أو الجسم بأكمله، (ب) أشكال الأجزاء مثل العينين والأنف والأذنين، (جـ) سمات بسيطة مثل الخطوط وتغيرات اللون.',a:'<ul><li><b>الأول:</b> (جـ) سمات بسيطة مثل الخطوط وتغيرات اللون — الطبقات الضحلة.</li><li><b>الثاني:</b> (ب) أشكال الأجزاء مثل العينين والأنف والأذنين — الطبقات الوسطى.</li><li><b>الثالث:</b> (أ) بنية الوجه أو الجسم بأكمله — الطبقات العميقة.</li></ul>'}
+]},
+{k:'eng',title:'فكر كمهندس — أرقام مكتوبة بخط اليد',items:[
+ {t:'open',q:'(١) صمّم بنية مبدئية: حدد تمثيل الإدخال المناسب لصورة الرقم، وما الذي ستنتجه طبقة الإخراج، واشرح الفائدة المحتملة للطبقات المخفية دون افتراض عدد ثابت أو أنها تضمن النجاح.',a:'<ul><li><b>الإدخال:</b> قيم بكسلات الصورة (شبكة من القيم) بعد توحيد الحجم.</li><li><b>الإخراج:</b> درجات احتمالية للفئات (الأرقام ٠–٩)، وأعلاها هو التصنيف.</li><li><b>الطبقات المخفية:</b> تحوّل تمثيل البيانات إلى تمثيلات جديدة تستخرج سمات مفيدة (خطوط، انحناءات، أجزاء) بدل تصميمها يدويًا؛ وعددها يختاره المصمم وفق المهمة والبيانات والموارد ونتائج التجارب، وليس مضمونًا أن ينجح.</li></ul>'},
+ {t:'open',q:'(٢) اشرح العمق: باستخدام فكرة السمات الهرمية، صف ما يمكن أن تلتقطه الطبقات الضحلة والوسطى والعميقة لرقم مكتوب بخط اليد.',a:'<ul><li><b>الضحلة:</b> حواف واتجاهات وتغيرات في الكثافة — أي القطع المستقيمة والمنحنيات الصغيرة.</li><li><b>الوسطى:</b> أجزاء مثل الحلقات والأقواس والزوايا التي تكوّن الرقم (حلقة الرقم ٦ أو ٨).</li><li><b>العميقة:</b> الشكل الكامل للرقم وتمييزه عن أرقام متشابهة (٣ مقابل ٨)، وهو ما يميز الرقم ككل.</li></ul>'},
+ {t:'open',q:'(٣) قيّم المتطلبات والمخاطر: اذكر ثلاثة عوامل مهمة لنجاح النموذج، ثم وضح كيف قد يؤدي ضعف تمثيل بعض أنماط الكتابة في بيانات التدريب إلى أداء غير عادل، واقترح تحسينًا للبيانات وطريقة لقياس أثره على كل فئة.',a:'<ul><li><b>ثلاثة عوامل:</b> بيانات متنوعة وذات جودة، وحوسبة مناسبة، وطريقة تدريب وتقييم جيدة (مع بنية مناسبة).</li><li><b>الأداء غير العادل:</b> إن كانت بيانات التدريب تغلب عليها أنماط خط معينة، فستكون دقة النموذج أعلى لها وأدنى لأنماط لم تُرَ، فيظلم من يكتب بطريقة مختلفة.</li><li><b>تحسين البيانات:</b> جمع أمثلة من كل أنماط الخط والفئات، وتوازن الفئات، وتنويع مصادر المسح.</li><li><b>قياس الأثر:</b> تقرير دقة مستقلة لكل فئة (رقم) ولكل نمط خط على بيانات لم تُستخدم في التدريب، ومقارنة قبل التحسين وبعده.</li></ul>'}
+]},
+{k:'apply',title:'طبق ما تعلمته',items:[
+ {t:'open',q:'يحوّل مساعد صوتي الأوامر المنطوقة إلى نص ويعمل جيدًا في حالات كثيرة لم تبرمج لها قواعد منفصلة. اذكر مجال التطبيق، واشرح كيف يعمم النموذج أنماطًا تعلمها، ثم اذكر سببًا محتملًا للخطأ.',a:'<ul><li><b>المجال:</b> التعرف على الصوت / تحويل الكلام إلى نص.</li><li><b>التعميم:</b> تعلّم النموذج تمثيلات من أمثلة كثيرة (أصوات، مقاطع، سياق)، فيستطيع التعامل مع جمل جديدة لأن السمات المتعلمة تتكرر فيها.</li><li><b>سبب خطأ محتمل:</b> لهجة قليلة التمثيل في بيانات التدريب، أو ضوضاء في التسجيل، أو كلمة نادرة لم يرها — وهي حالات لا يغطيها التعميم.</li></ul>'}
+]},
+{k:'ex2',title:'تمارين',items:[
+ {t:'open',q:'(١) املأ الفراغات: في النموذج المبسط تتكون الشبكة العصبية من وحدات حسابية منظمة في (١). يمثل (٢) القيم الداخلة، وتحول (٣) التمثيلات، وتنتج (٤) قيمًا تناسب المهمة. تحسب الوحدة مجموعًا موزونًا باستخدام (٥)، وتضيف (٦)، ثم تطبق غالبًا (٧). يعدل التدريب هذه المعلمات لتقليل الخسارة، ويقاس (٨) على بيانات منفصلة لمعرفة الأداء على أمثلة جديدة.',a:'<ul><li>(١) <b>طبقات</b>.</li><li>(٢) <b>طبقة الإدخال</b>.</li><li>(٣) <b>الطبقات المخفية</b>.</li><li>(٤) <b>طبقة الإخراج</b>.</li><li>(٥) <b>الأوزان</b>.</li><li>(٦) <b>انحيازًا</b>.</li><li>(٧) <b>دالة تنشيط</b>.</li><li>(٨) <b>الأداء</b> (التقييم).</li></ul>'},
+ {t:'mcq',q:'(٢-١) اختر الخيار الذي يصف كيفية عمل الخلية العصبية بأنسب شكل.',o:['أ) تمرر كل خلية مدخلًا واحدًا كما هو.','ب) تضرب كل خلية مدخلات متعددة في الأوزان، وتجمعها، وتمرر النتيجة إلى الطبقة التالية.','جـ) تحسب متوسط قيم المدخلات.','د) تمرر أكبر مدخل فقط.'],c:1,ex:'الإجابة: (ب). ترجيح ثم جمع ثم (انحياز ودالة تنشيط) ثم تمرير النتيجة.'},
+ {t:'mcq',q:'(٢-٢) اختر الخيار الذي يصف خلفية جعل التعلم العميق عمليًا بأنسب شكل.',o:['أ) أصبحت الحوسبة أبسط بتقليل الطبقات المخفية إلى واحدة.','ب) أصبحت كميات كبيرة من البيانات وقدرة حوسبية عالية متاحة.','جـ) تم إلغاء الاتصالات بين الخلايا.','د) تم إرساء طريقة يضبط فيها البشر الأوزان يدويًا.'],c:1,ex:'الإجابة: (ب). البيانات الضخمة والقدرة الحاسوبية مع تحسن الخوارزميات.'},
+ {t:'mcq',q:'(٢-٣) اختر الخيار الذي يصف لماذا أحدث التعلم العميق قفزة بأنسب شكل.',o:['أ) يمكن تعلم السمات تلقائيًا من البيانات دون أن يصممها البشر واحدة تلو الأخرى.','ب) أصبحت الحواسيب تفكر بآلية الدماغ البشري.','جـ) أصبحت تفهم معنى الكلمات فهمًا كاملًا.','د) أصبحت تصدر أحكامًا دقيقة تمامًا في أي مسألة.'],c:0,ex:'الإجابة: (أ). تعلم السمات تلقائيًا بدل تصميمها يدويًا. <b>ولماذا البقية خطأ:</b> الكتاب: ليست نسخة من الدماغ، ولا تعني فهمًا عامًا.'},
+ {t:'open',q:'سؤال على نمط الامتحان [٦ درجات]: اشرح كيف يمكن لشبكة عصبية ذات خلايا عصبية بسيطة أن تُصدر أحكامًا معقدة، مع الإشارة إلى الأوزان والتدريب.',a:'<ul><li><b>الخلية البسيطة:</b> تضرب مدخلاتها في أوزان وتجمعها وتضيف انحيازًا وتطبق دالة تنشيط — عملية بسيطة لكنها مرنة.</li><li><b>الأوزان:</b> تحدد مقدار واتجاه مساهمة كل مدخل، والتنبؤ ينتج من تفاعل معلمات عديدة لا من وزن واحد.</li><li><b>التكديس:</b> الطبقات المتتابعة تحوّل التمثيلات إلى تمثيلات جديدة، فيبني العمق سمات هرمية: حواف ← أجزاء ← كل.</li><li><b>التدريب:</b> تُعدَّل الأوزان تدريجيًا لتقليل دالة الخسارة باستخدام خوارزمية تحسين (والانتشار العكسي يحسب التدرجات).</li><li><b>الحد:</b> التعقيد الناتج لا يضمن صحة كل تنبؤ؛ فالتقييم على بيانات منفصلة يقيس التعميم، وزيادة العمق وحدها لا تضمن أداءً أفضل.</li></ul>'}
+]},{k:'ans',title:'إجابة السؤال الرئيس',items:[{t:'open',q:'أجب: كيف تعمل بنية مبسطة لشبكة عصبية، وكيف تتغير معلماتها، وماذا يضيف العمق؟',a:'<ul><li>تمثيل إدخال، وطبقات تحوّل التمثيلات، ومخرجات مناسبة للمهمة. وفي الوحدة الشائعة تُضرب المدخلات في أوزان، وتُجمع مع انحياز، ثم تُطبق دالة تنشيط.</li><li>ويعدل التدريب المعلمات لتقليل الخسارة، بينما يقيس اختبار منفصل مدى التعميم ولا يضمن صحة كل تنبؤ.</li><li>ويستخدم التعلم العميق شبكات متعددة الطبقات قد تتعلم تمثيلات متتابعة؛ وقد ساعدت تطورات البيانات والحوسبة والخوارزميات والمعماريات والأدوات على نجاحه في مهام محددة، لكن زيادة العمق أو البيانات وحدها لا تضمن أداءً أفضل.</li></ul>'}]}
+
+];
+
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['structure','البنية'],['neuron','الخلية والتدريب'],['deep','التعلم العميق'],['quiz','أسئلة الكتاب'],['exams','نماذج الامتحان']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+const init={},F={};
+function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+ if(!TABS.some(t=>t[0]===h))h='intro';
+ $$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);
+ $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});
+ if(F[h]&&!init[h]){init[h]=1;F[h]()}
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- interactions ---------- */
+const IN=[0.8,0.4,0.2],W=[0.5,-0.3,1.2];
+let bias=0.1;
+F.neuron=()=>{const host=$('#neur'),out=$('#neurOut');
+ const row=(label,val,min,max,step,i,kind)=>`<div style="display:flex;gap:10px;align-items:center;margin:6px 0"><span style="min-width:120px">${label}</span><input type="range" min="${min}" max="${max}" step="${step}" value="${val}" data-t="${kind}" data-i="${i}" aria-label="${label}" style="flex:1"><b style="min-width:56px;text-align:center">${val}</b></div>`;
+ const draw=()=>{const sum=IN.reduce((a,v,i)=>a+v*W[i],0)+bias;const act=Math.max(0,sum);
+  out.innerHTML=`<b>المجموع الموزون + الانحياز =</b> ${sum.toFixed(2)} &nbsp;·&nbsp; <b>بعد دالة التنشيط (ReLU) =</b> ${act.toFixed(2)}<p class="muted">كل مدخل يضرب في وزنه، ثم تُجمع النواتج ويُضاف الانحياز، ثم تُطبق دالة التنشيط. والوزن السالب يقلب اتجاه المساهمة.</p>`;};
+ if(!host.dataset.built){host.dataset.built='1';
+  host.innerHTML=[0,1,2].map(i=>row(`المدخل ${i+1}`,`${IN[i]}`,0,1,0.1,i,'in')).join('')+
+   [0,1,2].map(i=>row(`الوزن ${i+1}`,`${W[i]}`,(-1).toString(),'1','0.1',i,'w')).join('')+
+   row('الانحياز',`${bias}`,(-1).toString(),'1','0.1',0,'b');}
+ host.oninput=e=>{const t=e.target.dataset.t,i=+e.target.dataset.i;const v=parseFloat(e.target.value);
+  if(t==='in')IN[i]=v;else if(t==='w')W[i]=v;else bias=v;
+  e.target.nextElementSibling.textContent=v.toFixed(1);draw();};
+ draw();};
+
+/* ---------- question bank ---------- */
+function cardTF(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><div class="opts"><button class="btn" type="button" data-v="1">صح</button><button class="btn" type="button" data-v="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`}
+function cardMCQ(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><div class="opts">${it.o.map((o,i)=>`<button class="btn" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`}
+function cardOpen(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><textarea class="inp" rows="3" placeholder="اكتب إجابتك هنا قبل أن تعرض الإجابة النموذجية…" aria-label="إجابتك"></textarea><div><button class="btn primary" type="button" data-a="reveal">أظهر الإجابة النموذجية</button></div><div class="model" hidden>${it.a}</div></div>`}
+function cardFill(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p>${it.blanks.map(b=>`<div class="row" style="display:flex;gap:8px;align-items:center;margin:6px 0"><span class="tag">(${b.n})</span><input class="inp" data-b="${b.n}" aria-label="الفراغ ${b.n}" style="flex:1"></div>`).join('')}<div><button class="btn primary" type="button" data-a="check">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`}
+
+F.quiz=()=>{
+ const host=$('#qb');
+ host.innerHTML=QB.map(s=>`<section class="panel te-sec" data-k="${s.k}" style="margin-bottom:14px"><h2>${esc(s.title)}</h2><div class="qwrap" style="display:grid;gap:10px">${s.items.map((it,i)=>{const k=s.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):it.t==='fill'?cardFill(k,it):cardOpen(k,it);}).join('')}</div></section>`).join('');
+ host.onclick=e=>{
+  const card=e.target.closest('.q');if(!card)return;
+  const s=QB.find(x=>x.k===card.closest('.te-sec').dataset.k);
+  const it=s.items[+card.dataset.k.split('-')[1]];
+  if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
+  if(e.target.dataset.a==='check'){
+    let ok=0,tot=it.blanks.length;
+    it.blanks.forEach(b=>{const inp=card.querySelector(`input[data-b="${b.n}"]`);const val=(inp.value||'').trim();
+      const good=val===b.a||(b.alt||[]).includes(val);
+      inp.style.borderColor=good?'#12813f':'#c02626';if(good)ok++;});
+    card.querySelector('.fb').textContent=ok===tot?'إجابة صحيحة كاملة.':`أصبت ${ok} من ${tot}. راجع الإجابة الصحيحة: ${it.blanks.map(b=>`(${b.n}) ${b.a}`).join(' · ')}`;
+    return}
+  if(e.target.dataset.v!==undefined||e.target.dataset.i!==undefined){
+    if(card.dataset.done)return;card.dataset.done='1';
+    const ok=e.target.dataset.v!==undefined?(e.target.dataset.v==='1')===(it.v===true):(+e.target.dataset.i===it.c);
+    card.classList.add(ok?'done-good':'done-bad');
+    card.querySelector('.fb').innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+(it.ex||it.fb||'');
+    $$('.opts button',card).forEach(z=>z.disabled=true);}
+ };
+};
+
+
+F.exams=()=>{
+ const _P=PAPERS.map((p,i)=>({k:'p'+i,title:p.title,note:p.note,items:[].concat(p.items||[],(p.tf||[]).map(x=>({t:'tf',q:x.q,v:x.v,fb:x.fb})),(p.mcq||[]).map(x=>({t:'mcq',q:x.q,o:x.o,c:x.c,ex:x.ex})),(p.open?[{t:'open',q:p.open.q,a:p.open.a}]:[]))}));
+ const host=document.getElementById('ex');
+ if(!host) return;
+ host.innerHTML=_P.map(p=>`<section class="panel te-sec" data-k="${p.k}" style="margin-bottom:14px"><h2>${esc(p.title)}</h2>${p.note?`<p class="lead sm muted">${esc(p.note)}</p>`:''}<div class="qwrap" style="display:grid;gap:10px">${p.items.map((it,i)=>{const k=p.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):cardOpen(k,it);}).join('')}</div><span class="tag info">النتيجة: 0 من ${p.items.length}</span></section>`).join('');
+ host.onclick=e=>{
+  const card=e.target.closest('.q');if(!card)return;
+  if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
+  if(card.dataset.done)return;
+  const sec=card.closest('.te-sec');const p=_P.find(x=>x.k===sec.dataset.k);
+  const it=p.items[+card.dataset.k.split('-')[1]];
+  let ok=null;
+  if(e.target.dataset.v!==undefined) ok=(e.target.dataset.v==='1')===(it.v===true);
+  else if(e.target.dataset.i!==undefined) ok=(+e.target.dataset.i===it.c);
+  if(ok===null) return;
+  card.dataset.done='1';
+  card.classList.add(ok?'done-good':'done-bad');
+  card.querySelector('.fb').innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+(it.ex||it.fb||'');
+  $$('.opts button',card).forEach(z=>z.disabled=true);
+ };
+};
+
+route();
+})();
+
+</script>
+
+
