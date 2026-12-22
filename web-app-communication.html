@@ -695,6 +695,7 @@ function card32(k,it){
     return `<div class="q" data-k="${k}"><p><b>${esc32(it.q)}</b></p>`+it.items.map((r,j)=>
       `<div data-row="${j}" style="display:grid;gap:6px;padding-block:8px;border-top:1px dashed var(--line)"><p>${esc32(r[0])}</p><div class="opts"><button class="btn sm" type="button" data-tf="1">صح</button><button class="btn sm" type="button" data-tf="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`).join('')+`</div>`;
   }
+  if(it.type==='tf'){return `<div class="q" data-k="${k}"><p><b>${esc32(it.q)}</b></p><div class="opts"><button class="btn sm" type="button" data-tfv="1">صح</button><button class="btn sm" type="button" data-tfv="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`;}
   if(it.type==='mcq'){
     return `<div class="q" data-k="${k}"><p><b>${esc32(it.q)}</b></p><div class="opts">`+it.opts.map((o,j)=>`<button class="btn" type="button" data-mc="${j}">${esc32(o)}</button>`).join('')+`</div><p class="fb" aria-live="polite"></p></div>`;
   }
@@ -728,6 +729,7 @@ document.addEventListener('click',e=>{
   const card=e.target.closest('.q'); if(!card)return;
   const it=T32[card.dataset.k]; if(!it)return;
   const btn=e.target.closest('button');
+  if(btn&&btn.dataset.tfv!==undefined){if(card.dataset.done==='1')return;const ok=(btn.dataset.tfv==='1')===it.v;card.dataset.done='1';card.querySelectorAll('button[data-tfv]').forEach(b=>b.disabled=true);card.querySelector('.fb').innerHTML=(ok?'<span class="tag good">صحيح</span> ':'<span class="tag bad">غير صحيح</span> ')+esc32(it.fb||'');return;}
   if(btn&&btn.dataset.tf!==undefined){
     const row=btn.closest('[data-row]'),j=+row.dataset.row;
     if(row.dataset.done==='1')return;
@@ -761,7 +763,7 @@ document.addEventListener('click',e=>{
     return;
   }
 });
-function paperItems32(p){return [{type:'tfset',q:'أ. ضع علامة صح أو خطأ.',items:p.tf},...p.mcq.map(m=>({type:'mcq',q:m[0],opts:m[1],a:m[2],ex:m[3]})),{type:'open',q:'ب. سؤال مقالي: '+p.essay.q,a:p.essay.a}];}
+function paperItems32(p){return [...p.tf.map(t=>({type:'tf',q:t[0],v:t[1],fb:t[2]})),...p.mcq.map(m=>({type:'mcq',q:m[0],opts:m[1],a:m[2],ex:m[3]})),{type:'open',q:'سؤال مقالي: '+p.essay.q,a:p.essay.a}];}
 function renderPapers32(){
   const host=document.getElementById('v-exams'); if(!host) return;
   let root=host.querySelector('#ex-root');
