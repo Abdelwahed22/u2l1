@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ١ · الدرس 1-2: كيف يعمل الذكاء الاصطناعي — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني بكالوريا. الدرس 1-2: الذكاء الاصطناعي والتعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي، خريطة المفاهيم، والهلوسة والتحقق، مع معامل تفاعلية وأسئلة الكتاب ونماذج إجابة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.cmap{display:grid;gap:8px}
+.cmap [data-c]{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface2);cursor:pointer;display:grid;gap:6px;transition:border-color .15s,background .15s}
+.cmap [data-c]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cmap [data-c][aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.cmap .lbl{font-family:var(--f-d);font-weight:700;font-size:.98rem}
+.cmap .sub{font-size:.86rem;color:var(--muted);line-height:1.6}
+.cmap .in{padding-inline-start:12px;border-inline-start:2px dashed var(--line);display:grid;gap:8px;margin-top:4px}
+.nn{display:grid;gap:12px}
+.nn .layers{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;flex-wrap:nowrap}
+.nn .ly{display:grid;gap:7px;justify-items:center}
+.nn .nd{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:var(--surface);transition:background .25s,border-color .25s}
+.nn .nd.on{background:var(--accent);border-color:var(--accent)}
+.nn .cap{font-size:.75rem;color:var(--muted);text-align:center;white-space:nowrap}
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u1l2"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main class="g">
+
+<section class="view" id="v-intro">
+ <div class="vh"><p class="kicker">Unit 1 · Lesson 1-2 · How AI Works</p><h1>كيف يعمل الذكاء الاصطناعي</h1>
+ <p class="lead">قد يعمل الذكاء الاصطناعي في الخلفية في هاتفك أو حاسوبك دون أن تلاحظه: فيصنّف رسائل البريد المزعجة، أو يوصي بمنتجات، أو يترجم نصًا. وقد تتفاعل معه مباشرة من خلال أدوات تولّد نصوصًا أو صورًا استجابةً لطلبك. هذه كلها تطبيقات للذكاء الاصطناعي، لكنها تعتمد على أساليب مختلفة.</p></div>
+
+ <div class="g2"><div class="panel">
+  <h3>أهداف الدرس</h3>
+  <ul>
+   <li>أعرّف الذكاء الاصطناعي، وأميّز بين التعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي.</li>
+   <li>أشرح العلاقة بين هذه المفاهيم باستخدام أمثلة مناسبة.</li>
+   <li>أقيّم خطر الهلوسة وأحدّد إجراءً مناسبًا للتحقق من مخرجات الذكاء الاصطناعي التوليدي.</li>
+  </ul>
+  <h3>السؤال الرئيسي</h3>
+  <p>ما هو الذكاء الاصطناعي، وكيف يرتبط التعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي ببعضهم البعض؟</p>
+  <p class="muted">المفهوم: الأنظمة · المحتوى: الذكاء الاصطناعي · السياق: علمي وتكنولوجي.</p>
+ </div>
+ <aside class="panel">
+  <h3>خريطة الدرس</h3>
+  <p><b>الفكرة الأساسية:</b> الذكاء الاصطناعي مجال واسع، ويُعد التعلم الآلي فرعًا من الذكاء الاصطناعي، ويُعد التعلم العميق أسلوبًا من أساليب التعلم الآلي، وتعتمد غالبية أنظمة الذكاء الاصطناعي التوليدي الحديثة على التعلم العميق.</p>
+  <h3>المفاهيم الأساسية</h3>
+  <div class="row">
+   <span class="tag">الذكاء الاصطناعي <bdi>(AI)</bdi></span>
+   <span class="tag">التعلم الآلي <bdi>(ML)</bdi></span>
+   <span class="tag">التعلم العميق <bdi>(DL)</bdi></span>
+   <span class="tag">الشبكات العصبية</span>
+   <span class="tag">الذكاء الاصطناعي التوليدي <bdi>(GenAI)</bdi></span>
+   <span class="tag">الهلوسة</span>
+  </div>
+  <h3>مسار التعلم</h3>
+  <ul class="muted">
+   <li>في القسم السابق <bdi>(1-1)</bdi> تعلمت كيف تطورت تكنولوجيا المعلومات وغيّرت المجتمع.</li>
+   <li>في هذا القسم <bdi>(1-2)</bdi> تتعلم ما هو الذكاء الاصطناعي وكيف ترتبط هذه المفاهيم ببعضها.</li>
+   <li>في القسم التالي <bdi>(1-3)</bdi> تتعلم كيف تُستخدم تقنيات الذكاء الاصطناعي في المجتمع الواقعي.</li>
+  </ul>
+ </aside></div>
+
+ <div class="panel">
+  <h3>توقّع قبل أن تقرأ</h3>
+  <p class="try"><b>توقّف وفكّر:</b> قبل هذا الدرس، هل كنت تعتقد أن الذكاء الاصطناعي تقنية واحدة؟ اكتب توقعك في سطر، ثم عُد إليه في نهاية الدرس.</p>
+  <details><summary>لماذا يهم هذا؟</summary><p>لأن الخلط بين الذكاء الاصطناعي والتعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي يجعل الطالب يظن أنها تقنيات منفصلة تمامًا أو أن لها المعنى نفسه، بينما هي مفاهيم مترابطة داخل مجال واحد.</p></details>
+  <p class="muted">هذا هو نشاط الكتاب في نهاية الدرس: تأمّل في توقعك، ثم حدّد أي المفاهيم الأربعة كان الأصعب في التمييز بينه وبين غيره، ولماذا.</p>
+ </div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات الأساسية</h1><p class="lead">هذه التعريفات بصياغة الكتاب المدرسي نفسه.</p></div>
+ <div class="panel">
+  <div class="tw"><table>
+   <thead><tr><th>المصطلح</th><th>التعريف كما في الكتاب</th></tr></thead>
+   <tbody>
+    <tr><th>الذكاء الاصطناعي <bdi>(AI)</bdi></th><td>المجال العام الذي يضم أنظمة حاسوبية تنفذ مهام مثل التعلم والتنبؤ والتعرف وتوليد المحتوى.</td></tr>
+    <tr><th>التعلم الآلي <bdi>(ML)</bdi></th><td>فرع من الذكاء الاصطناعي تتعلم فيه النماذج أنماطًا من البيانات لإجراء تنبؤات أو تصنيفات أو دعم قرارات، بدلًا من برمجة كل قاعدة صراحةً.</td></tr>
+    <tr><th>التعلم العميق <bdi>(DL)</bdi></th><td>أسلوب من أساليب التعلم الآلي يعتمد على شبكات عصبية متعددة الطبقات، ويمكنه تعلم تمثيلات وأنماط معقدة من البيانات.</td></tr>
+    <tr><th>الشبكة العصبية الاصطناعية <bdi>(ANN)</bdi></th><td>نموذج حاسوبي مستوحى بصورة مبسطة من فكرة ترابط العصبونات، ويتكون من وحدات مترابطة تتغير أوزانها أثناء التدريب لتتعلم أنماطًا من البيانات.</td></tr>
+    <tr><th>الذكاء الاصطناعي التوليدي <bdi>(GenAI)</bdi></th><td>أنظمة تنشئ محتوى جديدًا، مثل النصوص والصور والصوت والبرمجيات، اعتمادًا على الأنماط التي تعلمتها من بيانات التدريب.</td></tr>
+    <tr><th>الهلوسة</th><td>أن ينتج الذكاء الاصطناعي التوليدي نصًا يبدو معقولًا لكنه غير صحيح واقعيًا.</td></tr>
+    <tr><th>نطاق ضيق</th><td>معظم أنظمة الذكاء الاصطناعي الحالية ضيقة النطاق، وتُصمم لأداء مهمة محددة أو مجموعة محدودة من المهام.</td></tr>
+   </tbody>
+  </table></div>
+  <p class="try"><b>نصيحة للمراجعة:</b> المفاهيم الأربعة الأولى متداخلة لا منفصلة؛ اختبر نفسك بأن تشرح الفرق بينها في جملة واحدة لكل مفهوم دون النظر إلى الجدول.</p>
+ </div>
+</section>
+
+<section class="view" id="v-map" hidden>
+ <div class="vh"><p class="kicker">Concept Map</p><h1>خريطة المفاهيم: من الأوسع إلى الأكثر تخصصًا</h1>
+ <p class="lead">يوضح الشكل 1.2.1 في الكتاب علاقة مبسطة بين المفاهيم: التعلم الآلي فرع من الذكاء الاصطناعي، والتعلم العميق أسلوب ضمن التعلم الآلي، وتعتمد غالبية تطبيقات الذكاء الاصطناعي التوليدي الحديثة على نماذج التعلم العميق. وهذه علاقة تعليمية مبسطة، فلا ينبغي فهمها على أنها تسلسل احتواء صارم في كل حالة.</p></div>
+ <div class="g2"><div class="panel">
+  <p class="try"><b>جرّب:</b> اضغط على أي طبقة لترى تعريفها من الكتاب ومثالًا عليها. لاحظ أن كل طبقة تقع داخل الطبقة الأوسع منها.</p>
+  <div class="cmap" id="cmap" role="group" aria-label="خريطة المفاهيم">
+   <div data-c="0" role="button" tabindex="0" aria-pressed="true">
+    <span class="lbl">الذكاء الاصطناعي <bdi>(AI)</bdi></span>
+    <span class="sub">المجال الواسع: أنظمة تنفذ مهام مثل التعلم والتنبؤ والتعرف وتوليد المحتوى.</span>
+    <div class="in">
+     <div data-c="1" role="button" tabindex="0" aria-pressed="false">
+      <span class="lbl">التعلم الآلي <bdi>(ML)</bdi></span>
+      <span class="sub">فرع يتعلم الأنماط من البيانات.</span>
+      <div class="in">
+       <div data-c="2" role="button" tabindex="0" aria-pressed="false">
+        <span class="lbl">التعلم العميق <bdi>(DL)</bdi></span>
+        <span class="sub">أسلوب يعتمد على شبكات عصبية متعددة الطبقات.</span>
+        <div class="in">
+         <div data-c="3" role="button" tabindex="0" aria-pressed="false">
+          <span class="lbl">الذكاء الاصطناعي التوليدي <bdi>(GenAI)</bdi></span>
+          <span class="sub">أنظمة تنشئ محتوى جديدًا، وتعتمد غالبية أنظمتها الحديثة على التعلم العميق.</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="era" id="cmd" aria-live="polite"></div>
+ </div>
+ <aside class="panel">
+  <h3>احترس من هذا الخطأ</h3>
+  <p>العلاقة في الشكل علاقة تعليمية مبسطة، وليست تسلسل احتواء صارم في كل حالة. والذكاء الاصطناعي والتعلم الآلي ليس لهما المعنى نفسه.</p>
+  <h3>توقف وفكّر</h3>
+  <p>معظم أنظمة الذكاء الاصطناعي الحالية ضيقة النطاق، وتُصمم لأداء مهمة محددة أو مجموعة محدودة من المهام. اذكر مهمة واحدة يؤديها نظام ضيق النطاق في هاتفك.</p>
+  <details><summary>اعرض أمثلة من الكتاب</summary><p>تصنيف رسائل البريد المزعجة، وتوصية المنتجات، وترجمة نص، والتنبؤ بأعطال الآلات، وتحسين مسارات التوصيل.</p></details>
+ </aside></div>
+</section>
+
+<section class="view" id="v-ml" hidden>
+ <div class="vh"><p class="kicker">Machine Learning</p><h1>التعلم الآلي: كيف تتعلم النماذج من البيانات؟</h1>
+ <p class="lead">التعلم الآلي فرع من الذكاء الاصطناعي تتعلم فيه النماذج أنماطًا من البيانات لإجراء تنبؤات أو تصنيفات أو دعم قرارات، بدلًا من برمجة كل قاعدة صراحةً.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أمثلة من الكتاب</h3>
+  <ul>
+   <li>تصنيف الرسائل المزعجة.</li>
+   <li>توصية المنتجات.</li>
+  </ul>
+  <p class="try"><b>جرّب:</b> اضغط على كل خطوة بالترتيب لترى كيف تتحول البيانات إلى تنبؤ أو تصنيف.</p>
+  <div class="flow" id="mlflow" role="group" aria-label="خطوات التعلم الآلي"></div>
+  <div class="era" id="mld" aria-live="polite"></div>
+ </div>
+ <aside class="panel">
+  <h3>توقف وفكّر</h3>
+  <p>كثيرًا ما يعتمد التعلم العميق على بيانات كبيرة نسبيًا كي يتعلم أنماطًا موثوقة. لماذا قد يواجه الذكاء الاصطناعي صعوبة مع شيء نادرًا ما رآه في بياناته؟</p>
+  <details><summary>اعرض الإجابة</summary><p>لأنه يتعلم الأنماط من البيانات التي دُرّب عليها، فما لم يره أو رآه قليلًا لا يكون له عنه نمط موثوق، فيقلّ أداؤه معه. ولهذا يعتمد التعلم العميق كثيرًا على بيانات كبيرة نسبيًا.</p></details>
+  <p class="muted">الإجابة مبنية على تعريف الكتاب للتعلم الآلي: التعلم من الأنماط في البيانات.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-dl" hidden>
+ <div class="vh"><p class="kicker">Deep Learning</p><h1>التعلم العميق والشبكات العصبية</h1>
+ <p class="lead">التعلم العميق أسلوب من أساليب التعلم الآلي يعتمد على شبكات عصبية متعددة الطبقات، ويمكنه تعلم تمثيلات وأنماط معقدة من البيانات.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>الشبكة العصبية الاصطناعية</h3>
+  <p>نموذج حاسوبي مستوحى بصورة مبسطة من فكرة ترابط العصبونات، ويتكون من وحدات مترابطة تتغير أوزانها أثناء التدريب لتتعلم أنماطًا من البيانات.</p>
+  <p class="try"><b>جرّب:</b> اضغط «درّب الشبكة» ثلاث مرات، ولاحظ كيف تتغير الأوزان بين الطبقات أثناء التدريب.</p>
+  <div class="nn" id="nn">
+   <div class="layers">
+    <div class="ly" data-l="0"><i class="nd"></i><i class="nd"></i><i class="nd"></i><span class="cap">الإدخال</span></div>
+    <div class="ly" data-l="1"><i class="nd"></i><i class="nd"></i><i class="nd"></i><i class="nd"></i><span class="cap">طبقة مخفية</span></div>
+    <div class="ly" data-l="2"><i class="nd"></i><i class="nd"></i><i class="nd"></i><i class="nd"></i><span class="cap">طبقة مخفية</span></div>
+    <div class="ly" data-l="3"><i class="nd"></i><i class="nd"></i><span class="cap">الإخراج</span></div>
+   </div>
+   <div class="row"><button class="btn p" id="nntr" type="button">درّب الشبكة</button><button class="btn" id="nnrs" type="button">أعد الضبط</button></div>
+   <div class="era" id="nnd" aria-live="polite"></div>
+  </div>
+ </div>
+ <aside class="panel">
+  <h3>أمثلة من الكتاب</h3>
+  <ul><li>تحليل الصور.</li><li>التعرف على الكلام.</li></ul>
+  <h3>لماذا يحتاج بيانات كبيرة؟</h3>
+  <p>كثيرًا ما يعتمد التعلم العميق على بيانات كبيرة نسبيًا كي يتعلم أنماطًا موثوقة، لأن الأنماط المعقدة لا تظهر من أمثلة قليلة.</p>
+  <p class="muted">الشكل هنا توضيحي لتكوين الشبكة وأثره في التدريب، وليس تمثيلًا لشبكة حقيقية.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-genai" hidden>
+ <div class="vh"><p class="kicker">Generative AI</p><h1>الذكاء الاصطناعي التوليدي والهلوسة</h1>
+ <p class="lead">الذكاء الاصطناعي التوليدي أنظمة تنشئ محتوى جديدًا، مثل النصوص والصور والصوت والبرمجيات، اعتمادًا على الأنماط التي تعلمتها من بيانات التدريب. وتعتمد غالبية أنظمته الحديثة على نماذج التعلم العميق.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أمثلة من الكتاب</h3>
+  <ul><li><bdi>ChatGPT</bdi>.</li><li>أدوات توليد الصور.</li></ul>
+  <h3>الهلوسة</h3>
+  <p>يمكن للذكاء الاصطناعي التوليدي إنتاج نص يبدو معقولًا لكنه غير صحيح واقعيًا. والخطر أن يُستخدم هذا الناتج كإجابة لتقرير رسمي أو تقرير مدرسي كما هو.</p>
+  <p class="try"><b>جرّب:</b> بدّل بين «المخرَج» و«التحقق» لترى ما ينبغي فعله قبل الاعتماد على أي نص يولّده الذكاء الاصطناعي.</p>
+  <div class="row" role="group" aria-label="عرض المخرج أو التحقق">
+   <button class="btn p" id="gv1" type="button" aria-pressed="true">المخرَج كما يظهر</button>
+   <button class="btn" id="gv2" type="button" aria-pressed="false">التحقق منه</button>
+  </div>
+  <div class="era" id="gd" aria-live="polite"></div>
+ </div>
+ <aside class="panel">
+  <h3>إجراءات التحقق</h3>
+  <ol>
+   <li>تحقق من المخرجات ومصادرها قبل استخدامها.</li>
+   <li>اطلب مصدرًا موثقًا لكل معلومة مهمة، ولا تعتمد على مثال من الذاكرة.</li>
+   <li>لا تقدّم الناتج كما هو في تقرير رسمي أو مدرسي.</li>
+  </ol>
+  <p class="muted">هذه الإجراءات مأخوذة من تلميح الكتاب في هذا الدرس: من الفوائد المحتملة السرعة، ومن المخاطر احتمال الحصول على معلومات غير صحيحة أو غير مدعومة؛ لذلك يجب التحقق من المخرجات ومصادرها.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-example" hidden>
+ <div class="vh"><p class="kicker">Worked Example</p><h1>مثال محلول من الكتاب</h1>
+ <p class="lead">هذا هو المثال المحلول في الكتاب، وحلّه كما ورد فيه.</p></div>
+ <div class="panel" id="ex"></div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Practice &amp; Exam</p><h1>الأسئلة</h1>
+ <p class="lead">أسئلة الكتاب كاملة في هذا الدرس: أكمل الفراغ، والتصنيف، والاختيار من متعدد، وأسئلة المصطلحات، ثم سؤال على نمط الامتحان بدرجاته ونموذج إجابته، ونشاطا «طبق ما تعلمته» و«فكر كمهندس». التصحيح فوري، ولكل سؤال نموذج إجابة وتعليل.</p></div>
+ <div class="panel" id="qz"></div>
+</section>
+</main>
+
+<script>
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=n=>`<span class="ico"><svg aria-hidden="true"><use href="#s-${n}"/></svg></span>`;
+const nz=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,'').toLowerCase();
+
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['map','خريطة المفاهيم'],['ml','التعلم الآلي'],['dl','التعلم العميق'],['genai','التوليدي والهلوسة'],['example','مثال محلول'],['quiz','اختبر نفسك']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+
+const F={},inited={};
+function route(){
+  let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(!TABS.some(t=>t[0]===h))h='intro';
+  $$('.view').forEach(v=>{v.hidden=v.id!=='v-'+h});
+  $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on){try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}}});
+  if(F[h]&&!inited[h]){inited[h]=1;F[h]()}
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+function cardHTML(o,i){
+  const head=`<p><b>${i+1}.</b> ${o.q}</p>`;
+  if(o.type==='mcq')return `<div class="q" data-i="${i}">${head}<div class="opts">${o.opts.map((t,k)=>`<button class="btn" type="button" data-k="${k}">${t}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='tfset')return `<div class="q" data-i="${i}">${head}${o.items.map((it,k)=>`<div data-row="${k}" style="display:grid;gap:6px;padding-block:8px;border-top:1px dashed var(--line)"><p>${it[0]}</p><div class="opts"><button class="btn sm" type="button" data-tf="1">صح</button><button class="btn sm" type="button" data-tf="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`).join('')}</div>`;
+  if(o.type==='multi')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.opts.map((t,k)=>`<label class="row" style="gap:8px;align-items:flex-start"><input type="checkbox" data-k="${k}" style="margin-top:.45rem"><span>${t}</span></label>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='fill')return `<div class="q" data-i="${i}">${head}${o.blanks.map((b,k)=>`<label class="row" style="gap:8px"><span class="muted">(${k+1})</span><input class="inp" data-k="${k}" style="flex:1;min-width:8rem" autocomplete="off"></label>`).join('')}<div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='match')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:14rem"><option value="">اختر…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='classify')return `<div class="q" data-i="${i}">${head}<div style="display:grid;gap:8px">${o.items.map((it,k)=>`<div class="row" style="gap:8px;align-items:center"><span style="flex:1;min-width:9rem">${it}</span><select class="inp" data-k="${k}" style="max-width:15rem"><option value="">اختر الفئة…</option>${o.opts.map((op,j)=>`<option value="${j}">${op}</option>`).join('')}</select></div>`).join('')}</div><div><button class="btn p" type="button" data-check="1">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+  if(o.type==='open')return `<div class="q" data-i="${i}">${head}<textarea class="inp" rows="4" data-k="0" placeholder="اكتب إجابتك هنا ثم قارنها بالنموذج…"></textarea><div class="row"><button class="btn p" type="button" data-reveal="1">اعرض نموذج الإجابة</button></div><div class="fb" aria-live="polite"></div></div>`;
+  return '';
+}
+function okText(ok,ex){return `<span class="tag ${ok?'good':'bad'}">${ok?'إجابة صحيحة':'إجابة غير صحيحة'}</span> ${ex||''}`}
+function bind(host,list,scoreEl){
+  const update=()=>{
+    if(!scoreEl)return;
+    const cards=$$('.q',host).filter(c=>list[+c.dataset.i]&&list[+c.dataset.i].type!=='open');
+    const answered=cards.filter(c=>c.dataset.done==='1').length;
+    const right=cards.filter(c=>c.dataset.ok==='1').length;
+    scoreEl.textContent=`النتيجة: ${right} من ${cards.length}`+(answered===cards.length?' · انتهيت':' · أجبت عن '+answered);
+  };
+  host.addEventListener('click',e=>{
+    const card=e.target.closest('.q');if(!card)return;
+    const o=list[+card.dataset.i];if(!o)return;
+    const btn=e.target.closest('button');
+    if(btn&&o.type==='mcq'&&btn.dataset.k!==undefined){
+      if(card.dataset.done==='1')return;
+      const ok=+btn.dataset.k===o.a;
+      $$('button[data-k]',card).forEach(b=>b.disabled=true);
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&o.type==='tfset'&&btn.dataset.tf!==undefined){
+      const row=btn.closest('[data-row]'),k=+row.dataset.row;
+      if(row.dataset.done==='1')return;
+      const ok=(btn.dataset.tf==='1')===o.items[k][1];
+      row.dataset.done='1';
+      $$('button',row).forEach(b=>b.disabled=true);
+      row.querySelector('.fb').innerHTML=okText(ok,o.items[k][2]||'');
+      const all=$$('[data-row]',card).filter(r=>r.dataset.done==='1').length===o.items.length;
+      if(all){card.dataset.done='1';
+        const allOk=$$('[data-row]',card).every(r=>r.querySelector('.tag.good'));
+        card.dataset.ok=allOk?'1':'0';card.classList.add(allOk?'ok':'no');}
+      update();return;
+    }
+    if(btn&&btn.dataset.check==='1'){
+      if(card.dataset.done==='1')return;
+      let ok=true;
+      if(o.type==='fill'){
+        o.blanks.forEach((b,k)=>{
+          const inp=$(`input[data-k="${k}"]`,card);
+          const good=b.some(a=>nz(inp.value)&&(nz(inp.value).includes(nz(a))||nz(a).includes(nz(inp.value))));
+          inp.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='match'||o.type==='classify'){
+        o.items.forEach((it,k)=>{
+          const sel=$(`select[data-k="${k}"]`,card);
+          const want=o.a[k],v=+sel.value;
+          const good=Array.isArray(want)?want.includes(v):want===v;
+          sel.style.borderColor=good?'var(--good)':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }else if(o.type==='multi'){
+        o.a.forEach((want,k)=>{
+          const cb=$(`input[data-k="${k}"]`,card);
+          const good=!!cb.checked===!!want;
+          cb.parentElement.style.color=good?'':'var(--bad)';
+          if(!good)ok=false;
+        });
+      }
+      card.dataset.done='1';card.dataset.ok=ok?'1':'0';card.classList.add(ok?'ok':'no');
+      $$('input,select',card).forEach(x=>x.disabled=true);
+      btn.disabled=true;
+      $('.fb',card).innerHTML=okText(ok,o.ex);
+      update();return;
+    }
+    if(btn&&btn.dataset.reveal==='1'){
+      card.dataset.done='1';
+      const t=$('textarea',card);if(t)t.disabled=true;
+      $('.fb',card).innerHTML=`<div class="an"><b>نموذج الإجابة:</b> ${o.ex}</div>`;
+      btn.disabled=true;return;
+    }
+  });
+  host.innerHTML=list.map(cardHTML).join('');
+  update();
+}
+
+/* ===== concept map ===== */
+const CM=[
+ {t:'الذكاء الاصطناعي (AI)',d:'المجال العام الذي يضم أنظمة حاسوبية تنفذ مهام مثل التعلم والتنبؤ والتعرف وتوليد المحتوى.',ex:'أنظمة تصنّف، أو تتنبأ، أو تتعرّف، أو تولّد محتوى.',note:'معظم أنظمة الذكاء الاصطناعي الحالية ضيقة النطاق، وتُصمم لمهمة محددة أو مجموعة محدودة من المهام.'},
+ {t:'التعلم الآلي (ML)',d:'فرع من الذكاء الاصطناعي تتعلم فيه النماذج أنماطًا من البيانات لإجراء تنبؤات أو تصنيفات أو دعم قرارات، بدلًا من برمجة كل قاعدة صراحةً.',ex:'تصنيف الرسائل المزعجة، وتوصية المنتجات.',note:'هو فرع داخل الذكاء الاصطناعي، وليس مرادفًا له.'},
+ {t:'التعلم العميق (DL)',d:'أسلوب من أساليب التعلم الآلي يعتمد على شبكات عصبية متعددة الطبقات، ويمكنه تعلم تمثيلات وأنماط معقدة من البيانات.',ex:'تحليل الصور، والتعرف على الكلام.',note:'كثيرًا ما يعتمد على بيانات كبيرة نسبيًا كي يتعلم أنماطًا موثوقة.'},
+ {t:'الذكاء الاصطناعي التوليدي (GenAI)',d:'أنظمة تنشئ محتوى جديدًا، مثل النصوص والصور والصوت والبرمجيات، اعتمادًا على الأنماط التي تعلمتها من بيانات التدريب.',ex:'ChatGPT، وأدوات توليد الصور.',note:'تعتمد غالبية أنظمته الحديثة على نماذج التعلم العميق.'}
+];
+F.map=()=>{
+  const box=$('#cmap'),d=$('#cmd');
+  const show=k=>{
+    $$('[data-c]',box).forEach(e=>e.setAttribute('aria-pressed',String(+e.dataset.c===k)));
+    const c=CM[k];
+    d.innerHTML=`<div class="row">${ico(k===0?'cpu':k===1?'net':k===2?'edge':'cloud')}<b style="font-family:var(--f-d)">${c.t}</b></div>
+      <dl><dt>التعريف</dt><dd>${c.d}</dd><dt>مثال من الكتاب</dt><dd>${c.ex}</dd></dl>
+      <p class="muted">${c.note}</p>`;
+  };
+  box.addEventListener('click',e=>{const el=e.target.closest('[data-c]');if(el)show(+el.dataset.c)});
+  box.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target.closest('[data-c]');if(!el)return;e.preventDefault();show(+el.dataset.c)});
+  show(0);
+};
+
+/* ===== ML flow ===== */
+const MLF=[
+ ['١ البيانات','أمثلة كثيرة من الواقع: رسائل بعضها مزعج وبعضها ليس مزعجًا.'],
+ ['٢ التدريب','يتعلم النموذج أنماطًا من هذه الأمثلة، بدلًا من برمجة كل قاعدة صراحةً.'],
+ ['٣ النمط','يستخلص خصائص تتكرر في الأمثلة المتشابهة.'],
+ ['٤ التنبؤ أو التصنيف','رسالة جديدة تصل، فيصنّفها النموذج بناءً على الأنماط التي تعلمها.']
+];
+F.ml=()=>{
+  const h=$('#mlflow'),d=$('#mld');
+  h.innerHTML=MLF.map((s,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${s[0]}</button>`).join('');
+  let seen=0;
+  const show=k=>{
+    $$('button',h).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+    seen=Math.max(seen,k+1);
+    d.innerHTML=`<p><b>${MLF[k][0]}:</b> ${MLF[k][1]}</p><p class="muted">الخطوة ${k+1} من ${MLF.length} · تتبّعت ${seen} من ${MLF.length}</p>`;
+  };
+  h.addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)show(+b.dataset.i)});
+  show(0);
+};
+
+/* ===== neural net ===== */
+F.dl=()=>{
+  const box=$('#nn'),d=$('#nnd');
+  let stage=0;
+  const draw=()=>{
+    const nodes=$$('.ly',box);
+    nodes.forEach((ly,li)=>$$('.nd',ly).forEach((n,ni)=>{
+      const on=stage>0&&((li+ni+stage)%3!==0);
+      n.classList.toggle('on',on);
+    }));
+    const msg=stage===0
+      ? 'قبل التدريب: الأوزان غير مضبوطة، فلا يوجد نمط واضح.'
+      : stage>=3
+      ? 'بعد عدة دورات تدريب: تغيّرت الأوزان بين الوحدات، فصار للشبكة نمط تستطيع التعرف به على البيانات.'
+      : `دورة تدريب ${stage}: تتغير أوزان الوحدات تدريجيًا لتتعلم أنماطًا من البيانات.`;
+    d.innerHTML=`<p>${msg}</p><p class="muted">الشبكة العصبية تتكون من وحدات مترابطة تتغير أوزانها أثناء التدريب.</p>`;
+  };
+  $('#nntr').onclick=()=>{stage=Math.min(stage+1,3);draw()};
+  $('#nnrs').onclick=()=>{stage=0;draw()};
+  draw();
+};
+
+/* ===== genai ===== */
+F.genai=()=>{
+  const a=$('#gv1'),b=$('#gv2'),d=$('#gd');
+  const render=which=>{
+    a.setAttribute('aria-pressed',String(which===1));
+    b.setAttribute('aria-pressed',String(which===2));
+    a.className='btn'+(which===1?' p':'');b.className='btn'+(which===2?' p':'');
+    d.innerHTML=which===1
+      ? `<p><b>المخرَج:</b> نص يبدو معقولًا ومرتبًا، وقد يذكر معلومة أو مصدرًا لا وجود له في الواقع.</p><p class="muted">هذا هو خطر الهلوسة: نص يبدو صحيحًا لكنه غير صحيح واقعيًا.</p>`
+      : `<p><b>التحقق:</b></p><ol><li>اطلب مصدرًا موثقًا لكل معلومة مهمة.</li><li>راجع المعلومة في مصدر مستقل قبل استخدامها.</li><li>لا تقدّم الناتج كما هو في تقرير رسمي أو مدرسي.</li></ol><p class="muted">التحقق من المخرجات ومصادرها هو الإجراء الذي يذكره الكتاب.</p>`;
+  };
+  a.onclick=()=>render(1);b.onclick=()=>render(2);render(1);
+};
+
+/* ===== worked example (book) ===== */
+const EX=[
+{type:'tfset',q:'مثال الكتاب المحلول: ضع أمام كل عبارة (أ – د) علامة صح إذا كانت صحيحة أو خطأ إذا كانت خاطئة.',items:[
+ ['التعلم الآلي هو إحدى التقنيات التي تجعل الذكاء الاصطناعي يعمل.',true,'حل الكتاب: التعلم الآلي إحدى تقنيات التعلم التي تجعل الذكاء الاصطناعي يعمل، وبالتالي (صح).'],
+ ['التعلم العميق تقنية مختلفة تمامًا عن التعلم الآلي.',false,'حل الكتاب: التعلم العميق نوع من التعلم الآلي (تقنية متقدمة ضمن التعلم الآلي)، وبالتالي (خطأ).'],
+ ['الذكاء الاصطناعي التوليدي تقنية تستخدم التعلم العميق لتوليد بيانات جديدة.',true,'حل الكتاب: وصف صحيح للذكاء الاصطناعي التوليدي، وبالتالي (صح).'],
+ ['الذكاء الاصطناعي والتعلم الآلي لهما المعنى نفسه.',false,'حل الكتاب: الذكاء الاصطناعي مفهوم واسع، والتعلم الآلي إحدى التقنيات ضمنه، وليس لهما المعنى نفسه، وبالتالي (خطأ).']]},
+{type:'match',q:'مثال الكتاب المحلول: طابق كل وصف (١ – ٣) مع المصطلح الأنسب من الخيارات أدناه.',
+ items:['١) تقنية تتعلم الأنماط من البيانات لإجراء التنبؤات وإصدار الأحكام','٢) تقنية تستخدم الشبكات العصبية لتعلم أنماط معقدة','٣) تقنية ذكاء اصطناعي تولّد بيانات جديدة مثل النصوص والصور'],
+ opts:['أ) التعلم الآلي','ب) التعلم العميق','جـ) الذكاء الاصطناعي التوليدي'],
+ a:[0,1,2],
+ ex:'حل الكتاب: ١ ← أ التعلم الآلي؛ ٢ ← ب التعلم العميق؛ ٣ ← جـ الذكاء الاصطناعي التوليدي.'}
+];
+
+/* ===== quiz ===== */
+const QZ=[
+{type:'fill',q:'اقرأ الفقرة وأكمل الفراغات: المجال العام الذي يضم أنظمة حاسوبية تنفذ مهام مثل التعلم والتنبؤ والتعرف هو (1). والفرع الذي تتعلم فيه النماذج أنماطًا من البيانات هو (2). ومن أساليبه المعتمدة على شبكات عصبية متعددة الطبقات (3). أما الأنظمة التي تنشئ محتوى جديدًا اعتمادًا على الأنماط المتعلمة فتسمى (4).',
+ blanks:[['الذكاء الاصطناعي','الذكاءالاصطناعي'],['التعلم الآلي','التعلمالآلي','تعلم الآلي'],['التعلم العميق','التعلمالعميق','تعلم عميق'],['الذكاء الاصطناعي التوليدي','الذكاءالاصطناعيالتوليدي']],
+ ex:'الإجابات من نص الكتاب: ١ الذكاء الاصطناعي، ٢ التعلم الآلي، ٣ التعلم العميق، ٤ الذكاء الاصطناعي التوليدي.'},
+{type:'mcq',q:'من بين الخيارات التالية (أ – د)، اختر الخيار الذي يصف بشكل صحيح العلاقة بين الذكاء الاصطناعي والتعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي.',
+ opts:['أ) الذكاء الاصطناعي > التعلم العميق > التعلم الآلي > الذكاء الاصطناعي التوليدي',
+       'ب) التعلم الآلي > الذكاء الاصطناعي > الذكاء الاصطناعي التوليدي > التعلم العميق',
+       'جـ) الذكاء الاصطناعي > التعلم الآلي > التعلم العميق > الذكاء الاصطناعي التوليدي',
+       'د) الذكاء الاصطناعي التوليدي > التعلم العميق > التعلم الآلي > الذكاء الاصطناعي'],
+ a:2,
+ ex:'الإجابة الصحيحة: (جـ). التعلم الآلي فرع من الذكاء الاصطناعي، والتعلم العميق أسلوب من التعلم الآلي، وتعتمد غالبية أنظمة الذكاء الاصطناعي التوليدي الحديثة على التعلم العميق.'},
+{type:'mcq',q:'من بين الخيارات التالية (أ – د)، اختر الخيار الذي لا يُعد مثالًا مناسبًا على الذكاء الاصطناعي التوليدي.',
+ opts:['أ) ChatGPT','ب) الذكاء الاصطناعي لتوليد الصور','جـ) مرشح الرسائل المزعجة','د) الذكاء الاصطناعي لتوليد الصوت'],
+ a:2,
+ ex:'الإجابة الصحيحة: (جـ). مرشح الرسائل المزعجة تطبيق للتعلم الآلي على التصنيف، ولا ينشئ محتوى جديدًا، بخلاف توليد النصوص والصور والصوت.'},
+{type:'classify',q:'صنّف كل مثال ضمن الفئة الأنسب: (أ) التعلم الآلي، (ب) التعلم العميق، (جـ) الذكاء الاصطناعي التوليدي.',
+ items:['١) تصنيف الرسائل المزعجة تلقائيًا','٢) التعرف على المشاة على الطريق في القيادة الذاتية','٣) توليد صور جديدة تلقائيًا من نص','٤) التوصية بمنتجات بناءً على سجل مشتريات المستخدم'],
+ opts:['أ) التعلم الآلي','ب) التعلم العميق','جـ) الذكاء الاصطناعي التوليدي'],
+ a:[0,1,2,0],
+ ex:'الإجابات: ١ ← أ التعلم الآلي، ٢ ← ب التعلم العميق (تحليل الصور)، ٣ ← جـ الذكاء الاصطناعي التوليدي، ٤ ← أ التعلم الآلي (توصية المنتجات).'},
+{type:'tfset',q:'ضع علامة صح أمام العبارة الصحيحة وعلامة خطأ أمام العبارة الخاطئة، اعتمادًا على نص الدرس.',items:[
+ ['معظم أنظمة الذكاء الاصطناعي الحالية ضيقة النطاق، وتُصمم لمهمة محددة أو مجموعة محدودة من المهام.',true,'نص الكتاب في خريطة الدرس.'],
+ ['التعلم العميق تقنية منفصلة تمامًا عن التعلم الآلي.',false,'الكتاب: التعلم العميق أسلوب من أساليب التعلم الآلي.'],
+ ['الذكاء الاصطناعي والتعلم الآلي مصطلحان لمعنى واحد.',false,'الذكاء الاصطناعي مجال واسع، والتعلم الآلي فرع منه.'],
+ ['يمكن للذكاء الاصطناعي التوليدي إنتاج نص يبدو معقولًا لكنه غير صحيح واقعيًا.',true,'هذا هو خطر الهلوسة الذي يذكره الكتاب.'],
+ ['تتكون الشبكة العصبية الاصطناعية من وحدات مترابطة تتغير أوزانها أثناء التدريب.',true,'نص الكتاب في تعريف الشبكة العصبية.'],
+ ['العلاقة بين المفاهيم الأربعة تسلسل احتواء صارم في كل الحالات.',false,'الكتاب: علاقة تعليمية مبسطة، ولا ينبغي فهمها على أنها تسلسل احتواء صارم في كل حالة.']]},
+{type:'mcq',q:'من بين الخيارات التالية (أ – د)، اختر الخيار الذي يصف بشكل أنسب العلاقة بين الذكاء الاصطناعي والتعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي.',
+ opts:['أ) التعلم الآلي نوع من الذكاء الاصطناعي، والتعلم العميق نوع من التعلم الآلي.',
+       'ب) الذكاء الاصطناعي نوع من التعلم الآلي، والذكاء الاصطناعي التوليدي نوع من الذكاء الاصطناعي.',
+       'جـ) التعلم العميق والتعلم الآلي تقنيتان مختلفتان تمامًا.',
+       'د) الذكاء الاصطناعي التوليدي تقنية تولّد بيانات دون استخدام التعلم الآلي.'],
+ a:0,
+ ex:'الإجابة الصحيحة: (أ). وهي الصياغة التي يقرّها الكتاب: التعلم الآلي فرع من الذكاء الاصطناعي، والتعلم العميق أسلوب ضمن التعلم الآلي.'},
+{type:'open',q:'أجب عن الأسئلة التالية: ما المصطلح العام للأنظمة الحاسوبية القادرة على أداء مهام مثل التعلم والتعرف والتنبؤ وتوليد المحتوى؟ وما المصطلح الذي يصف فرع الذكاء الاصطناعي الذي تتعلم فيه النماذج أنماطًا من البيانات؟ وما المصطلح الذي يصف أسلوب التعلم الآلي المعتمد على شبكات عصبية متعددة الطبقات؟ وما المصطلح الذي يصف أنظمة الذكاء الاصطناعي التي تنشئ محتوى جديدًا؟',
+ ex:'<ul><li><b>المصطلح العام:</b> الذكاء الاصطناعي <bdi>(AI)</bdi>.</li><li><b>الفرع الذي يتعلم الأنماط من البيانات:</b> التعلم الآلي <bdi>(ML)</bdi>.</li><li><b>الأسلوب المعتمد على شبكات عصبية متعددة الطبقات:</b> التعلم العميق <bdi>(DL)</bdi>.</li><li><b>الأنظمة التي تنشئ محتوى جديدًا:</b> الذكاء الاصطناعي التوليدي <bdi>(GenAI)</bdi>.</li></ul>'},
+{type:'open',q:'سؤال على نمط الامتحان <span class="tag">٦ درجات</span><br>حلّل العلاقة بين الذكاء الاصطناعي والتعلم الآلي والتعلم العميق والذكاء الاصطناعي التوليدي. في إجابتك: استخدم فكرة الفئات المتداخلة، واذكر مثالًا واحدًا على كل منها.',
+ ex:'<ul><li><b>الذكاء الاصطناعي:</b> مجال واسع يضم أنظمة تنفذ مهام مثل التعرف والتنبؤ وتوليد المحتوى. مثال: نظام يتعرف على المشاة في القيادة الذاتية.</li><li><b>التعلم الآلي:</b> فرع من الذكاء الاصطناعي يتعلم الأنماط من البيانات لإجراء تنبؤات أو تصنيفات. مثال: تصنيف الرسائل المزعجة، وتوصية المنتجات.</li><li><b>التعلم العميق:</b> أسلوب من التعلم الآلي يعتمد على شبكات عصبية متعددة الطبقات لتعلم أنماط معقدة. مثال: تحليل الصور، والتعرف على الكلام.</li><li><b>الذكاء الاصطناعي التوليدي:</b> أنظمة تنشئ محتوى جديدًا اعتمادًا على الأنماط المتعلمة، وتعتمد غالبية أنظمته الحديثة على التعلم العميق. مثال: <bdi>ChatGPT</bdi> وأدوات توليد الصور.</li><li><b>الخلاصة:</b> هذه مفاهيم مترابطة داخل مجال واحد وفئات متداخلة، من الفكرة الأوسع إلى الأكثر تخصصًا، وليست تقنيات منفصلة تمامًا ولا تسلسلًا صارمًا في كل الحالات.</li></ul>'},
+{type:'open',q:'طبق ما تعلمته: يريد مزارع استخدام نظام ذكاء اصطناعي للتمييز بين صور المحاصيل السليمة والمصابة بالأمراض. اشرح نوع البيانات التي يحتاجها النظام للتدريب، وحدّد عاملًا واحدًا قد يجعل تنبؤه خاطئًا.',
+ ex:'<ul><li><b>البيانات المطلوبة:</b> صور كثيرة للمحاصيل في الحالتين، سليمة ومصابة، ومصنّفة تصنيفًا صحيحًا؛ فالنموذج يتعلم الأنماط من الأمثلة التي دُرّب عليها.</li><li><b>عامل قد يجعل التنبؤ خاطئًا:</b> أن تكون بيانات التدريب قليلة أو غير متنوعة، مثل صور من إضاءة أو ظروف أو أصناف لم تُرَ في التدريب، فلا يكون للنموذج عنها نمط موثوق.</li><li><b>الربط بالدرس:</b> كثيرًا ما يعتمد التعلم العميق على بيانات كبيرة نسبيًا كي يتعلم أنماطًا موثوقة.</li></ul>'},
+{type:'open',q:'فكر كمهندس: ابحث ثم قرر. انطلاقًا من ملاحظة «توقف وفكّر» حول الهلوسة، ابحث عن مثال موثق واحد قدّم فيه ذكاء اصطناعي توليدي إجابة بدت صحيحة لكنها كانت خاطئة في الواقع. سجّل مصدره، واذكر فائدة واحدة ومخاطرة واحدة لاستخدامه في كتابة تقرير مدرسي، ثم أوصِ بقاعدة واحدة لاستخدامه في مدرستك مع سببين.',
+ ex:'<ul><li><b>المثال الموثق:</b> لا بد أن يكون من مصدر تستطيع تسميته (مقال إخباري، أو تقرير رسمي، أو طلب اختبرته بنفسك مع لقطة شاشة). ولا يُقبل مثال من الذاكرة دون مصدر.</li><li><b>فائدة:</b> السرعة في إنتاج مسودة أولية.</li><li><b>مخاطرة:</b> الحصول على معلومات غير صحيحة أو غير مدعومة.</li><li><b>القاعدة المقترحة:</b> يسمح بالاستخدام للمساعدة في المسودة بشرط التحقق من كل معلومة ومصدرها، ولا يُسلَّم الناتج كما هو. السببان: احتمال الخطأ الواقعي (الهلوسة)، وضرورة أن يتعلم الطالب التحقق من المصادر.</li></ul>'}
+];
+
+F.example=()=>{bind($('#ex'),EX,null)};
+F.quiz=()=>{
+  const host=$('#qz');
+  const sc=document.createElement('span');sc.className='tag';
+  const n=QZ.filter(q=>q.type!=='open').length;
+  sc.textContent=`النتيجة: 0 من ${n}`;
+  bind(host,QZ,sc);
+  host.appendChild(sc);
+};
+
+route();
+})();
+</script>
+</body></html>
