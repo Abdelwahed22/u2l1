@@ -238,6 +238,13 @@ details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;backgro
  <div class="panel"><h3>النموذج الثالث <span class="muted">(إجابة قصيرة — تحليل ومقارنة)</span></h3><div id="e3"></div></div>
  <div class="panel"><h3>النموذج الرابع <span class="muted">(إجابة ممتدة)</span></h3><div id="e4"></div></div>
 </section>
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح هذا الدرس بالفيديو. أول ما يضيف المعلم الفيديو من صفحة الإدارة ويرفع الملف في الريبو، هيظهر هنا على طول.</p></div>
+ <div class="panel" id="vidHost" data-slug="media-types">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
 </main>
 
 <script>
@@ -247,7 +254,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const ico=n=>`<span class="ico"><svg aria-hidden="true"><use href="#s-${n}"/></svg></span>`;
 const nz=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\u0621-\u064Aa-zA-Z0-9]/g,'').toLowerCase();
 
-const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['media','مقارنة الوسائط'],['web','الموقع: قوة وقيود'],['choose','اختيار الوسيلة'],['example','مثال محلول'],['quiz','اختبر نفسك'],['exams','نماذج الامتحان'],['comp','النماذج الشاملة']];
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['media','مقارنة الوسائط'],['web','الموقع: قوة وقيود'],['choose','اختيار الوسيلة'],['example','مثال محلول'],['quiz','اختبر نفسك'],['exams','نماذج الامتحان'],['comp','النماذج الشاملة'],
+['video','شرح الفيديو']];
 $('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
 
 const F={},inited={};
@@ -710,6 +718,49 @@ const COMP4=[
 
 F.comp=()=>teInit({view:'v-comp',root:'comp-root',data:COMP4,kicker:'Unit 4 comprehensive papers',title:'النماذج الشاملة',lead:'النماذج الخمسة الشاملة للوحدة الرابعة من دليل المعلم (ص ١٥٧–١٦١): كل سؤال بإجابته وسببه ولماذا البدائل خطأ.'});
 route();
+})();
+</script>
+<script>
+/* شرح الفيديو: يقرأ videos.json ويعرض المشغل أو رسالة الانتظار */
+(function(){
+  var host=document.getElementById('vidHost'); if(!host) return;
+  var slug=host.getAttribute('data-slug')||'';
+  var css=document.createElement('style');
+  css.textContent='.vidwrap{display:grid;gap:10px}#vidHost .vidthumb{position:relative;display:block;width:100%;padding:0;border:0;background:#000;border-radius:12px;overflow:hidden;cursor:pointer;aspect-ratio:16/9}#vidHost .vidthumb img{width:100%;height:100%;object-fit:cover;display:block}#vidHost .vidplay{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;background:rgba(0,0,0,.28);text-shadow:0 2px 10px rgba(0,0,0,.5)}#vidHost .vidtitle{margin:0;font-weight:600;color:var(--fg,#10242C)}#vidHost .vidframe{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}#vidHost .vidframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}';
+  document.head.appendChild(css);
+  function idFrom(u){
+    if(!u) return '';
+    u=String(u).trim();
+    if(/^[A-Za-z0-9_-]{11}$/.test(u)) return u;
+    var m=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
+    return m?m[1]:'';
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function show(id,title){
+    var wrap=document.createElement('div');
+    wrap.className='vidwrap';
+    wrap.innerHTML='<button class="vidthumb" type="button" aria-label="تشغيل الفيديو"><img alt="" loading="lazy" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><span class="vidplay" aria-hidden="true">&#9654;</span></button>'+(title?'<p class="vidtitle">'+esc(title)+'</p>':'');
+    host.innerHTML='';
+    host.appendChild(wrap);
+    var b=wrap.querySelector('.vidthumb');
+    b.addEventListener('click',function(){
+      var f=document.createElement('div');
+      f.className='vidframe';
+      f.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+esc(title||'شرح الدرس')+'" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>';
+      wrap.innerHTML='';
+      wrap.appendChild(f);
+    });
+  }
+  try{
+    fetch('videos.json?v='+Date.now(),{cache:'no-store'})
+      .then(function(r){return r.ok?r.json():null})
+      .then(function(d){
+        var e=d&&d.lessons&&d.lessons[slug];
+        var id=idFrom(e&&e.youtube);
+        if(id) show(id,(e&&e.title)||'');
+      })
+      .catch(function(){});
+  }catch(e){}
 })();
 </script>
 </body></html>

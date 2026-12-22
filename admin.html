@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>إدارة فيديوهات الدروس — Pixtor edu</title>
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent2:#0A5F68;--good:#0F766E;--bad:#B42318;--radius:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#0C171B;--surface:#12242A;--surface2:#183038;--fg:#E6F0F2;--muted:#9DB3BA;--line:#22414A;--accent:#3FB6C0;--accent2:#2A9AA3;--good:#5EEAD4;--bad:#FDA29B}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px}
+header .t{display:flex;align-items:center;gap:10px;max-width:900px;margin:0 auto}
+header h1{margin:0;font-family:'Readex Pro',sans-serif;font-size:1.15rem}
+header .tag{margin-inline-start:auto;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+main{max-width:900px;margin:0 auto;padding:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+h2{font-family:'Readex Pro',sans-serif;font-size:1.02rem;margin:0 0 10px}
+ol.steps{margin:0;padding-inline-start:20px;display:grid;gap:8px}
+ol.steps b{color:var(--accent2)}
+.note{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:.92rem;color:var(--muted)}
+.row{display:grid;gap:6px;padding:12px 0;border-top:1px dashed var(--line)}
+.row:first-of-type{border-top:0}
+.meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.meta b{font-weight:600}
+.meta .slug{font-family:'IBM Plex Mono',monospace;font-size:.78rem;color:var(--muted);direction:ltr}
+.inp{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface2);color:var(--fg);font-family:'IBM Plex Mono',monospace;font-size:.9rem}
+.inp:focus{outline:2px solid var(--accent);outline-offset:1px}
+.inp.bad{border-color:var(--bad)}
+.warn{margin:0;font-size:.85rem;color:var(--bad)}
+.ok{margin:0;font-size:.85rem;color:var(--good)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+button{font:inherit;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:10px 16px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#04262A;font-weight:700}
+button:disabled{opacity:.55;cursor:not-allowed}
+input[type=file]{display:none}
+.status{font-size:.9rem;color:var(--muted);margin-top:8px;min-height:1.2em}
+@media(max-width:520px){header h1{font-size:1rem}main{padding:12px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div class="t"><h1>إدارة فيديوهات الدروس</h1><span class="tag">صفحة خاصة — غير مرتبطة بالموقع</span></div></header>
+<main>
+ <section class="card">
+  <h2>إزاي تضيف فيديو لكل درس</h2>
+  <ol class="steps">
+   <li><b>الصق اللينكات</b> — حط لينك يوتيوب قدام كل درس. أي شكل من أشكال اللينك مقبول: watch?v= أو youtu.be أو shorts.</li>
+   <li><b>نزّل الملف</b> — اضغط «نزّل videos.json». الملف بينزل على جهازك بالاسم ده بالظبط.</li>
+   <li><b>ارفعه في الريبو</b> — افتح الريبو على GitHub، ارفع الملف مكان videos.json القديم، واعمل Commit.</li>
+  </ol>
+  <p class="note" style="margin-top:12px">الموقع بيتغيّر بس لما ترفع الملف في الريبو. مفيش حد تاني يقدر يغيّر اللي الطلبة بيشوفوه، لأن أي تغيير لازم يعدّي على حسابك في الريبو. لو نزّلت الملف ومارفعتوش، مفيش حاجة هتتغير.</p>
+ </section>
+
+ <section class="card">
+  <h2>اللينكات</h2>
+  <div class="actions">
+   <button class="primary" id="dl" type="button">نزّل videos.json</button>
+   <button id="imp" type="button">استورد videos.json الحالي</button>
+   <input type="file" id="file" accept="application/json,.json">
+   <button id="clear" type="button">فضّي كل اللينكات</button>
+  </div>
+  <p class="status" id="status">لسه مفيش لينكات. الصق اللينكات تحت، وبعدها نزّل الملف.</p>
+ </section>
+
+ <section class="card">
+  <h2>الدروس (٢٣ درس)</h2>
+  <div class="row" data-slug="1"><div class="meta"><b>معمل التشفير والمصادقة</b><span class="slug">1.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو معمل التشفير والمصادقة"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="2"><div class="meta"><b>معمل تصميم أمان الشبكات</b><span class="slug">2.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو معمل تصميم أمان الشبكات"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="3"><div class="meta"><b>معمل الاستجابة للحوادث وإدارة المخاطر</b><span class="slug">3.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو معمل الاستجابة للحوادث وإدارة المخاطر"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="web-applications-architecture"><div class="meta"><b>معمل تطبيقات الويب — البنية العامة</b><span class="slug">web-applications-architecture.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو معمل تطبيقات الويب — البنية العامة"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="web-app-communication"><div class="meta"><b>الوحدة ٣ · الدرس 3-2: طرق اتصال تطبيقات الويب</b><span class="slug">web-app-communication.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٣ · الدرس 3-2: طرق اتصال تطبيقات الويب"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="frontend-basics"><div class="meta"><b>الوحدة ٣ · الدرس 3-3: أساسيات تقنية الواجهة الأمامية</b><span class="slug">frontend-basics.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٣ · الدرس 3-3: أساسيات تقنية الواجهة الأمامية"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="it-evolution-social-change"><div class="meta"><b>الوحدة ١ · الدرس 1-1: تطور تكنولوجيا المعلومات والتحول الاجتماعي</b><span class="slug">it-evolution-social-change.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ١ · الدرس 1-1: تطور تكنولوجيا المعلومات والتحول الاجتماعي"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="ai-how-it-works"><div class="meta"><b>الوحدة ١ · الدرس 1-2: كيف يعمل الذكاء الاصطناعي</b><span class="slug">ai-how-it-works.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ١ · الدرس 1-2: كيف يعمل الذكاء الاصطناعي"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="ai-everyday-life-industry"><div class="meta"><b>الوحدة ١ · الدرس 1-3: الذكاء الاصطناعي في الحياة اليومية والصناعة</b><span class="slug">ai-everyday-life-industry.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ١ · الدرس 1-3: الذكاء الاصطناعي في الحياة اليومية والصناعة"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="ai-ethics"><div class="meta"><b>الوحدة ١ · الدرس 1-4: القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي</b><span class="slug">ai-ethics.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ١ · الدرس 1-4: القضايا الأخلاقية المتعلقة بالذكاء الاصطناعي"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="media-types"><div class="meta"><b>الوحدة ٤ · الدرس 4-1: أنواع الوسائط وخصائصها</b><span class="slug">media-types.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٤ · الدرس 4-1: أنواع الوسائط وخصائصها"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="information-design-ux"><div class="meta"><b>الوحدة ٤ · الدرس 4-2: تصميم المعلومات وتجربة المستخدم</b><span class="slug">information-design-ux.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٤ · الدرس 4-2: تصميم المعلومات وتجربة المستخدم"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="evaluating-websites"><div class="meta"><b>الوحدة ٤ · الدرس 4-3: طرق تقييم المواقع الإلكترونية</b><span class="slug">evaluating-websites.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٤ · الدرس 4-3: طرق تقييم المواقع الإلكترونية"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="iterative-improvement"><div class="meta"><b>الوحدة ٤ · الدرس 4-4: عملية التحسين التكراري للمواقع</b><span class="slug">iterative-improvement.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٤ · الدرس 4-4: عملية التحسين التكراري للمواقع"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="data-collection"><div class="meta"><b>الوحدة ٥ · الدرس 5-1: طرق جمع البيانات</b><span class="slug">data-collection.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٥ · الدرس 5-1: طرق جمع البيانات"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="data-cleaning"><div class="meta"><b>الوحدة ٥ · الدرس 5-2: تنظيف البيانات وتحويلها</b><span class="slug">data-cleaning.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٥ · الدرس 5-2: تنظيف البيانات وتحويلها"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="open-data-apis"><div class="meta"><b>الوحدة ٥ · الدرس 5-3: البيانات المفتوحة وواجهات برمجة التطبيقات</b><span class="slug">open-data-apis.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٥ · الدرس 5-3: البيانات المفتوحة وواجهات برمجة التطبيقات"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="statistical-inference"><div class="meta"><b>الوحدة ٦ · الدرس 6-1: الاستدلال الإحصائي</b><span class="slug">statistical-inference.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٦ · الدرس 6-1: الاستدلال الإحصائي"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="regression-analysis"><div class="meta"><b>الوحدة ٦ · الدرس 6-2: استخدام وتقييم تحليل الانحدار</b><span class="slug">regression-analysis.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٦ · الدرس 6-2: استخدام وتقييم تحليل الانحدار"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="data-visualisation"><div class="meta"><b>الوحدة ٦ · الدرس 6-3: تصور البيانات والتواصل</b><span class="slug">data-visualisation.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٦ · الدرس 6-3: تصور البيانات والتواصل"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="ml-basics"><div class="meta"><b>الوحدة ٧ · الدرس 7-1: أساسيات التعلم الآلي</b><span class="slug">ml-basics.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٧ · الدرس 7-1: أساسيات التعلم الآلي"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="neural-networks"><div class="meta"><b>الوحدة ٧ · الدرس 7-2: الشبكات العصبية والتعلم العميق</b><span class="slug">neural-networks.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٧ · الدرس 7-2: الشبكات العصبية والتعلم العميق"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+  <div class="row" data-slug="llm-generative-ai"><div class="meta"><b>الوحدة ٧ · الدرس 7-3: نماذج اللغة الكبيرة والذكاء الاصطناعي التوليدي</b><span class="slug">llm-generative-ai.html</span></div><input class="inp" type="text" dir="ltr" inputmode="url" placeholder="https://www.youtube.com/watch?v=..." aria-label="لينك فيديو الوحدة ٧ · الدرس 7-3: نماذج اللغة الكبيرة والذكاء الاصطناعي التوليدي"><p class="warn" hidden>ده مش لينك يوتيوب. الصق لينك من youtube.com أو youtu.be.</p></div>
+ </section>
+</main>
+<script>
+(function(){
+  'use strict';
+  var SLUGS=["1", "2", "3", "web-applications-architecture", "web-app-communication", "frontend-basics", "it-evolution-social-change", "ai-how-it-works", "ai-everyday-life-industry", "ai-ethics", "media-types", "information-design-ux", "evaluating-websites", "iterative-improvement", "data-collection", "data-cleaning", "open-data-apis", "statistical-inference", "regression-analysis", "data-visualisation", "ml-basics", "neural-networks", "llm-generative-ai"];
+  var rows=[].slice.call(document.querySelectorAll('.row'));
+  var statusEl=document.getElementById('status');
+  function idFrom(u){
+    if(!u) return '';
+    u=String(u).trim();
+    if(/^[A-Za-z0-9_-]{11}$/.test(u)) return u;
+    var m=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
+    return m?m[1]:'';
+  }
+  function isYouTube(u){
+    return /^(https?:\/\/)?(www\.|m\.)?(youtube\.com|youtu\.be|youtube-nocookie\.com)\//i.test(String(u).trim());
+  }
+  function rowOf(slug){return rows.filter(function(r){return r.getAttribute('data-slug')===slug})[0]}
+  function collect(){
+    var out={lessons:{}};
+    rows.forEach(function(r){
+      var slug=r.getAttribute('data-slug');
+      var inp=r.querySelector('.inp');
+      var v=inp.value.trim();
+      out.lessons[slug]={youtube:v,title:''};
+    });
+    return out;
+  }
+  function updateStatus(){
+    var n=rows.filter(function(r){return r.querySelector('.inp').value.trim()}).length;
+    statusEl.textContent = n ? (n+' درس فيه لينك. اضغط «نزّل videos.json» وبعدها ارفعه في الريبو.') : 'لسه مفيش لينكات. الصق اللينكات تحت، وبعدها نزّل الملف.';
+  }
+  rows.forEach(function(r){
+    var inp=r.querySelector('.inp'), warn=r.querySelector('.warn');
+    inp.addEventListener('input',function(){
+      var v=inp.value.trim();
+      var bad = v && (!isYouTube(v) || !idFrom(v));
+      inp.classList.toggle('bad',!!bad);
+      warn.hidden=!bad;
+      updateStatus();
+    });
+  });
+  document.getElementById('dl').addEventListener('click',function(){
+    var data=collect();
+    var blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download='videos.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+    statusEl.textContent='الملف نزل. دلوقتي ارفعه في الريبو مكان videos.json واعمل Commit، وبعدها الفيديو هيظهر في الدرس.';
+  });
+  document.getElementById('imp').addEventListener('click',function(){document.getElementById('file').click()});
+  document.getElementById('file').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0]; if(!f) return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      try{
+        var d=JSON.parse(rd.result);
+        var L=(d&&d.lessons)||{};
+        var n=0;
+        rows.forEach(function(r){
+          var slug=r.getAttribute('data-slug');
+          var inp=r.querySelector('.inp');
+          var v=(L[slug]&&L[slug].youtube)||'';
+          inp.value=v;
+          inp.dispatchEvent(new Event('input'));
+          if(v) n++;
+        });
+        statusEl.textContent='تم استيراد '+n+' لينك من الملف. عدّل اللي تحبه وبعدها نزّل الملف من جديد.';
+      }catch(err){statusEl.textContent='الملف ده مش videos.json صالح. جرّب ملف تاني.'}
+    };
+    rd.readAsText(f,'utf-8');
+    e.target.value='';
+  });
+  document.getElementById('clear').addEventListener('click',function(){
+    rows.forEach(function(r){var i=r.querySelector('.inp');i.value='';i.dispatchEvent(new Event('input'))});
+    statusEl.textContent='كل اللينكات اتفضّت. لو نزّلت الملف كده ورفعته، كل الدروس هترجع رسالة «لم يتوفر بعد».';
+  });
+  updateStatus();
+})();
+</script>
+</body>
+</html>

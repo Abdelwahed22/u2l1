@@ -1,0 +1,96 @@
+{
+  "lessons": {
+    "1": {
+      "youtube": "",
+      "title": ""
+    },
+    "2": {
+      "youtube": "",
+      "title": ""
+    },
+    "3": {
+      "youtube": "",
+      "title": ""
+    },
+    "web-applications-architecture": {
+      "youtube": "",
+      "title": ""
+    },
+    "web-app-communication": {
+      "youtube": "",
+      "title": ""
+    },
+    "frontend-basics": {
+      "youtube": "",
+      "title": ""
+    },
+    "it-evolution-social-change": {
+      "youtube": "",
+      "title": ""
+    },
+    "ai-how-it-works": {
+      "youtube": "",
+      "title": ""
+    },
+    "ai-everyday-life-industry": {
+      "youtube": "",
+      "title": ""
+    },
+    "ai-ethics": {
+      "youtube": "",
+      "title": ""
+    },
+    "media-types": {
+      "youtube": "",
+      "title": ""
+    },
+    "information-design-ux": {
+      "youtube": "",
+      "title": ""
+    },
+    "evaluating-websites": {
+      "youtube": "",
+      "title": ""
+    },
+    "iterative-improvement": {
+      "youtube": "",
+      "title": ""
+    },
+    "data-collection": {
+      "youtube": "",
+      "title": ""
+    },
+    "data-cleaning": {
+      "youtube": "",
+      "title": ""
+    },
+    "open-data-apis": {
+      "youtube": "",
+      "title": ""
+    },
+    "statistical-inference": {
+      "youtube": "",
+      "title": ""
+    },
+    "regression-analysis": {
+      "youtube": "",
+      "title": ""
+    },
+    "data-visualisation": {
+      "youtube": "",
+      "title": ""
+    },
+    "ml-basics": {
+      "youtube": "https://www.youtube.com/watch?v=aircAruvnKk",
+      "title": "شرح أساسيات التعلم الآلي"
+    },
+    "neural-networks": {
+      "youtube": "",
+      "title": ""
+    },
+    "llm-generative-ai": {
+      "youtube": "",
+      "title": ""
+    }
+  }
+}
