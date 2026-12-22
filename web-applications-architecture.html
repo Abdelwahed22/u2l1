@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معمل تطبيقات الويب — البنية العامة — Pixtor edu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--cipher:#5B3FA8;--cipher-soft:#E7E0F7;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;--cipher:#B9A4F5;--cipher-soft:#2A2250;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}.btn.sm{padding:3px 11px;font-size:.88rem}
+.btn[aria-pressed=true]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.6rem,4.2vw,2.4rem);line-height:1.3;text-wrap:balance}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:640px){.three{grid-template-columns:minmax(0,1fr)}}
+.tier{font:inherit;text-align:center;display:grid;gap:2px;justify-items:center;padding:14px 10px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--fg);cursor:pointer}
+.tier .n{font-family:var(--f-m);direction:ltr;font-size:.8rem;color:var(--muted)}.tier b{font-family:var(--f-d)}
+.tier[aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}
+.ico{width:48px;height:48px;border-radius:14px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent)}
+.ico svg,.logo svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.detail{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px}
+.detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}.detail dt{color:var(--muted);font-size:.88rem}.detail dd{margin:0;font-weight:600}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--fg)}
+.stack3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;align-items:center;padding:14px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.nd{display:grid;justify-items:center;gap:4px;text-align:center;font-size:.85rem;position:relative}
+.nd .ico{transition:.2s}.nd.on .ico{border-color:var(--accent);box-shadow:0 0 0 5px var(--accent-soft)}
+.lk{position:absolute;top:14px;inset-inline-end:-18%;width:36%;text-align:center;color:var(--line);font-size:1.4rem;z-index:2}.lk.on{color:var(--accent)}
+.say{min-height:5.5rem;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);display:grid;gap:4px}
+.log{margin:0;padding-inline-start:1.3rem;display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-shield" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></symbol>
+<symbol id="s-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+<symbol id="s-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u3l1"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main class="g">
+
+<section class="view" id="v-intro">
+ <div class="vh"><p class="kicker">Unit 3 · Web Applications · Lesson 1</p><h1>البنية العامة لتطبيقات الويب</h1>
+ <p class="lead">أنت تتسوق عبر الإنترنت أو تشاهد فيديو فتستخدم تطبيق ويب. فكيف يتعاون المتصفح والخادم وقاعدة البيانات لتعمل الصفحة أمامك؟</p></div>
+ <div class="g2"><div class="panel">
+  <h3>ما تطبيق الويب؟</h3>
+  <p>تطبيق الويب هو برنامج يُستخدم من خلال متصفح الويب، ولا يلزم تثبيته على جهازك، مثل مواقع مشاركة الفيديو والتواصل الاجتماعي والتجارة الإلكترونية. يعمل التطبيق عبر أجزاء مختلفة معاً: <b>واجهة أمامية</b> للتفاعل، و<b>واجهة خلفية</b> لمعالجة الطلبات، و<b>قاعدة بيانات</b> لحفظ المعلومات.</p>
+  <div class="an"><b>مثال المطعم:</b> الواجهة الأمامية = صالة الطعام وقائمة الطعام والنادل، الواجهة الخلفية = المطبخ ورئيس الطهاة، قاعدة البيانات = مخزن المكونات.</div>
+  <div class="cards">
+   <a class="card" href="#tiers"><b>الطبقات الثلاث</b><span>اضغط على كل طبقة لتعرف دورها وأمثلتها.</span></a>
+   <a class="card" href="#flow"><b>رحلة طلب البحث</b><span>تابع خطوة بخطوة ماذا يحدث عند البحث عن منتج.</span></a>
+   <a class="card" href="#apps"><b>تطبيقات حقيقية</b><span>فيديو وتواصل وتجارة: ماذا تفعل كل طبقة؟</span></a>
+   <a class="card" href="#quiz"><b>اختبر نفسك</b><span>أسئلة سريعة مع تفسير لكل إجابة.</span></a>
+  </div></div>
+ <aside class="panel"><h3>أهداف التعلم</h3><ul><li>شرح معنى تطبيق الويب وأجزائه الثلاثة.</li><li>تحديد دور كل طبقة بأمثلة.</li><li>وصف كيف تتعاون الطبقات لمعالجة طلب مستخدم.</li><li>تفسير لماذا لا يتصل المتصفح بقاعدة البيانات مباشرة.</li></ul>
+ <h3>مصطلحات أساسية</h3><ul><li><b>تطبيق الويب:</b> تطبيق يُستخدم عبر المتصفح.</li><li><b>Frontend:</b> ما يراه المستخدم ويتفاعل معه.</li><li><b>Backend:</b> المعالجة والمنطق خلف الكواليس.</li><li><b>Database:</b> مكان تخزين البيانات واسترجاعها.</li></ul></aside></div>
+</section>
+
+<section class="view" id="v-tiers" hidden>
+ <div class="vh"><p class="kicker">Three-Tier Architecture</p><h1>الطبقات الثلاث</h1><p class="lead">كل طبقة لها مسؤولية واحدة واضحة. اختر طبقة لترى التفاصيل.</p></div>
+ <div class="g2"><div class="panel">
+  <p class="try"><b>جرّب:</b> اضغط على الطبقات الثلاث بالترتيب، ثم فعّل «مثال المطعم».</p>
+  <div class="three" id="tr"></div>
+  <div class="detail" id="td" aria-live="polite"></div>
+  <label class="row"><input type="checkbox" id="rest"> مثال المطعم</label>
+ </div>
+ <aside class="panel"><h3>ما الذي يجب أن تلاحظه</h3><ul>
+  <li>المستخدم يتعامل مع الواجهة الأمامية فقط.</li>
+  <li>الواجهة الخلفية هي الوسيط بين الواجهة وقاعدة البيانات.</li>
+  <li>لا يجوز للمتصفح أن يتصل بقاعدة البيانات مباشرة؛ الخلفية تعمل كحارس يفحص الصلاحيات ويطبق القواعد ثم يتواصل مع القاعدة.</li>
+  <li>فصل الطبقات يسهّل التطوير والصيانة والحماية.</li></ul></aside></div>
+</section>
+
+<section class="view" id="v-flow" hidden>
+ <div class="vh"><p class="kicker">Request Flow</p><h1>رحلة طلب البحث</h1><p class="lead">ماذا يحدث بين الضغط على «بحث» وظهور النتائج؟</p></div>
+ <div class="g2"><div class="panel">
+  <div class="row"><label for="kw" class="muted">ابحث في المتجر عن:</label><input class="inp" id="kw" value="سماعات"></div>
+  <div class="stack3" id="st"></div>
+  <div class="say" aria-live="polite"><div class="row" style="justify-content:space-between"><b id="fs">اضغط «التالي» للبدء</b><div class="dots" id="fd"></div></div><p id="ft"></p></div>
+  <div class="row"><button class="btn p" id="fn" type="button">التالي</button><button class="btn" id="fp" type="button">السابق</button><button class="btn" id="fr" type="button">إعادة</button></div>
+  <ol class="log" id="fl"></ol>
+ </div>
+ <aside class="panel"><h3>ما الذي يجب أن تلاحظه</h3><ul>
+  <li>الطلب ينزل من الأمامية إلى الخلفية ثم إلى القاعدة، والنتائج ترجع بالطريق نفسه.</li>
+  <li>الخلفية لا تعرض الصفحة، والأمامية لا تخزن البيانات.</li>
+  <li>نتيجة واحدة تحتاج تعاون الطبقات كلها.</li></ul></aside></div>
+</section>
+
+<section class="view" id="v-apps" hidden>
+ <div class="vh"><p class="kicker">Real Applications</p><h1>تطبيقات حقيقية</h1><p class="lead">البنية نفسها تتكرر، لكن المهام تختلف حسب التطبيق.</p></div>
+ <div class="panel"><div class="row" id="ab"></div><div class="tw"><table><thead><tr><th>الطبقة</th><th>ماذا تفعل هنا؟</th></tr></thead><tbody id="at"></tbody></table></div>
+ <p class="try"><b>قارن:</b> بدّل بين التطبيقات الثلاثة؛ ما الذي يتغير وما الذي يبقى ثابتاً؟</p></div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات</h1><p class="lead">مصطلحات الدرس كما وردت في الكتاب، ثم جدول الطبقات الثلاث.</p></div>
+ <div class="panel"><div class="tw"><table><thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead><tbody>
+  <tr><td>تطبيق الويب (Web Application)</td><td>تطبيق يُستخدم غالبًا من خلال المتصفح، وقد تسمح بعض تطبيقات الويب بتثبيتها على الجهاز.</td></tr>
+  <tr><td>الواجهة الأمامية (Frontend)</td><td>الشاشة التي يراها المستخدمون ويتفاعلون معها.</td></tr>
+  <tr><td>الواجهة الخلفية (Backend)</td><td>المعالجة الخفية من جانب الخادم.</td></tr>
+  <tr><td>قاعدة البيانات (Database)</td><td>نظام ينظم البيانات ويخزنها ويديرها.</td></tr>
+  <tr><td>بنية الطبقات الثلاث</td><td>الواجهة الأمامية + الواجهة الخلفية + قاعدة البيانات تتعاون معًا.</td></tr>
+  <tr><td>قواعد العمل (Business Logic)</td><td>قواعد التطبيق البرمجية التي تطبقها الواجهة الخلفية عند معالجة الطلبات.</td></tr>
+  <tr><td>الطلب والاستجابة</td><td>الطلب ينتقل عبر الطبقات وتعود الاستجابة بعد ذلك.</td></tr>
+ </tbody></table></div></div>
+ <div class="panel"><h3>الطبقات الثلاث في سطر واحد</h3><div class="tw"><table><thead><tr><th>الطبقة</th><th>الخدمة</th><th>ماذا تفعل</th></tr></thead><tbody>
+  <tr><td>الواجهة الأمامية</td><td>العرض والتفاعل</td><td>تعرض الشاشات وتستقبل إجراءات المستخدم وترسل الطلبات.</td></tr>
+  <tr><td>الواجهة الخلفية</td><td>المعالجة والتحكم</td><td>تعالج الطلبات وتطبق قواعد العمل وتتحقق من الصلاحيات وتتواصل مع القاعدة.</td></tr>
+  <tr><td>قاعدة البيانات</td><td>التخزين والإدارة</td><td>تنظم البيانات وتحفظها وتوفرها عند الحاجة.</td></tr>
+ </tbody></table></div>
+ <p class="an"><b>لاحظ:</b> المتصفح لا يتصل بقاعدة البيانات مباشرة؛ الواجهة الخلفية هي الوسيط الذي يفحص الصلاحيات ويطبق القواعد ثم يتواصل مع القاعدة.</p></div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Check your understanding</p><h1>اختبر نفسك</h1></div>
+ <div class="panel" id="qr"></div>
+</section>
+</main>
+<script>
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ico=n=>`<span class="ico"><svg aria-hidden="true"><use href="#s-${n}"/></svg></span>`;
+const TABS=[['intro','مقدمة'],['tiers','الطبقات الثلاث'],['flow','رحلة الطلب'],['apps','تطبيقات حقيقية'],['terms','المصطلحات'],['te','بنك الأسئلة'],['quiz','اختبر نفسك']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+const init={};
+function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!TABS.some(t=>t[0]===h))h='intro';
+$$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);
+$$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});
+if(!init[h]&&F[h]){init[h]=1;F[h]()}window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+/* data */
+const TI=[
+{k:'f',ic:'monitor',n:'Frontend',t:'الواجهة الأمامية',layer:'العرض والتفاعل',role:'الجزء الذي يراه المستخدم ويتعامل معه في المتصفح، ويستقبل ما يكتبه أو يختاره.',ex:'صفحات البحث، صفحات عرض المنتجات، نماذج الإدخال والدخول.',rest:'صالة الطعام وقائمة الطعام والنادل: كل ما يراه الزبون ويتفاعل معه.'},
+{k:'b',ic:'gear',n:'Backend',t:'الواجهة الخلفية',layer:'المعالجة والتحكم',role:'الجزء الخفي الذي يعالج الطلبات ويطبق قواعد التطبيق.',ex:'مطابقة معايير البحث، التحقق من تسجيل الدخول، التحقق من المخزون.',rest:'المطبخ ورئيس الطهاة: يستلم الطلب ويجهزه دون أن يراه الزبون.'},
+{k:'d',ic:'db',n:'Database',t:'قاعدة البيانات',layer:'التخزين والإدارة',role:'تحفظ البيانات وتوفرها عند الحاجة، وتنظم الجداول والملفات.',ex:'معلومات المنتجات، بيانات المستخدمين، سجل الطلبات.',rest:'المخزن وغرفة التبريد: يُحفظ فيه الخام ويُسحب منه ما يلزم بدقة.'}];
+const F={};
+F.intro=()=>{};
+F.tiers=()=>{let sel=0;const tr=$('#tr'),td=$('#td'),rest=$('#rest');
+tr.innerHTML=TI.map((x,i)=>`<button class="tier" type="button" data-i="${i}" aria-pressed="false">${ico(x.ic)}<b>${x.t}</b><span class="n">${x.n}</span><span class="muted">${x.layer}</span></button>`).join('');
+const r=()=>{$$('.tier',tr).forEach((b,i)=>b.setAttribute('aria-pressed',i===sel));const x=TI[sel];
+td.innerHTML=`<b>${x.t} <span class="mono muted">(${x.n})</span></b><dl><dt>الطبقة</dt><dd>${x.layer}</dd><dt>الدور</dt><dd>${x.role}</dd><dt>أمثلة</dt><dd>${x.ex}</dd></dl>`+(rest.checked?`<p class="an"><b>في المطعم:</b> ${x.rest}</p>`:'')};
+tr.onclick=e=>{const b=e.target.closest('.tier');if(b){sel=+b.dataset.i;r()}};rest.onchange=r;r()};
+F.flow=()=>{const kw=$('#kw');
+const S=()=>{const w=esc(kw.value.trim()||'منتج');return[
+{a:[0],t:`الواجهة الأمامية تستقبل كلمات البحث «${w}» التي أدخلها المستخدم.`,l:'الأمامية تستقبل البحث'},
+{a:[0,1],d:0,t:'ترسل الواجهة الأمامية طلب البحث إلى الواجهة الخلفية.',l:'إرسال الطلب إلى الخلفية'},
+{a:[1],t:'الخلفية تعالج الطلب: تتحقق منه وتبني استعلاماً مناسباً.',l:'معالجة الطلب'},
+{a:[1,2],d:1,t:'ترسل الخلفية الاستعلام إلى قاعدة البيانات.',l:'استعلام إلى قاعدة البيانات'},
+{a:[2],t:`قاعدة البيانات تطابق «${w}» مع جدول المنتجات.`,l:'مطابقة جدول المنتجات'},
+{a:[1,2],d:1,r:1,t:'ترجع القاعدة المنتجات المطابقة إلى الخلفية.',l:'إرجاع النتائج للخلفية'},
+{a:[0,1],d:0,r:1,t:'تجهز الخلفية النتائج وترسلها إلى الواجهة الأمامية.',l:'إرسال النتائج للأمامية'},
+{a:[0],t:'الواجهة الأمامية تعرض نتائج البحث للمستخدم على الشاشة.',l:'عرض النتائج'}]};
+let i=-1;const st=$('#st');
+st.innerHTML=TI.map((x,k)=>`<div class="nd" data-k="${k}">${ico(x.ic)}<b>${x.t}</b>${k<2?`<span class="lk" data-l="${k}">◀</span>`:''}</div>`).join('');
+const r=()=>{const s=S(),c=i>=0?s[i]:null;
+$$('.nd',st).forEach((n,k)=>n.classList.toggle('on',!!c&&c.a.includes(k)));
+$$('.lk',st).forEach(l=>{const on=!!c&&c.d!==undefined&&+l.dataset.l===c.d;l.classList.toggle('on',on);l.textContent=on&&c.r?'▶':'◀'});
+$('#fs').textContent=c?`الخطوة ${i+1} من ${s.length}`:'اضغط «التالي» للبدء';
+$('#ft').innerHTML=c?c.t:'سنتابع طلب بحث واحداً عبر الطبقات الثلاث.';
+$('#fd').innerHTML=s.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('');
+$('#fl').innerHTML=s.slice(0,i+1).map(x=>`<li>${x.l}</li>`).join('');
+$('#fn').disabled=i>=s.length-1;$('#fp').disabled=i<0};
+$('#fn').onclick=()=>{i++;r()};$('#fp').onclick=()=>{i--;r()};$('#fr').onclick=()=>{i=-1;r()};kw.oninput=r;r()};
+F.apps=()=>{const A=[
+['موقع مشاركة الفيديو','عرض شاشات تشغيل الفيديو والبحث؛ استقبال إجراءات المستخدم.','اختيار الفيديوهات الموصى بها؛ تجميع عدد المشاهدات.','تخزين بيانات الفيديوهات، ومعلومات المستخدمين، وسجل المشاهدة.'],
+['شبكة التواصل الاجتماعي','عرض الخط الزمني وشاشات النشر؛ إرسال المدخلات.','تحديد الجمهور المستهدف للمنشورات؛ التحكم في الإشعارات الفورية.','تخزين المنشورات، وعلاقات المتابعة، والرسائل.'],
+['موقع تجارة إلكترونية','عرض قوائم المنتجات وشاشات سلة التسوق؛ استقبال عمليات الطلب.','التحقق من المخزون؛ إرسال طلبات الدفع والتعامل مع نتائجها.','تخزين معلومات المنتجات، وسجل الطلبات، ومعلومات العملاء.']];
+let s=0;$('#ab').innerHTML=A.map((a,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${a[0]}</button>`).join('');
+const r=()=>{$$('#ab button').forEach((b,i)=>b.setAttribute('aria-pressed',i===s));
+$('#at').innerHTML=TI.map((x,k)=>`<tr><th>${x.t}</th><td>${A[s][k+1]}</td></tr>`).join('')};
+$('#ab').onclick=e=>{const b=e.target.closest('button');if(b){s=+b.dataset.i;r()}};r()};
+F.quiz=()=>{const Q=[
+['أي طبقة يراها المستخدم ويتفاعل معها مباشرة؟',['الواجهة الأمامية','الواجهة الخلفية','قاعدة البيانات'],0,'الواجهة الأمامية هي العرض والتفاعل داخل المتصفح.'],
+['أين تُحفظ معلومات المنتجات وسجل الطلبات؟',['الواجهة الأمامية','قاعدة البيانات','المتصفح فقط'],1,'تخزين البيانات وإدارتها مسؤولية قاعدة البيانات.'],
+['أي طبقة تتحقق من توفر المنتج في المخزون؟',['الواجهة الخلفية','الواجهة الأمامية','لا أحد'],0,'التحقق من المخزون منطق تطبيق، وهو من عمل الواجهة الخلفية.'],
+['لماذا لا يتصل المتصفح بقاعدة البيانات مباشرة؟',['لأن قواعد البيانات بطيئة جداً','لأن الخلفية تفحص صلاحية المستخدم وتحمي البيانات','لأن المتصفح لا يعرض الأرقام'],1,'الخلفية وسيط يطبق قواعد الأمان قبل الوصول للبيانات.'],
+['في مثال المطعم، ماذا يقابل المطبخ ورئيس الطهاة؟',['الواجهة الخلفية','قاعدة البيانات','الواجهة الأمامية'],0,'المطبخ يعالج الطلبات كما تفعل الواجهة الخلفية.']];
+let got=0,done=0;const R=$('#qr');
+R.innerHTML=Q.map((q,i)=>`<div class="q" data-i="${i}"><p><b>${i+1}.</b> ${q[0]}</p><div class="opts">${q[1].map((o,k)=>`<button class="btn" type="button" data-k="${k}">${o}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('')+`<span class="tag" id="sc">النتيجة: 0 من ${Q.length}</span><details><summary>سؤال للتفكير: اشرح كيف تتعاون الطبقات الثلاث عند البحث عن منتج</summary><p>تستقبل الأمامية كلمات البحث وترسلها إلى الخلفية، فتعالج الخلفية الطلب وتستعلم من قاعدة البيانات، فتطابق القاعدة المنتجات وترجعها، ثم تجهزها الخلفية وتعرضها الأمامية للمستخدم.</p></details>`;
+R.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;const q=b.closest('.q');if(q.dataset.d)return;q.dataset.d=1;const d=Q[+q.dataset.i],ok=+b.dataset.k===d[2];
+q.classList.add(ok?'ok':'no');$('.fb',q).textContent=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+d[3];$$('button',q).forEach(x=>x.disabled=true);
+done++;if(ok)got++;$('#sc').textContent=`النتيجة: ${got} من ${Q.length}`+(done===Q.length?' · انتهيت':'')}};
+
+/* ================= بنك أسئلة الكتاب المدرسي ================= */
+const TE_CSS=`
+.fb{margin:0;font-size:.95rem;color:var(--muted)}
+.te-q .inp{background:var(--bg)}
+.te-sec .tag{background:var(--accent-soft);color:var(--accent)}
+.te-sec .tag.good{background:var(--good-soft);color:var(--good)}
+.te-sec .tag.bad{background:var(--bad-soft);color:var(--bad)}
+.te-sec .score{display:inline-block;margin-top:8px}
+.te-q .model{background:var(--accent-soft)}
+.te-q .model .ans{border-inline-start:3px solid var(--good)}
+.te-sec{margin-bottom:22px;display:grid;gap:10px}
+.te-sec h2{font-family:var(--f-d);font-size:1.15rem;color:var(--accent)}
+.te-sec .lead.sm{font-size:.95rem}
+.te-sec .score{position:static}
+.te-q .opts{display:grid;gap:6px}
+.te-q .opts .btn{justify-content:flex-start;text-align:start;width:100%}
+.te-q .opts .btn b{color:var(--accent)}
+.te-q .model{padding:10px 12px;border-radius:10px;background:var(--accent-soft);margin-block:8px;display:grid;gap:6px}
+.te-q .model ul{margin:0;padding-inline-start:1.2rem;display:grid;gap:5px}
+.te-q .model p{margin:0}
+.te-q .model .ans{border-inline-start:3px solid var(--good);padding-inline-start:9px}
+.te-q textarea{width:100%;resize:vertical;font-family:inherit}
+.te-q .mrow{display:grid;grid-template-columns:minmax(0,1fr) 10.5rem;gap:8px;align-items:center}
+.te-q .mrow select{width:100%}
+.te-q .mrow .tag{justify-self:start}
+@media (max-width:560px){.te-q .mrow{grid-template-columns:1fr}}
+`;
+const QMAP={};
+const TEL=['أ','ب','ج','د'];
+function cardTF(k,it){
+  return `<div class="q te-q" data-k="${k}" data-t="tf"><p>${it.q}</p><div class="opts" style="grid-template-columns:1fr 1fr;display:grid"><button class="btn" type="button" data-a="1">صح</button><button class="btn" type="button" data-a="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`;
+}
+function cardMCQ(k,it){
+  return `<div class="q te-q" data-k="${k}" data-t="mcq"><p>${it.q}</p><div class="opts">${it.o.map((o,i)=>`<button class="btn" type="button" data-a="${i}"><b>${TEL[i]}.</b> <span>${o}</span></button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`;
+}
+function cardOpen(k,it){
+  return `<div class="q te-q" data-k="${k}" data-t="open"><p>${it.q}</p><textarea class="inp" rows="3" placeholder="اكتب إجابتك هنا قبل أن تعرض الإجابة النموذجية…" aria-label="إجابتك"></textarea><div><button class="btn primary" type="button" data-a="reveal">أظهر الإجابة النموذجية</button></div><div class="model" hidden>${it.a}</div><div class="opts" hidden data-self><button class="btn" type="button" data-a="1">أصبت</button><button class="btn" type="button" data-a="0">لم أصب</button></div><p class="fb" aria-live="polite"></p></div>`;
+}
+function cardMatch(k,it){
+  return `<div class="q te-q" data-k="${k}" data-t="match"><p>${it.q}</p><div class="opts" style="gap:8px">${it.rows.map((r,i)=>`<div class="mrow"><span>${r[0]}</span><div class="row"><select class="inp" data-i="${i}" aria-label="اختر التقنية"><option value="">اختر…</option>${it.o.map(o=>`<option>${o}</option>`).join('')}</select><span class="tag" data-tag="${i}"></span></div></div>`).join('')}</div><div><button class="btn primary" type="button" data-a="check">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`;
+}
+function teScore(card){
+  const sec=card.closest('.te-sec'); if(!sec) return;
+  const cards=[...sec.querySelectorAll('.te-q')];
+  let ok=0,done=0;
+  cards.forEach(c=>{ if(c.classList.contains('done-good')){ok++;done++;} else if(c.classList.contains('done-bad')) done++; });
+  const chip=sec.querySelector('[data-score]');
+  if(chip) chip.textContent=`النتيجة: ${ok} من ${cards.length}`+(done===cards.length?' · انتهيت':'');
+}
+function teClick(e){
+  const b=e.target.closest('button[data-a]'); if(!b) return;
+  const card=b.closest('.te-q'); if(!card) return;
+  const d=QMAP[card.dataset.k]; if(!d) return;
+  const fb=card.querySelector('.fb');
+  if(d.t==='open'){
+    if(b.dataset.a==='reveal'){
+      card.querySelector('.model').hidden=false;
+      card.querySelector('[data-self]').hidden=false;
+      b.disabled=true; return;
+    }
+    if(card.dataset.done) return;
+    card.dataset.done='1';
+    const ok=b.dataset.a==='1';
+    card.classList.add(ok?'done-good':'done-bad');
+    fb.textContent=ok?'سُجّلت صحيحة. راجع الإجابة النموذجية وتأكد أنك ذكرت كل نقاطها.':'راجع الإجابة النموذجية وقارنها بما كتبت، ثم أعد صياغة إجابتك ذهنياً.';
+    [...card.querySelectorAll('[data-self] button')].forEach(x=>{x.disabled=true;});
+    teScore(card); return;
+  }
+  if(d.t==='match'){
+    if(card.dataset.done) return;
+    let all=true,miss=0;
+    [...card.querySelectorAll('select')].forEach((s,i)=>{
+      const ok=s.value===d.rows[i][1];
+      const t=card.querySelector(`[data-tag="${i}"]`);
+      t.className='tag '+(s.value?(ok?'good':'bad'):'');
+      t.textContent=s.value?(ok?'✓':'✗'):'';
+      if(!ok){all=false;miss++;}
+    });
+    if(!card.querySelector('select').value){fb.textContent='اختر تقنية لكل بند أولاً.';return;}
+    card.dataset.done='1';
+    card.classList.add(all?'done-good':'done-bad');
+    fb.textContent=all?'إجابة صحيحة. كل بند ارتبط بالتقنية التي تعالج تهديده.':`إجابة غير صحيحة: ${miss} بند خطأ. ${d.fb}`;
+    b.disabled=true;
+    [...card.querySelectorAll('select')].forEach(s=>{s.disabled=true;});
+    teScore(card); return;
+  }
+  if(card.dataset.done) return;
+  card.dataset.done='1';
+  let ok;
+  if(d.t==='tf') ok=(b.dataset.a==='1')===d.v;
+  else ok=+b.dataset.a===d.c;
+  card.classList.add(ok?'done-good':'done-bad');
+  fb.textContent=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+d.fb;
+  [...card.querySelectorAll('.opts button')].forEach(x=>{x.disabled=true;});
+  b.setAttribute('aria-pressed','true');
+  teScore(card);
+}
+function teInit(){
+  let sec=document.getElementById('v-te');
+  if(!sec){
+    sec=document.createElement('section');
+    sec.className='view'; sec.id='v-te';
+    sec.innerHTML='<div class="vhead"><p class="kicker">Teacher\'s edition</p><h1>بنك الأسئلة</h1><p class="lead">كل أسئلة الكتاب وأسئلة «تدرب» وأوراق النماذج الأربعة لهذا الدرس، بتصحيح فوري وإجابة نموذجية لكل سؤال.</p></div><div id="te-root"></div>';
+    document.querySelector('main').append(sec);
+    const st=document.createElement('style'); st.textContent=TE_CSS; document.head.append(st);
+    const root=sec.querySelector('#te-root');
+    TE_SECTIONS.forEach(s=>{ s.items.forEach((it,i)=>{ QMAP[s.k+'-'+i]=it; }); });
+    root.innerHTML=TE_SECTIONS.map(s=>`<section class="panel te-sec" data-k="${s.k}"><h2>${s.title}</h2>${s.note?`<p class="lead sm">${s.note}</p>`:''}<div class="qwrap" style="display:grid;gap:10px">${s.items.map((it,i)=>{const k=s.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):it.t==='open'?cardOpen(k,it):cardMatch(k,it);}).join('')}</div><span class="tag info score" data-score>النتيجة: 0 من ${s.items.length}</span></section>`).join('');
+    root.addEventListener('click',teClick);
+  }
+  sec.hidden=false;
+  [...document.querySelectorAll('.view')].forEach(v=>{ if(v!==sec) v.hidden=true; });
+  window.scrollTo(0,0);
+}
+
+const TE_SECTIONS=[
+{k:'s1',title:'توقف وفكّر · أي طبقة جمعت وأي طبقة وجدت؟',note:'سؤالا الكتاب المدرسيان نفسهما، مع الإجابة النموذجية.',items:[
+{t:'open',q:'١. عندما تكتب في مربع البحث وترى النتائج، أي طبقة جمعت المدخلات، وأي طبقة وجدت الإجابة؟',
+a:`<div class="ans"><b>الإجابة النموذجية:</b> الطبقة التي جمعت واستقبلت المدخلات من المستخدم هي <b>الواجهة الأمامية (Frontend)</b> عبر حقل الإدخال في المتصفح، بينما الطبقة التي بحثت ووجدت الإجابة والبيانات المطابقة هي <b>قاعدة البيانات (Database)</b> بتوجيه واستعلام من <b>الواجهة الخلفية (Backend)</b>.</div>
+<div><b>القاعدة:</b> الأمامية تستقبل وتعرض، والخلفية تعالج وتوجّه، والقاعدة تحفظ وتبحث. أي طلب واحد يحتاج الطبقات الثلاث معًا.</div>`},
+{t:'open',q:'٢. في جدول الطبقات الثلاث: ما الذي يتغير في كل خدمة، وما الذي يتغير من خدمة إلى أخرى؟',
+a:`<div class="ans"><b>الإجابة النموذجية:</b> الذي يتغير هو <b>طبيعة الوظائف وقواعد العمل البرمجية (Business Logic)</b> في الواجهة الخلفية، ونوع وهيكل البيانات المخزنة في قاعدة البيانات، وتصميم شاشات العرض والتفاعل في الواجهة الأمامية بما يتناسب مع الغرض المتخصص لكل خدمة (سواء كانت فيديو، أو تواصل اجتماعي، أو تجارة إلكترونية).</div>
+<div><b>ما يبقى ثابتًا:</b> البنية نفسها — ثلاث طبقات، لكل منها مسؤولية واحدة: عرض وتفاعل، ثم معالجة وتحكم، ثم تخزين وإدارة.</div>`}
+]},
+{k:'s2',title:'الأمثلة المحلولة · صح/خطأ وربط المصطلح',note:'الأمثلة المحلولة في دليل المعلم، مع التعليل.',items:[
+{t:'tf',q:'أ. الواجهة الأمامية هي مكوّن الشاشة الذي يراه المستخدمون مباشرة.',v:true,
+fb:'هذا تعريفها: ما يراه المستخدم ويتفاعل معه في المتصفح.'},
+{t:'tf',q:'ب. الواجهة الخلفية هي الجزء الذي يعمل على المتصفح.',v:false,
+fb:'الخلفية تعمل على الخادم، والمتصفح يشغّل الواجهة الأمامية. لذلك لا يراها المستخدم ولا يصل إليها مباشرة.'},
+{t:'tf',q:'ج. قاعدة البيانات هي نظام ينظم البيانات ويخزنها ويديرها.',v:true,
+fb:'التخزين والتنظيم والاسترجاع عند الطلب هي وظيفة طبقة البيانات.'},
+{t:'tf',q:'د. يعمل تطبيق الويب بالتعاون المتكامل للطبقات الثلاث: الأمامية والخلفية وقاعدة البيانات.',v:true,
+fb:'ولا تعمل طبقة وحدها: العرض بلا معالجة لا يجلب بيانات، والمعالجة بلا تخزين لا تحفظ شيئًا.'},
+{t:'match',q:'اربط كل وصف بالمصطلح الأنسب له:',o:['الواجهة الأمامية (Frontend)','الواجهة الخلفية (Backend)','قاعدة البيانات (Database)'],rows:[
+['الجزء المسؤول عن المعالجة من جانب الخادم التي لا يراها المستخدمون.','الواجهة الخلفية (Backend)'],
+['مكوّن الشاشة الذي يتفاعل معه المستخدمون مباشرة.','الواجهة الأمامية (Frontend)'],
+['نظام ينظم البيانات ويخزنها ويديرها.','قاعدة البيانات (Database)']],
+fb:'الأمامية = الشاشة والتفاعل، والخلفية = المعالجة على الخادم، والقاعدة = التخزين والإدارة.'}
+]},
+{k:'s3',title:'تدرب ١ · المصطلحات',note:'أجب عن الأسئلة ثم اختر المصطلح.',items:[
+{t:'match',q:'اختر المصطلح المناسب لكل سؤال:',o:['تطبيق الويب (Web Application)','الواجهة الأمامية (Frontend)','الواجهة الخلفية (Backend)','قاعدة البيانات (Database)'],rows:[
+['١. ما المصطلح الذي يُطلق على تطبيق يُستخدم عبر متصفح الويب؟','تطبيق الويب (Web Application)'],
+['٢. ما المصطلح الذي يُطلق على مكوّن الشاشة الذي يرى المستخدمون مباشرة؟','الواجهة الأمامية (Frontend)'],
+['٣. ما المصطلح الذي يُطلق على الجزء المسؤول عن المعالجة من جانب الخادم التي لا يراها المستخدمون؟','الواجهة الخلفية (Backend)'],
+['٤. ما المصطلح الذي يُطلق على نظام ينظم البيانات ويخزنها ويديرها؟','قاعدة البيانات (Database)']],
+fb:'هذه المصطلحات الأربعة هي مفاتيح الدرس كلها؛ كل سؤال بعده سيعود إليها.'}
+]},
+{k:'s4',title:'تدرب ٢ · الاختيار والتصنيف',note:'سؤالان من تدريبات الكتاب.',items:[
+{t:'mcq',q:'(١) عند البحث عن منتج على موقع تسوق إلكتروني، أي مما يلي مسؤول عن البحث في البيانات عن المنتجات المطابقة لكلمات البحث؟',o:[
+'الواجهة الأمامية (بمعالجة الطلب وعرضه).',
+'الواجهة الخلفية فقط (بمعالجة الطلب دون استعلام).',
+'قاعدة البيانات (بمعالجة واستعلام من الواجهة الخلفية).',
+'المتصفح (بتخزين المنتجات محليًا).'],c:2,
+fb:'قاعدة البيانات هي التي تبحث في البيانات وتطابقها، لكنها لا تبدأ من تلقاء نفسها: الواجهة الخلفية هي التي ترسل لها الاستعلام ثم تعيد النتائج. ولذلك يذكر الخيار الصحيح «بمعالجة واستعلام من الواجهة الخلفية».'},
+{t:'match',q:'(٢) حدد الطبقة التي ينتمي إليها كل بند:',o:['الواجهة الأمامية','الواجهة الخلفية','قاعدة البيانات'],rows:[
+['١. صفحة عرض المنتجات','الواجهة الأمامية'],
+['٢. معالجة التحقق من المخزون','الواجهة الخلفية'],
+['٣. تخزين معلومات العملاء','قاعدة البيانات'],
+['٤. شاشة سلة التسوق','الواجهة الأمامية'],
+['٥. معالجة الدفع','الواجهة الخلفية'],
+['٦. تخزين سجل الطلبات','قاعدة البيانات']],
+fb:'ما يراه المستخدم ويعرضه = أمامية؛ ما يعالج ويتحقق = خلفية؛ ما يُخزَّن ويُدار = قاعدة بيانات.'}
+]},
+{k:'s5',title:'فكر كمهندس · تطبيق عيادة',note:'الموقف: تطبيق ويب لحجز مواعيد العيادة والتحقق من الأوقات المتاحة وتخزين الزيارات السابقة.',items:[
+{t:'open',q:'وزّع المهام على الطبقات الثلاث، ثم شخّص عطلًا محتملًا عندما لا تظهر الأوقات المتاحة، ثم اذكر قرارك وتوصيتك.',
+a:`<div><b>١. توزيع المهام:</b></div>
+<div>• <b>الواجهة الأمامية:</b> عرض الحقول واستقبال اختيارات المريض (اليوم، الساعة، الطبيب).</div>
+<div>• <b>الواجهة الخلفية:</b> التحقق من الأوقات المتاحة بتطبيق منطق خطر التعارض بين المواعيد.</div>
+<div>• <b>قاعدة البيانات:</b> حفظ سجلات المرضى واسترجاعها.</div>
+<div><b>٢. تشخيص العطل (لا تظهر أوقات متاحة):</b> الأسباب المحتملة: خلل في كود الواجهة الخلفية يعيق الاستعلام، أو انقطاع الاتصال بقاعدة البيانات، أو فراغ جدول المواعيد في قاعدة البيانات. <b>المعلومة المطلوبة:</b> فحص سجل أخطاء الخادم (<bdi>Server Logs</bdi>) والتأكد من استجابة قاعدة البيانات للطلب.</div>
+<div><b>٣. القرار والتوصية:</b> تنظيم مسؤوليات العرض والمعالجة والبيانات في طبقات منفصلة وواضحة. <b>السببان:</b> تسهيل الصيانة والتطوير المستقل لكل طبقة دون التأثير على الباقي، ورفع مستوى الأمان بحماية قواعد البيانات خلف منطق الخادم ومنع الوصول المباشر إليها من المتصفح.</div>`}
+]},
+{k:'s6',title:'طبق ما تعلمته · تطبيق الطقس',note:'الموقف: يتيح تطبيق طقس للمستخدمين كتابة اسم مدينة ورؤية توقعات الطقس.',items:[
+{t:'open',q:'باستخدام نموذج الطبقات الثلاث، سمِّ أي طبقة تقوم بكل مهمة — أخذ اسم المدينة، والبحث عن بيانات التوقعات، وتخزين التوقعات السابقة — وحدّد مهمة واحدة لا يمكن للواجهة الأمامية القيام بها وحدها.',
+a:`<div>• <b>أخذ واستقبال اسم المدينة:</b> الواجهة الأمامية.</div>
+<div>• <b>معالجة واستخراج بيانات التوقعات:</b> الواجهة الخلفية.</div>
+<div>• <b>تخزين التوقعات السابقة:</b> قاعدة البيانات.</div>
+<div><b>المهمة التي لا تستطيع الواجهة الأمامية القيام بها وحدها:</b> جلب البيانات وتخزينها والتحقق من صحتها — فهذا يحتاج الخوادم وقواعد البيانات دون وسيط خلفي، والمتصفح وحده لا يصل إلى قاعدة البيانات ولا يحفظ بيانات الخدمة.</div>
+<div><b>لماذا:</b> لأن الأمامية تعمل في المتصفح عند المستخدم، ولا تملك صلاحية الوصول إلى التخزين المركزي ولا منطق التحقق.</div>`}
+]},
+{k:'s7',title:'تمارين الدرس',note:'أسئلة الكتاب: أكمل الفراغات، وصنّف وظائف شبكة التواصل، ثم اختر وصف البنية.',items:[
+{t:'match',q:'(٢) اقرأ الفقرة وأجب: املأ الفراغات (١) (٢) (٣) بالمصطلح المناسب.',o:['الواجهة الأمامية','الواجهة الخلفية','قاعدة البيانات'],rows:[
+['(١) الطبقة التي يراها المستخدم ويتفاعل معها في المتصفح.','الواجهة الأمامية'],
+['(٢) الطبقة التي تعالج الطلبات على الخادم.','الواجهة الخلفية'],
+['(٣) الطبقة التي تحفظ البيانات وتوفرها.','قاعدة البيانات']],
+fb:'الترتيب نفسه الذي يمر به أي طلب: عرض، ثم معالجة، ثم تخزين.'},
+{t:'match',q:'(١) صنّف وظائف شبكة التواصل: حدد الطبقة المسؤولة عن كل وظيفة.',o:['الواجهة الأمامية','الواجهة الخلفية','قاعدة البيانات'],rows:[
+['شاشة الخط الزمني','الواجهة الأمامية'],
+['معالجة تحديد الجمهور المستهدف','الواجهة الخلفية'],
+['تخزين بيانات المنشورات','قاعدة البيانات'],
+['شاشة النشر','الواجهة الأمامية'],
+['معالجة الإشعارات','الواجهة الخلفية'],
+['تخزين علاقات المتابعة','قاعدة البيانات']],
+fb:'ثلاثة أزواج تتكرر: شاشة = أمامية، معالجة = خلفية، تخزين = قاعدة بيانات.'},
+{t:'mcq',q:'(٢) الخيار الأنسب لوصف بنية الطبقات الثلاث:',o:[
+'استجابة لإجراءات المستخدم، تتعاون الواجهة الأمامية والواجهة الخلفية وقاعدة البيانات لتنفيذ المعالجة.',
+'الواجهة الأمامية وحدها تنفذ كل المعالجة وتحفظ البيانات.',
+'قاعدة البيانات تعرض الشاشات وتستقبل نقرات المستخدم.',
+'الواجهة الخلفية تعرض للمستخدم كل ما يراه على الشاشة.'],c:0,
+fb:'البنية تعاون: الأمامية تستقبل وتتفاعل، والخلفية تعالج، والقاعدة تحفظ وتوفر. الخيارات الأخرى تنسب عمل طبقة إلى أخرى.'},
+{t:'open',q:'سؤال على نمط الامتحان (٦ درجات): اشرح كيف تتعاون الطبقات الثلاث لتطبيق ويب عندما ينشر المستخدم صورة على تطبيق تواصل اجتماعي. أشر إلى دور الواجهة الأمامية، والواجهة الخلفية، وقاعدة البيانات.',
+a:`<div><b>١. دور الواجهة الأمامية (Frontend):</b></div>
+<div>توفر شاشة النشر والأزرار التفاعلية؛ حيث يختار المستخدم الصورة ويكتب النص المرافق لها، وتتحقق محليًا من اختيار الملف ثم ترسل طلب الرفع والبيانات عبر الشبكة إلى الخادم.</div>
+<div><b>٢. دور الواجهة الخلفية (Backend):</b></div>
+<div>تستقبل الصورة والطلب على جانب الخادم، وتتحقق من هوية المستخدم وصلاحياته وحجم ونوع الصورة، ثم تعالج الصورة وتحدد الجمهور المستهدف للمنشور، وترسل أمر التخزين إلى طبقة البيانات.</div>
+<div><b>٣. دور قاعدة البيانات (Database):</b></div>
+<div>تستقبل بيانات المنشور ومسار تخزين ملف الصورة وتفاصيل النشر ووقت النشر ومعرف المستخدم، وتقوم بحفظها وتخزينها وفهرستها بشكل آمن لتكون جاهزة للاسترجاع لاحقًا عند عرض الخط الزمني للمتابعين.</div>
+<div><b>الترابط:</b> الأمامية عرض وتفاعل، والخلفية تحقق ومعالجة وتوجيه، والقاعدة تخزين واسترجاع؛ ولا يكتمل النشر إلا بثلاثتها.</div>`}
+]}
+];
+TE_SECTIONS.push(
+{k:'m1',title:'النموذج الأول · 7 صح/خطأ + 7 اختيار + مقالي',note:'المستوى العام والمتوسط.',items:[
+{t:'tf',q:'١. يمكن لتطبيق الويب الحديث أن يعمل بكفاءة وأمان تام اعتمادًا على الواجهة الأمامية وحدها دون خادم.',v:false,
+fb:'الواجهة الأمامية تعرض وتستقبل فقط؛ بلا خادم لا معالجة ولا وصول إلى البيانات.'},
+{t:'tf',q:'٢. تُمثل شاشات العرض وحقول إدخال البيانات المكوّن الأساسي للواجهة الأمامية في المتصفح.',v:true,
+fb:'هذا تعريفها: ما يراه المستخدم ويتفاعل معه من شاشات وحقول.'},
+{t:'tf',q:'٣. تختص قاعدة البيانات بتطبيق القواعد البرمجية ومعالجة طلبات تسجيل الدخول.',v:false,
+fb:'تطبيق قواعد العمل والتحقق من الدخول = الواجهة الخلفية. القاعدة تخزن وتنظم وتوفر البيانات.'},
+{t:'tf',q:'٤. تعمل الواجهة الخلفية على جانب الخادم ولا تظهر مباشرة للمستخدم النهائي.',v:true,
+fb:'المستخدم يتعامل مع المتصفح، والخلفية تعمل على الخادم خلف الكواليس.'},
+{t:'tf',q:'٥. يمكن لبعض تطبيقات الويب الحديثة أن تُثبَّت محليًا على جهاز المستخدم.',v:true,
+fb:'الكتاب يذكر أن بعض تطبيقات الويب قد تسمح بتثبيتها على الجهاز مع أنها تُستخدم غالبًا من المتصفح.'},
+{t:'tf',q:'٦. في نموذج الطبقات الثلاث، تتصل شاشة المتصفح بقاعدة البيانات مباشرة دون وسيط خلفي.',v:false,
+fb:'الاتصال المباشر خطر أمني؛ الواجهة الخلفية هي الوسيط الذي يفحص الصلاحيات ويطبق القواعد.'},
+{t:'tf',q:'٧. يُعد التحقق من توفر المخزون في المتاجر الإلكترونية من مهام الواجهة الخلفية.',v:true,
+fb:'التحقق من المخزون قاعدة عمل تُنفَّذ على الخادم، لا في الشاشة.'},
+{t:'mcq',q:'١. المكوّن الذي يتفاعل معه المستخدم مباشرة في المتصفح لعرض المحتوى وكتابة البيانات هو:',o:['قاعدة البيانات','جدار الحماية','الواجهة الخلفية','الواجهة الأمامية'],c:3,
+fb:'التفاعل المباشر في المتصفح = الواجهة الأمامية. جدار الحماية ضابط أمني، والخلفية والقاعدة خلف الكواليس.'},
+{t:'mcq',q:'٢. حفظ سجلات مشتريات العملاء ومعلومات الحسابات في المتجر الإلكتروني يتم داخل:',o:['قاعدة البيانات','الواجهة الأمامية','شاشات العرض','كابلات التوصيل'],c:0,
+fb:'التخزين الدائم المنظم وظيفة طبقة البيانات.'},
+{t:'mcq',q:'٣. تسمى المعالجة التي تجري على جانب الخادم لتطبيق قواعد العمل والتحقق من العمليات بـ:',o:['التصميم المتجاوب','الواجهة الخلفية','الواجهة الأمامية','التشفير البصري'],c:1,
+fb:'المعالجة والتحقق على الخادم = الواجهة الخلفية.'},
+{t:'mcq',q:'٤. أي مما يلي يمثل الترتيب الصحيح لتدفق البيانات عند البحث عن فيديو؟',o:['قاعدة بيانات ← واجهة أمامية ← واجهة خلفية','واجهة خلفية ← قاعدة بيانات ← واجهة أمامية','واجهة أمامية ← واجهة خلفية ← قاعدة بيانات ← واجهة خلفية ← واجهة أمامية','واجهة أمامية ← واجهة خلفية ← واجهة أمامية'],c:2,
+fb:'الطلب ينزل من الأمامية إلى الخلفية إلى القاعدة، والنتيجة ترجع بالطريق نفسه إلى الأمامية. الخياران الأول والثاني يبدآن من الطبقة الخطأ، والرابع يتخطى قاعدة البيانات.'},
+{t:'mcq',q:'٥. استقبال ضغطات أزرار المستخدم وتحديد النصوص في شاشة النشر يُعد من مسؤوليات:',o:['الواجهة الأمامية','قاعدة البيانات','الذاكرة المخبأة فقط','الواجهة الخلفية'],c:0,
+fb:'استقبال إجراءات المستخدم في الشاشة = أمامية. الخلفية تبدأ بعد إرسال الطلب.'},
+{t:'mcq',q:'٦. ما الدور الرئيسي لطبقة البيانات في بنية تطبيق الويب؟',o:['تصميم الألوان والخطوط','حفظ وتخزين البيانات وإدارتها وتوفيرها عند الطلب','الاتصال بالمستخدم عبر الصوت','فحص كابلات الكهرباء'],c:1,
+fb:'التخزين والتنظيم والتوفير عند الطلب هو دور طبقة البيانات.'},
+{t:'mcq',q:'٧. معالجة عمليات الدفع والتحقق من الرصيد في تطبيقات التجارة الإلكترونية تتم في:',o:['شاشة سلة الشراء','الواجهة الأمامية','الواجهة الخلفية','متصفح العميل'],c:2,
+fb:'الدفع والتحقق قواعد عمل حساسة تُنفَّذ على الخادم (الخلفية)، ولا تُترك للمتصفح لخطر التلاعب.'},
+{t:'open',q:'السؤال المقالي: وضّح بالترتيب كيف تتعاون طبقات تطبيق الويب الثلاث عند قيام طالب بتسجيل الدخول إلى منصته التعليمية.',
+a:`<div><b>١. الواجهة الأمامية:</b> تعرض حقول اسم المستخدم وكلمة المرور، وتتحقق من إدخالهما، ثم ترسل بيانات الدخول في طلب إلى الخادم عبر الشبكة.</div>
+<div><b>٢. الواجهة الخلفية:</b> تستقبل الطلب وتتحقق من الهوية والصلاحيات، وتطابق كلمة المرور مع السجل المحفوظ (بصورة مشفرة)، وتقرر السماح أو الرفض، وتطلب من القاعدة ما يلزم لعرض الصفحة.</div>
+<div><b>٣. قاعدة البيانات:</b> توفر سجل الطالب وبياناته ومحتوى مقرراته بعد نجاح التحقق، وتُسجَّل الجلسة والوقت.</div>
+<div><b>الترتيب وأهميته:</b> العرض ثم الطلب ثم التحقق ثم البيانات؛ فلا تُكشف البيانات قبل التحقق، ولا يعرف المتصفح كلمة المرور المخزنة أبدًا، وهذا هو معنى حماية قاعدة البيانات خلف منطق الخادم.</div>`}
+]},
+{k:'m2',title:'النموذج الثاني · 7 صح/خطأ + 7 اختيار + مقالي',note:'مستوى الفهم والتطبيق.',items:[
+{t:'tf',q:'١. تخزين علاقات المتابعة والرسائل الخاصة في وسائل التواصل الاجتماعي يتم داخل الواجهة الأمامية.',v:false,
+fb:'العلاقات والرسائل بيانات دائمة تُخزَّن في قاعدة البيانات، لا في شاشة المتصفح.'},
+{t:'tf',q:'٢. تُعد شاشة سلة التسوق في المتاجر الإلكترونية جزءًا لا يتجزأ من الواجهة الأمامية.',v:true,
+fb:'شاشة السلة عرض وتفاعل، فهي من الواجهة الأمامية، أما خصم المخزون وإتمام الطلب فمن الخلفية.'},
+{t:'tf',q:'٣. يوفر فصل المسؤوليات بين طبقات الويب سهولة كبيرة في صيانة وتطوير البرمجيات.',v:true,
+fb:'كل طبقة تُطوَّر وتُصان باستقلال نسبي دون إعادة بناء الباقي.'},
+{t:'tf',q:'٤. يقتصر استخدام تطبيقات الويب على الحواسيب المكتبية ولا يمكن فتحها من الهواتف الذكية.',v:false,
+fb:'تطبيق الويب يُستخدم من المتصفح على أي جهاز، ومنه الهاتف، وبعضها قابل للتثبيت.'},
+{t:'tf',q:'٥. تتولى الواجهة الخلفية مهمة إرسال طلبات الاستعلام إلى قاعدة البيانات لاسترجاع السجلات.',v:true,
+fb:'الخلفية هي من يبني الاستعلام ويرسله ويستقبل النتيجة.'},
+{t:'tf',q:'٦. يُعتبر المتصفح هو البيئة الأساسية التي يتم فيها تشغيل أكواد الواجهة الخلفية.',v:false,
+fb:'المتصفح يشغّل الواجهة الأمامية؛ أكواد الخلفية تعمل على الخادم.'},
+{t:'tf',q:'٧. تساعد بنية الطبقات الثلاث في حماية البيانات الحساسة من التلاعب المباشر من قبل المستخدمين.',v:true,
+fb:'لأن الوصول إلى القاعدة يمر عبر الخلفية التي تفحص الصلاحيات وتطبق القواعد.'},
+{t:'mcq',q:'١. عند النقر على زر «إرسال تعليق» في شبكة تواصل، فإن الطبقة التي تستقبل نقرة الزر أولًا هي:',o:['قاعدة البيانات','الواجهة الخلفية','الواجهة الأمامية','خادم الملفات'],c:2,
+fb:'النقرة تحدث في الشاشة، فتُستقبل في الواجهة الأمامية أولًا، ثم يبدأ الطلب رحلته.'},
+{t:'mcq',q:'٢. أي المهام الآتية تُصنف كإحدى وظائف «الواجهة الخلفية» في منصة مشاركة الفيديو؟',o:['تجميع عدد المشاهدات وتحديد التوصيات','عرض الفيديو على الشاشة','تخزين ملف الفيديو على الأقراص','رسم أزرار التشغيل والإيقاف'],c:0,
+fb:'التجميع والتوصيات معالجة على الخادم. العرض والأزرار أمامية، والتخزين قاعدة بيانات.'},
+{t:'mcq',q:'٣. الجزء المسؤول عن تخزين وحفظ مقالات ومشاركات المدونة الإلكترونية بصورة دائمة هو:',o:['الواجهة الأمامية','متصفح الزائر','شاشة التحكم','قاعدة البيانات'],c:3,
+fb:'الحفظ الدائم = طبقة البيانات.'},
+{t:'mcq',q:'٤. منع المستخدم من حجز موعد محجوز مسبقًا في تطبيق العيادة يُمثل قاعدة يتم فحصها داخل:',o:['كابل الشبكة','الواجهة الخلفية','شاشة العرض','الواجهة الأمامية'],c:1,
+fb:'قواعد العمل (منع التعارض) تُفحص على الخادم. فحص الشاشة وحده لا يكفي لأنه قابل للتلاعب.'},
+{t:'mcq',q:'٥. النموذج التعليمي الشائع المتبع لفهم هيكلية وتنظيم معظم تطبيقات الويب الحديثة هو:',o:['بنية الطبقات الثلاث','التشفير المتماثل','نموذج النواة الواحدة','الاتصال الأحادي'],c:0,
+fb:'الطبقات الثلاث (أمامية، خلفية، بيانات) هي النموذج المبسط الذي يشرحه الدرس.'},
+{t:'mcq',q:'٦. ما النتيجة المترتبة على ربط شاشة المستخدم بالمتصفح مباشرة بقاعدة البيانات دون واجهة خلفية؟',o:['زيادة أمان وسرية البيانات','استحالة تشغيل المتصفحات','تعرض البيانات لمخاطر أمنية جسيمة وإمكانية التلاعب بها','مضاعفة حجم التخزين مجانًا'],c:2,
+fb:'الخلفية هي الحارس: تفحص الصلاحيات وتطبق القواعد. غيابها يعني وصولًا مباشرًا قابلًا للتلاعب.'},
+{t:'mcq',q:'٧. أي مما يلي يمثل مثالًا لعنصر ينتمي للواجهة الأمامية في موقع إخباري؟',o:['قاعدة بيانات الأخبار','كود فرز الأخبار في الخادم','شريط العناوين الرئيسي وقائمة الأقسام','خادم النسخ الاحتياطي'],c:2,
+fb:'العناوين والقوائم عناصر عرض وتنقّل يراها المستخدم، فهي أمامية.'},
+{t:'open',q:'السؤال المقالي: علّل: تفضل الشركات البرمجية تصميم تطبيقات الويب بالاعتماد على «بنية الطبقات الثلاث» بدلًا من دمج جميع الأكواد في طبقة واحدة.',
+a:`<div><b>سهولة الصيانة والتطوير:</b> كل طبقة تُعدَّل وتُختبر باستقلال؛ تغيير الشاشات لا يمس قاعدة البيانات، وتغيير قاعدة البيانات لا يمس الشاشات.</div>
+<div><b>الأمان:</b> قاعدة البيانات تبقى خلف منطق الخادم، فلا يصل إليها المتصفح مباشرة، وتُفحص الصلاحيات في مكان واحد.</div>
+<div><b>إعادة الاستخدام:</b> يمكن لعدة واجهات (موقع، تطبيق هاتف) أن تستخدم الخلفية نفسها والبيانات نفسها.</div>
+<div><b>الأداء والتوسع:</b> يمكن تكبير طبقة واحدة عند الحاجة (خوادم أكثر للمعالجة، أو قاعدة أقوى للتخزين) دون إعادة بناء النظام.</div>
+<div><b>مقابل الدمج في طبقة واحدة:</b> الدمج أسرع في البداية لكنه يجعل كل تعديل مخاطرة على النظام كله، ويضع البيانات في متناول المستخدم، ويصعّب تحديد موضع الخطأ.</div>`}
+]}
+);
+TE_SECTIONS.push(
+{k:'m3',title:'النموذج الثالث · 7 صح/خطأ + 7 اختيار + مقالي',note:'مستوى التحليل والمقارنة.',items:[
+{t:'tf',q:'١. يرى المستخدم الواجهة الأمامية ويتفاعل معها بينما تظل الواجهة الخلفية وقاعدة البيانات محجوبتين عنه.',v:true,
+fb:'المستخدم في المتصفح لا يصل إلى الخادم ولا إلى القاعدة إلا عبر ما تعرضه له الواجهة.'},
+{t:'tf',q:'٢. لا تتطلب محركات البحث أي واجهة خلفية لمعالجة كلمات البحث وتوجيهها للبيانات.',v:false,
+fb:'محرك البحث يحتاج خلفية ضخمة لمعالجة الاستعلام وترتيب النتائج؛ الشاشة وحدها لا تفعل ذلك.'},
+{t:'tf',q:'٣. تشمل طبقة البيانات قواعد البيانات التقليدية والتخزين السحابي وذاكرة التخزين المؤقت.',v:true,
+fb:'طبقة البيانات أوسع من قاعدة واحدة: قواعد، وتخزين سحابي، وذاكرة مؤقتة لتسريع الاستجابة.'},
+{t:'tf',q:'٤. إرسال إشعار فوري لهاتف المستخدم بوجود رسالة جديدة يُدار بواسطة الواجهة الخلفية.',v:true,
+fb:'الإشعار نتيجة حدث على الخادم: تُكتشف الرسالة الجديدة وتُوجَّه لها الإشعارات.'},
+{t:'tf',q:'٥. تتطابق جميع تطبيقات الويب في بنيتها الداخلية الدقيقة وقواعد عملها البرمجية بنسبة ١٠٠٪.',v:false,
+fb:'النموذج تعليمي مبسط؛ البنية الفعلية وقواعد العمل تختلف من تطبيق لآخر.'},
+{t:'tf',q:'٦. تقتصر وظيفة الواجهة الأمامية على إرسال البيانات دون القدرة على عرض أي نصوص للمستخدم.',v:false,
+fb:'عرض النصوص والمحتوى هو أول وظائف الواجهة الأمامية؛ والإرسال جزء من وظيفتها لا كلها.'},
+{t:'tf',q:'٧. يتيح نموذج الطبقات الثلاث لفريق الواجهة الأمامية تطوير الشاشات دون الحاجة لإعادة كتابة قاعدة البيانات.',v:true,
+fb:'هذا أثر فصل المسؤوليات: تطوير مستقل لكل طبقة.'},
+{t:'mcq',q:'١. في موقع حجز تذاكر القطارات، ما الطبقة المسؤولة عن تخزين قائمة المقاعد المتبقية؟',o:['شاشة الحجز','الواجهة الأمامية','متصفح العميل','قاعدة البيانات'],c:3,
+fb:'المقاعد المتبقية بيانات تُخزَّن وتُدار في طبقة البيانات.'},
+{t:'mcq',q:'٢. المهمة التي تقوم بها «الواجهة الخلفية» فور استلام بيانات تسجيل دخول جديدة هي:',o:['مطابقة البيانات مع السجلات المحفوظة والتأكد من صحة كلمة المرور','رسم خلفية الصفحة','إغلاق شاشة الحاسوب','عرض مربع النص'],c:0,
+fb:'التحقق من الهوية وكلمة المرور قاعدة عمل على الخادم.'},
+{t:'mcq',q:'٣. أي الطبقات التالية مسؤولة عن تقديم تجربة بصرية سهلة الاستخدام وتلقي نقرات القارئ؟',o:['الواجهة الأمامية','الواجهة الخلفية','قاعدة البيانات','خادم التطبيقات'],c:0,
+fb:'التجربة البصرية والنقرات شأن الواجهة الأمامية.'},
+{t:'mcq',q:'٤. يتم استرجاع النتائج المطلوبة من قاعدة البيانات وإعادة صياغتها لتناسب العرض بواسطة:',o:['أسلاك التوصيل','شاشة العميل','الواجهة الخلفية','الواجهة الأمامية'],c:2,
+fb:'الخلفية تستعلم ثم تُعيد صياغة النتائج وترسلها للأمامية للعرض.'},
+{t:'mcq',q:'٥. في تطبيق الخرائط على الويب، حفظ الإحداثيات الجغرافية للمدن يقع ضمن مسؤولية:',o:['الواجهة الأمامية','قاعدة البيانات','لوحة المفاتيح','الواجهة الخلفية'],c:1,
+fb:'الإحداثيات بيانات مكانية دائمة تُخزَّن في طبقة البيانات.'},
+{t:'mcq',q:'٦. ما الفارق الجوهري بين الواجهة الأمامية والواجهة الخلفية لتطبيق الويب؟',o:['الأمامية للتخزين والخلفية للعرض','الأمامية تعمل على خادم الشركة والخلفية على المتصفح','الأمامية للعرض والتفاعل على المتصفح، والخلفية للمعالجة والتحكم على الخادم','لا يوجد أي فارق وظيفي بينهما'],c:2,
+fb:'مكان التشغيل والوظيفة هما الفارق: متصفح/عرض مقابل خادم/معالجة. الخيار الثاني يعكس الحقيقة.'},
+{t:'mcq',q:'٧. في منصات التجارة، عملية إرسال أمر الشراء إلى بوابة الدفع البنكية تُعد من اختصاص:',o:['الواجهة الأمامية','بطاقة الائتمان البلاستيكية','الواجهة الخلفية','شاشة المتجر'],c:2,
+fb:'التواصل مع بوابة الدفع وتحقق المبالغ يُدار على الخادم لأسباب أمنية.'},
+{t:'open',q:'السؤال المقالي: قارن بين «الواجهة الأمامية» و«الواجهة الخلفية» من حيث: مكان التشغيل الفعلي، والوظيفة الأساسية لكل منهما في تطبيق الويب.',
+a:`<div><b>مكان التشغيل:</b> الواجهة الأمامية تعمل في متصفح المستخدم على جهازه؛ والواجهة الخلفية تعمل على خادم مزود الخدمة.</div>
+<div><b>الوظيفة الأساسية للأمامية:</b> عرض الشاشات والمحتوى واستقبال إجراءات المستخدم (نقر، كتابة، اختيار) وإرسال الطلبات.</div>
+<div><b>الوظيفة الأساسية للخلفية:</b> معالجة الطلبات، وتطبيق قواعد العمل، والتحقق من الهوية والصلاحيات، والتواصل مع قاعدة البيانات، وتجهيز النتائج.</div>
+<div><b>العلاقة:</b> الأمامية لا تصل إلى البيانات مباشرة، والخلفية لا تعرض شيئًا للمستخدم بنفسها؛ فالعمل يقوم على تبادل منظم للطلبات والاستجابات بينهما.</div>
+<div><b>لماذا الفصل:</b> الأمان (إخفاء منطق العمل والبيانات)، والصيانة المستقلة، وإمكان استخدام الخلفية نفسها لعدة واجهات.</div>`}
+]},
+{k:'m4',title:'النموذج الرابع · 7 صح/خطأ + 7 اختيار + مقالي',note:'مستوى التفكير النقدي وحل المشكلات.',items:[
+{t:'tf',q:'١. حدوث بطء في استجابة قاعدة البيانات قد يؤدي لتأخر ظهور النتائج للمستخدم على الواجهة الأمامية.',v:true,
+fb:'الأمامية تعرض ما يصلها؛ فإذا تأخرت القاعدة تأخرت النتيجة على الشاشة.'},
+{t:'tf',q:'٢. تختص الواجهة الأمامية بتشفير كلمات المرور داخل أقراص التخزين المركزية للشركة.',v:false,
+fb:'التشفير والحفظ على الخادم/القاعدة، لا في المتصفح.'},
+{t:'tf',q:'٣. يعتمد تطبيق الويب على نموذج تبادل منظم للطلبات والاستجابات بين طبقاته المختلفة.',v:true,
+fb:'كل خطوة طلب واستجابة: من الشاشة إلى الخادم إلى القاعدة وبالعكس.'},
+{t:'tf',q:'٤. يُعتبر تطبيق الويب غير قادر على العمل إذا تم تثبيته كبرنامج مستقل على الهاتف المحمول.',v:false,
+fb:'بعض تطبيقات الويب تسمح بالتثبيت، وبعضها يعمل كتطبيق مستقل، وذلك لا يلغي كونه تطبيق ويب.'},
+{t:'tf',q:'٥. تضمن بنية الطبقات الثلاث عزل منطق العمليات عن واجهة المستخدم مما يرفع من جودة النظام.',v:true,
+fb:'العزل يحمي المنطق من التلاعب ويسهّل الصيانة والاختبار.'},
+{t:'tf',q:'٦. إذا تعطلت الواجهة الخلفية، تستطيع الواجهة الأمامية جلب البيانات من قاعدة البيانات بمفردها.',v:false,
+fb:'الأمامية لا تملك صلاحية الوصول إلى القاعدة ولا تعرف استعلاماتها؛ تعطّل الخلفية يوقف جلب البيانات.'},
+{t:'tf',q:'٧. يمثل نموذج الطبقات الثلاث إطارًا تعليميًا وتصميميًا مرنًا قد يختلف تطبيقه في المشاريع المعقدة.',v:true,
+fb:'هو نموذج مبسط للفهم، وقد تختلف البنية الفعلية في الأنظمة الكبيرة.'},
+{t:'mcq',q:'١. واجه مستخدم مشكلة: «الصفحة تفتح وتظهر الأزرار بوضوح، لكن عند الضغط على زر البحث لا تظهر نتائج»؛ السبب الأرجح للخلل هو:',o:['عطل في الواجهة الخلفية أو في الاتصال بقاعدة البيانات','تلف كامل في شاشة المستخدم','انقطاع كابل الشاشة','حذف الواجهة الأمامية من المتصفح'],c:0,
+fb:'الصفحة ظهرت، فالأمامية تعمل؛ الخلل في الحلقة التالية: الخلفية أو القاعدة.'},
+{t:'mcq',q:'٢. أي الأجزاء الآتية يمثل حلقة الوصل المباشرة التي تستقبل طلب المتصفح وتتعامل مع قواعد البيانات؟',o:['بطاقات الذاكرة','الواجهة الخلفية','الواجهة الأمامية','شاشات اللمس'],c:1,
+fb:'الخلفية هي الوسيط الذي يستقبل الطلب ويستعلم من القاعدة.'},
+{t:'mcq',q:'٣. عملية فرز وتحديد المنشورات التي ستظهر في الخط الزمني لمستخدم معين بناءً على اهتماماته تتم في:',o:['الواجهة الأمامية','شاشة الهاتف','الواجهة الخلفية','قاعدة البيانات فقط'],c:2,
+fb:'الفرز والترتيب قاعدة عمل تُنفَّذ في الخلفية، ثم تُقرأ البيانات اللازمة من القاعدة.'},
+{t:'mcq',q:'٤. المسؤول عن حفظ بيانات ومعلومات ملايين الأغاني وقوائم التشغيل في تطبيقات الموسيقى هو:',o:['مكبرات الصوت','الواجهة الأمامية','متصفح الويب','طبقة قاعدة البيانات'],c:3,
+fb:'الحفظ المنظم للبيانات = طبقة البيانات.'},
+{t:'mcq',q:'٥. عند تصميم تطبيق ويب لبنك، أين يجب وضع الكود المسؤول عن خصم المبالغ المالية من الحسابات؟',o:['في الواجهة الخلفية لضمان الأمان والتحقق الصارم','في الواجهة الأمامية لتسريع التحويل','داخل كابل الإنترنت','في متصفح العميل'],c:0,
+fb:'أي منطق مالي يوضع على الخادم؛ في المتصفح يصبح قابلًا للتلاعب.'},
+{t:'mcq',q:'٦. استقبال اختيارات المستخدم في نماذج الاستبيانات الإلكترونية وإرسالها للخادم يمثل دور:',o:['الواجهة الأمامية','وحدة المعالجة المركزية للخادم','قاعدة البيانات','خادم البريد'],c:0,
+fb:'استقبال الإدخال وإرساله = أمامية؛ ما بعد الخادم معالجة وتخزين.'},
+{t:'mcq',q:'٧. أي العبارات التالية تصف التفاعل السليم بين طبقات تطبيق الويب عند طلب صفحة جديدة؟',o:['المتصفح يرسل طلبًا للواجهة الخلفية، تستعلم من قاعدة البيانات وتُعيد النتائج ثم تعرضها الواجهة الأمامية','قاعدة البيانات ترسل مباشرة للشاشة دون خادم','الواجهة الأمامية تعالج وتخزن البيانات محليًا دون اتصال','الواجهة الخلفية تعرض الشاشات مباشرة للمستخدم'],c:0,
+fb:'الطلب يمر بالترتيب: متصفح ← خلفية ← قاعدة، ثم يعود بالطريق نفسه للعرض.'},
+{t:'open',q:'السؤال المقالي: ترغب إحدى المكتبات الإلكترونية في إنشاء تطبيق ويب للكتب؛ صمّم توزيعًا مناسبًا للمهام بين (الواجهة الأمامية، الواجهة الخلفية، قاعدة البيانات) يشمل: البحث عن كتاب، وتخزين بيانات الكتب، والتحقق من اشتراك القارئ.',
+a:`<div><b>الواجهة الأمامية:</b> شاشة البحث وحقل إدخال اسم الكتاب أو المؤلف، وعرض نتائج البحث وصفحة الكتاب، واستقبال طلب الاقتراض أو القراءة وإرساله للخادم.</div>
+<div><b>الواجهة الخلفية:</b> استقبال طلب البحث وبناء الاستعلام المناسب، والتحقق من اشتراك القارئ وصلاحيته قبل السماح بالقراءة، وتجهيز النتائج وإرسالها للواجهة، وتسجيل عمليات الاقتراض.</div>
+<div><b>قاعدة البيانات:</b> تخزين بيانات الكتب (العنوان، المؤلف، التصنيف، النسخ المتاحة) وبيانات القراء واشتراكاتهم وسجل الاستعارات، وتوفيرها عند الاستعلام.</div>
+<div><b>التبرير:</b> البحث والتحقق قواعد عمل تُنفَّذ في الخلفية لا في المتصفح، وبيانات الكتب والاشتراكات تُحفظ في القاعدة، والعرض والتفاعل من شأن الأمامية — وهذا ما يجعل النظام آمنًا وقابلًا للصيانة.</div>`}
+]}
+);
+
+F.te=teInit;
+route();
+})();
+</script>
+</body></html>
