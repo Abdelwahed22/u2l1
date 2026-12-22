@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ٥ · الدرس 5-3: البيانات المفتوحة وواجهات برمجة التطبيقات — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني الثانوي. الدرس 5-3 البيانات المفتوحة وواجهات برمجة التطبيقات: المصادر الموثوقة، الوصول عبر API، شروط الاستخدام والإشارة إلى المصدر.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start;gap:8px}
+.era{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.9}
+.era dl{margin:0;display:grid;gap:4px}
+.era dt{font-weight:700;font-family:var(--f-d);font-size:.92rem;color:var(--accent)}
+.era dd{margin:0 0 6px}
+@media (max-width:560px){
+ .q .row{flex-wrap:wrap}
+ .q .row>span{flex:1 1 100%;min-width:0}
+ .q .row select.inp,.q .row input.inp{max-width:100%;width:100%}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u4l1"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main>
+<section class="view" id="v-intro" hidden>
+ <div class="vh"><p class="kicker">Open Data &amp; APIs</p><h1>البيانات المفتوحة وواجهات برمجة التطبيقات</h1>
+ <p class="lead">توجد مصادر كثيرة توفر بيانات مفيدة بشروط تسمح بإعادة استخدامها. لكن الإتاحة العامة أو المجانية وحدها لا تجعل البيانات مفتوحة؛ فالانفتاح يتطلب ترخيصًا أو شروطًا واضحة تسمح بالوصول وإعادة الاستخدام وإعادة التوزيع.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أهداف التعلم</h3>
+  <ul>
+   <li>شرح مفهوم البيانات المفتوحة، مع تحديد أهم المصادر الموثوقة لها.</li>
+   <li>وصف كيفية الحصول على البيانات عبر واجهة برمجة التطبيقات (API)، وشرح أهمية شروط الاستخدام وذكر المصدر.</li>
+  </ul>
+  <h3>المفاهيم الأساسية</h3>
+  <p class="muted">البيانات المفتوحة · World Bank Open Data / UN Data / Kaggle · واجهة برمجة التطبيقات (API) ونقطة النهاية (endpoint) · JSON · شروط الاستخدام · الإشارة إلى المصدر</p>
+ </div>
+ <aside class="panel"><h3>السؤال الرئيس</h3>
+  <p>من أين تأتي البيانات المفتوحة الموثوقة، وكيف تجلبها البرامج، وما القواعد التي تحكم استخدامها؟</p>
+  <p class="try"><b>لاحظ:</b> قد يكون الوصول بالتنزيل أو عبر API أو بطريقة أخرى، ولكل مجموعة بيانات شروط استخدام يجب اتباعها ومصدر يجب الإشارة إليه.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات</h1><p class="lead">مصطلحات الدرس كما وردت في الكتاب.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead>
+  <tbody>
+   <tr><th>البيانات المفتوحة</th><td>بيانات عامة متاحة لإعادة الاستخدام، بشروط أو ترخيص واضح يسمح بالوصول وإعادة الاستخدام وإعادة التوزيع.</td></tr>
+   <tr><th>واجهة برمجة التطبيقات (API)</th><td>مجموعة قواعد تتيح لبرنامج أن يطلب بيانات أو وظائف من برنامج أو خدمة أخرى.</td></tr>
+   <tr><th>نقطة النهاية (Endpoint)</th><td>عنوان أو مسار محدد في API يستقبل نوعًا معينًا من الطلبات.</td></tr>
+   <tr><th>JSON</th><td>صيغة نصية شائعة لتمثيل البيانات المهيكلة باستخدام كائنات ومصفوفات وقيم مختلفة.</td></tr>
+   <tr><th>شروط الاستخدام</th><td>القواعد المحددة لكل مجموعة بيانات.</td></tr>
+   <tr><th>الإشارة إلى المصدر</th><td>المزوّد، والاسم، والتاريخ، وعنوان URL.</td></tr>
+  </tbody>
+ </table></div></div>
+</section>
+
+<section class="view" id="v-sources" hidden>
+ <div class="vh"><p class="kicker">Sources</p><h1>مصادر البيانات المفتوحة</h1><p class="lead">أمثلة على بوابات ومنصات يمكن أن توفر بيانات مفيدة، مع ضرورة تقييم كل مجموعة وشروطها.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>اضغط على المزوّد</h3>
+  <div class="flow" id="src" role="group" aria-label="مصادر البيانات المفتوحة"></div>
+  <div class="era" id="srcd" aria-live="polite"></div>
+ </div>
+ <aside class="panel"><h3>قبل أن تستخدم أي مجموعة</h3>
+  <p>تحقق من أربعة أمور: المصدر وجودته، وطريقة الوصول، والترخيص أو شروط الاستخدام، ومدى مناسبة البيانات لسؤال التحليل.</p>
+  <p class="muted">قد تنشر الجهات الحكومية والمنظمات والباحثون والشركات بيانات مفتوحة، لكن الترخيص والجودة والتعريفات تختلف من مجموعة إلى أخرى.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-api" hidden>
+ <div class="vh"><p class="kicker">API</p><h1>الوصول عبر واجهة برمجة التطبيقات</h1><p class="lead">قد توفر API وصولًا برمجيًا إلى بيانات أو وظائف؛ ومدى حداثة البيانات يعتمد على الخدمة.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>تسلسل الحصول على البيانات</h3>
+  <div class="flow" id="apiFlow" role="group" aria-label="خطوات استدعاء واجهة برمجة التطبيقات"></div>
+  <div class="era" id="apid" aria-live="polite"></div>
+ </div>
+ <aside class="panel"><h3>توقف وفكّر</h3>
+  <p>في استدعاء واجهة برمجة التطبيقات، من الذي يرسل الطلب ومن الذي يعيد البيانات؟</p>
+  <details><summary>اعرض الإجابة</summary><p>العميل (البرنامج) يرسل طلبًا إلى نقطة النهاية، والخادم يعالج الطلب ثم يعيد استجابة قد تحتوي على بيانات أو رسالة خطأ.</p></details>
+  <p class="muted">لا يلغي الوصول عبر API شروط الاستخدام أو الترخيص؛ اتبع حدود الطلبات وسياسات الخدمة.</p>
+ </aside></div>
+ <div class="panel"><h3>شكل الاستجابة (JSON)</h3>
+  <pre style="overflow:auto;direction:ltr;text-align:left;background:var(--surface2);padding:12px;border-radius:12px;font-size:.85rem">{"country": "Egypt", "indicator": "internet_users_pct", "year": 2024, "value": 72.2}</pre>
+  <p class="muted">JSON صيغة نصية شائعة لتمثيل البيانات المهيكلة باستخدام كائنات ومصفوفات وقيم مختلفة. تدعمها لغات وأدوات كثيرة، لكنها ليست الصيغة الوحيدة التي قد تستخدمها API.</p>
+ </div>
+
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-5-3-p22.png" alt="شكل 5.3.1 — استرجاع البيانات عبر واجهة برمجة التطبيقات (API): الطلب والاستجابة" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 5.3.1 — استرجاع البيانات عبر واجهة برمجة التطبيقات (API): الطلب والاستجابة</b><br>يوضح الشكل العميل يرسل طلبًا إلى نقطة نهاية، والخادم يعيد استجابة قد تكون JSON أو رسالة خطأ.</figcaption></figure>
+</section>
+
+<section class="view" id="v-licence" hidden>
+ <div class="vh"><p class="kicker">Terms &amp; Attribution</p><h1>الاستخدام والإشارة إلى المصدر</h1><p class="lead">استخدم البيانات بمسؤولية وأشر إلى مصدرها.</p></div>
+ <div class="panel">
+  <p>للبيانات المفتوحة ترخيص أو شروط تحدد ما يسمح به عند الوصول إليها وإعادة استخدامها وإعادة توزيعها؛ لذلك يجب قراءة الشروط الخاصة بالمجموعة قبل الاستخدام. واستخدم البيانات وفق الترخيص، وانسبها إلى المصدر بالطريقة المطلوبة.</p>
+  <p>وقد يتضمن الإسناد أو الاستشهاد: الجهة الناشرة، واسم مجموعة البيانات، والإصدار أو تاريخ التحديث أو الوصول، ورابط المصدر، وفق متطلبات الجهة ومعيار الاستشهاد.</p>
+  <p class="muted"><b>مهم:</b> لا يثبت ذكر المصدر وحده موثوقية البيانات، لكنه يساعد الآخرين على العثور عليها وتقييمها ومراجعة التحليل. وتظل جودة البيانات والمنهج بحاجة إلى تقييم مستقل.</p>
+  <h3>جرّب: فحص سريع قبل الاستخدام</h3>
+  <div class="qwrap" id="chk" style="display:grid;gap:10px"></div>
+ </div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Book Questions</p><h1>أسئلة الكتاب</h1><p class="lead">كل أسئلة الدرس من كتاب الوزارة — توقف وفكّر، المثال المحلول، تدرب، فكر كمهندس، وتمارين — بتصحيح فوري وإجابة معلَّلة.</p></div>
+ <div id="qb"></div>
+</section>
+
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Model Exams</p><h1>نماذج الامتحان</h1><p class="lead">أربعة نماذج على الدرس في المستويات الأربعة: العام والمتوسط، الفهم والتطبيق، التحليل والمقارنة، والتفكير النقدي — كل نموذج ٧ صح/خطأ و٧ اختيار وسؤال مقالي، بإجابة معلَّلة لكل سؤال.</p></div>
+ <div id="ex"></div>
+</section>
+</main>
+<script>
+const PAPERS=[
+{k:'p1',title:'النموذج الأول · المستوى العام والمتوسط',note:'أسئلة مباشرة على مفاهيم الدرس.',items:[
+{t:'tf',q:'١. البيانات المفتوحة بيانات عامة متاحة لإعادة الاستخدام بشروط واضحة.',v:true,fb:'من تعريف الكتاب: الإتاحة مع ترخيص أو شروط تسمح بالوصول وإعادة الاستخدام وإعادة التوزيع.'},
+{t:'tf',q:'٢. الإتاحة المجانية وحدها تجعل البيانات مفتوحة.',v:false,fb:'الانفتاح يتطلب ترخيصًا أو شروطًا واضحة، لا مجرد الإتاحة.'},
+{t:'tf',q:'٣. World Bank Open Data ينشر إحصاءات عن الاقتصاد والسكان والتعليم والصحة لدول العالم.',v:true,fb:'من جدول مصادر البيانات المفتوحة.'},
+{t:'tf',q:'٤. UN Data تنشر إحصاءات دولية عن الأمم المتحدة والوكالات التابعة لها.',v:true,fb:'من جدول المصادر.'},
+{t:'tf',q:'٥. واجهة برمجة التطبيقات (API) مجموعة قواعد تتيح لبرنامج أن يطلب بيانات أو وظائف من خدمة أخرى.',v:true,fb:'هذا تعريف الكتاب لـ API.'},
+{t:'tf',q:'٦. JSON هي الصيغة الوحيدة التي تستخدمها واجهات برمجة التطبيقات.',v:false,fb:'JSON شائعة لكنها ليست الصيغة الوحيدة التي قد تستخدمها API.'},
+{t:'tf',q:'٧. لا يثبت ذكر المصدر وحده موثوقية البيانات.',v:true,fb:'من الكتاب: الإسناد يساعد على العثور والتقييم، والجودة تحتاج تقييمًا مستقلًا.'},
+{t:'mcq',q:'١. نقطة النهاية (Endpoint) في API هي:',o:['أ) اسم المستخدم','ب) عنوان أو مسار محدد يستقبل نوعًا معينًا من الطلبات','ج) صيغة البيانات','د) ترخيص المجموعة'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> هذا تعريف الكتاب لنقطة النهاية.'},
+{t:'mcq',q:'٢. الصيغة النصية الشائعة لتمثيل البيانات المهيكلة بكائنات ومصفوفات تسمى:',o:['أ) JSON','ب) API','ج) Endpoint','د) URL'],c:0,ex:'الإجابة: (أ). JSON صيغة نصية لتمثيل البيانات المهيكلة.'},
+{t:'mcq',q:'٣. من يرسل الطلب في استدعاء API؟',o:['أ) الخادم','ب) العميل (البرنامج)','ج) المزوّد','د) الترخيص'],c:1,ex:'الإجابة: (ب). العميل يرسل الطلب إلى نقطة النهاية، والخادم يعيد الاستجابة.'},
+{t:'mcq',q:'٤. المنصة التي تُنظَّم عليها مسابقات تحليل البيانات هي:',o:['أ) UN Data','ب) World Bank Open Data','ج) Kaggle','د) JSON'],c:2,ex:'الإجابة: (ج). Kaggle منصة مسابقات تحليل البيانات.'},
+{t:'mcq',q:'٥. شروط الاستخدام تعني:',o:['أ) القواعد المحددة لكل مجموعة بيانات','ب) سرعة الاتصال','ج) صيغة الملف','د) اسم المزوّد'],c:0,ex:'الإجابة: (أ). شروط الاستخدام هي القواعد المحددة لكل مجموعة.'},
+{t:'mcq',q:'٦. الإشارة إلى المصدر تتضمن عادةً:',o:['أ) المزوّد والاسم والتاريخ وعنوان URL','ب) كلمة المرور','ج) عدد الصفحات','د) نوع الجهاز'],c:0,ex:'الإجابة: (أ). من مصطلحات الدرس.'},
+{t:'mcq',q:'٧. الوصول عبر API بالنسبة لشروط الاستخدام:',o:['أ) يلغيها','ب) لا يلغيها، ويجب اتباع حدود الطلبات وسياسات الخدمة','ج) يجعلها اختيارية','د) يمنع الاستشهاد'],c:1,ex:'الإجابة: (ب). من الكتاب: لا يلغي الوصول عبر API شروط الاستخدام أو الترخيص.'},
+{t:'open',q:'السؤال المقالي: عرّف البيانات المفتوحة واذكر مصدرين موثوقين لها، ثم اشرح خطوات الحصول على البيانات عبر API. [٦ درجات]',a:'<ul><li><b>التعريف:</b> بيانات عامة متاحة لإعادة الاستخدام بترخيص أو شروط واضحة تسمح بالوصول وإعادة الاستخدام وإعادة التوزيع.</li><li><b>مصدران:</b> World Bank Open Data لإحصاءات الدول، و UN Data لإحصاءات الأمم المتحدة.</li><li><b>خطوات API:</b> يرسل العميل طلبًا إلى نقطة النهاية، ثم يعالج الخادم الطلب ويعيد استجابة (بيانات أو رسالة خطأ) بصيغة تحددها الخدمة، ثم يقرأ البرنامج الاستجابة ويستخدم البيانات أو يعالج الخطأ.</li><li><b>القواعد:</b> التحقق من الترخيص وشروط الاستخدام والإشارة إلى المصدر.</li></ul>'}
+]},
+{k:'p2',title:'النموذج الثاني · مستوى الفهم والتطبيق',note:'تطبيق المفاهيم على مواقف.',items:[
+{t:'tf',q:'١. قبل استخدام بيانات مفتوحة يجب التحقق من المصدر وطريقة الوصول والترخيص وملاءمة البيانات للسؤال.',v:true,fb:'هذه الأمور الأربعة يذكرها الكتاب.'},
+{t:'tf',q:'٢. جودة النتيجة تعتمد فقط على جودة البيانات لا على طريقة التحليل.',v:false,fb:'جودة النتيجة تعتمد أيضًا على جودة البيانات، ولا تنفصل عن المنهج.'},
+{t:'tf',q:'٣. يمكن للبرنامج إرسال الطلب مباشرة إلى API بدل تنفيذ الخطوات يدويًا في صفحة ويب.',v:true,fb:'من الكتاب، وهذا يساعد على تكرار الطلبات ومعالجة النتائج آليًا.'},
+{t:'tf',q:'٤. مدى حداثة البيانات في API لا يعتمد على الخدمة.',v:false,fb:'مدى الحداثة يعتمد على الخدمة.'},
+{t:'tf',q:'٥. الإشارة إلى المصدر تتيح للآخرين العثور على البيانات وتقييمها ومراجعة التحليل.',v:true,fb:'من الكتاب في فوائد الإسناد.'},
+{t:'tf',q:'٦. يمكن الحصول على بيانات لبحوث التعلم الآلي من Kaggle.',v:true,fb:'من استخدامات Kaggle في الدرس.'},
+{t:'tf',q:'٧. كل مجموعات البيانات المفتوحة لها الشروط نفسها.',v:false,fb:'الترخيص والجودة والتعريفات تختلف من مجموعة إلى أخرى.'},
+{t:'mcq',q:'١. مشروع يحتاج إحصاءات رسمية عن السكان والتعليم في عدة دول؛ أنسب مصدر:',o:['أ) منشور على وسائل التواصل','ب) World Bank Open Data','ج) مدونة شخصية','د) تعليقات مستخدمين'],c:1,ex:'الإجابة: (ب). بوابة تنشر إحصاءات عن الاقتصاد والسكان والتعليم والصحة لدول العالم.'},
+{t:'mcq',q:'٢. برنامج يريد تحديث بياناته تلقائيًا كل يوم؛ الأنسب:',o:['أ) تنزيل يدوي كل يوم','ب) استدعاء API ضمن حدود الخدمة','ج) نسخ الجداول يدويًا','د) طلب البيانات بالبريد'],c:1,ex:'الإجابة: (ب). API يتيح تكرار الطلبات ومعالجة النتائج آليًا.'},
+{t:'mcq',q:'٣. عند نشر رسم بياني من بيانات البنك الدولي في تقرير عام، يجب:',o:['أ) حذف اسم المصدر','ب) اتباع الترخيص والإشارة إلى المصدر بالطريقة المطلوبة','ج) تغيير الأرقام','د) بيع البيانات'],c:1,ex:'الإجابة: (ب). الاستخدام وفق الترخيص والإسناد شرط أساسي.'},
+{t:'mcq',q:'٤. أي العناصر التالية ليس من عناصر الإشارة إلى المصدر عادةً؟',o:['أ) الجهة الناشرة','ب) اسم مجموعة البيانات','ج) تاريخ الوصول أو التحديث','د) كلمة مرور حسابك'],c:3,ex:'الإجابة: (د). كلمة المرور ليست عنصر إسناد.'},
+{t:'mcq',q:'٥. استجابة API جاءت برسالة خطأ؛ التصرف السليم:',o:['أ) تجاهلها','ب) التعامل مع الخطأ بحسب الحالة','ج) تكرار الطلب بلا حدود','د) حذف البرنامج'],c:1,ex:'الإجابة: (ب). الكتاب: يقرأ البرنامج الاستجابة ثم يستخدم البيانات أو يتعامل مع الخطأ بحسب الحالة.'},
+{t:'mcq',q:'٦. «إحصاءات دولية تنشرها الأمم المتحدة والوكالات التابعة لها» تصف:',o:['أ) UN Data','ب) Kaggle','ج) JSON','د) endpoint'],c:0,ex:'الإجابة: (أ). UN Data.'},
+{t:'mcq',q:'٧. ما الذي يجعل البيانات «مفتوحة» وليس فقط «متاحة»؟',o:['أ) كونها مجانية','ب) وجود ترخيص أو شروط واضحة تسمح بالوصول وإعادة الاستخدام وإعادة التوزيع','ج) كونها على الإنترنت','د) حجمها الكبير'],c:1,ex:'الإجابة: (ب). هذا هو الفرق الذي يقرره الدرس.'},
+{t:'open',q:'السؤال المقالي: طلب منك زميل بيانات عن سكان ثلاث دول لبحثه، فأرسل له رابطًا لبيانات وجدها في منشور. اذكر ما كان يجب التحقق منه قبل استخدامها، وكيف تحصل على بيانات أوثق. [٦ درجات]',a:'<ul><li><b>التحقق:</b> المصدر وجودته، وطريقة الوصول، والترخيص أو شروط الاستخدام، ومدى ملاءمة البيانات للسؤال.</li><li><b>الملاءمة:</b> فحص تعريف المؤشر وتاريخ التحديث والفترة الزمنية، لأن التعريفات تختلف بين المصادر.</li><li><b>المصدر الأوثق:</b> بوابة مثل World Bank Open Data أو UN Data بدل منشور غير معروف المصدر.</li><li><b>الاستخدام:</b> الالتزام بالترخيص والإشارة إلى المصدر: الجهة الناشرة واسم المجموعة وتاريخ الوصول والرابط.</li><li><b>الحدود:</b> الإسناد لا يثبت الموثوقية، فتبقى جودة البيانات والمنهج بحاجة إلى تقييم.</li></ul>'}
+]},
+{k:'p3',title:'النموذج الثالث · مستوى التحليل والمقارنة',note:'مقارنة المصادر وطرق الوصول.',items:[
+{t:'tf',q:'١. التنزيل المباشر والوصول عبر API طريقتان مختلفتان للحصول على البيانات المفتوحة.',v:true,fb:'الكتاب: قد يكون الوصول بالتنزيل أو عبر API أو بطريقة أخرى.'},
+{t:'tf',q:'٢. تكرار الطلبات آليًا عبر API لا يحتاج مراعاة حدود الخدمة.',v:false,fb:'يجب اتباع حدود الطلبات وسياسات الخدمة.'},
+{t:'tf',q:'٣. التعريفات والفترات الزمنية تؤثر في إمكانية المقارنة الدولية بين مؤشرات الدول.',v:true,fb:'من الكتاب: المقارنات الدولية تحتاج تعريفات وفترات مناسبة.'},
+{t:'tf',q:'٤. وجود البيانات على منصة مشهورة يكفي للحكم بجودتها دون فحص.',v:false,fb:'الترخيص والجودة والتعريفات تختلف من مجموعة إلى أخرى، والفحص لازم.'},
+{t:'tf',q:'٥. JSON تدعمها لغات وأدوات كثيرة.',v:true,fb:'من الكتاب في وصف JSON.'},
+{t:'tf',q:'٦. الإشارة إلى المصدر جزء من الالتزام بالترخيص ومعيار الاستشهاد.',v:true,fb:'من الكتاب في قسم الاستخدام والإشارة.'},
+{t:'tf',q:'٧. API مناسبة عندما يحتاج البرنامج إلى نتائج متكررة ومعالجة آلية.',v:true,fb:'الكتاب يذكر أن API تساعد على تكرار الطلبات ومعالجة النتائج آليًا.'},
+{t:'mcq',q:'١. مقارنة بين تنزيل ملف ووصول عبر API: أي العبارات أدق؟',o:['أ) كلاهما لا يخضع لشروط','ب) التنزيل مناسب للاستخدام اليدوي لمرة واحدة، وAPI أنسب للتحديث الآلي المتكرر','ج) API أسرع دائمًا','د) التنزيل لا يحتاج ترخيصًا'],c:1,ex:'الإجابة: (ب). لكل طريقة موضعها، والاثنان يخضعان للشروط.'},
+{t:'mcq',q:'٢. باحثان استخدما مصدرين مختلفين لمؤشر «مستخدمي الإنترنت» وحصلا على نسب متباينة؛ أول ما يفحصه المحلل:',o:['أ) لون الرسم','ب) تعريف المؤشر والفترة الزمنية لكل مصدر','ج) عدد الصفحات','د) اسم الملف'],c:1,ex:'الإجابة: (ب). التعريفات والفترات تختلف، وقد لا تكون قابلة للمقارنة.'},
+{t:'mcq',q:'٣. أي المصادر التالية أنسب لمسابقات تحليل البيانات وتوفير مجموعات بيانات للتعلم الآلي؟',o:['أ) UN Data','ب) World Bank Open Data','ج) Kaggle','د) مدونة شخصية'],c:2,ex:'الإجابة: (ج). Kaggle منصة مسابقات ومجموعات بيانات.'},
+{t:'mcq',q:'٤. ما الفرق بين «متاحة مجانًا» و«مفتوحة» في الدرس؟',o:['أ) لا فرق','ب) المفتوحة تحتاج ترخيصًا أو شروطًا واضحة تسمح بإعادة الاستخدام والتوزيع','ج) المفتوحة أرخص','د) المتاحة أسرع'],c:1,ex:'الإجابة: (ب). الإتاحة وحدها لا تكفي.'},
+{t:'mcq',q:'٥. شركة تريد إعادة توزيع مجموعة بيانات مفتوحة داخل منتج؛ الشرط الأساسي:',o:['أ) قراءة الترخيص والتأكد من السماح بإعادة التوزيع','ب) تغيير الأرقام قليلًا','ج) حذف اسم المصدر','د) استخدام API بدلًا من التنزيل'],c:0,ex:'الإجابة: (أ). الترخيص يحدد ما يسمح به عند إعادة التوزيع.'},
+{t:'mcq',q:'٦. أي العبارات يعبر عن حدود الإسناد؟',o:['أ) الإسناد يثبت الموثوقية','ب) الإسناد يساعد على العثور والتقييم لكنه لا يثبت الجودة','ج) الإسناد يمنع المراجعة','د) الإسناد يكفي بدل الترخيص'],c:1,ex:'الإجابة: (ب). من الكتاب صراحة.'},
+{t:'mcq',q:'٧. عند اختيار مصدر لسؤال عن الوصول إلى الإنترنت في مصر ودول مجاورة، الأهم:',o:['أ) أن تكون الأرقام متاحة حسب الدولة والسنة، وأن تمتد للسنوات العشر الماضية','ب) أن يكون المصدر مشهورًا فقط','ج) أن تكون البيانات بالإنجليزية','د) أن يكون الملف صغيرًا'],c:0,ex:'الإجابة: (أ). الملاءمة للسؤال هي المعيار، كما في فكر كمهندس.'},
+{t:'open',q:'السؤال المقالي: قارن بين الحصول على البيانات المفتوحة بالتنزيل المباشر وبين الحصول عليها عبر API، من حيث الملاءمة والتحديث والقواعد، ثم بيّن أيهما تختار لمشروع يتحدث بياناته أسبوعيًا. [٦ درجات]',a:'<ul><li><b>التنزيل:</b> بسيط ويصلح لاستخدام يدوي لمرة واحدة أو قليل التكرار، لكنه يحتاج إعادة تنزيل عند التحديث.</li><li><b>API:</b> يتيح للبرنامج طلب البيانات مباشرة وتكرار الطلبات ومعالجة النتائج آليًا ضمن حدود الخدمة.</li><li><b>التحديث:</b> يعتمد على الخدمة نفسها؛ فمدى الحداثة يعتمد على الخدمة لا على طريقة الوصول وحدها.</li><li><b>القواعد:</b> لا يلغي الوصول عبر API شروط الاستخدام أو الترخيص، ويجب اتباع حدود الطلبات، والإشارة إلى المصدر في الحالتين.</li><li><b>الاختيار:</b> API للمشروع الأسبوعي، لأنها تجعل التحديث آليًا وقابلًا للتكرار، مع الالتزام بحدود الخدمة.</li></ul>'}
+]},
+{k:'p4',title:'النموذج الرابع · مستوى التفكير النقدي',note:'نقد الاستخدام والاستنتاجات.',items:[
+{t:'tf',q:'١. رسم بياني بلا مصدر يمكن أن يكون صحيحًا، لكن لا يمكن التحقق منه.',v:true,fb:'الإسناد يتيح للآخرين العثور على البيانات وتقييمها ومراجعة التحليل.'},
+{t:'tf',q:'٢. إعادة نشر بيانات مفتوحة دون قراءة الترخيص تصرف مقبول لأن البيانات مجانية.',v:false,fb:'الترخيص يحدد ما يسمح به عند الوصول وإعادة الاستخدام وإعادة التوزيع.'},
+{t:'tf',q:'٣. استدعاء API بكثرة بلا مراعاة حدود الخدمة قد يعرض حسابك للتقيد.',v:true,fb:'يجب اتباع حدود الطلبات وسياسات الخدمة.'},
+{t:'tf',q:'٤. يمكن الوثوق بنتيجة تحليل لمجرد أن بياناته من مصدر حكومي.',v:false,fb:'جودة البيانات والمنهج تحتاج تقييمًا مستقلًا.'},
+{t:'tf',q:'٥. كتابة تعريف المؤشر في التقرير تساعد القارئ على تقييم المقارنة.',v:true,fb:'الملاءمة والتعريفات شرط للمقارنة السليمة.'},
+{t:'tf',q:'٦. الإشارة إلى المصدر تعفيك من الالتزام بشروط الاستخدام.',v:false,fb:'الإسناد واجب مستقل عن الالتزام بالترخيص، ولا يعفي منه.'},
+{t:'tf',q:'٧. الوصول البرمجي للبيانات يجعل التحليل قابلًا للتكرار والمراجعة.',v:true,fb:'تكرار الطلبات ومعالجة النتائج آليًا يدعم إعادة الإنتاج.'},
+{t:'mcq',q:'١. باحث نشر خريطة سكانية بلا مصدر وقال «الأرقام من الإنترنت». المشكلة الأساسية:',o:['أ) الخريطة غير جميلة','ب) لا يمكن التحقق من المصدر ولا تقييم جودة البيانات','ج) استخدامه لغة أجنبية','د) حجم الملف'],c:1,ex:'الإجابة: (ب). بلا مصدر لا يوجد ما يمكن مراجعته.'},
+{t:'mcq',q:'٢. فريق استخدم API بلا قراءة سياسة الخدمة ثم توقف الوصول إليه. السبب الأرجح:',o:['أ) البيانات أصبحت مدفوعة','ب) تجاوز حدود الطلبات أو سياسة الخدمة','ج) انتهى الإنترنت','د) تغيّر اسم الموقع'],c:1,ex:'الإجابة: (ب). الوصول عبر API لا يلغي الشروط وحدود الطلبات.'},
+{t:'mcq',q:'٣. أي العبارات يمثل استدلالًا سليمًا من الدرس؟',o:['أ) المصدر المشهور يكفي','ب) الإسناد شرط للثقة الكاملة','ج) الإسناد ضروري لكنه لا يثبت الجودة، ويبقى تقييم البيانات والمنهج لازمًا','د) البيانات المجانية بلا قواعد'],c:2,ex:'الإجابة: (ج). هذا موقف الكتاب.'},
+{t:'mcq',q:'٤. عند دمج مصدرين لمؤشر واحد بفترتين مختلفتين، أخطر ما يهدد صحة الاستنتاج:',o:['أ) اختلاف الألوان','ب) عدم قابلية الأرقام للمقارنة بسبب اختلاف التعريف والفترة','ج) صغر حجم الملف','د) طول العنوان'],c:1,ex:'الإجابة: (ب). التعريف والفترة يحددان قابلية المقارنة.'},
+{t:'mcq',q:'٥. ما الذي يجعل استخدام البيانات المفتوحة مسؤولًا؟',o:['أ) سرعة التنزيل','ب) التحقق من المصدر والترخيص والملاءمة، ثم الإسناد والالتزام بالشروط','ج) نشر البيانات كما هي بلا إسناد','د) تعديل الأرقام لتوافق الاستنتاج'],c:1,ex:'الإجابة: (ب). هذه خطوات الاستخدام المسؤول في الدرس.'},
+{t:'mcq',q:'٦. أي الحالات التالية يمثل إخلالًا بأمانة التحليل؟',o:['أ) ذكر تاريخ الوصول','ب) حذف مصدر البيانات وتقديم الأرقام كأنها جمعها الباحث','ج) كتابة تعريف المؤشر','د) استخدام API'],c:1,ex:'الإجابة: (ب). حذف الإسناد يمنع التحقق وينسب عمل غيره لنفسه.'},
+{t:'mcq',q:'٧. لماذا يُعد التوثيق الجيد لبيانات مفتوحة جزءًا من جودة التحليل؟',o:['أ) لأنه يجعل الملف أكبر','ب) لأنه يتيح إعادة إنتاج النتائج ومراجعتها','ج) لأنه يسرّع الإنترنت','د) لأنه يلغي الحاجة إلى الترخيص'],c:1,ex:'الإجابة: (ب). التوثيق يجعل التحليل قابلًا للتحقق.'},
+{t:'open',q:'السؤال المقالي: عرض زميلك رسمًا بيانيًا عن البطالة في ثلاث دول، قال إنه «من الإنترنت»، ورفض ذكر المصدر. انقد الموقف من حيث الثقة والتحقق والالتزام، وحدد ما تطلبه منه بالترتيب. [٦ درجات]',a:'<ul><li><b>الثقة:</b> بلا مصدر لا يمكن تقييم جودة البيانات ولا التحقق من الأرقام، فالثقة بلا أساس.</li><li><b>التحقق:</b> نحتاج المصدر، وتاريخ التحديث، وتعريف المؤشر، والفترة الزمنية، وإمكانية الوصول إلى المجموعة الأصلية.</li><li><b>الالتزام:</b> البيانات المفتوحة تخضع لترخيص وشروط، والإشارة إلى المصدر واجب، وليست مجرد مجاملة.</li><li><b>الترتيب:</b> اطلب رابط المصدر، ثم تعريف المؤشر وفترته، ثم شروط استخدامه، ثم إعادة الرسم إن لزم بعد مطابقة الأرقام.</li><li><b>الخلاصة:</b> الإسناد لا يثبت الموثوقية لكنه شرط للتحقق؛ وبدونه لا يصح نشر التحليل.</li></ul>'}
+]}
+];
+
+const QB=[
+{k:'tf1',title:'توقف وفكّر',items:[
+ {t:'open',q:'في استدعاء واجهة برمجة التطبيقات، من الذي يرسل الطلب ومن الذي يعيد البيانات؟',a:'<b>العميل</b> (البرنامج) يرسل الطلب إلى <b>نقطة النهاية</b> في الـ API، و<b>الخادم</b> يعالج الطلب ثم يعيد استجابة قد تحتوي على بيانات أو رسالة خطأ، بصيغة تحددها الخدمة.'}
+]},
+{k:'ex',title:'المثال المحلول — ضع علامة صح أو خطأ',items:[
+ {t:'tf',q:'أ) تنشر World Bank Open Data إحصاءات عن الاقتصاد والسكان والتعليم وما إلى ذلك لدول العالم.',v:true,fb:'صح. هذا وصف الكتاب لهذه البوابة.'},
+ {t:'tf',q:'ب) باستخدام واجهة برمجة التطبيقات، يمكن الحصول على البيانات اللازمة مباشرة دون المرور عبر متصفح.',v:true,fb:'صح. البرنامج يرسل الطلب مباشرة إلى API بدل تنفيذ الخطوات يدويًا في صفحة ويب.'},
+ {t:'tf',q:'جـ) طالما أن البيانات مفتوحة، يمكن استخدامها بحرية دون التحقق من شروط الاستخدام.',v:false,fb:'خطأ. لكل مجموعة بيانات شروط استخدام يجب التحقق منها قبل الاستخدام.'},
+ {t:'tf',q:'د) عند استخدام البيانات، يطلب الإشارة إلى المزوّد، واسم البيانات، وتاريخ الحصول عليها، وعنوان URL، وما إلى ذلك كمصدر.',v:true,fb:'صح. هذا محتوى الإشارة إلى المصدر في الكتاب.'}
+]},
+{k:'map',title:'المثال المحلول — طابق المزوّد',items:[
+ {t:'mcq',q:'١. إحصاءات عن دول العالم:',o:['أ) UN Data','ب) World Bank Open Data','جـ) Kaggle'],c:1,ex:'الإجابة: (ب). World Bank Open Data ينشر إحصاءات عن الاقتصاد والسكان والتعليم والصحة لدول العالم.'},
+ {t:'mcq',q:'٢. بيانات من الأمم المتحدة والوكالات التابعة لها:',o:['أ) UN Data','ب) World Bank Open Data','جـ) Kaggle'],c:0,ex:'الإجابة: (أ). UN Data إحصاءات دولية تنشرها الأمم المتحدة ووكالاتها.'},
+ {t:'mcq',q:'٣. المنصة التي تُجري مسابقات تحليل البيانات:',o:['أ) UN Data','ب) World Bank Open Data','جـ) Kaggle'],c:2,ex:'الإجابة: (جـ). Kaggle منصة تُنظَّم عليها مسابقات لتحليل البيانات.'}
+]},
+{k:'dr1',title:'تدرب ١ — أجب عن الأسئلة التالية',items:[
+ {t:'open',q:'١. ما اسم بوابة البيانات المفتوحة التابعة للبنك الدولي التي تنشر إحصاءات عن الاقتصاد والسكان والتعليم وما إلى ذلك لدول العالم؟',a:'World Bank Open Data.'},
+ {t:'open',q:'٢. ما المصطلح الذي يشير إلى قواعد تفاعل أجزاء البرمجيات مع بعضها البعض، والذي يُستخدم أيضًا على نطاق واسع في خدمات الويب للحصول على البيانات؟',a:'واجهة برمجة التطبيقات (API).'},
+ {t:'open',q:'٣. اذكر مصادر موثوقة للبيانات المفتوحة من الدرس.',a:'World Bank Open Data، و UN Data، و Kaggle — مع تقييم كل مجموعة وشروطها.'}
+]},
+{k:'eng',title:'فكر كمهندس — اختر مصدرًا لمشروعك',items:[
+ {t:'open',q:'لمشروع مدرسي تريد إظهار كيف تغيّر الوصول إلى الإنترنت في مصر خلال السنوات العشر الماضية مقارنة بدولتين مجاورتين. اختر مصدر بيانات مفتوحة وطريقة للحصول عليها بالخطوات الثلاث: افحص مصدرين، حلّل الملاءمة والقواعد، ثم قرر.',a:'<ul><li><b>١. فحص مصدرين:</b> World Bank Open Data و UN Data؛ ولكل منهما ندوّن هل يحتوي فعلًا على أرقام الوصول إلى الإنترنت حسب الدولة والسنة، ومدى حداثة آخر سنة متاحة.</li><li><b>٢. الملاءمة والقواعد:</b> المقارنة بين المصدرين في مدى امتداد البيانات في الماضي، وهل تسمح شروط الاستخدام بإعادة نشر رسم بياني في تقرير عام. وخطورة اختيار المصدر الخاطئ: أرقام غير قابلة للمقارنة أو تعريفات مختلفة للمؤشر تُنتج استنتاجًا مضللًا.</li><li><b>٣. القرار:</b> اختيار مصدر وطريقة وصول (تنزيل أو API) مع تبرير كليهما، ثم كتابة بيانات المصدر وفق متطلبات الترخيص وطريقة الاستشهاد: الجهة الناشرة، واسم المجموعة، وتاريخ الوصول، والرابط.</li></ul>'}
+]},
+{k:'ex2',title:'تمارين ٢ — املأ الفراغات',items:[
+ {t:'fill',q:'لاستخدام البيانات المفتوحة يجب معرفة المصدر وطريقة الوصول وشروط الاستخدام. يمكن العثور على مؤشرات دولية في بوابات مثل (١) مع فحص تعريف المؤشر ومصدره. وقد يوفر المصدر (٢) ليتلقى البرنامج استجابة بصيغة مثل (٣) بحسب الخدمة. ويجب دائمًا التحقق من (٤) الخاصة بالمجموعة، ثم تقديم (٥) إلى المصدر وفق الترخيص ومعيار الاستشهاد.',blanks:[{n:1,a:'World Bank Open Data',alt:['UN Data','بوابة البيانات المفتوحة']},{n:2,a:'API',alt:['واجهة برمجة التطبيقات']},{n:3,a:'JSON'},{n:4,a:'شروط الاستخدام',alt:['الترخيص']},{n:5,a:'الإشارة إلى المصدر',alt:['الاستشهاد','الاسناد']}]}
+]},
+{k:'ex3',title:'تمارين ٣ — اختر الإجابة الصحيحة',items:[
+ {t:'mcq',q:'١. اختر الخيار الذي يصف Kaggle بأكبر قدر من الدقة.',o:['أ) بوابة يديرها البنك الدولي تنشر إحصاءات لدول العالم.','ب) موقع لإحصاءات الدولية تديره الأمم المتحدة.','جـ) منصة تُجري مسابقات تحليل البيانات، تُتاح فيها مجموعات بيانات في مجالات متنوعة للعموم.','د) نظام يسجل تلقائيًا سجلات تصفح المواقع الإلكترونية.'],c:2,ex:'الإجابة: (جـ). هذا وصف الكتاب لـ Kaggle.'},
+ {t:'mcq',q:'٢. اختر الخيار الذي لا يُعد وصفًا مناسبًا للإشارة إلى المصدر.',o:['أ) الإشارة إلى المصدر تثبت وحدها موثوقية البيانات.','ب) الإشارة تشمل الجهة الناشرة واسم المجموعة وتاريخ الوصول ورابط المصدر.','جـ) الإشارة تساعد الآخرين على العثور على البيانات وتقييمها ومراجعة التحليل.','د) الإشارة جزء من الالتزام بشروط الترخيص.'],c:0,ex:'الإجابة: (أ). <b>السبب:</b> الكتاب صريح: لا يثبت ذكر المصدر وحده موثوقية البيانات، لكنه يساعد الآخرين على العثور عليها وتقييمها. <b>ولماذا البقية خطأ:</b> الثلاثة الأخرى أوصاف صحيحة للإسناد.'}
+]},{k:'apply',title:'طبق ما تعلمته — تطبيق الطقس',items:[
+ {t:'open',q:'يعرض تطبيق طقس توقعات اليوم من خدمة عامة. صف الطلب والاستجابة بين التطبيق والخادم، واذكر صيغة بيانات محتملة مثل JSON مع التنبيه إلى أن الصيغة تعتمد على الخدمة.',a:'<ul><li><b>الطلب:</b> يرسل التطبيق (العميل) طلبًا إلى نقطة نهاية للخدمة عبر HTTP، يتضمن اسم المدينة أو إحداثياتها وربما مفتاح الوصول.</li><li><b>الاستجابة:</b> يعيد الخادم استجابة تحتوي على بيانات التوقعات، وقد تكون صيغة JSON أو غيرها، أو رسالة خطأ إن فشل الطلب.</li><li><b>مثال الصيغة:</b> JSON بمفاتيح مثل اسم المدينة ودرجة الحرارة والوصف — لكن الصيغة والحقول تعتمد على الخدمة، فلا تُفترض مسبقًا.</li><li><b>تنبيه:</b> الوصول عبر API لا يلغي شروط الاستخدام ولا الإشارة إلى المصدر.</li></ul>'}
+]},
+{k:'ans',title:'إجابة السؤال الرئيس',items:[
+ {t:'open',q:'أجب: كيف نختار بيانات مفتوحة ونصل إليها ونستخدمها؟',a:'<ul><li>البيانات المفتوحة متاحة وفق ترخيص أو شروط تسمح بإعادة الاستخدام، وليست كل البيانات المجانية مفتوحة.</li><li>ويجب تقييم الجهة الناشرة وطريقة الجمع والتعريفات والحداثة والملاءمة للسؤال.</li><li>قد يوفر المصدر تنزيلًا مباشرًا أو API؛ فيرسل العميل طلبًا إلى نقطة نهاية ويعيد الخادم استجابة قد تحتوي على JSON أو صيغة أخرى أو رسالة خطأ.</li><li>ولا يلغي الوصول عبر API الترخيص أو حدود الاستخدام. اتبع الشروط وانسب البيانات بالطريقة المطلوبة، مع تقييم جودة البيانات والمنهج بصورة مستقلة.</li></ul>'}
+]}
+
+];
+
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['sources','مصادر البيانات'],['api','الوصول عبر API'],['licence','الاستخدام والإسناد'],['quiz','أسئلة الكتاب'],['exams','نماذج الامتحان']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+const init={},F={};
+function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+ if(!TABS.some(t=>t[0]===h))h='intro';
+ $$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);
+ $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});
+ if(F[h]&&!init[h]){init[h]=1;F[h]()}
+ window.scrollTo(0,0);
+ requestAnimationFrame(()=>window.scrollTo(0,0));}
+addEventListener('hashchange',route);
+
+/* ---------- interactions ---------- */
+const SRC=[
+ {t:'World Bank Open Data',d:'إحصاءات عن الاقتصاد والسكان والتعليم والصحة لدول مختلف أنحاء العالم. ويمكن استخدامها للمقارنات الدولية إذا كانت التعريفات والفترات الزمنية مناسبة للسؤال.'},
+ {t:'UN Data',d:'إحصاءات دولية تنشرها الأمم المتحدة والوكالات التابعة لها، في موضوعات دولية متعددة، مع التحقق من مصدر المؤشر وتعريفه.'},
+ {t:'Kaggle',d:'منصة تُنظَّم عليها مسابقات لتحليل البيانات، وتُتاح فيها مجموعات بيانات، ومنها الحصول على بيانات لدراسة وبحوث التعلم الآلي.'}
+];
+F.sources=()=>{let k=0;const tr=$('#src'),d=$('#srcd');
+ tr.innerHTML=SRC.map((x,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${esc(x.t)}</button>`).join('');
+ const r=()=>{$$('button',tr).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));d.innerHTML=`<b>${esc(SRC[k].t)}</b><p>${esc(SRC[k].d)}</p>`;};
+ tr.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){k=+b.dataset.i;r()}};
+ r();};
+
+const API=[
+ {t:'١. الطلب',d:'يرسل العميل طلبًا إلى نقطة نهاية (Endpoint)، وهي عنوان أو مسار محدد في API يستقبل نوعًا معينًا من الطلبات.'},
+ {t:'٢. الاستجابة',d:'يعالج الخادم الطلب، ثم يعيد استجابة قد تحتوي على بيانات أو رسالة خطأ، بصيغة تحددها الخدمة.'},
+ {t:'٣. الاستخدام',d:'يقرأ البرنامج الاستجابة، ثم يستخدم البيانات أو يتعامل مع الخطأ بحسب الحالة.'}
+];
+F.api=()=>{let k=0;const tr=$('#apiFlow'),d=$('#apid');
+ tr.innerHTML=API.map((x,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${esc(x.t)}</button>`).join('');
+ const r=()=>{$$('button',tr).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));d.innerHTML=`<b>${esc(API[k].t)}</b><p>${esc(API[k].d)}</p>`;};
+ tr.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){k=+b.dataset.i;r()}};
+ r();};
+
+const CHK=[
+ {q:'١. «البيانات مجانية ومتاحة للجميع، إذن يمكنني استخدامها بلا قيود.»',o:['صحيح','غير صحيح'],c:1,ex:'الإتاحة العامة أو المجانية وحدها لا تجعل البيانات مفتوحة؛ الانفتاح يتطلب ترخيصًا أو شروطًا واضحة تسمح بالوصول وإعادة الاستخدام وإعادة التوزيع.'},
+ {q:'٢. ذكر المصدر يثبت وحده أن البيانات موثوقة.',o:['صحيح','غير صحيح'],c:1,ex:'الإسناد يساعد الآخرين على العثور على البيانات وتقييمها، لكن جودة البيانات والمنهج تحتاج تقييمًا مستقلًا.'},
+ {q:'٣. الوصول عبر API يلغي الحاجة إلى قراءة شروط الاستخدام.',o:['صحيح','غير صحيح'],c:1,ex:'الوصول عبر API لا يلغي شروط الاستخدام أو الترخيص؛ يجب اتباع حدود الطلبات وسياسات الخدمة.'}
+];
+F.licence=()=>{const host=$('#chk');
+ host.innerHTML=CHK.map((x,i)=>`<div class="q" data-i="${i}"><p>${esc(x.q)}</p><div class="opts">${x.o.map((o,j)=>`<button class="btn" type="button" data-k="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
+ host.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;
+  const card=b.closest('.q');if(card.dataset.done)return;card.dataset.done='1';
+  const x=CHK[+card.dataset.i],ok=+b.dataset.k===x.c;
+  card.classList.add(ok?'done-good':'done-bad');
+  card.querySelector('.fb').textContent=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+x.ex;
+  $$('.opts button',card).forEach(z=>z.disabled=true);};};
+
+/* ---------- question bank ---------- */
+function cardTF(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><div class="opts"><button class="btn" type="button" data-v="1">صح</button><button class="btn" type="button" data-v="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`}
+function cardMCQ(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><div class="opts">${it.o.map((o,i)=>`<button class="btn" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`}
+function cardOpen(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><textarea class="inp" rows="3" placeholder="اكتب إجابتك هنا قبل أن تعرض الإجابة النموذجية…" aria-label="إجابتك"></textarea><div><button class="btn primary" type="button" data-a="reveal">أظهر الإجابة النموذجية</button></div><div class="model" hidden>${it.a}</div></div>`}
+function cardFill(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p>${it.blanks.map(b=>`<div class="row" style="display:flex;gap:8px;align-items:center;margin:6px 0"><span class="tag">(${b.n})</span><input class="inp" data-b="${b.n}" aria-label="الفراغ ${b.n}" style="flex:1"></div>`).join('')}<div><button class="btn primary" type="button" data-a="check">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`}
+
+F.quiz=()=>{
+ const host=$('#qb');
+ host.innerHTML=QB.map(s=>`<section class="panel te-sec" data-k="${s.k}" style="margin-bottom:14px"><h2>${esc(s.title)}</h2><div class="qwrap" style="display:grid;gap:10px">${s.items.map((it,i)=>{const k=s.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):it.t==='fill'?cardFill(k,it):cardOpen(k,it);}).join('')}</div></section>`).join('');
+ host.onclick=e=>{
+  const card=e.target.closest('.q');if(!card)return;
+  const s=QB.find(x=>x.k===card.closest('.te-sec').dataset.k);
+  const it=s.items[+card.dataset.k.split('-')[1]];
+  if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
+  if(e.target.dataset.a==='check'){
+    let ok=0,tot=it.blanks.length;
+    it.blanks.forEach(b=>{const inp=card.querySelector(`input[data-b="${b.n}"]`);const val=(inp.value||'').trim();
+      const good=val===b.a||(b.alt||[]).includes(val);
+      inp.style.borderColor=good?'#12813f':'#c02626';if(good)ok++;});
+    card.querySelector('.fb').textContent=ok===tot?'إجابة صحيحة كاملة.':`أصبت ${ok} من ${tot}. راجع الإجابة الصحيحة: ${it.blanks.map(b=>`(${b.n}) ${b.a}`).join(' · ')}`;
+    return}
+  if(e.target.dataset.v!==undefined||e.target.dataset.i!==undefined){
+    if(card.dataset.done)return;card.dataset.done='1';
+    const ok=e.target.dataset.v!==undefined?(e.target.dataset.v==='1')===(it.v===true):(+e.target.dataset.i===it.c);
+    card.classList.add(ok?'done-good':'done-bad');
+    card.querySelector('.fb').innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+(it.ex||it.fb||'');
+    $$('.opts button',card).forEach(z=>z.disabled=true);}
+ };
+};
+
+
+F.exams=()=>{
+ const host=document.getElementById('ex');
+ if(!host) return;
+ host.innerHTML=PAPERS.map(p=>`<section class="panel te-sec" data-k="${p.k}" style="margin-bottom:14px"><h2>${esc(p.title)}</h2>${p.note?`<p class="lead sm muted">${esc(p.note)}</p>`:''}<div class="qwrap" style="display:grid;gap:10px">${p.items.map((it,i)=>{const k=p.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):cardOpen(k,it);}).join('')}</div><span class="tag info">النتيجة: 0 من ${p.items.length}</span></section>`).join('');
+ host.onclick=e=>{
+  const card=e.target.closest('.q');if(!card)return;
+  if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
+  if(card.dataset.done)return;
+  const sec=card.closest('.te-sec');const p=PAPERS.find(x=>x.k===sec.dataset.k);
+  const it=p.items[+card.dataset.k.split('-')[1]];
+  let ok=null;
+  if(e.target.dataset.v!==undefined) ok=(e.target.dataset.v==='1')===(it.v===true);
+  else if(e.target.dataset.i!==undefined) ok=(+e.target.dataset.i===it.c);
+  if(ok===null) return;
+  card.dataset.done='1';
+  card.classList.add(ok?'done-good':'done-bad');
+  card.querySelector('.fb').innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+(it.ex||it.fb||'');
+  $$('.opts button',card).forEach(z=>z.disabled=true);
+ };
+};
+
+route();
+})();
+
+</script>
+
+
