@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدة ٥ · الدرس 5-1: طرق جمع البيانات — Pixtor edu</title>
+<meta name="description" content="مقرر البرمجة والذكاء الاصطناعي — الصف الثاني الثانوي. الدرس 5-1 طرق جمع البيانات: البيانات الأولية والثانوية، أخذ العينات، وتحيز العينة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{--bg:#EEF3F5;--surface:#fff;--surface2:#E3EBEE;--fg:#10242C;--muted:#4D646E;--line:#C9D7DC;--accent:#0B7A85;--accent-ink:#fff;--accent-soft:#D3EEF0;--good:#17814F;--good-soft:#D8F0E3;--bad:#B8312A;--bad-soft:#F8DDDA;--warn:#8F5400;--warn-soft:#FBEBCB;--f-d:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--f-b:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;--f-m:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0C1A20;--surface:#132830;--surface2:#1A343E;--fg:#E3EFF2;--muted:#9DB6BE;--line:#27434D;--accent:#3FC1CC;--accent-ink:#05262B;--accent-soft:#12383E;--good:#4CC98A;--good-soft:#123626;--bad:#FF8A80;--bad-soft:#3E1B19;--warn:#F2B04C;--warn-soft:#3B2C0E;color-scheme:dark}
+*{box-sizing:border-box}html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-b);line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:6px 14px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.sm{padding:3px 11px;font-size:.88rem}.btn:disabled{opacity:.45;cursor:not-allowed}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--muted);text-decoration:none;padding:8px 13px;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap}
+.tabs a[aria-current=page]{color:var(--accent);border-color:var(--accent);font-weight:700}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{max-width:1100px;margin-inline:auto;padding-block:26px 60px}
+.kicker{font-family:var(--f-m);font-size:.8rem;color:var(--accent);direction:ltr;text-align:right}
+h1{font-family:var(--f-d);font-size:clamp(1.55rem,4.2vw,2.35rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:62ch}.vh{display:grid;gap:6px;margin-bottom:18px}
+.g2{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:880px){.g2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px;min-width:0}
+.panel h3{font-family:var(--f-d);font-size:1.05rem}.panel ul,.panel ol{margin:0;padding-inline-start:1.15rem;display:grid;gap:7px}
+li::marker{color:var(--accent)}
+.try{padding:9px 13px;border-radius:10px;background:var(--accent-soft);font-size:.95rem}.try b{color:var(--accent)}
+.an{padding:10px 12px;border-radius:10px;background:var(--warn-soft)}
+.muted{color:var(--muted)}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-flex;gap:6px;padding:1px 10px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.tag.good{background:var(--good-soft);color:var(--good)}.tag.bad{background:var(--bad-soft);color:var(--bad)}.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.mono{font-family:var(--f-m);direction:ltr;text-align:left;unicode-bidi:isolate}
+bdi{unicode-bidi:isolate}
+.inp{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+a.card{display:grid;gap:4px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}a.card b{font-family:var(--f-d);color:var(--accent)}a.card span{color:var(--muted);font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:2px 10px;border-radius:999px;background:var(--surface2);font-size:.86rem}
+.ico{width:46px;height:46px;border-radius:13px;background:var(--surface);border:2px solid var(--line);display:grid;place-items:center;color:var(--accent);flex:none}
+.ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* timeline */
+.tl{display:grid;gap:12px}
+.tl-track{display:flex;gap:6px;overflow-x:auto;padding-block:4px}
+.tl-track button{flex:1 0 auto;font:inherit;font-size:.86rem;font-weight:600;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer;white-space:nowrap}
+.tl-track button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.era{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg);display:grid;gap:8px;min-height:11rem}
+.era dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0}
+.era dt{color:var(--muted);font-size:.88rem}.era dd{margin:0;font-weight:600}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.dots i.on{background:var(--accent)}
+/* chart */
+.chart{display:flex;align-items:flex-end;gap:5px;height:190px;padding:26px 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chart .bar{flex:1;min-width:0;background:var(--accent);border-radius:6px 6px 0 0;transition:height .25s,opacity .25s;position:relative;opacity:.35}
+.chart .bar.on{opacity:1}
+.chart .bar b{position:absolute;top:-1.4rem;inset-inline:0;text-align:center;font-size:.72rem;font-family:var(--f-m);color:var(--fg)}
+/* scene AR / VR */
+.scene{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:210px;background:linear-gradient(180deg,#cfe6ee 0%,#e8f1e6 58%,#d9cdb6 58%,#cbbd9f 100%)}
+.scene .ground{position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg,#cbbd9f,#b9a887)}
+.scene .obj{position:absolute;border-radius:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);display:grid;place-items:center;font-size:.72rem;font-weight:700;padding:4px 8px;color:var(--fg)}
+.scene .hud{position:absolute;inset-inline-start:10px;top:10px;background:rgba(11,122,133,.92);color:#fff;border-radius:8px;padding:4px 10px;font-size:.76rem;font-weight:700}
+.scene .vr{position:absolute;inset:0;background:linear-gradient(180deg,#102a44 0%,#1b3f66 55%,#0d2136 100%);display:none}
+.scene.vr .vr{display:block}
+.scene.vr .real{display:none}
+.scene .ar{display:none}.scene.ar .ar{display:block}.scene.vr .ar{display:none}
+/* latency demo */
+.lat{display:grid;gap:10px}
+.lat .path{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:.9rem}
+.lat .node{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);font-size:.7rem;font-weight:700;text-align:center;line-height:1.1}
+.lat .node.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.lat .wire{height:4px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 8px,transparent 8px 14px);position:relative}
+.lat .wire i{position:absolute;top:-5px;width:14px;height:14px;border-radius:50%;background:var(--accent);inset-inline-start:0;transition:inset-inline-start .1s linear;display:none}
+.lat .wire.go i{display:block;animation:pk .9s linear forwards}
+@keyframes pk{from{inset-inline-start:0}to{inset-inline-start:calc(100% - 14px)}}
+@media(prefers-reduced-motion:reduce){.lat .wire.go i{animation:none;inset-inline-start:calc(100% - 14px)}}
+.scene .vr .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#cfe9ff}
+.scene .cap{position:absolute;inset-inline:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:5px 10px;text-align:center}
+/* bit / qubit */
+.qb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:560px){.qb{grid-template-columns:minmax(0,1fr)}}
+.state{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:14px;display:grid;gap:8px;justify-items:center;text-align:center;min-height:9rem;align-content:center}
+.state .big{font-family:var(--f-m);font-size:1.5rem;font-weight:700;direction:ltr}
+.state .pair{display:flex;gap:8px}
+.state .pair span{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-m);font-weight:700;border:2px solid var(--accent);background:var(--accent-soft);color:var(--accent)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}th{background:var(--surface2);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+/* quiz */
+.q{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.q.ok{border-color:var(--good)}.q.no{border-color:var(--bad)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg)}summary{cursor:pointer;font-weight:600}
+.done{color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.flow{display:grid;gap:8px}
+.flow button{text-align:start;justify-content:flex-start;gap:8px}
+.era{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;line-height:1.9}
+.era dl{margin:0;display:grid;gap:4px}
+.era dt{font-weight:700;font-family:var(--f-d);font-size:.92rem;color:var(--accent)}
+.era dd{margin:0 0 6px}
+@media (max-width:560px){
+ .q .row{flex-wrap:wrap}
+ .q .row>span{flex:1 1 100%;min-width:0}
+ .q .row select.inp,.q .row input.inp{max-width:100%;width:100%}
+}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="s-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 2v4M14 2v4M10 18v4M14 18v4M2 10h4M2 14h4M18 10h4M18 14h4"/></symbol>
+<symbol id="s-pc" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></symbol>
+<symbol id="s-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+<symbol id="s-cloud" viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .4-8A6 6 0 0 0 6 11a3.5 3.5 0 0 0 1 7z"/></symbol>
+<symbol id="s-car" viewBox="0 0 24 24"><path d="M4 16V12l2-4h12l2 4v4"/><path d="M3 16h18M7 19v2M17 19v2"/><circle cx="7.5" cy="16" r="1.2"/><circle cx="16.5" cy="16" r="1.2"/></symbol>
+<symbol id="s-ar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M8 11h3M14 9h3M14 13h3"/></symbol>
+<symbol id="s-vr" viewBox="0 0 24 24"><path d="M3 9h18v7a2 2 0 0 1-2 2h-3l-2-3H10l-2 3H5a2 2 0 0 1-2-2z"/><circle cx="8" cy="13" r="1.4"/><circle cx="16" cy="13" r="1.4"/></symbol>
+<symbol id="s-quantum" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+<symbol id="s-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5 6.5 17M12 11.5 17.5 17"/></symbol>
+<symbol id="s-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h11.2L21 7H6"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></symbol>
+<symbol id="s-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M16 14h3"/></symbol>
+<symbol id="s-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M6 10v10h12V10"/></symbol>
+<symbol id="s-school" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5-9 5z"/><path d="M7 12v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/></symbol>
+<symbol id="s-edge" viewBox="0 0 24 24"><rect x="3" y="8" width="9" height="8" rx="1.5"/><path d="M12 12h4a3 3 0 0 1 3 3v3M16 5h5v5"/></symbol>
+</defs></svg>
+<header class="site-top" id="site-top" data-lesson="u5l1"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js"></script>
+<main>
+<section class="view" id="v-intro" hidden>
+ <div class="vh"><p class="kicker">Data Collection</p><h1>طرق جمع البيانات</h1>
+ <p class="lead">يبدأ التحليل الجيد بجمع بيانات مناسبة للسؤال. فالبيانات الأولية تُجمع مباشرة لغرض الدراسة الحالية، أما البيانات الثانوية فهي بيانات موجودة مسبقًا يعاد استخدامها لغرض جديد. وعندما يكون فحص المجتمع الإحصائي كله صعبًا أو مكلفًا، يمكن دراسة عينة منه.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>أهداف التعلم</h3>
+  <ul>
+   <li>التمييز بين البيانات الأولية والثانوية، وتوضيح الحالات التي تكون فيها كلٌّ منها مناسبة.</li>
+   <li>شرح آلية أخذ العينات، ووصف كيف يمكن أن يؤدي التحيز في العينة إلى استنتاجات خاطئة رغم أنها تبدو واثقة.</li>
+  </ul>
+  <h3>المفاهيم الأساسية</h3>
+  <p class="muted">جمع البيانات · البيانات الأولية / الثانوية · المجتمع الإحصائي والعينة · أخذ العينات (العشوائي البسيط، الطبقي) · تحيز أخذ العينات</p>
+ </div>
+ <aside class="panel"><h3>السؤال الرئيس</h3>
+  <p>كيف تجمع بيانات يمكنك الوثوق بها، وكيف يمكن لعينة صغيرة أن تمثل مجتمعًا إحصائيًا كاملًا بعدالة؟</p>
+  <p class="try"><b>لاحظ:</b> الجمع السليم للبيانات هو أساس البيانات الموثوقة.</p>
+ </aside></div>
+ <div class="panel"><h3>ملحوظة مهمة</h3>
+  <p>١. يتقدم تحليل البيانات عبر تسلسل «الجمع ← التنظيم ← التحليل»، بعد توضيح الغرض. وفي (جمع البيانات)، المرحلة الأولى، من الضروري التخطيط لما سيُجمع من بيانات وكيف، بما يتماشى مع غرض التحليل.</p>
+  <p>٢. إذا كانت البيانات غير مناسبة للسؤال أو منخفضة الجودة، فقد تكون النتائج مضللة مهما كان التنظيم والتحليل دقيقين. لذلك تعد طريقة الجمع مرحلة مهمة تؤثر بقوة في جودة التحليل.</p>
+ </div>
+</section>
+
+<section class="view" id="v-terms" hidden>
+ <div class="vh"><p class="kicker">Key Terms</p><h1>المصطلحات</h1><p class="lead">مصطلحات الدرس كما وردت في الكتاب.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>المصطلح</th><th>المعنى</th></tr></thead>
+  <tbody>
+   <tr><th>جمع البيانات</th><td>المرحلة الأولى في تحليل البيانات: التخطيط لما سيُجمع من بيانات وكيف، بما يتوافق مع غرض التحليل.</td></tr>
+   <tr><th>البيانات الأولية</th><td>بيانات تُجمع مباشرة لغرض الدراسة الحالية.</td></tr>
+   <tr><th>البيانات الثانوية</th><td>بيانات موجودة مسبقًا يعاد استخدامها لغرض جديد.</td></tr>
+   <tr><th>المجتمع الإحصائي</th><td>المجموعة الكاملة التي يشملها التحليل — جميع الأفراد أو العناصر التي نريد أن تنطبق عليها الدراسة.</td></tr>
+   <tr><th>العينة</th><td>الجزء الذي يُمسح فعلًا من المجتمع الإحصائي، ونريد أن يمثله قدر الإمكان.</td></tr>
+   <tr><th>الحصر الشامل / التعداد</th><td>دراسة جميع وحدات المجتمع الإحصائي.</td></tr>
+   <tr><th>مسح العينة</th><td>دراسة عينة مختارة من المجتمع الإحصائي.</td></tr>
+   <tr><th>أخذ العينات</th><td>اختيار عينة من المجتمع الإحصائي؛ وتختلف موثوقية الاستنتاجات اختلافًا كبيرًا حسب طريقة أخذ العينات.</td></tr>
+   <tr><th>المعاينة العشوائية البسيطة</th><td>اختيار وحدات عشوائيًا من إطار المجتمع، بحيث تكون لكل وحدة فرصة معروفة ومتساوية في النموذج البسيط.</td></tr>
+   <tr><th>المعاينة الطبقية</th><td>تقسيم المجتمع إلى فئات مهمة لسؤال الدراسة، ثم اختيار عينة من كل فئة وفق تصميم محدد.</td></tr>
+   <tr><th>تحيز أخذ العينات</th><td>عينة غير عادلة لا تمثل الكل تمثيلًا صحيحًا، فتنتج استنتاجًا واثقًا لكنه خاطئ.</td></tr>
+  </tbody>
+ </table></div></div>
+</section>
+
+<section class="view" id="v-flow" hidden>
+ <div class="vh"><p class="kicker">The Pipeline</p><h1>أين تقع مرحلة الجمع؟</h1><p class="lead">يتقدم تحليل البيانات عبر تسلسل واضح، والجمع أول خطوة فيه.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>التسلسل</h3>
+  <div class="flow" id="fl" role="group" aria-label="مراحل تحليل البيانات"></div>
+  <div class="era" id="fld" aria-live="polite"></div>
+ </div>
+ <aside class="panel"><h3>لماذا الجمع أهم خطوة؟</h3>
+  <p>إذا كانت البيانات غير مناسبة للسؤال أو منخفضة الجودة، فقد تكون النتائج مضللة مهما كان التنظيم والتحليل دقيقين.</p>
+  <p class="try"><b>جرّب:</b> اضغط على كل مرحلة لترى ما يحدث فيها.</p>
+ </aside></div>
+</section>
+
+<section class="view" id="v-types" hidden>
+ <div class="vh"><p class="kicker">Primary vs Secondary</p><h1>البيانات الأولية والثانوية</h1><p class="lead">البيانات الأولية تُجمع مباشرة لغرض الدراسة الحالية، والثانوية موجودة مسبقًا يعاد استخدامها لغرض جديد.</p></div>
+ <div class="panel">
+  <h3>صنّف كل مثال</h3>
+  <p class="try">اضغط «أولية» أو «ثانوية» لكل بطاقة، وسيظهر التصحيح مباشرة.</p>
+  <div class="qwrap" id="sorter" style="display:grid;gap:10px"></div>
+  <span class="tag info" id="sScore">النتيجة: 0 من 6</span>
+ </div>
+</section>
+
+<section class="view" id="v-sampling" hidden>
+ <div class="vh"><p class="kicker">Sampling</p><h1>أخذ العينات</h1><p class="lead">نحاول اختيار عينة تمثل المجتمع قدر الإمكان، ونتجنب طرق الاختيار التي تزيد التحيز.</p></div>
+ <div class="g2"><div class="panel">
+  <h3>من المجتمع إلى العينة</h3>
+  <p>المجتمع الإحصائي: جميع الأفراد أو العناصر التي نريد أن تنطبق عليها الدراسة. والعينة: جزء منه ندرسه ونريد أن يمثله قدر الإمكان. وتسمى دراسة جميع الوحدات حصرًا شاملًا أو تعدادًا في بعض السياقات، وتسمى دراسة عينة مختارة مسح عينة.</p>
+  <div class="flow" id="smp" role="group" aria-label="طريقتا المعاينة"></div>
+  <div class="era" id="smpd" aria-live="polite"></div>
+ </div>
+ <aside class="panel"><h3>اختر الطريقة المناسبة</h3>
+  <div class="qwrap" id="pick" style="display:grid;gap:10px"></div>
+ </aside></div>
+ <div class="panel"><h3>الشكل ٥.١.١ — أخذ العينات: من المجتمع الإحصائي إلى العينة</h3>
+  <div class="tw"><table>
+   <thead><tr><th>الطريقة</th><th>الوصف</th></tr></thead>
+   <tbody>
+    <tr><th>المعاينة العشوائية البسيطة</th><td>اختيار وحدات عشوائيًا من إطار المجتمع، بحيث تكون لكل وحدة فرصة معروفة ومتساوية في النموذج البسيط.</td></tr>
+    <tr><th>المعاينة الطبقية</th><td>تقسيم المجتمع إلى فئات مهمة لسؤال الدراسة، ثم اختيار عينة من كل فئة وفق تصميم محدد.</td></tr>
+   </tbody>
+  </table></div>
+  <p class="muted">المعاينة العشوائية البسيطة طريقة أساسية وسهلة الفهم، لكنها تحتاج إلى إطار مناسب يمكن الاختيار منه عشوائيًا. وقد تساعد المعاينة الطبقية على تمثيل فئات مهمة وتحسين الدقة إذا اختيرت الطبقات والنسب بطريقة مناسبة.</p>
+ </div>
+
+ <figure style="margin:14px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px"><img src="fig-5-1-p7.png" alt="شكل 5.1.1 — أخذ العينات: من المجتمع الإحصائي إلى العينة" loading="lazy" style="display:block;width:100%;height:auto;border-radius:8px;background:#fff"><figcaption class="muted" style="margin-top:8px;font-size:.92rem;line-height:1.7"><b>شكل 5.1.1 — أخذ العينات: من المجتمع الإحصائي إلى العينة</b><br>مخطط يوضح الانتقال من المجتمع الإحصائي إلى العينة، وتحته تعليق الكتاب: قد يقلل الاختيار العشوائي بعض أنواع تحيز الاختيار.</figcaption></figure>
+</section>
+
+<section class="view" id="v-bias" hidden>
+ <div class="vh"><p class="kicker">Sampling Bias</p><h1>تحيز أخذ العينات</h1><p class="lead">قد تنتج العينة غير المتحيزة ظاهريًا استنتاجًا واثقًا لكنه خاطئ، إذا كانت طريقة الاختيار تستبعد فئة أو تدفع فئة للإجابة دون غيرها.</p></div>
+ <div class="panel"><div class="tw"><table>
+  <thead><tr><th>نوع التحيز</th><th>الوصف</th><th>مثال من الكتاب</th></tr></thead>
+  <tbody>
+   <tr><th>تحيز الاختيار الذاتي</th><td>تحيز ناتج عن استجابة من يرغبون في الاستجابة فقط.</td><td>في استطلاع عبر الويب، يستجيب فقط من لديهم اهتمام عالٍ.</td></tr>
+   <tr><th>تحيز الاستجابة</th><td>تحيز ناتج عن اختيار المستجيبين إجابات تبدو مرغوبة بدلًا من استجابة دقيقة.</td><td>الإبلاغ عن «وقت دراسة» أطول مما كان عليه فعلًا.</td></tr>
+   <tr><th>تحيز الوقت / الموقع</th><td>تحيز في التغطية أو الاختيار بسبب قصر وقت الاستطلاع أو مكانه على فئات معينة.</td><td>إجراء الاستطلاع أمام محطة في بعد ظهيرة أيام الأسبوع، مما يستبعد الموظفين والطلاب.</td></tr>
+  </tbody>
+ </table></div>
+ <p>يمكن تقليل تحيز المعاينة بتحسين إطار المعاينة وطريقة اختيار المشاركين وتوقيت الوصول إليهم. أما صياغة الأسئلة وطريقة الإجابة فتساعدان على تقليل أخطاء القياس وتحيز الاستجابة؛ وهما مشكلتان مختلفتان عن تحيز المعاينة.</p>
+ <p class="muted"><b>الفكرة الرئيسة:</b> يعتمد التحليل الموثوق على الجمع، لا على الحساب وحده. اختر البيانات الأولية أو الثانوية بما يناسب الغرض، وادرس عينة عندما يكون المجتمع الإحصائي كبيرًا جدًا، واستخدم أخذ العينات العشوائي (البسيط أو الطبقي) بحيث تعكس العينة الكل، وانتبه لتحيز أخذ العينات — فالعينة غير المتوازنة تعطي استنتاجًا واثقًا لكنه خاطئ.</p>
+ </div>
+</section>
+
+<section class="view" id="v-quiz" hidden>
+ <div class="vh"><p class="kicker">Book Questions</p><h1>أسئلة الكتاب</h1><p class="lead">كل أسئلة الدرس من كتاب الوزارة: توقف وفكّر، تدرب، فكر كمهندس، طبق ما تعلمته، وتمارين — بتصحيح فوري وإجابة معلَّلة.</p></div>
+ <div id="qb"></div>
+</section>
+
+<section class="view" id="v-exams" hidden>
+ <div class="vh"><p class="kicker">Model Exams</p><h1>نماذج الامتحان</h1><p class="lead">أربعة نماذج على الدرس في المستويات الأربعة: العام والمتوسط، الفهم والتطبيق، التحليل والمقارنة، والتفكير النقدي — كل نموذج ٧ صح/خطأ و٧ اختيار وسؤال مقالي، بإجابة معلَّلة لكل سؤال.</p></div>
+ <div id="ex"></div>
+</section>
+</main>
+
+<script>
+/* ===== نماذج امتحان الدرس 5-1 — أربعة مستويات ===== */
+const PAPERS=[
+{k:'p1',title:'النموذج الأول · المستوى العام والمتوسط',note:'أسئلة مباشرة على مفاهيم الدرس وتعريفاته.',items:[
+{t:'tf',q:'١. البيانات الأولية هي البيانات التي تُجمع مباشرة لغرض الدراسة الحالية.',v:true,fb:'هذا تعريف الكتاب للبيانات الأولية.'},
+{t:'tf',q:'٢. البيانات الثانوية لا يمكن استخدامها إلا في الدراسة التي جُمعت من أجلها فقط.',v:false,fb:'الثانوية بيانات موجودة مسبقًا يعاد استخدامها لغرض جديد.'},
+{t:'tf',q:'٣. المجتمع الإحصائي هو الجزء الذي يُمسح فعلًا من الدراسة.',v:false,fb:'هذا تعريف العينة. المجتمع الإحصائي هو المجموعة الكاملة التي يشملها التحليل.'},
+{t:'tf',q:'٤. دراسة جميع وحدات المجتمع الإحصائي تسمى حصرًا شاملًا أو تعدادًا.',v:true,fb:'من الكتاب: دراسة جميع الوحدات حصر شامل أو تعداد في بعض السياقات.'},
+{t:'tf',q:'٥. في المعاينة العشوائية البسيطة تكون لكل وحدة في إطار المجتمع فرصة معروفة ومتساوية في النموذج البسيط.',v:true,fb:'هذا وصف الكتاب للمعاينة العشوائية البسيطة.'},
+{t:'tf',q:'٦. تحيز أخذ العينات هو خطأ في العمليات الحسابية داخل التحليل.',v:false,fb:'التحيز في طريقة اختيار العينة لا في الحساب؛ ولهذا ينتج استنتاجًا واثقًا لكنه خاطئ.'},
+{t:'tf',q:'٧. مرحلة جمع البيانات هي المرحلة الأولى في تسلسل تحليل البيانات.',v:true,fb:'التسلسل: الجمع ← التنظيم ← التحليل.'},
+{t:'mcq',q:'١. البيانات التي جمعتها جهة أخرى وتستخدمها أنت في بحثك تسمى بالنسبة لك:',o:['أ) بيانات أولية','ب) بيانات ثانوية','ج) بيانات خام','د) بيانات غير منظمة'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> موجودة مسبقًا ويعاد استخدامها لغرض جديد. <b>ولماذا البقية خطأ:</b> الأولية تُجمع مباشرة لغرض الدراسة الحالية.'},
+{t:'mcq',q:'٢. الجزء الذي ندرسه من المجتمع الإحصائي ونريد أن يمثله قدر الإمكان يسمى:',o:['أ) المجتمع الإحصائي','ب) إطار المعاينة','ج) العينة','د) التعداد'],c:2,ex:'الإجابة: (ج). <b>السبب:</b> العينة جزء من المجتمع. <b>ولماذا البقية خطأ:</b> المجتمع هو الكل، والإطار قائمة الاختيار، والتعداد دراسة الكل.'},
+{t:'mcq',q:'٣. دراسة عينة مختارة من المجتمع الإحصائي تسمى:',o:['أ) مسح عينة','ب) تعدادًا','ج) حصرًا شاملًا','د) تحيزًا'],c:0,ex:'الإجابة: (أ). <b>السبب:</b> مسح العينة هو دراسة عينة مختارة. <b>ولماذا البقية خطأ:</b> التعداد والحصر الشامل يشملان المجتمع كله.'},
+{t:'mcq',q:'٤. الطريقة التي تُقسَّم فيها فئات المجتمع المهمة لسؤال الدراسة ثم يُختار من كل فئة تسمى:',o:['أ) المعاينة العشوائية البسيطة','ب) المعاينة الطبقية','ج) المسح الشامل','د) تحيز الاختيار الذاتي'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> التقسيم إلى طبقات ثم الاختيار من كل طبقة هو تعريف المعاينة الطبقية.'},
+{t:'mcq',q:'٥. استطلاع عبر الويب يستجيب له فقط من لديهم اهتمام عالٍ يمثل نوع تحيز:',o:['أ) تحيز الاستجابة','ب) تحيز الاختيار الذاتي','ج) تحيز الوقت/الموقع','د) خطأ القياس'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الاستجابة تأتي ممن يرغبون في الاستجابة فقط = اختيار ذاتي.'},
+{t:'mcq',q:'٦. إجراء الاستطلاع أمام محطة في بعد ظهيرة أيام الأسبوع يمثل تحيز:',o:['أ) تحيز الوقت/الموقع','ب) تحيز الاختيار الذاتي','ج) تحيز الاستجابة','د) تحيز الصياغة'],c:0,ex:'الإجابة: (أ). <b>السبب:</b> الوقت والمكان يستبعدان فئات كاملة كالموظفين والطلاب.'},
+{t:'mcq',q:'٧. أي العبارات التالية يعبر عن الفكرة الرئيسة في الدرس؟',o:['أ) التحليل الدقيق يعوّض سوء جمع البيانات','ب) التحليل الموثوق يعتمد على الجمع لا على الحساب وحده','ج) العينة الكبيرة تعني دائمًا نتيجة صحيحة','د) البيانات الثانوية أفضل من الأولية دائمًا'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الجمع السليم أساس الموثوقية. <b>ولماذا البقية خطأ:</b> الحساب لا يصحح بيانات غير مناسبة، وحجم العينة لا يمنع التحيز، ولا تفضيل مطلق لنوع بيانات.'},
+{t:'open',q:'السؤال المقالي: عرّف البيانات الأولية والثانوية، واذكر مثالًا لكل منهما من واقع المدرسة، ثم بيّن أي النوعين تختار إذا أردت معرفة رأي طلاب مدرستك في جدول الحصص الجديد ولماذا. [٦ درجات]',a:'<ul><li><b>البيانات الأولية:</b> تُجمع مباشرة لغرض الدراسة الحالية — مثال: استبيان تصممه المدرسة وتسأل به الطلاب عن الجدول الجديد.</li><li><b>البيانات الثانوية:</b> موجودة مسبقًا ويعاد استخدامها لغرض جديد — مثال: إحصاءات نشرتها وزارة التربية عن أعداد الطلاب.</li><li><b>الاختيار:</b> البيانات الأولية، لأن السؤال جديد ويخص مدرستك ولا توجد بيانات جاهزة تجيبه عنه.</li><li><b>التبرير:</b> الأولية تناسب الغرض الحالي، والثانوية قد لا تطابق السؤال أو تكون قديمة.</li></ul>'}
+]},
+{k:'p2',title:'النموذج الثاني · مستوى الفهم والتطبيق',note:'تطبيق المفاهيم على مواقف جديدة.',items:[
+{t:'tf',q:'١. إذا كانت البيانات غير مناسبة للسؤال فقد تكون النتائج مضللة مهما كان التنظيم والتحليل دقيقين.',v:true,fb:'من ملاحظات الكتاب المهمة في مرحلة الجمع.'},
+{t:'tf',q:'٢. تصميم استبيان خاص وجمع الردود بنفسك يعد جمعًا لبيانات ثانوية.',v:false,fb:'أولية: جمعتها مباشرة لغرضك الحالي.'},
+{t:'tf',q:'٣. المعاينة الطبقية تفيد في تمثيل فئات مهمة وتحسين الدقة إذا اختيرت الطبقات والنسب بطريقة مناسبة.',v:true,fb:'من الكتاب عند مقارنة الطريقتين.'},
+{t:'tf',q:'٤. المعاينة العشوائية البسيطة لا تحتاج إلى إطار معاينة يمكن الاختيار منه.',v:false,fb:'تحتاج إلى إطار مناسب يمكن الاختيار منه عشوائيًا.'},
+{t:'tf',q:'٥. تحيز الاستجابة ينتج عن اختيار المستجيبين إجابات تبدو مرغوبة بدلًا من استجابة دقيقة.',v:true,fb:'من تعريف الكتاب لتحيز الاستجابة.'},
+{t:'tf',q:'٦. إطار المعاينة وعدم الاستجابة وأخطاء القياس كلها تؤثر في إمكانية تعميم النتائج.',v:true,fb:'من الكتاب: التعميم يعتمد أيضًا على إطار المعاينة والحجم وعدم الاستجابة والقياس.'},
+{t:'tf',q:'٧. أي طريقة اختيار للعينة تعطي النتيجة نفسها مهما كانت.',v:false,fb:'تختلف موثوقية الاستنتاجات اختلافًا كبيرًا حسب طريقة أخذ العينات.'},
+{t:'mcq',q:'١. مدرسة تريد رأي الطلاب في المقصف، فاختارت ٤٠ طالبًا بالقرعة من كشوف جميع الفصول. هذه الطريقة:',o:['أ) معاينة عشوائية بسيطة','ب) معاينة طبقية','ج) مسح شامل','د) عينة متحيزة بالضرورة'],c:0,ex:'الإجابة: (أ). <b>السبب:</b> اختيار بالقرعة من إطار يضم جميع الطلاب، ولكل وحدة فرصة معروفة.'},
+{t:'mcq',q:'٢. باحث يريد آراء موظفي شركة فيها إدارات مختلفة، فاختار عينة من كل إدارة. هذه الطريقة:',o:['أ) معاينة عشوائية بسيطة','ب) معاينة طبقية','ج) تعداد','د) تحيز اختيار ذاتي'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الإدارات فئات مهمة لسؤال الدراسة، واختير من كل فئة.'},
+{t:'mcq',q:'٣. طالب استخدم بيانات تعداد سكاني حكومي في بحثه المدرسي؛ البيانات بالنسبة له:',o:['أ) أولية','ب) ثانوية','ج) غير موثوقة بالضرورة','د) عينة'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> جمعتها جهة أخرى ويعيد استخدامها لغرضه.'},
+{t:'mcq',q:'٤. أرادت مدرسة معرفة متوسط وقت التنقل، فسألت الطلاب الموجودين في ساحة المدرسة صباحًا فقط. المشكلة الأبرز هنا:',o:['أ) خطأ حسابي في المتوسط','ب) استبعاد من يصل متأخرًا أو يستخدم بابًا آخر','ج) العينة كبيرة جدًا','د) استخدام بيانات ثانوية'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> طريقة الوصول إلى المشاركين وتوقيته تستبعد فئات = تحيز اختيار/تغطية.'},
+{t:'mcq',q:'٥. لرفع مصداقية تعميم نتائج عينة على المجتمع يجب:',o:['أ) زيادة عدد الأسئلة في الاستبيان فقط','ب) تحسين إطار المعاينة وطريقة الاختيار والوصول للمشاركين','ج) اختيار المشاركين الأسهل وصولًا','د) الاعتماد على الأرقام دون فحص التصميم'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الكتاب يذكر تحسين الإطار وطريقة الاختيار وتوقيت الوصول لتقليل تحيز المعاينة.'},
+{t:'mcq',q:'٦. «الإبلاغ عن وقت دراسة أطول مما كان عليه فعلًا» يمثل:',o:['أ) تحيز الاستجابة','ب) تحيز الوقت/الموقع','ج) تحيز الاختيار الذاتي','د) خطأ في إطار المعاينة'],c:0,ex:'الإجابة: (أ). <b>السبب:</b> المستجيب اختار إجابة تبدو مرغوبة بدل استجابة دقيقة.'},
+{t:'mcq',q:'٧. أرادت جهة معرفة آراء جميع الناخبين المؤهلين في مدينة، فاختارت أسماء عشوائيًا من قائمة الناخبين. النتيجة الأقرب للصواب هي:',o:['أ) عينة متحيزة بالضرورة','ب) معاينة عشوائية بسيطة مناسبة','ج) تعداد شامل','د) بيانات ثانوية'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الاختيار العشوائي من إطار الناخبين المؤهلين يقلل تحيز الاختيار.'},
+{t:'open',q:'السؤال المقالي: مدرسة تريد دراسة وقت التنقل اليومي لطلابها ولا تستطيع مسح الجميع. اقترح خطة جمع بيانات مناسبة: نوع البيانات، والمجتمع والعينة، وطريقة أخذ العينات، وإجراءً واحدًا لتقليل التحيز. [٦ درجات]',a:'<ul><li><b>نوع البيانات:</b> بيانات أولية، لأن السؤال خاص بالمدرسة الآن.</li><li><b>المجتمع:</b> جميع طلاب المدرسة؛ <b>العينة:</b> مجموعة مختارة تمثل الصفوف ووسائل الانتقال.</li><li><b>الطريقة:</b> معاينة طبقية على الصفوف (أو وسيلة الانتقال) إن اختلف الوقت بينها، مع اختيار عشوائي داخل كل طبقة.</li><li><b>تقليل التحيز:</b> استخدام كشوف الفصول كإطار معاينة وسؤال الجميع بلا استثناء، بدل الوقوف في مكان واحد أو وقت واحد.</li><li><b>التبرير:</b> العينة العادلة تسمح بتعميم النتائج على المجتمع مع مراعاة حجم العينة وعدم الاستجابة.</li></ul>'}
+]},
+{k:'p3',title:'النموذج الثالث · مستوى التحليل والمقارنة',note:'مقارنة الطرق وتحليل أثر القرارات.',items:[
+{t:'tf',q:'١. كلما كانت طريقة اختيار العينة أفضل وأقل تحيزًا زادت الثقة في تعميم النتائج.',v:true,fb:'من الفكرة الأساسية في الكتاب.'},
+{t:'tf',q:'٢. تحيز المعاينة وتحيز الاستجابة مشكلتان متطابقتان.',v:false,fb:'الكتاب يفرق بينهما: الأولى في اختيار المشاركين، والثانية في طريقة الإجابة.'},
+{t:'tf',q:'٣. صياغة الأسئلة وطريقة الإجابة تساعدان على تقليل أخطاء القياس.',v:true,fb:'من الكتاب عند مناقشة تقليل التحيز.'},
+{t:'tf',q:'٤. المعاينة الطبقية تغني دائمًا عن المعاينة العشوائية البسيطة ولا حاجة لها.',v:false,fb:'لكل طريقة موضعها: البسيطة أساسية وسهلة الفهم، والطبقية تفيد في تمثيل فئات مهمة.'},
+{t:'tf',q:'٥. العينة غير المتوازنة قد تعطي استنتاجًا يبدو واثقًا لكنه خاطئ.',v:true,fb:'من الفكرة الرئيسة في الدرس.'},
+{t:'tf',q:'٦. البيانات الثانوية أسرع في الحصول عليها غالبًا لكنها تحتاج فحصًا لمدى ملاءمتها للسؤال.',v:true,fb:'الكتاب: لا يضمن أي نوع الجودة تلقائيًا؛ بل يجب فحص التصميم والتنفيذ والملاءمة.'},
+{t:'tf',q:'٧. حجم العينة وحده يضمن تمثيلها للمجتمع.',v:false,fb:'الحجم عامل، لكن التعميم يعتمد أيضًا على إطار المعاينة وعدم الاستجابة وأخطاء القياس.'},
+{t:'mcq',q:'١. أي المقارنات التالية صحيحة بين نوعي البيانات؟',o:['أ) الأولية أسرع في الحصول عليها من الثانوية','ب) الثانوية غالبًا أسرع وأقل تكلفة لكنها قد لا تلائم سؤالك','ج) الثانوية دقيقة دائمًا لأن جهة رسمية جمعتها','د) الأولية لا تحتاج تخطيطًا'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الثانوية موجودة مسبقًا لكن ملاءمتها للسؤال تحتاج فحصًا. <b>ولماذا البقية خطأ:</b> الأولية تحتاج وقتًا وتخطيطًا، وجهة الجمع لا تضمن الملاءمة.'},
+{t:'mcq',q:'٢. دراسة تريد تمثيل فئات عمرية متباينة في مدينة؛ الأنسب غالبًا:',o:['أ) معاينة عشوائية بسيطة دون إطار','ب) معاينة طبقية بحسب الفئات العمرية','ج) استطلاع على منصات التواصل فقط','د) مسح من يقف أمام المحطة'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الفئات العمرية طبقات مهمة، والطبقية تضمن تمثيل كل فئة. <b>ولماذا البقية خطأ:</b> (ج) و(د) ينتجان تحيز اختيار/تغطية.'},
+{t:'mcq',q:'٣. باحث جمع بيانات بالاستبيان عبر الإنترنت ونشر النتائج كآراء «جميع سكان الحي». أخطر ما في استنتاجه:',o:['أ) أنه استخدم بيانات أولية','ب) أن من استجاب قد لا يمثل من لا يستخدم الإنترنت','ج) أنه استخدم عينة كبيرة','د) أنه حسب النسبة المئوية'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الاستجابة الطوعية عبر الويب تستبعد من لا يستخدم الإنترنت = تحيز اختيار ذاتي/تغطية.'},
+{t:'mcq',q:'٤. عند مقارنة نتيجتين لاستطلاعين على السؤال نفسه، ما الذي يجب فحصه قبل الحكم بتفوق إحداهما؟',o:['أ) عدد الأسئلة فقط','ب) طريقة أخذ العينة وإطار المعاينة ونسبة عدم الاستجابة','ج) لون الاستبيان','د) اسم الجهة فقط'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الكتاب يربط قابلية التعميم بطريقة الاختيار والإطار وعدم الاستجابة والقياس.'},
+{t:'mcq',q:'٥. مدرسة تريد مقارنة وقت التنقل بين طلاب الصف الأول والثالث؛ أنسب تصميم:',o:['أ) عينة عشوائية بسيطة من المدرسة كلها دون تمييز الصف','ب) عينة طبقية بالصف مع مقارنة كل طبقة','ج) سؤال الطلاب الموجودين في المقصف','د) الاعتماد على إحصاءات قديمة'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> المقارنة بين صفين تحتاج تمثيل كل صف كطبقة.'},
+{t:'mcq',q:'٦. أي العبارات يعبر عن علاقة الجمع بالتحليل؟',o:['أ) التحليل يصحح دائمًا عيوب الجمع','ب) جمع بيانات غير مناسبة يجعل النتائج مضللة مهما دقّ التحليل','ج) الجمع مرحلة اختيارية','د) التحليل يسبق الجمع'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> من ملاحظات الكتاب: طريقة الجمع تؤثر بقوة في جودة التحليل.'},
+{t:'mcq',q:'٧. تحيز الوقت/الموقع يختلف عن تحيز الاختيار الذاتي في أن الأول:',o:['أ) يأتي من اختيار المستجيبين إجابات مرغوبة','ب) يأتي من قصر وقت الاستطلاع أو مكانه على فئات معينة','ج) يأتي من الحساب الخاطئ','د) لا يؤثر في التعميم'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> تعريف الكتاب لتحيز الوقت/الموقع. <b>ولماذا (أ) خطأ:</b> هذا تحيز الاستجابة.'},
+{t:'open',q:'السؤال المقالي: قارن بين المعاينة العشوائية البسيطة والمعاينة الطبقية من حيث المبدأ والشرط والمناسبة، ثم بيّن أيّهما تختار لدراسة وقت التنقل في مدرسة تختلف فيها أوقات الطلاب بين الصفوف، مع التبرير. [٦ درجات]',a:'<ul><li><b>المبدأ:</b> البسيطة تختار وحدات عشوائيًا من إطار المجتمع ولكل وحدة فرصة معروفة ومتساوية؛ الطبقية تقسم المجتمع إلى فئات مهمة ثم تختار من كل فئة.</li><li><b>الشرط:</b> البسيطة تحتاج إطار معاينة مناسبًا يمكن الاختيار منه عشوائيًا؛ الطبقية تحتاج تحديد الطبقات والنسب بطريقة مناسبة.</li><li><b>المناسبة:</b> البسيطة أساسية وسهلة الفهم وتناسب المجتمع المتجانس؛ الطبقية تمثل فئات مهمة وتحسّن الدقة عند تباينها.</li><li><b>الاختيار:</b> الطبقية على الصفوف، لأن أوقات التنقل تختلف بينها، فتضمن تمثيل كل صف بدل أن يطغى صف على النتيجة.</li><li><b>التبرير:</b> الدرس يربط قابلية التعميم بتمثيل الفئات وبإطار المعاينة وعدم الاستجابة، لا بحجم العينة وحده.</li></ul>'}
+]},
+{k:'p4',title:'النموذج الرابع · مستوى التفكير النقدي',note:'نقد الاستنتاجات وكشف مواطن الخلل.',items:[
+{t:'tf',q:'١. يمكن لعينة متحيزة أن تنتج تحليلًا عديم القيمة حتى عندما تكون الحسابات صحيحة.',v:true,fb:'فكرة السؤال على نمط الامتحان في الدرس.'},
+{t:'tf',q:'٢. إذا كانت النسبة المئوية محسوبة بدقة فإن النتيجة صحيحة بالضرورة.',v:false,fb:'دقة الحساب لا تصحح عينة غير ممثلة.'},
+{t:'tf',q:'٣. من الأمانة المنهجية ذكر من استُبعد من العينة وشرح أثر غيابه.',v:true,fb:'الكتاب يطلب تحديد مجموعة قد تستبعدها الطريقة وشرح أثر غيابها.'},
+{t:'tf',q:'٤. كلما زاد حجم العينة زال تحيز الاختيار تلقائيًا.',v:false,fb:'الحجم لا يزيل التحيز؛ عينة كبيرة اختيرت بطريقة متحيزة تبقى متحيزة.'},
+{t:'tf',q:'٥. تحديد مشكلة البحث بدقة يسبق اختيار طريقة جمع البيانات.',v:true,fb:'الجمع يُخطط له بما يتوافق مع غرض التحليل.'},
+{t:'tf',q:'٦. الاعتماد على استطلاع واحد نشرته جهة تجارية كافٍ للحكم على رأي جميع المستخدمين.',v:false,fb:'جهة واحدة وجمهورها الخاص لا يمثلان المجتمع كله، ويلزم فحص التصميم والملاءمة.'},
+{t:'tf',q:'٧. يمكن تقليل التحيز بتحسين إطار المعاينة وطريقة اختيار المشاركين وتوقيت الوصول إليهم.',v:true,fb:'من الكتاب عند مناقشة تقليل تحيز المعاينة.'},
+{t:'mcq',q:'١. عرضت شركة نتائج استطلاع على موقعها: «٩٠٪ من عملائنا راضون»، وجمعت الردود من زوار صفحتها فقط. أضعف نقطة في الاستنتاج:',o:['أ) عدد الأسئلة قليل','ب) العينة اختيار ذاتي لا يمثل جميع العملاء','ج) النسبة كبيرة','د) لم تُستخدم بيانات ثانوية'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> من يجيب هو من يزور الصفحة ويرغب في الاستجابة، فتستبعد فئات كاملة.'},
+{t:'mcq',q:'٢. طالب قال: «عيّنتي ٥٠٠ شخص، إذن نتيجتي صحيحة». الرد المنهجي السليم:',o:['أ) الحجم وحده لا يكفي؛ يجب فحص طريقة الاختيار والإطار وعدم الاستجابة','ب) العدد الكبير يضمن الصحة دائمًا','ج) عليه زيادة العدد إلى ١٠٠٠','د) عليه حذف الأسئلة الصعبة'],c:0,ex:'الإجابة: (أ). <b>السبب:</b> التعميم يعتمد على طريقة الاختيار لا الحجم وحده.'},
+{t:'mcq',q:'٣. أي الإجراءات التالية يعالج تحيز الاستجابة تحديدًا؟',o:['أ) توسيع إطار المعاينة','ب) صياغة أسئلة محايدة وتأكيد سرية الإجابات','ج) زيادة عدد المشاركين','د) تغيير وقت الاستطلاع'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> تحيز الاستجابة يتعلق بالإجابات المرغوبة، فتقلل الصياغة المحايدة والسرية منه.'},
+{t:'mcq',q:'٤. مدرسة استطلعت آراء الطلاب في التغييرات الجديدة عبر من يملك هاتفًا ذكيًا فقط. هذا القرار:',o:['أ) سليم لأنه أسرع','ب) يستبعد طلابًا بلا هاتف ويشوه النتيجة','ج) يضمن تمثيل الجميع','د) لا علاقة له بالتحيز'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> وسيلة الجمع نفسها تصنع تحيز تغطية/اختيار.'},
+{t:'mcq',q:'٥. عند قراءة استطلاع منشور، أول ما يلزم فحصه للحكم على إمكانية تعميمه:',o:['أ) عدد الكلمات في العنوان','ب) من شملهم الاستطلاع وكيف اختيروا','ج) لون الرسوم','د) اسم المحرر'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> المجتمع والعينة وطريقة الاختيار هي ما يحدد قابلية التعميم.'},
+{t:'mcq',q:'٦. «نشر النتائج باعتبارها رأي الجميع» بعد استطلاع في مكان واحد ووقت واحد خطأ منهجي لأن:',o:['أ) النتائج لا تُنشر أبدًا','ب) العينة لا تمثل من لم يكن في المكان أو الوقت','ج) الاستطلاع الميداني ممنوع','د) العدد قليل دائمًا'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> تحيز الوقت/الموقع يستبعد فئات كاملة فلا يصح التعميم.'},
+{t:'mcq',q:'٧. أي العبارات التالية يمثل استدلالًا سليمًا من بيانات الدرس؟',o:['أ) العينة الطبقية تلغي الحاجة إلى إطار معاينة','ب) العينة العادلة تعكس الكل، ومع ذلك يبقى عدم اليقين في التعميم','ج) البيانات الثانوية لا تحتاج فحصًا','د) الحساب الدقيق يكفي للثقة'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الكتاب يذكر مراعاة حجم العينة وتصميم الدراسة وعدم اليقين مع العينة العادلة.'},
+{t:'open',q:'السؤال المقالي: عرضت جهة نتائج استطلاع: «٨٥٪ من الطلاب يؤيدون تغيير موعد بدء اليوم الدراسي»، وجمعت الردود من استبيان إلكتروني نشره حساب المدرسة لمدة يوم واحد. انقد الاستنتاج من حيث العينة والتحيز والتعميم، واقترح تصميمًا بديلًا يعطي نتيجة يمكن الوثوق بها. [٦ درجات]',a:'<ul><li><b>العينة:</b> من استجاب هم من يتابعون الحساب ويرغبون في الإجابة — تحيز اختيار ذاتي، وربما تحيز تغطية لمن لا يستخدم المنصة.</li><li><b>المدة:</b> يوم واحد فقط قد يستبعد من غاب أو لم يرَ المنشور = تحيز وقت.</li><li><b>التعميم:</b> لا يصح القول «الطلاب» بناءً على هذه العينة؛ النتيجة تصف المستجيبين فقط.</li><li><b>البديل:</b> تحديد المجتمع (جميع الطلاب) وإطار معاينة (كشوف الفصول)، واختيار عينة عشوائية بسيطة أو طبقية بالصفوف، وجمع البيانات على أيام عدة.</li><li><b>الجودة:</b> أسئلة محايدة وتأكيد السرية لتقليل تحيز الاستجابة، وذكر نسبة عدم الاستجابة عند عرض النتائج.</li><li><b>الخلاصة:</b> الجمع السليم شرط لأي تعميم؛ الحساب الصحيح لا يعوّض عينة غير عادلة.</li></ul>'}
+]}
+];
+
+
+/* ===== نماذج امتحان الدرس 5-1 — أربعة مستويات ===== */
+
+(function(){'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const TABS=[['intro','مقدمة'],['terms','المصطلحات'],['flow','مسار التحليل'],['types','أولية وثانوية'],['sampling','أخذ العينات'],['bias','تحيز العينة'],['quiz','أسئلة الكتاب'],['exams','نماذج الامتحان']];
+$('#tabs').innerHTML=TABS.map(t=>`<a href="#${t[0]}" data-v="${t[0]}">${t[1]}</a>`).join('');
+const init={},F={};
+function route(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+ if(!TABS.some(t=>t[0]===h))h='intro';
+ $$('.view').forEach(v=>v.hidden=v.id!=='v-'+h);
+ $$('#tabs a').forEach(a=>{const on=a.dataset.v===h;on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(on)try{a.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}});
+ if(F[h]&&!init[h]){init[h]=1;F[h]()}
+ window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* ---------- flow stepper ---------- */
+const FL=[
+ {t:'الجمع',d:'المرحلة الأولى: التخطيط لما سيُجمع من بيانات وكيف، بما يتوافق مع غرض التحليل. هنا تُختار البيانات الأولية أو الثانوية، وتُصمَّم العينة.'},
+ {t:'التنظيم',d:'ترتيب ما جُمع وتصنيفه وتنظيفه ليصبح قابلًا للتحليل، مع الحفاظ على معنى كل حقل.'},
+ {t:'التحليل',d:'استخلاص النتائج من البيانات المنظمة. ولن يصحح التحليل الدقيق بيانات غير مناسبة للسؤال أو منخفضة الجودة.'}
+];
+F.flow=()=>{let k=0;const tr=$('#fl'),d=$('#fld');
+ tr.innerHTML=FL.map((x,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${esc(x.t)}</button>`).join('');
+ const r=()=>{$$('button',tr).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+  d.innerHTML=`<b>${esc(FL[k].t)}</b><p>${esc(FL[k].d)}</p>`;};
+ tr.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){k=+b.dataset.i;r()}};
+ r();};
+
+/* ---------- primary/secondary sorter ---------- */
+const SORT=[
+ {q:'استبيان تصممه أنت وتجمع ردوده لغرض دراستك الحالية.',a:'p',ex:'بيانات أولية: جُمعت مباشرة لغرض الدراسة الحالية.'},
+ {q:'إحصاءات سكانية نشرتها الحكومة وتستخدمها في بحثك.',a:'s',ex:'بيانات ثانوية: موجودة مسبقًا ويعاد استخدامها لغرض جديد.'},
+ {q:'ردود استبيان جمعها زميل في صف آخر وأعطاها لك.',a:'s',ex:'ثانوية بالنسبة لك: جمعها غيرك لغرضه.'},
+ {q:'قياسات تسجلها بنفسك لحركة المرور على طريق المدرسة.',a:'p',ex:'أولية: جمعتها أنت لغرضك.'},
+ {q:'التعداد السكاني الحكومي الذي تُنزّل عنه بياناته.',a:'s',ex:'ثانوية بالنسبة لك: جمعته جهة أخرى.'},
+ {q:'مقابلات تصممها وتجريها بنفسك مع أولياء الأمور.',a:'p',ex:'أولية: صممتها وأجريتها لغرضك.'}
+];
+F.types=()=>{const host=$('#sorter');let done=0;
+ host.innerHTML=SORT.map((x,i)=>`<div class="q" data-i="${i}"><p>${esc(x.q)}</p><div class="opts"><button class="btn" type="button" data-a="p">أولية</button><button class="btn" type="button" data-a="s">ثانوية</button></div><p class="fb" aria-live="polite"></p></div>`).join('');
+ const sc=$('#sScore');
+ host.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;
+  const card=b.closest('.q');if(card.dataset.done)return;card.dataset.done='1';
+  const i=+card.dataset.i,x=SORT[i],ok=b.dataset.a===x.a;
+  card.classList.add(ok?'done-good':'done-bad');
+  card.querySelector('.fb').textContent=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+x.ex;
+  $$('.opts button',card).forEach(z=>z.disabled=true);
+  if(ok)done++; sc.textContent=`النتيجة: ${done} من ${SORT.length}`;};
+ sc.textContent=`النتيجة: 0 من ${SORT.length}`;};
+
+/* ---------- sampling methods ---------- */
+const SMP=[
+ {t:'المعاينة العشوائية البسيطة',d:'اختيار وحدات عشوائيًا من إطار المجتمع، بحيث تكون لكل وحدة فرصة معروفة ومتساوية في النموذج البسيط. سهلة الفهم، لكنها تحتاج إلى إطار مناسب يمكن الاختيار منه عشوائيًا.'},
+ {t:'المعاينة الطبقية',d:'تقسيم المجتمع إلى فئات مهمة لسؤال الدراسة، ثم اختيار عينة من كل فئة وفق تصميم محدد. تساعد على تمثيل فئات مهمة وتحسين الدقة إذا اختيرت الطبقات والنسب بطريقة مناسبة.'}
+];
+F.sampling=()=>{let k=0;const tr=$('#smp'),d=$('#smpd');
+ tr.innerHTML=SMP.map((x,i)=>`<button class="btn" type="button" data-i="${i}" aria-pressed="false">${esc(x.t)}</button>`).join('');
+ const r=()=>{$$('button',tr).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));d.innerHTML=`<b>${esc(SMP[k].t)}</b><p>${esc(SMP[k].d)}</p>`;};
+ tr.onclick=e=>{const b=e.target.closest('button[data-i]');if(b){k=+b.dataset.i;r()}};
+ r();
+ const PICK=[
+  {q:'١. تريد دراسة وقت الدراسة لدى جميع طلاب مدرسة مع مراعاة الفروق في الاتجاهات بين الصفوف.',o:['المعاينة العشوائية البسيطة','المعاينة الطبقية'],c:1,ex:'الطبقية: الصفوف فئات مهمة لسؤال الدراسة، فنختار عينة من كل صف.'},
+  {q:'٢. تريد استيعاب آراء جميع الناخبين المؤهلين في مدينة دون تحيز.',o:['المعاينة العشوائية البسيطة','المعاينة الطبقية'],c:0,ex:'العشوائية البسيطة: اختيار عشوائي من إطار جميع الناخبين المؤهلين دون تحيز.'}
+ ];
+ const host=$('#pick');
+ host.innerHTML=PICK.map((x,i)=>`<div class="q" data-i="${i}"><p>${esc(x.q)}</p><div class="opts">${x.o.map((o,j)=>`<button class="btn" type="button" data-k="${j}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`).join('');
+ host.onclick=e=>{const b=e.target.closest('button[data-k]');if(!b)return;
+  const card=b.closest('.q');if(card.dataset.done)return;card.dataset.done='1';
+  const x=PICK[+card.dataset.i],ok=+b.dataset.k===x.c;
+  card.classList.add(ok?'done-good':'done-bad');
+  card.querySelector('.fb').textContent=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+x.ex;
+  $$('.opts button',card).forEach(z=>z.disabled=true);};};
+
+/* ---------- question bank ---------- */
+const QB=[
+ {k:'tf1',title:'توقف وفكّر',items:[
+  {t:'open',q:'١. التعداد السكاني الحكومي الذي تُنزّل عنه — هل هو بيانات أولية أم ثانوية بالنسبة لك؟ اشرح.',a:'<b>ثانوية بالنسبة لك.</b> لأنه جمعته جهة أخرى لغرضها، وأنت تعيد استخدامه لغرض جديد. ويكون أوليًا بالنسبة للجهة التي أجرت التعداد.'},
+  {t:'open',q:'٢. أي خيار يجمع بيانات جديدة تصممها أنت — وأيها يعيد استخدام بيانات الآخرين فقط؟',a:'<b>الأول:</b> تصميم استبيان بنفسك وجمع الردود — بيانات أولية. <b>الثاني:</b> الاستشهاد بأرقام من تقرير جاهز أو إحصاءات منشورة — بيانات ثانوية يعاد استخدامها.'}
+ ]},
+ {k:'dr1',title:'تدرب ١ — أجب عن الأسئلة التالية',items:[
+  {t:'open',q:'١. ما اسم البيانات التي تُجمع مباشرة لغرض الدراسة الحالية؟',a:'البيانات الأولية.'},
+  {t:'open',q:'٢. ما اسم البيانات الموجودة مسبقًا التي نعيد استخدامها لغرض جديد؟',a:'البيانات الثانوية.'},
+  {t:'open',q:'٣. ما مصطلح اختيار عينة من مجتمع إحصائي؟',a:'أخذ العينات.'},
+  {t:'open',q:'٤. ما مصطلح كون طريقة اختيار العينة متحيزة ولا تعكس بشكل صحيح الحالة الفعلية للمجتمع الإحصائي؟',a:'تحيز أخذ العينات.'}
+ ]},
+ {k:'dr2',title:'تدرب ٢ — اختر الإجابة الصحيحة',items:[
+  {t:'mcq',q:'١. من الخيارات التالية (أ – د)، اختر الأنسب كطريقة لجمع بيانات أولية.',o:['أ) استخدام بيانات إحصائية نشرتها جهة حكومية.','ب) إنشاء استبيان يناسب غرض المرء الخاص وجمع الردود.','ج) الاستشهاد بأرقام من تقرير صادر عن جمعية صناعية.','د) استخدام بيانات استطلاع من دراسة أجراها شخص آخر سابقًا كما هي.'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> تصميم استبيان وجمع ردوده يجمع بيانات جديدة لغرضك. <b>ولماذا البقية خطأ:</b> الثلاثة الأخرى بيانات موجودة مسبقًا تُعاد استخدامها = ثانوية.'},
+  {t:'mcq',q:'٢. لكل موقف استطلاع اختر طريقة أخذ العينات الأنسب: (١) دراسة وقت الدراسة لدى جميع طلاب مدرسة مع مراعاة الفروق في الاتجاهات بين الصفوف.',o:['أ) المعاينة العشوائية البسيطة','ب) المعاينة الطبقية'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> الصفوف فئات مهمة لسؤال الدراسة، والطبقية تختار عينة من كل صف. <b>ولماذا (أ) أقل مناسبة:</b> قد لا تضمن تمثيل كل صف.'},
+  {t:'mcq',q:'٣. الموقف الثاني: استيعاب آراء جميع الناخبين المؤهلين في مدينة دون تحيز.',o:['أ) المعاينة العشوائية البسيطة','ب) المعاينة الطبقية'],c:0,ex:'الإجابة: (أ). <b>السبب:</b> المطلوب تمثيل غير متحيز من إطار جميع الناخبين المؤهلين، والعشوائية البسيطة تمنح كل وحدة فرصة معروفة ومتساوية.'},
+  {t:'mcq',q:'٤. اختر الأنسب كمثال حدث فيه تحيز في أخذ العينات.',o:['أ) مسح ١٠٠ طالب اختيروا عشوائيًا من جميع طلاب المدرسة بالقرعة.','ب) تقسيم جميع السكان إلى طبقات عمرية ومسح عينة عشوائية من كل طبقة.','ج) مقابلة المارة أمام المحطة في بعد ظهيرة أيام الأسبوع والإبلاغ عن النتائج باعتبارها «آراء جميع المواطنين».','د) تصميم صياغة سؤال الاستطلاع بعناية بحيث يستطيع المستجيبون الإجابة بصدق.'],c:2,ex:'الإجابة: (ج). <b>السبب:</b> وقت ومكان الاستطلاع يستبعدان فئات كاملة (الموظفين والطلاب) = تحيز الوقت/الموقع. <b>ولماذا البقية خطأ:</b> (أ) و(ب) طريقتان عادلتان، و(د) إجراء يقلل أخطاء القياس لا تحيز المعاينة.'}
+ ]},
+ {k:'eng',title:'فكر كمهندس — صمّم عينة لاستطلاع وقت التنقل',items:[
+  {t:'open',q:'تريد مدرستك معرفة المدة التي يقضيها الطالب عادةً في التنقل إلى المدرسة يوميًا، لكن لا يمكنك مسح الجميع. صمّم الحل بالخطوات الثلاث: خطط للعينة، حلّل مصدر الانحراف، ثم قرر.',a:'<ul><li><b>١. التخطيط:</b> المجتمع الإحصائي = جميع طلاب المدرسة. إطار المعاينة = كشوف الفصول. العينة تقلل التحيز وتمثل الفئات المهمة (الصفوف، من يستخدم المواصلات ومن يسير، القريب والبعيد). ويمكن جمع بيانات تجريبية من ٨ إلى ١٠ زملاء لتجربة السؤال، مع التنبيه إلى أن هذه المجموعة ليست بالضرورة عينة ممثلة.</li><li><b>٢. مصدر الانحراف:</b> قد تستبعد طريقتك من لا ينتظرون الحافلة أو طلاب صف بعينه؛ وغيابهم يغيّر المتوسط. والفرق بين مشكلة اختيار العينة أو تغطيتها وبين طريقة إجابة المشاركين يجب ألا يُجمع تحت اسم واحد.</li><li><b>٣. القرار:</b> المعاينة الطبقية إن كان التنقل يختلف فعلًا بين فئات يمكن تمييزها (الصفوف أو وسيلة الانتقال)، وإلا فالعشوائية البسيطة من كشوف الفصول. والمطلوب في الأزواج الاتفاق على التغيير الوحيد الذي سيقلل التحيز أكثر من غيره.</li></ul>'}
+ ]},
+ {k:'apply',title:'طبق ما تعلمته — مركز التسوق',items:[
+  {t:'open',q:'مركز تسوق يستطلع فقط زوار بعد ظهر يوم السبت ويُبلغ عن النتائج باعتبارها «ما يفكر فيه جميع عملائنا». اذكر نوع التحيز، واشرح من يُستبعد، وصف تغييرًا واحدًا من شأنه أن يجعل العينة أكثر عدالة.',a:'<ul><li><b>نوع التحيز:</b> تحيز الوقت/الموقع (تغطية واختيار)، وهو من تحيز أخذ العينات لا من أخطاء صياغة الأسئلة.</li><li><b>من يُستبعد:</b> من يزور المركز في أيام وأوقات أخرى، والعاملون فيه، ومن لا يستطيع الزيارة أصلًا (كبار السن أو من لا يملك وسيلة انتقال) — وهم عملاء محتملون.</li><li><b>تغيير واحد:</b> توزيع الاستطلاع على أيام وأوقات مختلفة (أيام الأسبوع والمساء) أو اختيار عينة عشوائية من إطار عملاء المركز بدل الوقوف في مكان واحد.</li></ul>'}
+ ]},
+ {k:'ex1',title:'تمارين ١ — اختبر فهمك',items:[
+  {t:'open',q:'لخّص في جملتين ما يجعل العينة عادلة، وما الذي يحدث للاستنتاج إذا لم تكن كذلك.',a:'العينة العادلة تُختار بطريقة تمنح كل وحدة في المجتمع فرصة معروفة للاختيار، وتمثل فئات المجتمع المهمة. وإذا لم تكن كذلك نتج استنتاج واثق لكنه خاطئ، حتى لو كانت الحسابات صحيحة.'}
+ ]},
+ {k:'ex2',title:'تمارين ٢ — املأ الفراغات',items:[
+  {t:'fill',q:'في تحليل البيانات، من المهم التخطيط لما سيُجمع وفق السؤال. يمكن استخدام (١) التي تُجمع مباشرة لغرض الدراسة الحالية، أو (٢) الموجودة مسبقًا التي يعاد استخدامها. وعندما يصعب دراسة المجتمع كله، تُستخدم (٣) لاختيار جزء منه. وإذا جعلت طريقة الاختيار بعض فئات المجتمع أكثر أو أقل احتمالًا للتمثيل، يحدث (٤) وقد تصبح النتائج أقل قابلية للتعميم.',blanks:[{n:1,a:'البيانات الأولية',alt:['اولية','بيانات اولية']},{n:2,a:'البيانات الثانوية',alt:['ثانوية','بيانات ثانوية']},{n:3,a:'العينة',alt:['عينه','عينة']},{n:4,a:'تحيز أخذ العينات',alt:['تحيز العينه','تحيز أخذ العينه']}]}
+ ]},
+ {k:'ex3',title:'تمارين ٣ — اختر الإجابة الصحيحة',items:[
+  {t:'mcq',q:'١. اختر الأنسب كمثال على بيانات ثانوية.',o:['أ) ردود استبيان جُمعت من طلاب في صف المرء الخاص.','ب) إحصاءات سكانية نشرتها الحكومة.','ج) حركة مرور على طريق تنقل مدرسي لاحظها المرء وسجلها بنفسه.','د) سجلات مقابلة صممها المرء وأجراها بنفسه.'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> إحصاءات الحكومة موجودة مسبقًا ويعاد استخدامها. <b>ولماذا البقية خطأ:</b> (أ) و(ج) و(د) جمعها المرء أو زملاؤه لغرضهم = أولية.'},
+  {t:'mcq',q:'٢. اختر الخيار الذي يصف طرق أخذ العينات بأفضل شكل.',o:['أ) المعاينة العشوائية البسيطة طريقة يختار فيها القائم بالاستطلاع تفضيليًا المشاركين الأسهل جمعًا.','ب) المعاينة الطبقية طريقة يُقسَّم فيها المجتمع الإحصائي إلى طبقات، وتُختار عينة عشوائيًا من كل طبقة.','ج) المعاينة العشوائية البسيطة طريقة يُقسَّم فيها المجتمع الإحصائي إلى طبقات، ويُختار ممثل من كل طبقة.','د) المسح الشامل طريقة يُمسح فيها جزء فقط من المجتمع الإحصائي.'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> هذا تعريف المعاينة الطبقية. <b>ولماذا البقية خطأ:</b> (أ) اختيار الأسهل تحيز لا عشوائية، و(ج) تخلط بين الطريقتين، و(د) المسح الشامل يشمل المجتمع كله لا جزءًا منه.'},
+  {t:'mcq',q:'٣. اختر ما لا يُعد طريقة مناسبة لتقليل تحيز أخذ العينات.',o:['أ) اختيار المشاركين دون تحيز من المجتمع الإحصائي بأكمله.','ب) تقييد توقيت وموقع الاستطلاع، وجمع الردود فقط من أشخاص في ظروف محددة.','ج) اختيار العينة مع مراعاة طبقات المجتمع الإحصائي (الفئة العمرية، الجنس، إلخ).','د) تصميم صياغة أسئلة الاستطلاع بحيث يستطيع المستجيبون الإجابة بصدق.'],c:1,ex:'الإجابة: (ب). <b>السبب:</b> تقييد الوقت والمكان يستبعد فئات كاملة ويزيد تحيز التغطية. <b>ولماذا البقية خطأ:</b> الثلاثة الأخرى إجراءات تقلل التحيز.'}
+ ]},{k:'solved',title:'المثال المحلول — ضع علامة صح أو خطأ',items:[
+ {t:'tf',q:'أ) تشير البيانات الأولية إلى بيانات سبق جمعها ونشرها من قِبَل آخرين.',v:false,fb:'خطأ. البيانات الأولية تُجمع حديثًا لغرض محدد؛ أما التي سبق جمعها ونشرها فهي بيانات ثانوية.'},
+ {t:'tf',q:'ب) يُسمى اختيار عينة من مجتمع إحصائي أخذ العينات.',v:true,fb:'صح. تعريف صحيح لأخذ العينات.'},
+ {t:'tf',q:'جـ) المعاينة الطبقية طريقة يُقسَّم فيها المجتمع الإحصائي إلى طبقات، ويُختار عينة عشوائيًا من كل طبقة.',v:true,fb:'صح. تعريف صحيح للمعاينة الطبقية.'},
+ {t:'tf',q:'د) عند وجود تحيز في أخذ العينات، قد لا تكون الاستنتاجات المُتحصَّل عليها قابلة للتطبيق على المجتمع الإحصائي ككل.',v:true,fb:'صح. وصف صحيح لأثر تحيز أخذ العينات.'}
+]},
+{k:'solved2',title:'المثال المحلول — طابق كل وصف',items:[
+ {t:'mcq',q:'١. اختيار عينة من المجتمع الإحصائي بالصدفة، دون تحيز:',o:['أ) المعاينة الطبقية','ب) المعاينة العشوائية البسيطة'],c:1,ex:'الإجابة: (ب). الاختيار دون تحيز بالصدفة هو المعاينة العشوائية البسيطة.'},
+ {t:'mcq',q:'٢. تقسيم المجتمع الإحصائي إلى طبقات مثل الجنس أو الفئة العمرية، والاختيار عشوائيًا من كل طبقة:',o:['أ) المعاينة الطبقية','ب) المعاينة العشوائية البسيطة'],c:0,ex:'الإجابة: (أ). التقسيم إلى طبقات والاختيار من كل منها هو المعاينة الطبقية.'}
+]},
+{k:'ans',title:'إجابة السؤال الرئيس',items:[
+ {t:'open',q:'أجب: كيف نجمع بيانات مناسبة ونختار عينة؟',a:'<ul><li>تُجمع البيانات الأولية مباشرة لغرض الدراسة الحالية، بينما يُعاد استخدام البيانات الثانوية الموجودة مسبقًا.</li><li>ولا يضمن أي نوع الجودة تلقائيًا؛ بل يجب فحص التصميم والتنفيذ ومدى ملاءمة البيانات للسؤال.</li><li>وعندما يصعب دراسة المجتمع كله نختار عينة. قد يقلل الاختيار العشوائي تحيز الاختيار، وتساعد المعاينة الطبقية على تمثيل فئات مهمة، لكن التعميم يعتمد أيضًا على إطار المعاينة والحجم وعدم الاستجابة والقياس.</li><li>ويجب التمييز بين تحيز المعاينة الناتج عن الاختيار وتحيز الاستجابة الناتج عن طريقة الإجابة.</li></ul>'}
+]}
+
+];
+
+function cardTF(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><div class="opts"><button class="btn" type="button" data-v="1">صح</button><button class="btn" type="button" data-v="0">خطأ</button></div><p class="fb" aria-live="polite"></p></div>`}
+function cardMCQ(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><div class="opts">${it.o.map((o,i)=>`<button class="btn" type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div><p class="fb" aria-live="polite"></p></div>`}
+function cardOpen(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p><textarea class="inp" rows="3" placeholder="اكتب إجابتك هنا قبل أن تعرض الإجابة النموذجية…" aria-label="إجابتك"></textarea><div><button class="btn primary" type="button" data-a="reveal">أظهر الإجابة النموذجية</button></div><div class="model" hidden>${it.a}</div></div>`}
+function cardFill(k,it){return `<div class="q" data-k="${k}"><p>${it.q}</p>${it.blanks.map(b=>`<div class="row" style="display:flex;gap:8px;align-items:center;margin:6px 0"><span class="tag">(${b.n})</span><input class="inp" data-b="${b.n}" aria-label="الفراغ ${b.n}" style="flex:1"></div>`).join('')}<div><button class="btn primary" type="button" data-a="check">تحقق من الإجابة</button></div><p class="fb" aria-live="polite"></p></div>`}
+
+F.quiz=()=>{
+ const host=$('#qb');
+ host.innerHTML=QB.map(s=>`<section class="panel te-sec" data-k="${s.k}" style="margin-bottom:14px"><h2>${esc(s.title)}</h2><div class="qwrap" style="display:grid;gap:10px">${s.items.map((it,i)=>{const k=s.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):it.t==='fill'?cardFill(k,it):cardOpen(k,it);}).join('')}</div></section>`).join('');
+ host.onclick=e=>{
+  const card=e.target.closest('.q');if(!card)return;
+  const s=QB.find(x=>x.k===card.closest('.te-sec').dataset.k);
+  const it=s.items[+card.dataset.k.split('-')[1]];
+  if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
+  if(e.target.dataset.a==='check'){
+    let ok=0,tot=it.blanks.length;
+    it.blanks.forEach(b=>{const inp=card.querySelector(`input[data-b="${b.n}"]`);const val=(inp.value||'').trim();
+      const good=val===b.a||(b.alt||[]).includes(val);
+      inp.style.borderColor=good?'#12813f':'#c02626';if(good)ok++;});
+    card.querySelector('.fb').textContent=ok===tot?'إجابة صحيحة كاملة.':`أصبت ${ok} من ${tot}. راجع الإجابة الصحيحة: ${it.blanks.map(b=>`(${b.n}) ${b.a}`).join(' · ')}`;
+    return}
+  if(e.target.dataset.v!==undefined||e.target.dataset.i!==undefined){
+    if(card.dataset.done)return;card.dataset.done='1';
+    const ok=e.target.dataset.v!==undefined?(e.target.dataset.v==='1')===(it.v===true):(+e.target.dataset.i===it.c);
+    card.classList.add(ok?'done-good':'done-bad');
+    card.querySelector('.fb').innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+(it.ex||it.fb||'');
+    $$('.opts button',card).forEach(z=>z.disabled=true);}
+ };
+};
+
+
+F.exams=()=>{
+ const host=document.getElementById('ex');
+ if(!host) return;
+ host.innerHTML=PAPERS.map(p=>`<section class="panel te-sec" data-k="${p.k}" style="margin-bottom:14px"><h2>${esc(p.title)}</h2>${p.note?`<p class="lead sm muted">${esc(p.note)}</p>`:''}<div class="qwrap" style="display:grid;gap:10px">${p.items.map((it,i)=>{const k=p.k+'-'+i;return it.t==='tf'?cardTF(k,it):it.t==='mcq'?cardMCQ(k,it):cardOpen(k,it);}).join('')}</div><span class="tag info">النتيجة: 0 من ${p.items.length}</span></section>`).join('');
+ host.onclick=e=>{
+  const card=e.target.closest('.q');if(!card)return;
+  if(e.target.dataset.a==='reveal'){const m=card.querySelector('.model');m.hidden=false;e.target.disabled=true;return}
+  if(card.dataset.done)return;
+  const sec=card.closest('.te-sec');const p=PAPERS.find(x=>x.k===sec.dataset.k);
+  const it=p.items[+card.dataset.k.split('-')[1]];
+  let ok=null;
+  if(e.target.dataset.v!==undefined) ok=(e.target.dataset.v==='1')===(it.v===true);
+  else if(e.target.dataset.i!==undefined) ok=(+e.target.dataset.i===it.c);
+  if(ok===null) return;
+  card.dataset.done='1';
+  card.classList.add(ok?'done-good':'done-bad');
+  card.querySelector('.fb').innerHTML=(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+(it.ex||it.fb||'');
+  $$('.opts button',card).forEach(z=>z.disabled=true);
+ };
+};
+
+route();
+})();
+
+
+</script>
+</body>
+</html>
