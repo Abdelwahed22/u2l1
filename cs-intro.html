@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مقدمة عن CSS — CSS · Pixtor edu</title>
+<meta name="description" content="ما هي CSS، وكيف تضيفها لصفحتك بثلاث طرق، وكيف تعمل القاعدة والمحدد والخاصية.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="css-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-css"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس CSS</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس CSS"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>CSS</bdi> · الدرس ١</p><h1>مقدمة عن CSS</h1>
+<p class="lead">CSS هي اللغة التي تعطي صفحة HTML شكلها: ألوان، خطوط، مسافات، وترتيب العناصر. HTML تبني المحتوى، وCSS تجعله جميلًا ومقروءًا.</p></div>
+<section class="py-topic" id="t1" data-title="١. ما هي CSS">
+<h2>١. ما هي CSS</h2>
+<p>CSS اختصار Cascading Style Sheets أي أوراق التنسيق المتتالية. تكتب فيها قواعد مثل «كل الفقرات بلون رمادي وحجم ١٦ بكسل»:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 1">p {
+  color: #444;
+  font-size: 16px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. شكل القاعدة">
+<h2>٢. شكل القاعدة</h2>
+<p>كل قاعدة = محدد + أقواس فيها تصريحات. كل تصريح = خاصية ثم نقطتان ثم قيمة ثم فاصلة منقوطة:</p>
+<pre class="term" dir="ltr">المحدد {
+  الخاصية: القيمة;
+}
+
+h1 {
+  color: #0b6e5f;
+  text-align: center;
+}</pre>
+</section>
+<section class="py-topic" id="t3" data-title="٣. ثلاث طرق للإضافة">
+<h2>٣. ثلاث طرق للإضافة</h2>
+<ul><li>داخل العنصر: خصيصة style.</li><li>داخل الصفحة: وسم style في الرأس.</li><li>ملف خارجي: link rel="stylesheet".</li></ul>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 2">h1 {
+  color: #1565c0;
+  font-size: 28px;
+}
+
+p {
+  line-height: 1.8;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. لماذا CSS">
+<h2>٤. لماذا CSS</h2>
+<p>بدون CSS تظهر الصفحة كنص متراص. بها تتحكم في الشكل كله من مكان واحد، وتغيّر تصميم عشرات الصفحات بتعديل سطر واحد.</p>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الخلاصة">
+<h2>٥. الخلاصة</h2>
+<ul><li>CSS تنسق شكل HTML.</li><li>القاعدة = محدد + تصريحات.</li><li>التصريح = خاصية: قيمة;</li><li>المعاينة هنا تعرض تنسيقك على صفحة نموذجية.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="Cascading Style Sheets."><p class="q-t">١. ماذا تعني CSS؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لغة برمجة</code></button><button class="opt" type="button"><code class="inl">أوراق التنسيق المتتالية</code></button><button class="opt" type="button"><code class="inl">قاعدة بيانات</code></button><button class="opt" type="button"><code class="inl">مكتبة جاهزة</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="الخاصية ثم نقطتان ثم القيمة ثم فاصلة منقوطة."><p class="q-t">٢. ما شكل التصريح الصحيح؟</p><div class="opts"><button class="opt" type="button"><code class="inl">color = red;</code></button><button class="opt" type="button"><code class="inl">color: red;</code></button><button class="opt" type="button"><code class="inl">color red;</code></button><button class="opt" type="button"><code class="inl">color-&gt;red;</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="link مع rel=stylesheet."><p class="q-t">٣. أي طريقة لربط ملف CSS خارجي؟</p><div class="opts"><button class="opt" type="button"><code class="inl">&lt;style src="a.css"&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;link rel="stylesheet" href="a.css"&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;css href="a.css"&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;script src="a.css"&gt;</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اجعل كل العناوين h1 بلون أخضر وفي الوسط.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">h1 {
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم color وtext-align.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">h1 {
+  color: #0b6e5f;
+  text-align: center;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اجعل كل الفقرات بحجم 18px وارتفاع سطر 1.8.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">p {
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم font-size وline-height.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">p {
+  font-size: 18px;
+  line-height: 1.8;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما الفرق بين HTML وCSS؟</p><details class="ans"><summary>الإجابة</summary><p>HTML تحدد المحتوى وبنية الصفحة، وCSS تحدد شكل هذا المحتوى من ألوان وخطوط ومسافات وتخطيط.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا نضع CSS في ملف خارجي؟</p><details class="ans"><summary>الإجابة</summary><p>لتطبيق نفس التنسيق على كل الصفحات وتعديله من مكان واحد، بدل تكراره في كل صفحة وفي كل عنصر.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="lab-css.html"><span class="k">رجوع</span><span class="t">فهرس دروس CSS</span></a><a class="next" href="cs-selectors.html"><span class="k">الدرس التالي</span><span class="t">المحددات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="cs-intro">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="css-chapters.js"></script>
+<script src="css-course.js"></script>
+</body></html>
