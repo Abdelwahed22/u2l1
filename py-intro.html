@@ -22,6 +22,7 @@
 
 <div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١</p><h1>مقدمة عن بايثون</h1>
 <p class="lead">بايثون لغة برمجة عالية المستوى، سهلة القراءة والكتابة، وتُستخدم في تطوير الويب وتحليل البيانات والذكاء الاصطناعي والأتمتة. في هذا الدرس تعرف ما هي، ولماذا تُدرَّس، وتكتب أول برنامج لك وتشغّله.</p></div>
+<section class="py-topic" id="t1" data-title="١. ما هي بايثون؟">
 <h2>١. ما هي بايثون؟</h2>
 <p>بايثون لغة برمجة عالية المستوى، ابتكرها <bdi>Guido van Rossum</bdi> وظهرت أول نسخة منها سنة ١٩٩١. وكلمة «عالية المستوى» تعني أنها قريبة من لغة الإنسان وبعيدة عن تفاصيل العتاد، فتستطيع كتابة فكرة كاملة في سطر أو سطرين.</p>
 <p>تشتهر بايثون بأنها لغة مقروءة: تستخدم كلمات إنجليزية واضحة، وتعتمد على المسافات البادئة في تنظيم الكود بدل الأقواس، فيفهمها من يقرأها لأول مرة. ولهذا تُدرَّس في الجامعات كأول لغة برمجة.</p>
@@ -32,16 +33,26 @@
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
 <p>الجملة <code class="inl">print</code> تطبع ما بين الأقواس على الشاشة. هذا أول برنامج يكتبه كل من يتعلم لغة جديدة.</p>
+</section>
+<section class="py-topic" id="t2" data-title="٢. لماذا نتعلم بايثون؟">
 <h2>٢. لماذا نتعلم بايثون؟</h2>
 <ul><li><b>سهلة للمبتدئين:</b> كودها قريب من الإنجليزية العادية، وأقل تفاصيل من لغات مثل <bdi>C++</bdi> أو <bdi>Java</bdi>.</li><li><b>مجانية ومفتوحة المصدر:</b> تُنزَّل وتُستخدم بدون أي رسوم.</li><li><b>مكتبات ضخمة:</b> لكل مجال مكتبة جاهزة، فلا تبدأ من الصفر.</li><li><b>تعمل على كل الأنظمة:</b> ويندوز وماك ولينكس، وعلى السيرفرات أيضًا.</li><li><b>مطلوبة في سوق العمل:</b> تُستخدم في الشركات الكبرى وفي الأبحاث العلمية.</li></ul>
+</section>
+<section class="py-topic" id="t3" data-title="٣. أين تُستخدم بايثون؟">
 <h2>٣. أين تُستخدم بايثون؟</h2>
 <div class="tw"><table><thead><tr><th>المجال</th><th>أمثلة على الاستخدام</th></tr></thead><tbody><tr><td>تطوير الويب</td><td>بناء مواقع وخدمات على السيرفر بمكتبات مثل <bdi>Django</bdi> و<bdi>Flask</bdi>.</td></tr><tr><td>تحليل البيانات</td><td>تنظيم البيانات وحساب الإحصاءات برسم بياني واحد، بمكتبات مثل <bdi>pandas</bdi> و<bdi>NumPy</bdi>.</td></tr><tr><td>الذكاء الاصطناعي</td><td>تدريب نماذج تعلم الآلة والتعلم العميق بمكتبات مثل <bdi>scikit-learn</bdi> و<bdi>TensorFlow</bdi> و<bdi>PyTorch</bdi>.</td></tr><tr><td>الأتمتة</td><td>تشغيل مهام متكررة تلقائيًا: إعادة تسمية ملفات، قراءة جداول، إرسال تقارير.</td></tr><tr><td>التطبيقات العلمية</td><td>الحسابات الرياضية والرسوم العلمية بمكتبات مثل <bdi>SciPy</bdi> و<bdi>matplotlib</bdi>.</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. بايثون ٣">
 <h2>٤. بايثون ٣</h2>
 <p>أحدث إصدار من اللغة هو <bdi>Python 3</bdi>، وكل الأمثلة في هذا الموقع مكتوبة به.</p>
 <div class="note"><b>انتبه:</b> إصدار <bdi>Python 2</bdi> توقف دعمه سنة ٢٠٢٠. لو وجدت درسًا قديمًا يكتب <code class="inl">print "نص"</code> بدون أقواس، فهذا كود بايثون ٢ ولن يعمل عندنا.</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. كيف نكتب كود بايثون ونشغّله؟">
 <h2>٥. كيف نكتب كود بايثون ونشغّله؟</h2>
 <ol><li><b>محرر الموقع:</b> كل مثال في هذه الدروس فيه محرر جاهز، تكتب فيه وتضغط «تشغيل» فتظهر النتيجة تحته مباشرة. لا يحتاج تثبيت أي شيء.</li><li><b>ملف على جهازك:</b> تكتب الكود في ملف اسمه مثل <code class="inl">hello.py</code> وتشغّله من الطرفية بالأمر <code class="inl">python hello.py</code>.</li><li><b>الطرفية التفاعلية:</b> تكتب سطرًا واحدًا فتشغّل فورًا، وتناسبه التجارب السريعة.</li></ol>
 <div class="tip"><b>في هذا الموقع:</b> المحرر يشغّل بايثون داخل المتصفح نفسه، فلا يرسل كودك إلى أي سيرفر. أول تشغيل في الصفحة يأخذ بضع ثوانٍ لتحميل المحرك، وبعدها يصبح فوريًا.</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. أول برنامج لك">
 <h2>٦. أول برنامج لك</h2>
 <p>اكتب في المحرر ما تريد طباعته، وضع النص بين علامتي تنصيص.</p>
 <div class="ex">
@@ -59,6 +70,8 @@ print("وهذا ثالث سطر")</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. كيف ينفّذ بايثون الكود؟">
 <h2>٧. كيف ينفّذ بايثون الكود؟</h2>
 <p>بايثون لغة مفسَّرة: يقرأ المفسّر الكود سطرًا بعد سطر من أعلى إلى أسفل، وينفّذ كل سطر بمجرد قراءته. لذلك ترتيب الأسطر مهم.</p>
 <div class="ex">
@@ -70,6 +83,8 @@ print("السطر الثالث")</textarea>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
 <p>غيّر ترتيب الأسطر ثم شغّل مرة أخرى، وستلاحظ أن النتيجة تتبع ترتيب الكتابة لا ترتيب الأرقام.</p>
+</section>
+<section class="py-topic" id="t8" data-title="٨. أخطاء يقع فيها المبتدئ">
 <h2>٨. أخطاء يقع فيها المبتدئ</h2>
 <ul><li>نسيان علامة التنصيص حول النص: <code class="inl">print(مرحبا)</code> خطأ، والصواب <code class="inl">print("مرحبا")</code>.</li><li>نسيان القوس: <code class="inl">print "مرحبا"</code> خطأ في بايثون ٣.</li><li>كتابة <code class="inl">print</code> بحروف كبيرة: <code class="inl">Print</code> غير معروفة، لأن بايثون تفرّق بين الحروف الكبيرة والصغيرة.</li><li>خلط علامات التنصيص: تفتح بـ <code class="inl">"</code> وتغلق بـ <code class="inl">'</code>.</li></ul>
 <p>لنشغّل مثالًا فيه خطأ عمدًا ونقرأ رسالة الخطأ:</p>
@@ -80,9 +95,15 @@ print("السطر الثالث")</textarea>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
 <div class="note"><b>اقرأ آخر سطر:</b> آخر سطر في رسالة الخطأ يقول نوع الخطأ ومكانه، مثل <bdi>SyntaxError</bdi> أي خطأ في الصيغة. ابدأ القراءة من آخر سطر إلى أعلى.</div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. الخلاصة">
 <h2>٩. الخلاصة</h2>
 <ul><li>بايثون لغة عالية المستوى، مقروءة، ومجانية.</li><li>تُستخدم في الويب وتحليل البيانات والذكاء الاصطناعي والأتمتة.</li><li>الإصدار الحالي هو بايثون ٣، وكل أمثلتنا به.</li><li><code class="inl">print</code> تطبع نصًا أو قيمة على الشاشة.</li><li>بايثون ينفّذ الكود سطرًا بعد سطر من أعلى إلى أسفل.</li></ul>
-<section class="py-sec" id="exercises"><h2>تمارين وأسئلة</h2><p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p><div class="exs">
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
 <div class="q" data-ans="1" data-why="عالية المستوى تعني أن الكود يكتب قريبًا من الفكرة الإنسانية، والمفسّر يتولى تفاصيل الجهاز."><p class="q-t">١. ما معنى أن بايثون لغة «عالية المستوى»؟</p><div class="opts"><button class="opt" type="button">أنها أصعب من غيرها في التعلم</button><button class="opt" type="button">أنها قريبة من لغة الإنسان وبعيدة عن تفاصيل العتاد</button><button class="opt" type="button">أنها تعمل على الأجهزة الحديثة فقط</button><button class="opt" type="button">أنها لا تحتاج إلى مفسّر</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
 <div class="q" data-ans="2" data-why="print بحروف صغيرة وبين قوسين، وبايثون تفرّق بين الحروف الكبيرة والصغيرة."><p class="q-t">٢. أي جملة تطبع نصًا على الشاشة في بايثون ٣؟</p><div class="opts"><button class="opt" type="button"><code class="inl">echo "مرحبا"</code></button><button class="opt" type="button"><code class="inl">console.log("مرحبا")</code></button><button class="opt" type="button"><code class="inl">print("مرحبا")</code></button><button class="opt" type="button"><code class="inl">Print "مرحبا"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
 <div class="q" data-ans="1" data-why="النص بين علامتي التنصيص يُطبع كما هو، فلا يُحسب. لو أردت الناتج 5 فاكتب print(2 + 3) بدون تنصيص."><p class="q-t">٣. ما ناتج تنفيذ <code class="inl">print("2 + 3")</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">5</code></button><button class="opt" type="button"><code class="inl">2 + 3</code></button><button class="opt" type="button"><code class="inl">خطأ في الصيغة</code></button><button class="opt" type="button"><code class="inl">23</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
@@ -102,7 +123,8 @@ print("أتعلم بايثون في Pixtor edu")</textarea>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div></details></div>
 <div class="task"><span class="task-n">تمرين ٨</span><p>شغّلت كودًا فظهرت لك رسالة <bdi>SyntaxError</bdi>. ما معناها، وأين تبدأ القراءة؟</p><details class="ans"><summary>الإجابة</summary><p>معناها أن في الكود خطأ في الصيغة، مثل قوس ناقص أو علامة تنصيص غير مغلقة. نبدأ القراءة من آخر سطر في الرسالة، فهو يحدد نوع الخطأ ورقم السطر.</p></details></div>
-</div></section>
+</div>
+</section>
 <nav class="py-pager" aria-label="التنقل بين الدروس"><a href="lab-python.html"><span class="k">رجوع</span><span class="t">فهرس دروس بايثون</span></a><a class="next" href="py-install.html"><span class="k">الدرس التالي</span><span class="t">تثبيت بايثون والبدء</span></a></nav>
 </article>
 </div>

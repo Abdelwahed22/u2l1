@@ -45,6 +45,7 @@
     if (!CH.length) return;
     var here = '';
     try { here = decodeURIComponent((location.pathname.split('/').pop() || '')).toLowerCase(); } catch (e) {}
+    var topics = $$('.py-topic');
     var html = '';
     var lastGroup = '';
     CH.forEach(function (c) {
@@ -57,13 +58,49 @@
         (on ? ' aria-current="page"' : '') + '>' +
         '<span class="py-idx-n">' + esc(c.num) + '</span>' +
         '<span class="py-idx-t">' + esc(c.title) + '</span></a>';
+      if (on && topics.length) {
+        html += '<div class="py-topics">' + topics.map(function (t, k) {
+          return '<a class="py-topic-a" href="#' + esc(t.id) + '">' + esc(t.getAttribute('data-title') || ('موضوع ' + (k + 1))) + '</a>';
+        }).join('') + '</div>';
+      }
     });
     var side = $('.py-side-body');
+    var count = String(CH.length).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
     if (side) {
-      side.innerHTML = '<div class="py-side-h">دروس بايثون<span>' + CH.length + ' دروس</span></div>' + html;
+      side.innerHTML = '<a class="py-side-h" href="lab-python.html">دروس بايثون<span>' + count + ' دروس</span></a>' + html;
     }
     var mob = $('.py-idxm-body');
     if (mob) mob.innerHTML = html;
+  })();
+
+
+  /* ---------- 2ب) موضوع واحد ظاهر، والتنقل بالهاش ---------- */
+  (function topicRoute() {
+    var topics = $$('.py-topic');
+    if (!topics.length) return;
+    function route() {
+      var h = '';
+      try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+      var found = null;
+      topics.forEach(function (t) { if (t.id === h) found = t; });
+      if (!found) found = topics[0];
+      topics.forEach(function (t) { t.hidden = (t !== found); });
+      $$('.py-topic-a').forEach(function (a) {
+        a.classList.toggle('cur', a.getAttribute('href') === '#' + found.id);
+        if (a.getAttribute('href') === '#' + found.id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      var mob = document.querySelector('.py-idxm');
+      if (mob) mob.open = false;
+    }
+    addEventListener('hashchange', route);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('.py-topic-a');
+      if (!a) return;
+      var mob = document.querySelector('.py-idxm');
+      if (mob) mob.open = false;
+    }, true);
+    route();
   })();
 
   /* ---------- 3) شرح الفيديو ---------- */

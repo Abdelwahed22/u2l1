@@ -22,6 +22,7 @@
 
 <div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٨</p><h1>الأرقام</h1>
 <p class="lead">بايثون تتعامل مع ثلاثة أنواع من الأرقام: الصحيح والعشري والمركّب. في هذا الدرس تتعلم الفرق بينها، والعمليات الحسابية كلها، وكيف تستخدم مكتبتي random و math.</p></div>
+<section class="py-topic" id="t1" data-title="١. ثلاثة أنواع">
 <h2>١. ثلاثة أنواع</h2>
 <div class="tw"><table><thead><tr><th>النوع</th><th>المعنى</th><th>مثال</th></tr></thead><tbody><tr><td class="mono">int</td><td>عدد صحيح بلا فاصلة</td><td class="mono">20, -7, 1000</td></tr><tr><td class="mono">float</td><td>عدد بفاصلة عشرية</td><td class="mono">3.14, -0.5, 2.0</td></tr><tr><td class="mono">complex</td><td>عدد مركّب</td><td class="mono">2j, 3+4j</td></tr></tbody></table></div>
 <div class="ex">
@@ -35,6 +36,8 @@ print(type(c))</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الأعداد الصحيحة int">
 <h2>٢. الأعداد الصحيحة int</h2>
 <p>لا حد أقصى لطول العدد الصحيح في بايثون، فيمكن جمع أعداد ضخمة بلا قلق:</p>
 <div class="ex">
@@ -46,6 +49,8 @@ print(10 % 3)</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. الأعداد العشرية float">
 <h2>٣. الأعداد العشرية float</h2>
 <p>العدد العشري يُكتب بفاصلة، أو بأس عشري مثل <code class="inl">1e3</code> أي ١٠٠٠:</p>
 <div class="ex">
@@ -65,6 +70,8 @@ print(round(0.1 + 0.2, 2))</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الأعداد المركّبة complex">
 <h2>٤. الأعداد المركّبة complex</h2>
 <p>العدد المركّب جزء حقيقي وجزء تخيلي يُكتب بحرف <code class="inl">j</code>. وهو نادر في برامج المبتدئين، لكنه موجود:</p>
 <div class="ex">
@@ -76,6 +83,8 @@ print(z.imag)</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. التحويل بين الأنواع">
 <h2>٥. التحويل بين الأنواع</h2>
 <p><code class="inl">int</code> تقطع الجزء العشري، و<code class="inl">float</code> تضيف فاصلة، و<code class="inl">complex</code> تحوّل إلى مركّب:</p>
 <div class="ex">
@@ -88,6 +97,8 @@ print(int("42"))</textarea>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
 <div class="note"><b>انتبه:</b> <code class="inl">int(3.9)</code> يعطي <code class="inl">3</code> لا <code class="inl">4</code>، لأنه يقطع ولا يقرّب. وللتقريب استخدم <code class="inl">round(3.9)</code>.</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. العمليات الحسابية">
 <h2>٦. العمليات الحسابية</h2>
 <div class="tw"><table><thead><tr><th>العملية</th><th>المعنى</th><th>مثال</th></tr></thead><tbody><tr><td class="mono">+</td><td>جمع</td><td class="mono">5 + 2 = 7</td></tr><tr><td class="mono">-</td><td>طرح</td><td class="mono">5 - 2 = 3</td></tr><tr><td class="mono">*</td><td>ضرب</td><td class="mono">5 * 2 = 10</td></tr><tr><td class="mono">/</td><td>قسمة (ناتجها عشري دائمًا)</td><td class="mono">5 / 2 = 2.5</td></tr><tr><td class="mono">//</td><td>قسمة صحيحة (بدون كسر)</td><td class="mono">5 // 2 = 2</td></tr><tr><td class="mono">%</td><td>باقي القسمة</td><td class="mono">5 % 2 = 1</td></tr><tr><td class="mono">**</td><td>أُس</td><td class="mono">5 ** 2 = 25</td></tr></tbody></table></div>
 <div class="ex">
@@ -112,6 +123,8 @@ print(10 - (2 - 3))</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. مكتبة random">
 <h2>٧. مكتبة random</h2>
 <p>لتوليد أرقام عشوائية، استورد الوحدة <code class="inl">random</code> ثم استخدم دوالها:</p>
 <div class="ex">
@@ -138,6 +151,8 @@ print(random.randint(1, 100))</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. مكتبة math">
 <h2>٨. مكتبة math</h2>
 <p>تحتوي دوال رياضية جاهزة وثوابت مثل باي:</p>
 <div class="ex">
@@ -155,9 +170,15 @@ print(math.gcd(12, 18))</textarea>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
 <div class="tip"><b>فرق مهم:</b> <code class="inl">math.ceil(4.2)</code> تعطي <code class="inl">5</code> لأنها ترفع لأعلى، و<code class="inl">math.floor(4.8)</code> تعطي <code class="inl">4</code> لأنها تخفض لأسفل، أما <code class="inl">round(4.5)</code> فتقرب لأقرب عدد صحيح.</div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. الخلاصة">
 <h2>٩. الخلاصة</h2>
 <ul><li>الأنواع: <code class="inl">int</code> و<code class="inl">float</code> و<code class="inl">complex</code>.</li><li><code class="inl">/</code> تعطي ناتجًا عشريًا، و<code class="inl">//</code> تعطي الجزء الصحيح، و<code class="inl">%</code> باقي القسمة.</li><li><code class="inl">**</code> للأس، و<code class="inl">round</code> للتقريب، و<code class="inl">int</code> تقطع الكسر.</li><li><code class="inl">random</code> للأرقام العشوائية، و<code class="inl">math</code> للدوال الرياضية.</li></ul>
-<section class="py-sec" id="exercises"><h2>تمارين وأسئلة</h2><p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p><div class="exs">
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
 <div class="q" data-ans="1" data-why="القسمة الصحيحة // تحذف الكسر، فيبقى 3."><p class="q-t">١. ما ناتج <code class="inl">17 // 5</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">3.4</code></button><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">4</code></button><button class="opt" type="button"><code class="inl">2</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
 <div class="q" data-ans="1" data-why="باقي قسمة 17 على 5 هو 2، لأن 15 يقبل القسمة ويتبقى 2."><p class="q-t">٢. ما ناتج <code class="inl">17 % 5</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">2</code></button><button class="opt" type="button"><code class="inl">0</code></button><button class="opt" type="button"><code class="inl">3.4</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
 <div class="q" data-ans="1" data-why="int تقطع الجزء العشري ولا تقرّب. للتقريب استخدم round(3.99) فتعطي 4."><p class="q-t">٣. ما ناتج <code class="inl">int(3.99)</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">4</code></button><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">3.99</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
@@ -191,8 +212,9 @@ print(math.ceil(6.1))</textarea>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div></details></div>
 <div class="task"><span class="task-n">تمرين ٨</span><p>ما الفرق بين <code class="inl">/</code> و<code class="inl">//</code> و<code class="inl">%</code>؟</p><details class="ans"><summary>الإجابة</summary><p><code class="inl">/</code> قسمة عادية ناتجها عشري، و<code class="inl">//</code> قسمة صحيحة تُرجع الجزء الصحيح وتحذف الكسر، و<code class="inl">%</code> تُرجع باقي القسمة.</p></details></div>
-</div></section>
-<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-datatypes.html"><span class="k">الدرس السابق</span><span class="t">أنواع البيانات</span></a><a class="next" href="lab-python.html"><span class="k">خلصت</span><span class="t">فهرس دروس بايثون</span></a></nav>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-datatypes.html"><span class="k">الدرس السابق</span><span class="t">أنواع البيانات</span></a><a class="next" href="lab-python.html"><span class="k">انتهت الدروس</span><span class="t">فهرس دروس بايثون</span></a></nav>
 </article>
 </div>
 </section>

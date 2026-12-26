@@ -22,6 +22,7 @@
 
 <div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٦</p><h1>المتغيرات</h1>
 <p class="lead">المتغير اسم نحفظ فيه قيمة لنستخدمها بعد ذلك. في بايثون تُنشئ المتغير بمجرد إسناد قيمة إليه، بلا كلمات مفتاحية ولا تحديد نوع. في هذا الدرس تتعلم قواعد التسمية، والطرق المختلفة للإسناد.</p></div>
+<section class="py-topic" id="t1" data-title="١. إنشاء متغير">
 <h2>١. إنشاء متغير</h2>
 <p>اكتب الاسم، ثم علامة <code class="inl">=</code>، ثم القيمة. لا تحتاج إلى تعريف نوع المتغير، فبايثون تعرفه من القيمة:</p>
 <div class="ex">
@@ -34,6 +35,8 @@ print(age)</textarea>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
 <p>لاحظ أن <code class="inl">print(name)</code> بدون علامات تنصيص تطبع قيمة المتغير، أما <code class="inl">print("name")</code> فتطبع الكلمة نفسها.</p>
+</section>
+<section class="py-topic" id="t2" data-title="٢. قواعد تسمية المتغيرات">
 <h2>٢. قواعد تسمية المتغيرات</h2>
 <ul><li>يبدأ الاسم بحرف أو بشرطة سفلية <code class="inl">_</code>، ولا يبدأ برقم.</li><li>يحتوي حروفًا وأرقامًا وشرطات سفلية فقط، فلا مسافات ولا شرطات عادية.</li><li>حساس لحالة الأحرف: <code class="inl">age</code> غير <code class="inl">Age</code>.</li><li>لا يكون كلمة محجوزة في اللغة مثل <code class="inl">if</code> أو <code class="inl">for</code> أو <code class="inl">class</code>.</li></ul>
 <div class="ex">
@@ -48,6 +51,8 @@ _private = 1            # صحيح
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. أسماء واضحة">
 <h2>٣. أسماء واضحة</h2>
 <p>اختر اسمًا يقول معناه. العُرف الشائع في بايثون هو الحروف الصغيرة مع شرطة سفلية بين الكلمات، ويُسمى <bdi>snake_case</bdi>:</p>
 <div class="ex">
@@ -60,6 +65,8 @@ print(total_price * items_count)
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. إسناد عدة متغيرات">
 <h2>٤. إسناد عدة متغيرات</h2>
 <p>يمكن إسناد قيم متعددة في سطر واحد:</p>
 <div class="ex">
@@ -81,6 +88,8 @@ print(c)</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. فك التغليف">
 <h2>٥. فك التغليف</h2>
 <p>لو كانت القيم في قائمة، يمكن توزيعها على متغيرات بنفس الترتيب:</p>
 <div class="ex">
@@ -93,6 +102,8 @@ print(third)</textarea>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
 <div class="note"><b>انتبه:</b> عدد المتغيرات يجب أن يساوي عدد القيم، وإلا ظهرت رسالة <bdi>ValueError</bdi>.</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. طباعة المتغيرات">
 <h2>٦. طباعة المتغيرات</h2>
 <p>استخدم <code class="inl">print</code> مع اسم المتغير، أو ادمجه في نص بـ <code class="inl">f-string</code>:</p>
 <div class="ex">
@@ -105,6 +116,8 @@ print(name + " " + str(age))</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. نوع المتغير">
 <h2>٧. نوع المتغير</h2>
 <p>بايثون لغة ديناميكية النوع: نوع المتغير يتبع القيمة، ويستطيع المتغير أن يحمل نوعًا آخر لاحقًا. والدالة <code class="inl">type</code> تخبرك بالنوع الحالي:</p>
 <div class="ex">
@@ -120,6 +133,8 @@ print(type(x))</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. تحويل النوع">
 <h2>٨. تحويل النوع</h2>
 <p>تستطيع تحديد النوع بنفسك بكتابة اسم النوع كدالة:</p>
 <div class="ex">
@@ -133,6 +148,8 @@ print(age + 1)</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. نطاق المتغير">
 <h2>٩. نطاق المتغير</h2>
 <p>المتغير المُنشأ خارج الدوال متاح في كل الملف ويُسمى عامًا. والمتغير المُنشأ داخل دالة يخصها وحدها ويُسمى محليًا:</p>
 <div class="ex">
@@ -165,6 +182,8 @@ print(counter)</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t10" data-title="١٠. حذف متغير">
 <h2>١٠. حذف متغير</h2>
 <p>الكلمة <code class="inl">del</code> تحذف المتغير، وبعدها يصبح غير موجود:</p>
 <div class="ex">
@@ -176,9 +195,15 @@ del temp
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div>
+</section>
+<section class="py-topic" id="t11" data-title="١١. الخلاصة">
 <h2>١١. الخلاصة</h2>
 <ul><li>المتغير يُنشأ بالإسناد <code class="inl">=</code> بلا تعريف نوع.</li><li>الاسم يبدأ بحرف أو <code class="inl">_</code>، ويحتوي حروفًا وأرقامًا و<code class="inl">_</code> فقط.</li><li><code class="inl">snake_case</code> هو العُرف الشائع للتسمية.</li><li><code class="inl">type</code> تعرض نوع القيمة، و<code class="inl">int</code> و<code class="inl">str</code> و<code class="inl">float</code> تحوّل بين الأنواع.</li><li><code class="inl">del</code> تحذف المتغير.</li></ul>
-<section class="py-sec" id="exercises"><h2>تمارين وأسئلة</h2><p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p><div class="exs">
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
 <div class="q" data-ans="2" data-why="لا يبدأ برقم، ولا يحتوي شرطة عادية، ولا يكون كلمة محجوزة."><p class="q-t">١. أي اسم متغير صحيح؟</p><div class="opts"><button class="opt" type="button"><code class="inl">2name</code></button><button class="opt" type="button"><code class="inl">my-name</code></button><button class="opt" type="button"><code class="inl">my_name</code></button><button class="opt" type="button"><code class="inl">class</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
 <div class="q" data-ans="1" data-why="علامات التنصيص تجعلها نصًا يُطبع كما هو. لطباعة القيمة اكتب print(x)."><p class="q-t">٢. ما ناتج <code class="inl">print("x")</code> لو كان <code class="inl">x = 5</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">5</code></button><button class="opt" type="button"><code class="inl">x</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">"5"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
 <div class="q" data-ans="1" data-why="علامات التنصيص تجعل 20 نصًا لا رقمًا، ولهذا نحتاج int(x) للجمع."><p class="q-t">٣. ما نوع القيمة في <code class="inl">x = "20"</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">int</code></button><button class="opt" type="button"><code class="inl">str</code></button><button class="opt" type="button"><code class="inl">float</code></button><button class="opt" type="button"><code class="inl">bool</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
@@ -214,7 +239,8 @@ print(n + 5)</textarea>
 <div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
 <div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
 </div></details></div>
-</div></section>
+</div>
+</section>
 <nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-comments.html"><span class="k">الدرس السابق</span><span class="t">التعليقات</span></a><a class="next" href="py-datatypes.html"><span class="k">الدرس التالي</span><span class="t">أنواع البيانات</span></a></nav>
 </article>
 </div>
