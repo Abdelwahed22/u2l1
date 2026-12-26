@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الروابط — HTML · Pixtor edu</title>
+<meta name="description" content="الروابط في HTML: href، الروابط الداخلية والخارجية، target وmailto وtel، والصور كروابط.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ١٤</p><h1>الروابط</h1>
+<p class="lead">الرابط هو ما يجعل الويب شبكة: كلمة أو صورة تنقلك إلى صفحة أخرى أو قسم داخل الصفحة أو بريد أو رقم هاتف. وسيلته وسم <code class="inl">&lt;a&gt;</code> وخصيصة <code class="inl">href</code>.</p></div>
+<section class="py-topic" id="t1" data-title="١. رابط خارجي">
+<h2>١. رابط خارجي</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 1">&lt;a href="https://www.w3schools.com"&gt;دروس w3schools&lt;/a&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. رابط داخلي">
+<h2>٢. رابط داخلي</h2>
+<p><code class="inl">href</code> يقبل مسارًا نسبيًا داخل نفس الموقع:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 2">&lt;a href="about.html"&gt;من نحن&lt;/a&gt;
+&lt;a href="#top"&gt;أعلى الصفحة&lt;/a&gt;
+&lt;h2 id="top"&gt;بداية&lt;/h2&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. فتح في تبويب جديد">
+<h2>٣. فتح في تبويب جديد</h2>
+<p><code class="inl">target="_blank"</code> يفتح الرابط في تبويب جديد، ويُستحسن إضافة <code class="inl">rel="noopener"</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 3">&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;افتح في تبويب جديد&lt;/a&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. بريد وهاتف">
+<h2>٤. بريد وهاتف</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 4">&lt;a href="mailto:info@example.com"&gt;راسلنا&lt;/a&gt;
+&lt;a href="tel:+201000000000"&gt;اتصل بنا&lt;/a&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. صورة كرابط">
+<h2>٥. صورة كرابط</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 5">&lt;a href="https://example.com"&gt;
+  &lt;img src="https://picsum.photos/120/60" alt="اذهب للموقع"&gt;
+&lt;/a&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. شكل الرابط">
+<h2>٦. شكل الرابط</h2>
+<p>المتصفح يميز الروابط بلون وخط، وتقدر تنسقها بـ CSS. ولا تكتب «اضغط هنا» فقط؛ اكتب نصًا يوضح الوجهة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 6">&lt;a href="https://example.com" style="color:#0b6e5f"&gt;تحميل جدول الحصص&lt;/a&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الخلاصة">
+<h2>٧. الخلاصة</h2>
+<ul><li>الرابط بوسم <code class="inl">a</code> وخصيصة <code class="inl">href</code>.</li><li><code class="inl">target="_blank"</code> يفتح تبويبًا جديدًا.</li><li><code class="inl">mailto:</code> للبريد و<code class="inl">tel:</code> للهاتف.</li><li>الصورة تصبح رابطًا لو وضعتها داخل <code class="inl">a</code>.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="href هي وجهة الرابط."><p class="q-t">١. أي خصيصة تحدد وجهة الرابط؟</p><div class="opts"><button class="opt" type="button"><code class="inl">src</code></button><button class="opt" type="button"><code class="inl">href</code></button><button class="opt" type="button"><code class="inl">link</code></button><button class="opt" type="button"><code class="inl">url</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="_blank تعني تبويبًا جديدًا."><p class="q-t">٢. كيف تفتح الرابط في تبويب جديد؟</p><div class="opts"><button class="opt" type="button"><code class="inl">target="_new"</code></button><button class="opt" type="button"><code class="inl">target="_blank"</code></button><button class="opt" type="button"><code class="inl">new="tab"</code></button><button class="opt" type="button"><code class="inl">open="new"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="mailto: تفتح برنامج البريد."><p class="q-t">٣. أي صيغة لرابط بريد إلكتروني؟</p><div class="opts"><button class="opt" type="button"><code class="inl">href="mailto:a@b.com"</code></button><button class="opt" type="button"><code class="inl">href="email:a@b.com"</code></button><button class="opt" type="button"><code class="inl">href="a@b.com"</code></button><button class="opt" type="button"><code class="inl">href="send:a@b.com"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اكتب رابطًا إلى example.com يفتح في تبويب جديد.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;a href=""&gt;الموقع&lt;/a&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف href وtarget.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 4">&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;الموقع&lt;/a&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اجعل صورة رابطًا إلى صفحة about.html.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">&lt;img src="https://picsum.photos/100/50" alt="صورة"&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>ضع img داخل a.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 5">&lt;a href="about.html"&gt;&lt;img src="https://picsum.photos/100/50" alt="صورة"&gt;&lt;/a&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا نكتب نص رابط واضحًا بدل «اضغط هنا»؟</p><details class="ans"><summary>الإجابة</summary><p>لأن النص الواضح يخبر الزائر إلى أين سيذهب، ويساعد قارئ الشاشة على التنقل بين الروابط بمعنى.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما فايدة rel="noopener" مع target="_blank"؟</p><details class="ans"><summary>الإجابة</summary><p>يمنع الصفحة الجديدة من التحكم في صفحتك عبر window.opener، وهي حماية أمنية معروفة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-css.html"><span class="k">الدرس السابق</span><span class="t">CSS داخل HTML</span></a><a class="next" href="ht-images.html"><span class="k">الدرس التالي</span><span class="t">الصور</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-links">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

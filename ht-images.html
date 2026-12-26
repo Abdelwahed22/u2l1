@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الصور — HTML · Pixtor edu</title>
+<meta name="description" content="الصور في HTML: img وsrc وalt والعرض والارتفاع، وصور الخلفية، والصور المتجاوبة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ١٥</p><h1>الصور</h1>
+<p class="lead">الصورة تجعل الصفحة أوضح وأجمل. وسم <code class="inl">&lt;img&gt;</code> عنصر فارغ يجلب ملف صورة من مسار تحدده، ويحتاج دائمًا نصًا بديلًا.</p></div>
+<section class="py-topic" id="t1" data-title="١. الصورة الأساسية">
+<h2>١. الصورة الأساسية</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 1">&lt;img src="https://picsum.photos/300/180" alt="منظر طبيعي"&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. العرض والارتفاع">
+<h2>٢. العرض والارتفاع</h2>
+<p>تحديد العرض والارتفاع يحفظ مساحة الصورة قبل تحميلها فلا تقفز الصفحة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">&lt;img src="https://picsum.photos/200/120" alt="صورة" width="200" height="120"&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. الصورة المتجاوبة">
+<h2>٣. الصورة المتجاوبة</h2>
+<p><code class="inl">max-width:100%</code> تجعل الصورة لا تتجاوز عرض الشاشة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 3">&lt;img src="https://picsum.photos/600/300" alt="صورة عريضة" style="max-width:100%;height:auto"&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. مسار الصورة">
+<h2>٤. مسار الصورة</h2>
+<div class="tw"><table><thead><tr><th class="mono">النوع</th><th>مثال</th></tr></thead><tbody><tr><td class="mono">نسبي</td><td class="mono">images/logo.png</td></tr><tr><td class="mono">مطلق</td><td class="mono">https://site.com/logo.png</td></tr><tr><td class="mono">من الجذر</td><td class="mono">/images/logo.png</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. صورة كخلفية">
+<h2>٥. صورة كخلفية</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 4">&lt;div style="background:url(https://picsum.photos/400/120) center/cover;color:#fff;padding:24px"&gt;
+  نص فوق صورة خلفية
+&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. أخطاء شائعة">
+<h2>٦. أخطاء شائعة</h2>
+<ul><li>نسيان alt.</li><li>استخدام صورة ضخمة ثم تصغيرها بالعرض فقط.</li><li>مسار خطأ فيظهر رمز صورة مكسورة.</li></ul>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الخلاصة">
+<h2>٧. الخلاصة</h2>
+<ul><li><code class="inl">img</code> عنصر فارغ بخصيصتي <code class="inl">src</code> و<code class="inl">alt</code>.</li><li><code class="inl">width</code> و<code class="inl">height</code> يحفظان المساحة.</li><li><code class="inl">max-width:100%</code> للصور المتجاوبة.</li><li>المسار إما نسبي أو مطلق.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="src تشير إلى ملف الصورة."><p class="q-t">١. ما الخصيصة التي تحدد ملف الصورة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">href</code></button><button class="opt" type="button"><code class="inl">src</code></button><button class="opt" type="button"><code class="inl">alt</code></button><button class="opt" type="button"><code class="inl">path</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="المتصفح يحجز المساحة قبل التحميل."><p class="q-t">٢. لماذا نحدد width وheight؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لتحسين الألوان</code></button><button class="opt" type="button"><code class="inl">لحفظ مساحة الصورة وتجنب قفز الصفحة</code></button><button class="opt" type="button"><code class="inl">لضغط الصورة</code></button><button class="opt" type="button"><code class="inl">لإضافة رابط</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="max-width تمنع التجاوز مع الحفاظ على التناسب."><p class="q-t">٣. كيف تجعل الصورة لا تتجاوز عرض الشاشة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">width:100px</code></button><button class="opt" type="button"><code class="inl">max-width:100%</code></button><button class="opt" type="button"><code class="inl">height:auto</code></button><button class="opt" type="button"><code class="inl">display:block</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>أضف صورة بعرض 240 ونص بديل «شعار».</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;!-- أضف الصورة --&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم img مع src وalt وwidth.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 4">&lt;img src="https://picsum.photos/240/140" alt="شعار" width="240"&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اجعل صورة بعرض كامل داخل بطاقة بحدود.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">&lt;div style="border:1px solid #ccc;padding:10px"&gt;
+&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>ضع img داخل div مع max-width:100%.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 5">&lt;div style="border:1px solid #ccc;padding:10px"&gt;
+  &lt;img src="https://picsum.photos/500/200" alt="صورة" style="max-width:100%;height:auto"&gt;
+&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما فايدة alt للصور؟</p><details class="ans"><summary>الإجابة</summary><p>يظهر نصًا بديلًا لو فشل تحميل الصورة، ويقرأه قارئ الشاشة، ويساعد محركات البحث على فهم محتوى الصورة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا لا نكبّر صورة صغيرة بالعرض فقط؟</p><details class="ans"><summary>الإجابة</summary><p>لأنها تفقد الجودة وتبدو مشوشة، والأفضل استخدام صورة بالحجم المناسب أو الحفاظ على التناسب بالارتفاع التلقائي.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-links.html"><span class="k">الدرس السابق</span><span class="t">الروابط</span></a><a class="next" href="ht-favicon.html"><span class="k">الدرس التالي</span><span class="t">أيقونة الموقع</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-images">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSS داخل HTML — HTML · Pixtor edu</title>
+<meta name="description" content="ثلاث طرق لإضافة CSS: داخل العنصر، داخل الصفحة، وملف خارجي، وأيها أفضل.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ١٣</p><h1>CSS داخل HTML</h1>
+<p class="lead">CSS هي التي تعطي الصفحة شكلها: ألوان وخطوط ومسافات وتخطيط. تضيفها بثلاث طرق، والملف الخارجي هو الأنسب للمشاريع.</p></div>
+<section class="py-topic" id="t1" data-title="١. تنسيق داخل العنصر">
+<h2>١. تنسيق داخل العنصر</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 1">&lt;p style="color:#0b6e5f;font-size:18px"&gt;نص منسق مباشرة&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. داخل الصفحة">
+<h2>٢. داخل الصفحة</h2>
+<p>وسم <code class="inl">&lt;style&gt;</code> في الرأس ينسق كل عنصر يطابق المحدد:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 2">&lt;style&gt;
+  .note { background:#eef3f5; padding:10px; border-radius:8px; }
+  h2 { color:#10242C; }
+&lt;/style&gt;
+&lt;h2&gt;عنوان&lt;/h2&gt;
+&lt;p class="note"&gt;فقرة منسقة بأصناف.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. ملف خارجي">
+<h2>٣. ملف خارجي</h2>
+<p>الطريقة الأفضل: ملف <code class="inl">.css</code> منفصل يُربط بالصفحة:</p>
+<pre class="term" dir="ltr">style.css
+
+body { font-family: Tahoma; }
+.card { border:1px solid #ccc; padding:12px; }
+
+في الصفحة:
+&lt;link rel="stylesheet" href="style.css"&gt;</pre>
+<div class="note"><b>ملاحظة:</b> المحرر هنا يشغّل صفحة واحدة، فالملف الخارجي يحتاج مجلدًا على جهازك أو رابطًا كاملًا.</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. المحددات">
+<h2>٤. المحددات</h2>
+<div class="tw"><table><thead><tr><th class="mono">المحدد</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">p</td><td>كل عناصر p</td></tr><tr><td class="mono">.card</td><td>كل عنصر صنفه card</td></tr><tr><td class="mono">#top</td><td>العنصر الذي معرفه top</td></tr><tr><td class="mono">div p</td><td>كل p داخل div</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الأولوية">
+<h2>٥. الأولوية</h2>
+<p>التنسيق المباشر أقوى من الداخلي، والداخلي أقوى من الخارجي عند التعارض:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 3">&lt;style&gt;p { color:#b3261e; }&lt;/style&gt;
+&lt;p&gt;أحمر من الستايل&lt;/p&gt;
+&lt;p style="color:#1565c0"&gt;أزرق من style&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li>ثلاث طرق: داخل العنصر، style في الرأس، ملف خارجي.</li><li>الخارجي أفضل للمشاريع الكبيرة.</li><li><code class="inl">.class</code> للصنف و<code class="inl">#id</code> للمعرف.</li><li>التنسيق المباشر يتغلب عند التعارض.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="الملف الخارجي يوحد التنسيق ويسهل التعديل."><p class="q-t">١. أي طريقة الأنسب لمشروع كبير؟</p><div class="opts"><button class="opt" type="button"><code class="inl">style داخل العنصر</code></button><button class="opt" type="button"><code class="inl">ملف CSS خارجي</code></button><button class="opt" type="button"><code class="inl">لا شيء</code></button><button class="opt" type="button"><code class="inl">داخل كل صفحة</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="النقطة تسبق اسم الصنف."><p class="q-t">٢. كيف نحدد عنصرًا بصنف card؟</p><div class="opts"><button class="opt" type="button"><code class="inl">#card</code></button><button class="opt" type="button"><code class="inl">.card</code></button><button class="opt" type="button"><code class="inl">card</code></button><button class="opt" type="button"><code class="inl">*card</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="التنسيق المباشر له أولوية أعلى."><p class="q-t">٣. ما أقوى تنسيق عند التعارض؟</p><div class="opts"><button class="opt" type="button"><code class="inl">الخارجي</code></button><button class="opt" type="button"><code class="inl">الداخلي</code></button><button class="opt" type="button"><code class="inl">المباشر في العنصر</code></button><button class="opt" type="button"><code class="inl">الافتراضي</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>استخدم style في الرأس لجعل كل الفقرات رمادية.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 4">&lt;style&gt;
+&lt;/style&gt;
+&lt;p&gt;نص&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف قاعدة p { color:gray }.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">&lt;style&gt;
+  p { color: #555; }
+&lt;/style&gt;
+&lt;p&gt;نص&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أنشئ صنفًا اسمه box بإطار وحشو، وطبّقه على div.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 5">&lt;style&gt;
+  /* أكمل */
+&lt;/style&gt;
+&lt;div&gt;محتوى&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>عرّف .box ثم ضع class="box".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">&lt;style&gt;
+  .box { border:1px solid #999; padding:12px; border-radius:8px; }
+&lt;/style&gt;
+&lt;div class="box"&gt;محتوى&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا فصل CSS في ملف خارجي أفضل؟</p><details class="ans"><summary>الإجابة</summary><p>لأنه يمنع تكرار نفس التنسيق في كل صفحة، ويجعل تعديل الشكل من مكان واحد، ويقلل حجم الصفحات.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين الصنف والمعرف؟</p><details class="ans"><summary>الإجابة</summary><p>الصنف يمكن تكراره على عناصر كثيرة، والمعرف فريد لعنصر واحد في الصفحة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-colors.html"><span class="k">الدرس السابق</span><span class="t">الألوان</span></a><a class="next" href="ht-links.html"><span class="k">الدرس التالي</span><span class="t">الروابط</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-css">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

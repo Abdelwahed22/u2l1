@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أيقونة الموقع — HTML · Pixtor edu</title>
+<meta name="description" content="أيقونة التبويب favicon: كيف تضيفها، وأي مقاسات وأي صيغ تستخدم.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ١٦</p><h1>أيقونة الموقع</h1>
+<p class="lead">الأيقونة الصغيرة التي تظهر في تبويب المتصفح اسمها favicon. تفاصيل صغيرة لكنها تفرق في شكل الموقع واحترافيته.</p></div>
+<section class="py-topic" id="t1" data-title="١. الإضافة">
+<h2>١. الإضافة</h2>
+<p>توضع داخل <code class="inl">head</code> بسطر واحد:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 1">&lt;head&gt;
+  &lt;title&gt;موقعي&lt;/title&gt;
+  &lt;link rel="icon" href="https://picsum.photos/64" type="image/png"&gt;
+&lt;/head&gt;
+&lt;p&gt;افتح تبويب المتصفح وشاهد الأيقونة.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الصيغ المقبولة">
+<h2>٢. الصيغ المقبولة</h2>
+<div class="tw"><table><thead><tr><th class="mono">الصيغة</th><th>الاستخدام</th></tr></thead><tbody><tr><td class="mono">favicon.ico</td><td>الصيغة القديمة، 16×16 أو 32×32</td></tr><tr><td class="mono">.png</td><td>حديثة وبسيطة</td></tr><tr><td class="mono">.svg</td><td>حجم صغير وجودة عالية</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. المقاسات">
+<h2>٣. المقاسات</h2>
+<p>أشهر المقاسات 16 و32 و180 لأجهزة آبل و192 و512 لتطبيقات الهاتف. ويكفي غالبًا ملف واحد كبير:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">&lt;link rel="icon" href="https://picsum.photos/180" type="image/png"&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. نصائح التصميم">
+<h2>٤. نصائح التصميم</h2>
+<ul><li>شكل بسيط واضح في 16 بكسل.</li><li>ألوان متباينة عن خلفية التبويب.</li><li>بدون نص صغير لا يُقرأ.</li></ul>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الخلاصة">
+<h2>٥. الخلاصة</h2>
+<ul><li><code class="inl">link rel="icon"</code> داخل الرأس.</li><li><code class="inl">ico</code> أو <code class="inl">png</code> أو <code class="inl">svg</code>.</li><li>المقاسات الشائعة 16 إلى 512.</li><li>البساطة أهم من التفاصيل.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="عناصر link مكانها head."><p class="q-t">١. أين يوضع رابط الأيقونة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">في body</code></button><button class="opt" type="button"><code class="inl">في head</code></button><button class="opt" type="button"><code class="inl">في نهاية الملف</code></button><button class="opt" type="button"><code class="inl">خارج html</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="png شائعة وحديثة للأيقونات."><p class="q-t">٢. أي صيغة أيقونة حديثة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">.doc</code></button><button class="opt" type="button"><code class="inl">.png</code></button><button class="opt" type="button"><code class="inl">.mp4</code></button><button class="opt" type="button"><code class="inl">.txt</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="favicon.ico تقليديًا 16×16 أو 32×32."><p class="q-t">٣. ما المقاس التقليدي للأيقونة القديمة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">16×16</code></button><button class="opt" type="button"><code class="inl">100×100</code></button><button class="opt" type="button"><code class="inl">512×512</code></button><button class="opt" type="button"><code class="inl">1024×1024</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>أضف أيقونة png إلى صفحة فيها عنوان.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 4">&lt;head&gt;
+  &lt;title&gt;صفحتي&lt;/title&gt;
+&lt;/head&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف link rel="icon".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">&lt;head&gt;
+  &lt;title&gt;صفحتي&lt;/title&gt;
+  &lt;link rel="icon" href="https://picsum.photos/64" type="image/png"&gt;
+&lt;/head&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اكتب هيكل صفحة كامل فيه أيقونة وعنوان وفقرة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 5">&lt;!doctype html&gt;
+&lt;html lang="ar"&gt;
+&lt;/html&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف head وbody.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="حل التمرين 5">&lt;!doctype html&gt;
+&lt;html lang="ar"&gt;
+&lt;head&gt;
+  &lt;title&gt;موقعي&lt;/title&gt;
+  &lt;link rel="icon" href="https://picsum.photos/64" type="image/png"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;أهلا&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا تهم الأيقونة رغم صغرها؟</p><details class="ans"><summary>الإجابة</summary><p>لأنها تظهر في التبويب والمفضلة وتساعد على تمييز الموقع بسرعة، وتضيف إحساسًا بالاحترافية والثقة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما شروط تصميم أيقونة جيدة؟</p><details class="ans"><summary>الإجابة</summary><p>شكل بسيط واضح في المقاسات الصغيرة، وألوان متباينة، وبدون تفاصيل أو نص دقيق يضيع عند التصغير.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-images.html"><span class="k">الدرس السابق</span><span class="t">الصور</span></a><a class="next" href="lab-html.html"><span class="k">انتهت الدروس</span><span class="t">فهرس دروس HTML</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-favicon">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>
