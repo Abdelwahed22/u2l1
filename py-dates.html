@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التواريخ — بايثون · Pixtor edu</title>
+<meta name="description" content="التواريخ في بايثون: وحدة datetime، التاريخ الحالي، strftime، timedelta، والفرق بين تاريخين.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٣٠</p><h1>التواريخ</h1>
+<p class="lead">وحدة <code class="inl">datetime</code> تعطيك التاريخ والوقت وتقدر تحسب الفروق وتنسّق التاريخ كما تحب. أي برنامج فيه مواعيد أو أعمار أو مدة يحتاجها.</p></div>
+<section class="py-topic" id="t1" data-title="١. التاريخ الحالي">
+<h2>١. التاريخ الحالي</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">import datetime
+
+today = datetime.date.today()
+now = datetime.datetime.now()
+print(today)
+print(now.year, now.month, now.day)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. إنشاء تاريخ بنفسك">
+<h2>٢. إنشاء تاريخ بنفسك</h2>
+<p>الترتيب دائمًا: سنة، شهر، يوم:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 2">import datetime
+
+d = datetime.date(2026, 3, 15)
+print(d)
+print(d.year)
+print(d.weekday())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. تنسيق التاريخ بـ strftime">
+<h2>٣. تنسيق التاريخ بـ strftime</h2>
+<div class="tw"><table><thead><tr><th class="mono">الرمز</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">%Y</td><td>السنة بأربعة أرقام</td></tr><tr><td class="mono">%m</td><td>الشهر رقمًا</td></tr><tr><td class="mono">%d</td><td>اليوم</td></tr><tr><td class="mono">%H:%M</td><td>الساعة والدقيقة</td></tr><tr><td class="mono">%A</td><td>اسم اليوم</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 3">import datetime
+
+d = datetime.date(2026, 3, 15)
+print(d.strftime("%Y-%m-%d"))
+print(d.strftime("%d/%m/%Y"))
+print(d.strftime("%A"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الفرق بين تاريخين">
+<h2>٤. الفرق بين تاريخين</h2>
+<p>طرح تاريخين يعطيك <code class="inl">timedelta</code> فيه عدد الأيام:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 4">import datetime
+
+a = datetime.date(2026, 1, 1)
+b = datetime.date(2026, 12, 25)
+diff = b - a
+print(diff.days)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الجمع والطرح بـ timedelta">
+<h2>٥. الجمع والطرح بـ timedelta</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 5">import datetime
+
+today = datetime.date.today()
+print(today + datetime.timedelta(days=7))
+print(today - datetime.timedelta(days=30))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. تحويل نص إلى تاريخ">
+<h2>٦. تحويل نص إلى تاريخ</h2>
+<p><code class="inl">strptime</code> تقرأ نصًا بتنسيق معروف وترجعه تاريخًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 6">import datetime
+
+d = datetime.datetime.strptime("2026-05-20", "%Y-%m-%d")
+print(d)
+print(d.year)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. حساب العمر">
+<h2>٧. حساب العمر</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 7">import datetime
+
+birth = datetime.date(2000, 9, 10)
+today = datetime.date.today()
+age = today.year - birth.year
+if (today.month, today.day) &lt; (birth.month, birth.day):
+    age -= 1
+print(age)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li><code class="inl">date.today()</code> التاريخ الحالي، و<code class="inl">datetime.now()</code> مع الوقت.</li><li><code class="inl">strftime</code> تنسّق، و<code class="inl">strptime</code> تقرأ.</li><li>طرح تاريخين يعطي <code class="inl">timedelta</code> بعدد الأيام.</li><li><code class="inl">timedelta</code> تضيف أو تطرح أيامًا.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="datetime هي الوحدة القياسية للتاريخ والوقت."><p class="q-t">١. أي وحدة تحتوي على التاريخ والوقت؟</p><div class="opts"><button class="opt" type="button"><code class="inl">timeonly</code></button><button class="opt" type="button"><code class="inl">datetime</code></button><button class="opt" type="button"><code class="inl">calendar2</code></button><button class="opt" type="button"><code class="inl">dates</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="%Y تعطي السنة بأربعة أرقام."><p class="q-t">٢. ما ناتج <code class="inl">date(2026,1,1).strftime("%Y")</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">2026</code></button><button class="opt" type="button"><code class="inl">1</code></button><button class="opt" type="button"><code class="inl">01</code></button><button class="opt" type="button"><code class="inl">26</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="الفرق بين تاريخين كائن timedelta."><p class="q-t">٣. ماذا يرجع طرح تاريخين؟</p><div class="opts"><button class="opt" type="button"><code class="inl">رقم صحيح</code></button><button class="opt" type="button"><code class="inl">نص</code></button><button class="opt" type="button"><code class="inl">timedelta</code></button><button class="opt" type="button"><code class="inl">قائمة</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اطبع تاريخ اليوم بصيغة يوم/شهر/سنة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">import datetime
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم date.today() مع strftime("%d/%m/%Y").</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">import datetime
+
+today = datetime.date.today()
+print(today.strftime("%d/%m/%Y"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اطبع تاريخ بعد 100 يوم من اليوم.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">import datetime
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>اجمع timedelta(days=100).</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">import datetime
+
+today = datetime.date.today()
+print(today + datetime.timedelta(days=100))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما الفرق بين strftime و strptime؟</p><details class="ans"><summary>الإجابة</summary><p>strftime تحول تاريخًا إلى نص منسق، وstrptime تقرأ نصًا وترجع تاريخًا.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>كيف تحسب عدد الأيام بين تاريخين؟</p><details class="ans"><summary>الإجابة</summary><p>تطرح التاريخ الأصغر من الأكبر وتحصل على timedelta، ثم تقرأ الخاصية days.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-modules.html"><span class="k">الدرس السابق</span><span class="t">الوحدات</span></a><a class="next" href="py-math.html"><span class="k">الدرس التالي</span><span class="t">الرياضيات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-dates">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

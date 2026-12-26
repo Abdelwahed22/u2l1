@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معالجة الأخطاء — بايثون · Pixtor edu</title>
+<meta name="description" content="معالجة الأخطاء في بايثون: try و except و else و finally و raise وأنواع الاستثناءات.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٣٥</p><h1>معالجة الأخطاء</h1>
+<p class="lead">البرنامج الجيد لا يفترض أن كل شيء سيمشي صح. <code class="inl">try</code> و<code class="inl">except</code> تسمحان لك بالتعامل مع الخطأ بدل أن يتوقف البرنامج فجأة.</p></div>
+<section class="py-topic" id="t1" data-title="١. أول try/except">
+<h2>١. أول try/except</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 1">try:
+    x = int("12")
+    print(x)
+except ValueError:
+    print("النص ليس رقمًا")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الخطأ بدون معالجة">
+<h2>٢. الخطأ بدون معالجة</h2>
+<p>لو حاولت تحويل نص غير رقمي بدون try، البرنامج يتوقف بخطأ:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 2">text = "abc"
+try:
+    n = int(text)
+except ValueError:
+    print("فشل التحويل:", text)
+    n = 0
+print("القيمة النهائية", n)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. أكثر من except">
+<h2>٣. أكثر من except</h2>
+<p>ترتب الاستثناءات من الأخص إلى الأعم:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="11" aria-label="كود المثال 3">def divide(a, b):
+    try:
+        return a / b
+    except ZeroDivisionError:
+        return "لا قسمة على صفر"
+    except TypeError:
+        return "المدخلات يجب أن تكون أرقامًا"
+
+print(divide(10, 2))
+print(divide(10, 0))
+print(divide(10, "س"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. else و finally">
+<h2>٤. else و finally</h2>
+<ul><li><code class="inl">else</code> يُنفَّذ لو لم يحدث خطأ.</li><li><code class="inl">finally</code> يُنفَّذ دائمًا، سواء حدث خطأ أو لا.</li></ul>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="12" aria-label="كود المثال 4">def check(text):
+    try:
+        n = int(text)
+    except ValueError:
+        print("مدخل غير صالح")
+    else:
+        print("نجح التحويل:", n)
+    finally:
+        print("انتهت المحاولة")
+
+check("42")
+check("س")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. raise">
+<h2>٥. raise</h2>
+<p>تقدر ترفع خطأ بنفسك لما الشرط يكون غير مسموح:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 5">def set_age(age):
+    if age &lt; 0:
+        raise ValueError("العمر لا يكون سالبًا")
+    return age
+
+try:
+    set_age(-5)
+except ValueError as e:
+    print("خطأ:", e)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. أنواع شائعة">
+<h2>٦. أنواع شائعة</h2>
+<div class="tw"><table><thead><tr><th class="mono">الاستثناء</th><th>متى يحدث</th></tr></thead><tbody><tr><td class="mono">ValueError</td><td>قيمة غير مناسبة للنوع</td></tr><tr><td class="mono">TypeError</td><td>نوع غير متوقع</td></tr><tr><td class="mono">ZeroDivisionError</td><td>قسمة على صفر</td></tr><tr><td class="mono">IndexError</td><td>فهرس خارج حدود القائمة</td></tr><tr><td class="mono">KeyError</td><td>مفتاح غير موجود في القاموس</td></tr><tr><td class="mono">FileNotFoundError</td><td>ملف غير موجود</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. تجنب except العام">
+<h2>٧. تجنب except العام</h2>
+<p><code class="inl">except Exception</code> تخفي كل الأخطاء حتى التي لم تتوقعها، فيصعب اكتشاف العطل. حدد النوع المتوقع:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 6">data = {"a": 1}
+try:
+    print(data["b"])
+except KeyError:
+    print("المفتاح غير موجود")
+finally:
+    print("تم")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li><code class="inl">try</code> يحتوي الكود المعرض للخطأ.</li><li><code class="inl">except</code> يعالج نوعًا محددًا من الأخطاء.</li><li><code class="inl">else</code> للنجاح، و<code class="inl">finally</code> للتنظيف.</li><li><code class="inl">raise</code> ترفع خطأ بنفسك عند مدخل غير صالح.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="القسمة على صفر ترفع ZeroDivisionError."><p class="q-t">١. أي استثناء يحدث عند القسمة على صفر؟</p><div class="opts"><button class="opt" type="button"><code class="inl">ValueError</code></button><button class="opt" type="button"><code class="inl">ZeroDivisionError</code></button><button class="opt" type="button"><code class="inl">TypeError</code></button><button class="opt" type="button"><code class="inl">KeyError</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="finally يعمل في كل الحالات."><p class="q-t">٢. ما الذي يُنفَّذ دائمًا؟</p><div class="opts"><button class="opt" type="button"><code class="inl">else</code></button><button class="opt" type="button"><code class="inl">except</code></button><button class="opt" type="button"><code class="inl">finally</code></button><button class="opt" type="button"><code class="inl">try</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="raise ترفع الاستثناء ليُعالج في مكان آخر."><p class="q-t">٣. ماذا يفعل <code class="inl">raise ValueError("رسالة")</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">يطبع الخطأ</code></button><button class="opt" type="button"><code class="inl">يرفع استثناءً بالرسالة</code></button><button class="opt" type="button"><code class="inl">يتجاهل الخطأ</code></button><button class="opt" type="button"><code class="inl">يوقف الملف</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اكتب دالة تحول نصًا إلى عدد، وترجع 0 لو فشل التحويل.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="محرر تمرين 4">def to_int(text):
+    # أكمل
+    pass
+
+print(to_int("15"))
+print(to_int("س"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم try/except ValueError.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="حل التمرين 4">def to_int(text):
+    try:
+        return int(text)
+    except ValueError:
+        return 0
+
+print(to_int("15"))
+print(to_int("س"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اكتب دالة تستقبل عمرًا وترفع ValueError لو كان سالبًا، ثم استدعها داخل try.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="محرر تمرين 5">def check_age(age):
+    # أكمل
+    pass
+
+try:
+    check_age(-1)
+except ValueError as e:
+    print(e)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم raise ValueError.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="حل التمرين 5">def check_age(age):
+    if age &lt; 0:
+        raise ValueError("العمر غير صالح")
+    return age
+
+try:
+    check_age(-1)
+except ValueError as e:
+    print(e)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا لا نستخدم except بدون نوع؟</p><details class="ans"><summary>الإجابة</summary><p>لأنه يخفي كل الأخطاء بما فيها أخطاء البرمجة نفسها، فيصعب معرفة السبب الحقيقي وتتحول الأخطاء إلى صمت.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>متى نستخدم finally؟</p><details class="ans"><summary>الإجابة</summary><p>عند وجود خطوة تنظيف يجب أن تتم دائمًا، مثل إغلاق ملف أو اتصال، سواء نجح الكود أو فشل.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-pip.html"><span class="k">الدرس السابق</span><span class="t">مدير الحزم pip</span></a><a class="next" href="py-user-input.html"><span class="k">الدرس التالي</span><span class="t">إدخال المستخدم</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-try-except">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

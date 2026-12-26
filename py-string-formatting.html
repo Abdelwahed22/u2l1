@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تنسيق النصوص — بايثون · Pixtor edu</title>
+<meta name="description" content="تنسيق النصوص في بايثون: f-strings و format والمعامل % والمحاذاة ودقة الأرقام.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٣٧</p><h1>تنسيق النصوص</h1>
+<p class="lead">تنسيق النص معناه تركيب جملة فيها قيم متغيرة بشكل مرتب. <code class="inl">f-strings</code> هي الطريقة الحديثة والأسهل، وتقدر تتحكم في عدد الخانات والمحاذاة.</p></div>
+<section class="py-topic" id="t1" data-title="١. f-string">
+<h2>١. f-string</h2>
+<p>حرف <code class="inl">f</code> قبل النص يسمح بوضع المتغيرات بين أقواس معقوفة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 1">name = "أحمد"
+age = 20
+print(f"اسمي {name} وعمري {age}")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. تعبيرات داخل f-string">
+<h2>٢. تعبيرات داخل f-string</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 2">name = "علي"
+price = 250
+qty = 3
+print(f"أهلا {name.upper()}")
+print(f"الإجمالي {price * qty} جنيه")
+print(f"النصف {price / 2}")
+print(f"الطول {len(name)}")
+print(f"أول حرف {name[0]}")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. طريقة format">
+<h2>٣. طريقة format</h2>
+<p>الطريقة الأقدم تعتمد على أقواس فارغة أو مرقّمة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 3">print("اسمي {} وعمري {}".format("سارة", 21))
+print("{0} ثم {1} ثم {0}".format("أ", "ب"))
+print("{name} في {city}".format(name="علي", city="المنصورة"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. المعامل %">
+<h2>٤. المعامل %</h2>
+<p>طريقة قديمة ما زالت موجودة في كود كثير:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 4">print("الاسم %s والعمر %d" % ("حسن", 30))
+print("النسبة %.1f%%" % 87.5)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. دقة الأرقام">
+<h2>٥. دقة الأرقام</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 5">pi = 3.14159265
+print(f"{pi:.2f}")
+print(f"{pi:.4f}")
+print(f"{0.256:.1%}")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. المحاذاة والحشو">
+<h2>٦. المحاذاة والحشو</h2>
+<div class="tw"><table><thead><tr><th class="mono">الرمز</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">:>10</td><td>محاذاة لليمين في 10 خانات</td></tr><tr><td class="mono">:<10</td><td>محاذاة لليسار</td></tr><tr><td class="mono">:^10</td><td>توسيط</td></tr><tr><td class="mono">:05d</td><td>أصفار على اليسار</td></tr><tr><td class="mono">:,</td><td>فاصل الآلاف</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 6">for n in [5, 42, 1234]:
+    print(f"{n:&gt;6} | {n:04d} | {n:,}")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. جدول بسيط">
+<h2>٧. جدول بسيط</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 7">rows = [("أحمد", 90), ("سارة", 85)]
+for name, grade in rows:
+    print(f"{name:&lt;8}{grade:&gt;6}")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li><code class="inl">f"..."</code> هي الطريقة المفضلة اليوم.</li><li><code class="inl">format</code> و<code class="inl">%</code> طريقتان أقدم وتعملان.</li><li><code class="inl">:.2f</code> تحدد خانتين عشريتين.</li><li><code class="inl">:&lt;</code> و<code class="inl">:&gt;</code> و<code class="inl">:^</code> للمحاذاة.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="f-string تستبدل المتغير بقيمته."><p class="q-t">١. ما الذي يطبع <code class="inl">name = "علي"</code> ثم <code class="inl">f"أهلا {name}"</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">أهلا {name}</code></button><button class="opt" type="button"><code class="inl">أهلا علي</code></button><button class="opt" type="button"><code class="inl">أهلا name</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="النقطة ثم 2f تحدد خانتين عشريتين."><p class="q-t">٢. كيف تطبع 3.14159 بخانتين عشريتين؟</p><div class="opts"><button class="opt" type="button"><code class="inl">f"{x:.2f}"</code></button><button class="opt" type="button"><code class="inl">f"{x:2}"</code></button><button class="opt" type="button"><code class="inl">f"{x:,.2}"</code></button><button class="opt" type="button"><code class="inl">f"{x:02}"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="علامة أصغر من تعني محاذاة لليسار."><p class="q-t">٣. ماذا تفعل <code class="inl">:&lt;10</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">تقص النص</code></button><button class="opt" type="button"><code class="inl">تحاذي لليسار في 10 خانات</code></button><button class="opt" type="button"><code class="inl">تحاذي لليمين</code></button><button class="opt" type="button"><code class="inl">تحول لرقم</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اطبع جملة فيها اسمك وعمرك باستخدام f-string.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 4">name = "أحمد"
+age = 20
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم print(f"...").</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 4">name = "أحمد"
+age = 20
+print(f"اسمي {name} وعمري {age} سنة")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اطبع السعر 1234.5 بصيغة فيها فاصل آلاف وخانتان عشريتان.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">price = 1234.5
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم f"{price:,.2f}".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 5">price = 1234.5
+print(f"{price:,.2f}")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا نفضّل f-strings على % و format؟</p><details class="ans"><summary>الإجابة</summary><p>لأنها أوضح وأقصر، وتضع القيمة في مكانها داخل النص مباشرة، وتدعم التعبيرات والتنسيق في نفس المكان.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>كيف تعرض نسبة مئوية من رقم عشري؟</p><details class="ans"><summary>الإجابة</summary><p>استخدم الصيغة :.1% التي تضرب في مئة وتضيف علامة النسبة مع خانة عشرية واحدة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-user-input.html"><span class="k">الدرس السابق</span><span class="t">إدخال المستخدم</span></a><a class="next" href="py-file-handling.html"><span class="k">الدرس التالي</span><span class="t">التعامل مع الملفات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-string-formatting">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

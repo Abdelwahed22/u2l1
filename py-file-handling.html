@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التعامل مع الملفات — بايثون · Pixtor edu</title>
+<meta name="description" content="الملفات في بايثون: open والقراءة والكتابة والإضافة، وwith، وأنماط الفتح، ومعالجة أخطاء الملفات.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٣٨</p><h1>التعامل مع الملفات</h1>
+<p class="lead">الملفات هي التي تجعل بيانات برنامجك تبقى بعد إغلاقه. <code class="inl">open</code> تفتح الملف، و<code class="inl">with</code> تغلقه تلقائيًا، وأهم شيء تعرفه: نمط الفتح يحدد هل تقرأ أم تكتب.</p></div>
+<section class="py-topic" id="t1" data-title="١. كتابة ملف">
+<h2>١. كتابة ملف</h2>
+<p>النمط <code class="inl">w</code> ينشئ الملف أو يفرّغه ثم يكتب فيه:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 1">with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("السطر الأول\n")
+    f.write("السطر الثاني\n")
+print("تمت الكتابة")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. قراءة الملف">
+<h2>٢. قراءة الملف</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 2">with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("السطر الأول\n")
+    f.write("السطر الثاني\n")
+
+with open("notes.txt", encoding="utf-8") as f:
+    content = f.read()
+print(content)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. قراءة سطرًا سطرًا">
+<h2>٣. قراءة سطرًا سطرًا</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 3">with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("السطر الأول\n")
+    f.write("السطر الثاني\n")
+
+with open("notes.txt", encoding="utf-8") as f:
+    for line in f:
+        print("سطر:", line.strip())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الإضافة بدل الاستبدال">
+<h2>٤. الإضافة بدل الاستبدال</h2>
+<p>النمط <code class="inl">a</code> يضيف في نهاية الملف ويحفظ القديم:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 4">with open("notes.txt", "a", encoding="utf-8") as f:
+    f.write("سطر ثالث\n")
+
+with open("notes.txt", encoding="utf-8") as f:
+    print(f.read())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. أنماط الفتح">
+<h2>٥. أنماط الفتح</h2>
+<div class="tw"><table><thead><tr><th class="mono">النمط</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">r</td><td>قراءة فقط، والملف يجب أن يوجد</td></tr><tr><td class="mono">w</td><td>كتابة، يفرّغ الملف أو ينشئه</td></tr><tr><td class="mono">a</td><td>إضافة في النهاية</td></tr><tr><td class="mono">x</td><td>إنشاء فقط، ويفشل لو الملف موجود</td></tr><tr><td class="mono">r+</td><td>قراءة وكتابة</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. لماذا with">
+<h2>٦. لماذا with</h2>
+<p><code class="inl">with</code> تغلق الملف تلقائيًا حتى لو حدث خطأ في المنتصف. ولو لم تستخدمها، أغلق الملف بنفسك:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 5">with open("notes.txt", "w", encoding="utf-8") as f:
+    f.write("السطر الأول\n")
+    f.write("السطر الثاني\n")
+
+f = open("notes.txt", encoding="utf-8")
+try:
+    print(f.readline().strip())
+finally:
+    f.close()
+print("مغلق:", f.closed)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. التعامل مع ملف غير موجود">
+<h2>٧. التعامل مع ملف غير موجود</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 6">try:
+    with open("missing.txt", encoding="utf-8") as f:
+        print(f.read())
+except FileNotFoundError:
+    print("الملف غير موجود")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. كتابة قائمة أسطر">
+<h2>٨. كتابة قائمة أسطر</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 7">lines = ["أحمد", "سارة", "علي"]
+with open("names.txt", "w", encoding="utf-8") as f:
+    for name in lines:
+        f.write(name + "\n")
+
+with open("names.txt", encoding="utf-8") as f:
+    names = [l.strip() for l in f if l.strip()]
+print(names)
+print(len(names))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. الخلاصة">
+<h2>٩. الخلاصة</h2>
+<ul><li><code class="inl">open</code> مع النمط الصحيح: r قراءة، w كتابة، a إضافة.</li><li><code class="inl">with</code> يغلق الملف تلقائيًا.</li><li><code class="inl">read</code> كل الملف، و<code class="inl">readline</code> سطر، والحلقة على الملف تقرأ سطرًا سطرًا.</li><li><code class="inl">FileNotFoundError</code> هو الخطأ الشائع عند قراءة ملف غير موجود.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="2" data-why="w يفتح للكتابة ويحذف المحتوى القديم."><p class="q-t">١. أي نمط يفرّغ الملف قبل الكتابة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">r</code></button><button class="opt" type="button"><code class="inl">a</code></button><button class="opt" type="button"><code class="inl">w</code></button><button class="opt" type="button"><code class="inl">x</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="with تضمن الإغلاق حتى عند حدوث خطأ."><p class="q-t">٢. ما فايدة with عند فتح ملف؟</p><div class="opts"><button class="opt" type="button"><code class="inl">تسرّع القراءة</code></button><button class="opt" type="button"><code class="inl">تغلق الملف تلقائيًا</code></button><button class="opt" type="button"><code class="inl">تضغط الملف</code></button><button class="opt" type="button"><code class="inl">تنشئ نسخة</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="FileNotFoundError هو الخطأ المخصص لذلك."><p class="q-t">٣. ما الاستثناء الذي يحدث عند قراءة ملف غير موجود؟</p><div class="opts"><button class="opt" type="button"><code class="inl">KeyError</code></button><button class="opt" type="button"><code class="inl">FileNotFoundError</code></button><button class="opt" type="button"><code class="inl">IndexError</code></button><button class="opt" type="button"><code class="inl">TypeError</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اكتب ملفًا فيه ثلاثة أسطر ثم اقرأه واطبع محتواه.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4"># اكتب ثم اقرأ</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم with open بالنمط w ثم r.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="حل التمرين 4">with open("t.txt", "w", encoding="utf-8") as f:
+    f.write("سطر 1\n")
+    f.write("سطر 2\n")
+    f.write("سطر 3\n")
+
+with open("t.txt", encoding="utf-8") as f:
+    print(f.read())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أضف سطرًا جديدًا لملف موجود واطبع عدد أسطره بعد الإضافة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 5">with open("t.txt", "w", encoding="utf-8") as f:
+    f.write("أول\n")
+# أضف سطرًا ثم اطبع العدد</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>افتح بالنمط a ثم اقرأ وعدّ الأسطر.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="حل التمرين 5">with open("t.txt", "w", encoding="utf-8") as f:
+    f.write("أول\n")
+
+with open("t.txt", "a", encoding="utf-8") as f:
+    f.write("ثاني\n")
+
+with open("t.txt", encoding="utf-8") as f:
+    print(len(f.readlines()))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما الفرق بين النمطين w و a؟</p><details class="ans"><summary>الإجابة</summary><p>w يفرّغ الملف ويبدأ من أوله، وa يضيف في نهايته ويحفظ المحتوى القديم.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا نحدد encoding="utf-8"؟</p><details class="ans"><summary>الإجابة</summary><p>لضمان قراءة وكتابة الحروف العربية بشكل صحيح على كل الأنظمة، بدل الاعتماد على ترميز النظام الافتراضي.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-string-formatting.html"><span class="k">الدرس السابق</span><span class="t">تنسيق النصوص</span></a><a class="next" href="lab-python.html"><span class="k">انتهت الدروس</span><span class="t">فهرس دروس بايثون</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-file-handling">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

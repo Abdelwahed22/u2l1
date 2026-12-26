@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوراثة — بايثون · Pixtor edu</title>
+<meta name="description" content="الوراثة في بايثون: صنف يرث من صنف، super()، إعادة تعريف الدوال، isinstance و issubclass.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٢٥</p><h1>الوراثة</h1>
+<p class="lead">الوراثة تخليك تبني صنفًا جديدًا على صنف موجود، فيرث خصائصه ودواله ويضيف عليها. بيها تتجنب تكرار الكود وتنظم البرامج الكبيرة في هرم من الأصناف.</p></div>
+<section class="py-topic" id="t1" data-title="١. أول وراثة">
+<h2>١. أول وراثة</h2>
+<p>تكتب اسم الصنف الأب بين قوسين بعد اسم الصنف الابن، فيرث كل خصائصه ودواله:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="14" aria-label="كود المثال 1">class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def eat(self):
+        return self.name + " يأكل"
+
+class Dog(Animal):
+    def bark(self):
+        return self.name + " ينبح"
+
+d = Dog("ريكس")
+print(d.eat())
+print(d.bark())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>لاحظ:</b> الصنف <code class="inl">Dog</code> لم يعرّف <code class="inl">__init__</code> ولا <code class="inl">eat</code>، لكنه استخدمهما لأنه ورثهما من <code class="inl">Animal</code>.</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. super() و __init__ في الابن">
+<h2>٢. super() و __init__ في الابن</h2>
+<p>لو الابن له <code class="inl">__init__</code> خاصة، نادِ <code class="inl">super().__init__</code> عشان الأب يهيّئ الجزء الخاص به:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="11" aria-label="كود المثال 2">class Animal:
+    def __init__(self, name):
+        self.name = name
+
+class Dog(Animal):
+    def __init__(self, name, breed):
+        super().__init__(name)
+        self.breed = breed
+
+d = Dog("ريكس", "جيرمن")
+print(d.name, d.breed)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. إعادة تعريف دالة">
+<h2>٣. إعادة تعريف دالة</h2>
+<p>لو عرّف الابن دالة بنفس اسم دالة الأب، نسخته هي التي تُنفَّذ:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="13" aria-label="كود المثال 3">class Animal:
+    def sound(self):
+        return "صوت غير معروف"
+
+class Cat(Animal):
+    def sound(self):
+        return "مياو"
+
+class Cow(Animal):
+    pass
+
+for a in [Cat(), Cow()]:
+    print(a.sound())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. استخدام دالة الأب بعد إعادة التعريف">
+<h2>٤. استخدام دالة الأب بعد إعادة التعريف</h2>
+<p>تقدر تنادي نسخة الأب من داخل نسخة الابن بـ <code class="inl">super()</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 4">class Animal:
+    def sound(self):
+        return "صوت"
+
+class Cat(Animal):
+    def sound(self):
+        return super().sound() + " مياو"
+
+print(Cat().sound())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. isinstance و issubclass">
+<h2>٥. isinstance و issubclass</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="11" aria-label="كود المثال 5">class Animal:
+    pass
+
+class Dog(Animal):
+    pass
+
+d = Dog()
+print(isinstance(d, Dog))
+print(isinstance(d, Animal))
+print(issubclass(Dog, Animal))
+print(issubclass(Animal, Dog))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. وراثة متعددة">
+<h2>٦. وراثة متعددة</h2>
+<p>الصنف يقدر يرث من أكثر من صنف، وترتيب الأقواس يحدد أولوية البحث عن الدالة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="12" aria-label="كود المثال 6">class Swimmer:
+    def move(self):
+        return "يعوم"
+
+class Walker:
+    def move(self):
+        return "يمشي"
+
+class Duck(Swimmer, Walker):
+    pass
+
+print(Duck().move())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. متى تستخدم الوراثة">
+<h2>٧. متى تستخدم الوراثة</h2>
+<ul><li>لما الابن يكون <b>نوعًا</b> من الأب فعلًا: الكلب حيوان، لا العكس.</li><li>لما الكود المشترك كبير وتقدر تحطه مرة واحدة في الأب.</li><li>لو العلاقة ليست نوعًا من نوع، استخدم التركيب: كائن جوه كائن.</li></ul>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li>الوراثة بتكتب <code class="inl">class Child(Parent)</code>.</li><li><code class="inl">super()</code> تنادي دوال الأب، وأهمها <code class="inl">__init__</code>.</li><li>الابن يعيد تعريف دالة الأب بنفس الاسم.</li><li><code class="inl">isinstance</code> تفحص الكائن، و<code class="inl">issubclass</code> تفحص الأصناف.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="0" data-why="اسم الأب بين قوسين بعد اسم الابن."><p class="q-t">١. ما شكل تعريف صنف <code class="inl">Cat</code> يرث من <code class="inl">Animal</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">class Cat(Animal):</code></button><button class="opt" type="button"><code class="inl">class Cat inherits Animal:</code></button><button class="opt" type="button"><code class="inl">class Animal(Cat):</code></button><button class="opt" type="button"><code class="inl">class Cat extends Animal:</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="super() تصل إلى نسخة الأب من الدالة."><p class="q-t">٢. لماذا نستخدم <code class="inl">super().__init__()</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لحذف الأب</code></button><button class="opt" type="button"><code class="inl">لتشغيل تهيئة الأب قبل إضافة خصائص الابن</code></button><button class="opt" type="button"><code class="inl">لإعادة تعريف الصنف</code></button><button class="opt" type="button"><code class="inl">لا داعي لها أبدًا</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="كائن الابن يُعد نسخة من الأب أيضًا."><p class="q-t">٣. ما ناتج <code class="inl">isinstance(Dog(), Animal)</code> لو <code class="inl">Dog</code> يرث من <code class="inl">Animal</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">True</code></button><button class="opt" type="button"><code class="inl">False</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">None</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>أنشئ صنف <code class="inl">Shape</code> فيه دالة <code class="inl">area</code> ترجع 0، وصنف <code class="inl">Square</code> يرث منه ويحسب المساحة من طول الضلع.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="محرر تمرين 4">class Shape:
+    def area(self):
+        return 0
+
+class Square(Shape):
+    # أكمل
+    pass</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>عرّف __init__ للضلع، وأعد تعريف area.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="12" aria-label="حل التمرين 4">class Shape:
+    def area(self):
+        return 0
+
+class Square(Shape):
+    def __init__(self, side):
+        self.side = side
+
+    def area(self):
+        return self.side * self.side
+
+print(Square(4).area())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أنشئ <code class="inl">Person</code> فيه <code class="inl">name</code>، و<code class="inl">Student</code> يرث منه ويضيف <code class="inl">grade</code> باستخدام super().</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="محرر تمرين 5">class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    pass</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>اكتب __init__ في Student تنادي super ثم تخزن grade.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="11" aria-label="حل التمرين 5">class Person:
+    def __init__(self, name):
+        self.name = name
+
+class Student(Person):
+    def __init__(self, name, grade):
+        super().__init__(name)
+        self.grade = grade
+
+s = Student("أحمد", "الثالث")
+print(s.name, s.grade)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما الفرق بين الوراثة والتركيب؟</p><details class="ans"><summary>الإجابة</summary><p>الوراثة علاقة «نوع من»: الابن صنف متخصص من الأب. التركيب علاقة «يحتوي على»: كائن بيستخدم كائنًا آخر كجزء منه.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>امتى يكون استعمال الوراثة غلط؟</p><details class="ans"><summary>الإجابة</summary><p>لما العلاقة مش نوعية، زي أن تجعل السيارة ترث من المحرك. ساعتها استخدم التركيب: السيارة فيها محرك.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-classes.html"><span class="k">الدرس السابق</span><span class="t">الأصناف والكائنات</span></a><a class="next" href="py-iterators.html"><span class="k">الدرس التالي</span><span class="t">المكررات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-inheritance">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

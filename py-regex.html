@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التعبيرات النمطية — بايثون · Pixtor edu</title>
+<meta name="description" content="التعبيرات النمطية في بايثون: re.search و re.findall و re.sub و re.split والرموز الأساسية.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٣٣</p><h1>التعبيرات النمطية</h1>
+<p class="lead">التعبير النمطي نمط تكتبه مرة واحدة ليبحث عن أشكال النصوص: أرقام، بريد إلكتروني، تواريخ. وحدة <code class="inl">re</code> تنفذ هذا البحث بدل عشرات الشروط.</p></div>
+<section class="py-topic" id="t1" data-title="١. أول بحث">
+<h2>١. أول بحث</h2>
+<p><code class="inl">re.search</code> تدور على النمط في النص وترجع أول تطابق أو <code class="inl">None</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">import re
+
+text = "رقم الطلب 4521 تم بنجاح"
+m = re.search(r"\d+", text)
+print(m.group())
+print(m.start())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الرموز الأساسية">
+<h2>٢. الرموز الأساسية</h2>
+<div class="tw"><table><thead><tr><th class="mono">الرمز</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">\d</td><td>رقم من 0 إلى 9</td></tr><tr><td class="mono">\w</td><td>حرف أو رقم أو شرطة سفلية</td></tr><tr><td class="mono">\s</td><td>مسافة</td></tr><tr><td class="mono">.</td><td>أي حرف</td></tr><tr><td class="mono">+</td><td>مرة أو أكثر</td></tr><tr><td class="mono">*</td><td>صفر أو أكثر</td></tr><tr><td class="mono">?</td><td>اختياري</td></tr><tr><td class="mono">^ $</td><td>بداية ونهاية النص</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. re.findall">
+<h2>٣. re.findall</h2>
+<p>ترجع كل التطابقات في قائمة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 2">import re
+
+text = "الأسعار: 20 و 35 و 12"
+print(re.findall(r"\d+", text))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. re.sub للاستبدال">
+<h2>٤. re.sub للاستبدال</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 3">import re
+
+text = "اتصل على 0100-123-4567"
+print(re.sub(r"\d", "*", text))
+print(re.sub(r"\s+", " ", "أحمد    علي"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. re.split للتقسيم">
+<h2>٥. re.split للتقسيم</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 4">import re
+
+text = "أحمد, سارة; علي"
+print(re.split(r"[,;]\s*", text))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. مجموعات">
+<h2>٦. مجموعات</h2>
+<p>الأقواس تحدد أجزاء من النمط تقدر تسحبها لوحدها:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 5">import re
+
+m = re.search(r"(\d{4})-(\d{2})", "التاريخ 2026-05")
+print(m.group(0))
+print(m.group(1))
+print(m.group(2))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. التحقق من بريد إلكتروني">
+<h2>٧. التحقق من بريد إلكتروني</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 6">import re
+
+pat = r"^[\w.]+@[\w]+\.[a-z]{2,}$"
+for e in ["a@site.com", "bad@site", "x.y@mail.org"]:
+    print(e, bool(re.match(pat, e)))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li><code class="inl">search</code> أول تطابق، و<code class="inl">findall</code> كل التطابقات.</li><li><code class="inl">sub</code> تستبدل، و<code class="inl">split</code> تقسم.</li><li><code class="inl">\d</code> رقم، <code class="inl">\w</code> حرف، <code class="inl">\s</code> مسافة.</li><li>اكتب النمط كسلسلة خام <code class="inl">r"..."</code> لتجنب مشاكل الشرطة المائلة.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="findall ترجع قائمة بكل التطابقات."><p class="q-t">١. أي دالة ترجع كل التطابقات في قائمة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">re.search</code></button><button class="opt" type="button"><code class="inl">re.findall</code></button><button class="opt" type="button"><code class="inl">re.sub</code></button><button class="opt" type="button"><code class="inl">re.match</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="d\ تعني رقم و+ تعني مرة أو أكثر."><p class="q-t">٢. ماذا يعني <code class="inl">\d+</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">حرف واحد</code></button><button class="opt" type="button"><code class="inl">رقم واحد على الأقل</code></button><button class="opt" type="button"><code class="inl">مسافة</code></button><button class="opt" type="button"><code class="inl">أي شيء</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="كل مسافة تستبدل بشرطة."><p class="q-t">٣. ما ناتج <code class="inl">re.sub(r"\s", "-", "a b")</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">a-b</code></button><button class="opt" type="button"><code class="inl">ab</code></button><button class="opt" type="button"><code class="inl">a b</code></button><button class="opt" type="button"><code class="inl">-ab</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>استخرج كل الأرقام من نص واطبعها.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 4">import re
+
+text = "عندي 3 كتب و 12 قلمًا و 7 دفاتر"
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم re.findall مع r"\d+".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">import re
+
+text = "عندي 3 كتب و 12 قلمًا و 7 دفاتر"
+print(re.findall(r"\d+", text))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>استبدل كل مسافة متكررة بمسافة واحدة في نص.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 5">import re
+
+text = "أحمد     علي    حسن"
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم re.sub مع r"\s+".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">import re
+
+text = "أحمد     علي    حسن"
+print(re.sub(r"\s+", " ", text))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا نكتب النمط كسلسلة خام r"..."؟</p><details class="ans"><summary>الإجابة</summary><p>لأن الشرطة المائلة العادية في النص قد تُفسَّر كرمز خاص، والسلسلة الخام تمنع ذلك فيصل النمط كما كتبته.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين search و match؟</p><details class="ans"><summary>الإجابة</summary><p>match تفحص بداية النص فقط، وsearch تدور في النص كله.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-json.html"><span class="k">الدرس السابق</span><span class="t">JSON</span></a><a class="next" href="py-pip.html"><span class="k">الدرس التالي</span><span class="t">مدير الحزم pip</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-regex">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

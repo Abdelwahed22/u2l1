@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تعدد الأشكال — بايثون · Pixtor edu</title>
+<meta name="description" content="تعدد الأشكال في بايثون: نفس الدالة بأشكال مختلفة، إعادة التعريف، duck typing، ودوال مشتركة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٢٧</p><h1>تعدد الأشكال</h1>
+<p class="lead">تعدد الأشكال معناه إن نفس الاسم ينفّذ سلوكًا مختلفًا حسب الكائن. تكتب كودًا واحدًا يشتغل مع أصناف كثيرة، وكل صنف يتصرف بطريقته.</p></div>
+<section class="py-topic" id="t1" data-title="١. نفس الدالة في أصناف مختلفة">
+<h2>١. نفس الدالة في أصناف مختلفة</h2>
+<p>ثلاثة أصناف، كل واحد عنده <code class="inl">sound</code> بطريقته، والحلقة تستدعي نفس الاسم:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="14" aria-label="كود المثال 1">class Dog:
+    def sound(self):
+        return "نبح"
+
+class Cat:
+    def sound(self):
+        return "مواء"
+
+class Cow:
+    def sound(self):
+        return "خوار"
+
+for a in [Dog(), Cat(), Cow()]:
+    print(a.sound())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. تعدد الأشكال مع الوراثة">
+<h2>٢. تعدد الأشكال مع الوراثة</h2>
+<p>الأب يحدد الشكل، وكل ابن ينفذه بطريقته:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="18" aria-label="كود المثال 2">class Shape:
+    def area(self):
+        return 0
+
+class Rect(Shape):
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h
+
+class Circle(Shape):
+    def __init__(self, r):
+        self.r = r
+
+    def area(self):
+        return round(3.14159 * self.r * self.r, 2)
+
+for s in [Rect(3, 4), Circle(2)]:
+    print(s.area())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. Duck typing">
+<h2>٣. Duck typing</h2>
+<p>بايثون ما تسألش عن نوع الكائن، تسأل: هل عنده الدالة المطلوبة؟ لو ماشي زي البطة فهي بطة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="13" aria-label="كود المثال 3">class Duck:
+    def speak(self):
+        return "بط" + "ة"
+
+class Robot:
+    def speak(self):
+        return "بييب"
+
+def introduce(x):
+    print(x.speak())
+
+introduce(Duck())
+introduce(Robot())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. نفس الدالة المدمجة بأشكال مختلفة">
+<h2>٤. نفس الدالة المدمجة بأشكال مختلفة</h2>
+<p>دوال مثل <code class="inl">len</code> و<code class="inl">str</code> و<code class="inl">+</code> تتصرف حسب النوع:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 4">print(len("أحمد"))
+print(len([1, 2, 3]))
+print(3 + 4)
+print("3" + "4")
+print(str(10) + " عناصر")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. تعدد الأشكال عبر دالة واحدة">
+<h2>٥. تعدد الأشكال عبر دالة واحدة</h2>
+<p>دالة واحدة تتعامل مع أي كائن عنده <code class="inl">area</code>، بدون شروط على النوع:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="18" aria-label="كود المثال 5">class Rect:
+    def __init__(self, w, h):
+        self.w, self.h = w, h
+
+    def area(self):
+        return self.w * self.h
+
+class Square:
+    def __init__(self, s):
+        self.s = s
+
+    def area(self):
+        return self.s * self.s
+
+def total(shapes):
+    return sum(sh.area() for sh in shapes)
+
+print(total([Rect(2, 3), Square(4)]))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. __len__ و __str__">
+<h2>٦. __len__ و __str__</h2>
+<p>تعريف الدوال الخاصة يخلي كائنك يتصرف زي الأنواع المدمجة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="13" aria-label="كود المثال 6">class Team:
+    def __init__(self, members):
+        self.members = members
+
+    def __len__(self):
+        return len(self.members)
+
+    def __str__(self):
+        return "فريق من " + str(len(self)) + " أعضاء"
+
+t = Team(["أحمد", "سارة"])
+print(len(t))
+print(t)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الخلاصة">
+<h2>٧. الخلاصة</h2>
+<ul><li>نفس اسم الدالة يشتغل بطرق مختلفة حسب الصنف.</li><li>الوراثة تعطي الشكل، وكل ابن ينفذ بطريقته.</li><li>Duck typing يعتمد على الدوال الموجودة لا على النوع.</li><li>الدوال الخاصة تجعل كائنك يتصرف كالأنواع المدمجة.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="الاسم واحد والسلوك يختلف حسب الصنف."><p class="q-t">١. ما معنى تعدد الأشكال؟</p><div class="opts"><button class="opt" type="button"><code class="inl">أن الصنف له أكثر من اسم</code></button><button class="opt" type="button"><code class="inl">أن نفس الاستدعاء ينفذ سلوكًا مختلفًا حسب الكائن</code></button><button class="opt" type="button"><code class="inl">أن الدالة ترجع أكثر من قيمة</code></button><button class="opt" type="button"><code class="inl">أن الكود يتكرر</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="لو الكائن عنده السلوك المطلوب فهو يصلح."><p class="q-t">٢. ما الذي يعتمد عليه Duck typing؟</p><div class="opts"><button class="opt" type="button"><code class="inl">نوع الكائن</code></button><button class="opt" type="button"><code class="inl">وجود الدالة أو الخاصية المطلوبة</code></button><button class="opt" type="button"><code class="inl">اسم المتغير</code></button><button class="opt" type="button"><code class="inl">حجم الكائن</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="len تستدعي __len__."><p class="q-t">٣. أي دالة خاصة تجعل <code class="inl">len(obj)</code> تعمل؟</p><div class="opts"><button class="opt" type="button"><code class="inl">__size__</code></button><button class="opt" type="button"><code class="inl">__len__</code></button><button class="opt" type="button"><code class="inl">__count__</code></button><button class="opt" type="button"><code class="inl">__length__</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اعمل صنفين <code class="inl">Email</code> و<code class="inl">SMS</code> لكل واحد دالة <code class="inl">send</code> تطبع رسالة مختلفة، ثم استدعها في حلقة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="محرر تمرين 4">class Email:
+    pass
+
+class SMS:
+    pass
+
+for m in [Email(), SMS()]:
+    pass</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف send في كل صنف ثم استدعها.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="حل التمرين 4">class Email:
+    def send(self):
+        print("تم إرسال بريد")
+
+class SMS:
+    def send(self):
+        print("تم إرسال رسالة قصيرة")
+
+for m in [Email(), SMS()]:
+    m.send()</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اعمل صنف <code class="inl">Book</code> فيه <code class="inl">__len__</code> ترجع عدد الصفحات و<code class="inl">__str__</code> ترجع العنوان.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 5">class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف __len__ و __str__.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="14" aria-label="حل التمرين 5">class Book:
+    def __init__(self, title, pages):
+        self.title = title
+        self.pages = pages
+
+    def __len__(self):
+        return self.pages
+
+    def __str__(self):
+        return self.title
+
+b = Book("بايثون", 320)
+print(len(b))
+print(b)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا تعدد الأشكال يجعل الكود أسهل في التوسع؟</p><details class="ans"><summary>الإجابة</summary><p>لأنك تضيف صنفًا جديدًا بنفس الدوال بدون تعديل الكود الذي يستدعيها.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين إعادة التعريف وتعدد الأشكال؟</p><details class="ans"><summary>الإجابة</summary><p>إعادة التعريف هي كتابة دالة بنفس اسم دالة الأب في الابن، وتعدد الأشكال هو النتيجة: نفس الاستدعاء يتصرف حسب الكائن.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-iterators.html"><span class="k">الدرس السابق</span><span class="t">المكررات</span></a><a class="next" href="py-scope.html"><span class="k">الدرس التالي</span><span class="t">نطاق المتغيرات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-polymorphism">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

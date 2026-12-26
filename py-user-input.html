@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إدخال المستخدم — بايثون · Pixtor edu</title>
+<meta name="description" content="إدخال المستخدم في بايثون: input، تحويل النوع، التحقق من المدخلات، وحلقة إدخال آمنة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٣٦</p><h1>إدخال المستخدم</h1>
+<p class="lead"><code class="inl">input()</code> توقف البرنامج وتنتظر ما يكتبه المستخدم. لأن الإدخال يصل دائمًا كنص، أهم خطوة بعده هي تحويله للنوع الصحيح والتحقق منه قبل استخدامه.</p></div>
+<section class="py-topic" id="t1" data-title="١. input الأساسية">
+<h2>١. input الأساسية</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">شغّله على جهازك، المحرر هنا لا يقرأ من لوحة المفاتيح</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 1">name = input("اكتب اسمك: ")
+print("أهلا", name)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>ملاحظة:</b> محرر الصفحة هنا يشغّل الكود في المتصفح ولا يستقبل كتابة من لوحة المفاتيح، فمثال <code class="inl">input</code> يحتاج تشغيلًا على جهازك. الأمثلة الباقية تعمل هنا عادي.</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الإدخال نص دائمًا">
+<h2>٢. الإدخال نص دائمًا</h2>
+<p>مهما كتب المستخدم، <code class="inl">input()</code> ترجع نصًا. جرّب القيمة كما لو كانت مُدخلة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 2">raw = "25"
+print(type(raw))
+print(raw + "5")
+print(int(raw) + 5)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. التحويل للنوع الصحيح">
+<h2>٣. التحويل للنوع الصحيح</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 3">age_text = "20"
+age = int(age_text)
+print(age + 1)
+
+price = float("19.5")
+print(price * 2)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. التحقق من المدخل">
+<h2>٤. التحقق من المدخل</h2>
+<p>قبل التحويل، اختبر المدخل وتعامل مع الخطأ بدل ما يتوقف البرنامج:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="12" aria-label="كود المثال 4">def read_number(text):
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+for t in ["12", "abc", "-3"]:
+    n = read_number(t)
+    if n is None:
+        print(t, "ليس رقمًا")
+    else:
+        print(t, "رقم", n)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. حلقة إدخال حتى يصح">
+<h2>٥. حلقة إدخال حتى يصح</h2>
+<p>في برنامج حقيقي تكرر السؤال حتى يدخل المستخدم قيمة صحيحة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 5">def ask(values, tries):
+    for i in range(tries):
+        text = values[i] if i &lt; len(values) else ""
+        try:
+            return int(text)
+        except ValueError:
+            print("قيمة غير صالحة:", text)
+    return None
+
+print(ask(["abc", "7"], 2))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. قراءة أكثر من قيمة">
+<h2>٦. قراءة أكثر من قيمة</h2>
+<p><code class="inl">split</code> تفصل النص إلى أجزاء، وتقدر تحوّل كل جزء لرقم:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 6">line = "10 20 30"
+parts = line.split()
+nums = [int(p) for p in parts]
+print(nums)
+print(sum(nums))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الإدخال في برنامج كامل">
+<h2>٧. الإدخال في برنامج كامل</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="11" aria-label="كود المثال 7">def menu(choice):
+    if choice == "1":
+        return "إضافة"
+    if choice == "2":
+        return "حذف"
+    if choice == "3":
+        return "خروج"
+    return "اختيار غير معروف"
+
+for c in ["1", "2", "9"]:
+    print(c, menu(c))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li><code class="inl">input()</code> ترجع نصًا دائمًا.</li><li>حوّل بـ <code class="inl">int</code> أو <code class="inl">float</code> قبل الحساب.</li><li>تحقق من المدخل بـ try/except قبل استخدامه.</li><li><code class="inl">split</code> تفصل عدة قيم من سطر واحد.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="input ترجع دائمًا str حتى لو كتب المستخدم رقمًا."><p class="q-t">١. ما نوع القيمة التي ترجعها <code class="inl">input()</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">رقم صحيح</code></button><button class="opt" type="button"><code class="inl">نص</code></button><button class="opt" type="button"><code class="inl">قائمة</code></button><button class="opt" type="button"><code class="inl">رقم عشري</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="التحويل يفشل ويرفع ValueError."><p class="q-t">٢. ماذا يحدث عند <code class="inl">int("abc")</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">ترجع 0</code></button><button class="opt" type="button"><code class="inl">ترجع None</code></button><button class="opt" type="button"><code class="inl">ترفع ValueError</code></button><button class="opt" type="button"><code class="inl">تطبع خطأ وتكمل</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="split تفصل ثم نحول كل جزء إلى int."><p class="q-t">٣. كيف تحوّل نصًا فيه أرقام مفصولة بمسافات إلى قائمة أرقام؟</p><div class="opts"><button class="opt" type="button"><code class="inl">text.to_list()</code></button><button class="opt" type="button"><code class="inl">[int(p) for p in text.split()]</code></button><button class="opt" type="button"><code class="inl">int(text)</code></button><button class="opt" type="button"><code class="inl">list(text)</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اكتب دالة تستقبل نصًا وترجع ضعفه لو كان رقمًا، وإلا ترجع رسالة خطأ.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="محرر تمرين 4">def double(text):
+    # أكمل
+    pass
+
+print(double("8"))
+print(double("س"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم try/except ValueError.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="حل التمرين 4">def double(text):
+    try:
+        return int(text) * 2
+    except ValueError:
+        return "ليس رقمًا"
+
+print(double("8"))
+print(double("س"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>لديك نص فيه ثلاث درجات مفصولة بفواصل، احسب المتوسط.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">line = "90,85,77"
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم split(",") ثم حوّل ثم اجمع واقسم.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 5">line = "90,85,77"
+nums = [int(p) for p in line.split(",")]
+print(sum(nums) / len(nums))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا نتحقق من المدخل قبل استخدامه؟</p><details class="ans"><summary>الإجابة</summary><p>لأن المستخدم قد يكتب أي شيء، والتحقق يمنع توقف البرنامج ويسمح برسالة واضحة وإعادة المحاولة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>كيف تعيد السؤال حتى يدخل المستخدم قيمة صحيحة؟</p><details class="ans"><summary>الإجابة</summary><p>تضع السؤال والتحويل داخل حلقة، ولو فشل التحويل تطبع رسالة وتكمل الحلقة، ولو نجح تخرج من الحلقة بالقيمة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-try-except.html"><span class="k">الدرس السابق</span><span class="t">معالجة الأخطاء</span></a><a class="next" href="py-string-formatting.html"><span class="k">الدرس التالي</span><span class="t">تنسيق النصوص</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-user-input">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

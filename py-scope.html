@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>نطاق المتغيرات — بايثون · Pixtor edu</title>
+<meta name="description" content="نطاق المتغيرات في بايثون: المتغير المحلي والعام، global و nonlocal، وقاعدة LEGB.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٢٨</p><h1>نطاق المتغيرات</h1>
+<p class="lead">المتغير ما يكون موجودًا في كل مكان؛ كل متغير له نطاق بيشتغل فيه. فهم النطاق يمنع أخطاء غريبة زي متغير بيتغير من غير ما تحس، أو متغير مش موجود خالص.</p></div>
+<section class="py-topic" id="t1" data-title="١. المتغير المحلي">
+<h2>١. المتغير المحلي</h2>
+<p>أي متغير يتعرّف داخل دالة يكون محليًا: موجود جواها بس ويختفي بعد انتهائها:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">def greet():
+    msg = "أهلا"
+    print(msg)
+
+greet()
+# print(msg)  خطأ: المتغير غير معروف خارج الدالة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. المتغير العام">
+<h2>٢. المتغير العام</h2>
+<p>المتغير المكتوب خارج الدوال عام، وتقدر تقرأه من أي دالة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 2">site = "Pixtor"
+
+def show():
+    print(site)
+
+show()
+print(site)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. global">
+<h2>٣. global</h2>
+<p>لو عايز تغيّر قيمة المتغير العام من داخل دالة، لازم تصرّح بـ <code class="inl">global</code>. من غيرها بايثون تنشئ متغيرًا محليًا جديدًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 3">count = 0
+
+def bump():
+    global count
+    count += 1
+
+bump()
+bump()
+print(count)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الخطأ الشائع بدون global">
+<h2>٤. الخطأ الشائع بدون global</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 4">total = 10
+
+def wrong():
+    total = 5
+    return total
+
+print(wrong())
+print(total)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> الدالة عدّلت نسخة محلية اسمها <code class="inl">total</code>، والمتغير العام ما اتغيرش. لو حاولت <code class="inl">total += 1</code> بدون <code class="inl">global</code> هيحصل خطأ <code class="inl">UnboundLocalError</code>.</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. nonlocal">
+<h2>٥. nonlocal</h2>
+<p>في دالة داخل دالة، <code class="inl">nonlocal</code> تخليك تعدّل متغير الدالة الخارجية:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="12" aria-label="كود المثال 5">def outer():
+    n = 1
+
+    def inner():
+        nonlocal n
+        n += 1
+        return n
+
+    print(inner())
+    print(inner())
+
+outer()</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. قاعدة LEGB">
+<h2>٦. قاعدة LEGB</h2>
+<p>بايثون تدور على الاسم بالترتيب: المحلي، ثم المحيط، ثم العام، ثم المدمج:</p>
+<div class="tw"><table><thead><tr><th class="mono">الطبقة</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">Local</td><td>داخل الدالة الحالية</td></tr><tr><td class="mono">Enclosing</td><td>الدالة المحيطة</td></tr><tr><td class="mono">Global</td><td>مستوى الملف</td></tr><tr><td class="mono">Built-in</td><td>أسماء بايثون الجاهزة مثل print و len</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 6">x = "عام"
+
+def a():
+    x = "محلي"
+    print(x)
+
+a()
+print(x)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. نصيحة عملية">
+<h2>٧. نصيحة عملية</h2>
+<ul><li>قلل استخدام <code class="inl">global</code> قدر الإمكان؛ مرّر القيم كمعاملات وأرجع النتائج.</li><li>استخدم أسماء واضحة حتى لا يختلط المحلي بالعام.</li><li>لو الدالة بتحتاج تعديل حالة، فكّر في صنف يحمل الحالة.</li></ul>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li>المحلي داخل الدالة، والعام خارجها.</li><li><code class="inl">global</code> للتعديل على متغير عام.</li><li><code class="inl">nonlocal</code> للتعديل على متغير الدالة المحيطة.</li><li>البحث عن الأسماء يمشي على ترتيب LEGB.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="المتغير المحلي محدود بالدالة التي عُرّف فيها."><p class="q-t">١. أين يوجد المتغير المعرّف داخل دالة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">في كل الملف</code></button><button class="opt" type="button"><code class="inl">داخل الدالة فقط</code></button><button class="opt" type="button"><code class="inl">في الدوال الأخرى</code></button><button class="opt" type="button"><code class="inl">لا يوجد</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="global تصرّح أن الاسم يشير للمتغير العام."><p class="q-t">٢. ما الكلمة التي تسمح بتعديل متغير عام من داخل دالة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">global</code></button><button class="opt" type="button"><code class="inl">public</code></button><button class="opt" type="button"><code class="inl">outer</code></button><button class="opt" type="button"><code class="inl">static</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="المتغير المحلي لا يغيّر العام، فيبقى 1."><p class="q-t">٣. ماذا يطبع <code class="inl">x = 1</code> خارج دالة، ودالة تطبع x = 2 محليًا ثم print(x) بعدها؟</p><div class="opts"><button class="opt" type="button"><code class="inl">2</code></button><button class="opt" type="button"><code class="inl">1</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">None</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اعمل متغيرًا عامًا <code class="inl">score = 0</code> ودالة <code class="inl">add</code> تزيده بـ 10 باستخدام global.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="محرر تمرين 4">score = 0
+
+def add():
+    # أكمل
+    pass
+
+add()
+add()
+print(score)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم global score ثم += 10.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="حل التمرين 4">score = 0
+
+def add():
+    global score
+    score += 10
+
+add()
+add()
+print(score)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اكتب دالة خارجية فيها متغير n = 5، وداخلية تستخدم nonlocal لزيادته ثم تطبعه.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="محرر تمرين 5">def outer():
+    n = 5
+    def inner():
+        # أكمل
+        pass
+    inner()
+    print(n)
+
+outer()</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف nonlocal n ثم n += 1.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="11" aria-label="حل التمرين 5">def outer():
+    n = 5
+
+    def inner():
+        nonlocal n
+        n += 1
+
+    inner()
+    print(n)
+
+outer()</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا يُنصح بالتقليل من global؟</p><details class="ans"><summary>الإجابة</summary><p>لأنه يجعل مصدر التغيير غير واضح ويصعّب تتبع الأخطاء والاختبار، خاصة في البرامج الكبيرة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>اشرح ترتيب LEGB بمثال.</p><details class="ans"><summary>الإجابة</summary><p>لو استخدمت اسمًا داخل دالة، بايثون تدور عليه أولًا محليًا، ثم في الدالة المحيطة، ثم في مستوى الملف، ثم في الأسماء المدمجة، وتستخدم أول ما تجده.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-polymorphism.html"><span class="k">الدرس السابق</span><span class="t">تعدد الأشكال</span></a><a class="next" href="py-modules.html"><span class="k">الدرس التالي</span><span class="t">الوحدات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-scope">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

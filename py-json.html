@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JSON — بايثون · Pixtor edu</title>
+<meta name="description" content="JSON في بايثون: json.dumps و json.loads، تحويل القواميس والقوائم، والقراءة من ملف.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٣٢</p><h1>JSON</h1>
+<p class="lead">JSON صيغة نصية لتبادل البيانات، وهي اللغة المشتركة بين المواقع والتطبيقات وواجهات البرمجة. وحدة <code class="inl">json</code> تحوّل بين بيانات بايثون والنص وبالعكس.</p></div>
+<section class="py-topic" id="t1" data-title="١. من بايثون إلى JSON">
+<h2>١. من بايثون إلى JSON</h2>
+<p><code class="inl">dumps</code> تحوّل القاموس أو القائمة إلى نص JSON:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">import json
+
+student = {"name": "أحمد", "age": 20, "passed": True}
+text = json.dumps(student, ensure_ascii=False)
+print(text)
+print(type(text))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. من JSON إلى بايثون">
+<h2>٢. من JSON إلى بايثون</h2>
+<p><code class="inl">loads</code> تقرأ نص JSON وترجع قاموسًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 2">import json
+
+text = '{"name": "سارة", "age": 21}'
+data = json.loads(text)
+print(data)
+print(data["name"])
+print(type(data))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. جدول التحويل">
+<h2>٣. جدول التحويل</h2>
+<div class="tw"><table><thead><tr><th class="mono">JSON</th><th class="mono">بايثون</th></tr></thead><tbody><tr><td class="mono">object</td><td>dict</td></tr><tr><td class="mono">array</td><td>list</td></tr><tr><td class="mono">string</td><td>str</td></tr><tr><td class="mono">number</td><td>int أو float</td></tr><tr><td class="mono">true / false</td><td>True / False</td></tr><tr><td class="mono">null</td><td>None</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. تنسيق مقروء">
+<h2>٤. تنسيق مقروء</h2>
+<p><code class="inl">indent</code> تنسّق النص في أسطر، و<code class="inl">sort_keys</code> ترتب المفاتيح:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 3">import json
+
+data = {"b": 2, "a": 1, "c": [3, 4]}
+print(json.dumps(data, indent=2, sort_keys=True))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. قائمة كائنات">
+<h2>٥. قائمة كائنات</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 4">import json
+
+rows = [{"name": "أحمد", "grade": 90}, {"name": "سارة", "grade": 85}]
+text = json.dumps(rows, ensure_ascii=False)
+print(text)
+back = json.loads(text)
+for r in back:
+    print(r["name"], r["grade"])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الكتابة والقراءة من ملف">
+<h2>٦. الكتابة والقراءة من ملف</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 5">import json
+
+with open("data.json", "w", encoding="utf-8") as f:
+    json.dump({"a": 1}, f)
+
+with open("data.json", encoding="utf-8") as f:
+    print(json.load(f))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>فرق مهم:</b> <code class="inl">dumps</code> و<code class="inl">loads</code> للنصوص، أما <code class="inl">dump</code> و<code class="inl">load</code> للملفات.</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الخلاصة">
+<h2>٧. الخلاصة</h2>
+<ul><li><code class="inl">dumps</code> من بايثون إلى نص، و<code class="inl">loads</code> من نص إلى بايثون.</li><li><code class="inl">dump</code> و<code class="inl">load</code> يعملان مع الملفات.</li><li><code class="inl">ensure_ascii=False</code> يحفظ الحروف العربية كما هي.</li><li><code class="inl">indent</code> يجعل النص مقروءًا.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="dumps = dump string، ترجع نصًا."><p class="q-t">١. أي دالة تحوّل قاموسًا إلى نص JSON؟</p><div class="opts"><button class="opt" type="button"><code class="inl">json.loads</code></button><button class="opt" type="button"><code class="inl">json.dumps</code></button><button class="opt" type="button"><code class="inl">json.load</code></button><button class="opt" type="button"><code class="inl">json.dump</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="كائن JSON يتحول إلى dict."><p class="q-t">٢. ما نوع الناتج من <code class="inl">json.loads</code> لكائن JSON؟</p><div class="opts"><button class="opt" type="button"><code class="inl">قائمة</code></button><button class="opt" type="button"><code class="inl">قاموس</code></button><button class="opt" type="button"><code class="inl">نص</code></button><button class="opt" type="button"><code class="inl">رقم</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="null في JSON تقابل None في بايثون."><p class="q-t">٣. أي قيمة JSON تقابل <code class="inl">None</code> في بايثون؟</p><div class="opts"><button class="opt" type="button"><code class="inl">null</code></button><button class="opt" type="button"><code class="inl">none</code></button><button class="opt" type="button"><code class="inl">nil</code></button><button class="opt" type="button"><code class="inl">false</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>حوّل قاموسًا فيه اسمك وعمرك إلى JSON واطبعه، ثم أرجعه إلى قاموس واطبع الاسم.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 4">import json
+
+me = {"name": "أحمد", "age": 20}
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم json.dumps ثم json.loads.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="حل التمرين 4">import json
+
+me = {"name": "أحمد", "age": 20}
+text = json.dumps(me, ensure_ascii=False)
+print(text)
+back = json.loads(text)
+print(back["name"])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اعمل قائمة فيها قاميوسان لطالبين، واطبعها JSON منسقة بمسافة بادئة 2.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 5">import json
+
+students = []
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف قاموسين ثم json.dumps مع indent=2.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="حل التمرين 5">import json
+
+students = [
+    {"name": "أحمد", "grade": 90},
+    {"name": "سارة", "grade": 85},
+]
+print(json.dumps(students, ensure_ascii=False, indent=2))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما الفرق بين dumps و dump؟</p><details class="ans"><summary>الإجابة</summary><p>dumps ترجع النص في متغير، وdump تكتب النص مباشرة في ملف مفتوح.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا نستخدم ensure_ascii=False مع النص العربي؟</p><details class="ans"><summary>الإجابة</summary><p>لأن القيمة الافتراضية تحول الحروف العربية إلى رموز Unicode مثل \u0623، وبهذا الخيار تبقى مقروءة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-math.html"><span class="k">الدرس السابق</span><span class="t">الرياضيات</span></a><a class="next" href="py-regex.html"><span class="k">الدرس التالي</span><span class="t">التعبيرات النمطية</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-json">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

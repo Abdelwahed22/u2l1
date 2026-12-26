@@ -25,5 +25,19 @@ window.PY_CHAPTERS = [
   { slug:'py-functions', num:'٢١', group:'الدوال والكائنات', title:'الدوال', desc:'تعريف الدوال والمعاملات والقيم الافتراضية وreturn' },
   { slug:'py-lambda', num:'٢٢', group:'الدوال والكائنات', title:'دوال لامبدا', desc:'الدالة في سطر واحد مع sorted وmap وfilter' },
   { slug:'py-arrays', num:'٢٣', group:'الدوال والكائنات', title:'المصفوفات', desc:'القوائم كمصفوفات والمصفوفات المتعددة ووحدة array' },
-  { slug:'py-classes', num:'٢٤', group:'الدوال والكائنات', title:'الأصناف والكائنات', desc:'الصنف والكائن و__init__ وself ودوال الصنف' }
+  { slug:'py-classes', num:'٢٤', group:'الدوال والكائنات', title:'الأصناف والكائنات', desc:'الصنف والكائن و__init__ وself ودوال الصنف' },
+  { slug:'py-inheritance', num:'٢٥', group:'الدوال والكائنات', title:'الوراثة', desc:'صنف يرث من صنف وsuper وإعادة تعريف الدوال' },
+  { slug:'py-iterators', num:'٢٦', group:'الدوال والكائنات', title:'المكررات', desc:'iter وnext وStopIteration وصنف مكرر' },
+  { slug:'py-polymorphism', num:'٢٧', group:'الدوال والكائنات', title:'تعدد الأشكال', desc:'نفس الدالة بسلوك مختلف وإعادة تعريف وduck typing' },
+  { slug:'py-scope', num:'٢٨', group:'الدوال والكائنات', title:'نطاق المتغيرات', desc:'المحلي والعام وglobal وnonlocal وقاعدة LEGB' },
+  { slug:'py-modules', num:'٢٩', group:'وحدات ومكتبات', title:'الوحدات', desc:'import وfrom وas وإنشاء وحدة و__main__' },
+  { slug:'py-dates', num:'٣٠', group:'وحدات ومكتبات', title:'التواريخ', desc:'datetime وstrftime وtimedelta وحساب الفروق' },
+  { slug:'py-math', num:'٣١', group:'وحدات ومكتبات', title:'الرياضيات', desc:'sqrt وfloor وceil والباي والدوال المدمجة' },
+  { slug:'py-json', num:'٣٢', group:'وحدات ومكتبات', title:'JSON', desc:'dumps وloads وتحويل البيانات والملفات' },
+  { slug:'py-regex', num:'٣٣', group:'وحدات ومكتبات', title:'التعبيرات النمطية', desc:'search وfindall وsub والرموز الأساسية' },
+  { slug:'py-pip', num:'٣٤', group:'وحدات ومكتبات', title:'مدير الحزم pip', desc:'تثبيت الحزم وrequirements والبيئة الافتراضية' },
+  { slug:'py-try-except', num:'٣٥', group:'ملفات وأخطاء', title:'معالجة الأخطاء', desc:'try وexcept وelse وfinally وraise' },
+  { slug:'py-user-input', num:'٣٦', group:'ملفات وأخطاء', title:'إدخال المستخدم', desc:'input والتحويل والتحقق من المدخلات' },
+  { slug:'py-string-formatting', num:'٣٧', group:'ملفات وأخطاء', title:'تنسيق النصوص', desc:'f-strings وformat والمحاذاة ودقة الأرقام' },
+  { slug:'py-file-handling', num:'٣٨', group:'ملفات وأخطاء', title:'التعامل مع الملفات', desc:'open والقراءة والكتابة وwith وأنماط الفتح' }
 ];

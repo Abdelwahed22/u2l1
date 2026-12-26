@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدير الحزم pip — بايثون · Pixtor edu</title>
+<meta name="description" content="pip في بايثون: تثبيت الحزم، إلغاء التثبيت، قائمة الحزم، وملف requirements.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٣٤</p><h1>مدير الحزم pip</h1>
+<p class="lead">بايثون فيه مكتبة قياسية كبيرة، ولو مش كفاية فيه أكثر من نصف مليون حزمة جاهزة على PyPI. <code class="inl">pip</code> هو الأداة التي تثبّت هذه الحزم على جهازك.</p></div>
+<section class="py-topic" id="t1" data-title="١. ما هو pip">
+<h2>١. ما هو pip</h2>
+<p><code class="inl">pip</code> بيجي مع بايثون من الإصدار 3.4. تتأكد من وجوده وتشوف إصداره:</p>
+<pre class="term" dir="ltr">python -m pip --version</pre>
+<div class="note"><b>مهم:</b> أوامر pip تُنفَّذ في الطرفية (Terminal) على جهازك، مش داخل ملف بايثون ولا داخل محرر الصفحة هنا.</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. تثبيت حزمة">
+<h2>٢. تثبيت حزمة</h2>
+<pre class="term" dir="ltr">python -m pip install requests</pre>
+<p>بعد التثبيت تستوردها في كودك عادي:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 1">import sys
+print(sys.version_info.major)
+print("جاهز لاستخدام الحزم بعد التثبيت")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. إصدار محدد">
+<h2>٣. إصدار محدد</h2>
+<pre class="term" dir="ltr">python -m pip install requests==2.31.0
+python -m pip install "requests&gt;=2.0,&lt;3.0"</pre>
+</section>
+<section class="py-topic" id="t4" data-title="٤. قائمة الحزم وإلغاء التثبيت">
+<h2>٤. قائمة الحزم وإلغاء التثبيت</h2>
+<pre class="term" dir="ltr">python -m pip list
+python -m pip show requests
+python -m pip uninstall requests</pre>
+</section>
+<section class="py-topic" id="t5" data-title="٥. ترقية حزمة أو pip نفسه">
+<h2>٥. ترقية حزمة أو pip نفسه</h2>
+<pre class="term" dir="ltr">python -m pip install --upgrade requests
+python -m pip install --upgrade pip</pre>
+</section>
+<section class="py-topic" id="t6" data-title="٦. ملف requirements">
+<h2>٦. ملف requirements</h2>
+<p>في المشاريع، تكتب الحزم المطلوبة في ملف <code class="inl">requirements.txt</code> ثم تثبتها بأمر واحد:</p>
+<pre class="term" dir="ltr">requirements.txt
+
+requests==2.31.0
+flask&gt;=3.0
+
+python -m pip install -r requirements.txt</pre>
+<div class="tip"><b>نصيحة:</b> استخدم بيئة افتراضية <code class="inl">python -m venv .venv</code> لكل مشروع، عشان حزم مشروع ما تتعارضش مع مشروع تاني.</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. أخطاء شائعة">
+<h2>٧. أخطاء شائعة</h2>
+<ul><li><code class="inl">pip: command not found</code> معناها أن pip غير موجود في المسار، استخدم <code class="inl">python -m pip</code>.</li><li>خطأ صلاحيات على ويندوز: شغّل الطرفية كمسؤول أو استخدم بيئة افتراضية.</li><li>اسم الحزمة غير موجود: راجع الاسم في PyPI.</li></ul>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li><code class="inl">pip install</code> تضيف حزمة، و<code class="inl">uninstall</code> تحذفها.</li><li><code class="inl">list</code> و<code class="inl">show</code> تعرضان ما هو مثبت.</li><li><code class="inl">requirements.txt</code> يجمع حزم المشروع في ملف.</li><li>البيئة الافتراضية تحمي مشاريعك من التعارض.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="الصيغة القياسية python -m pip install ثم اسم الحزمة."><p class="q-t">١. ما الأمر الذي يثبت حزمة اسمها requests؟</p><div class="opts"><button class="opt" type="button"><code class="inl">pip get requests</code></button><button class="opt" type="button"><code class="inl">python -m pip install requests</code></button><button class="opt" type="button"><code class="inl">python install requests</code></button><button class="opt" type="button"><code class="inl">pip add requests</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="requirements.txt هو المتعارف عليه مع pip."><p class="q-t">٢. ما ملف تثبيت حزم المشروع كاملة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">packages.txt</code></button><button class="opt" type="button"><code class="inl">requirements.txt</code></button><button class="opt" type="button"><code class="inl">deps.json</code></button><button class="opt" type="button"><code class="inl">install.cfg</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="pip list تعرض كل الحزم."><p class="q-t">٣. ما الأمر الذي يعرض الحزم المثبتة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">pip show all</code></button><button class="opt" type="button"><code class="inl">pip list</code></button><button class="opt" type="button"><code class="inl">pip installed</code></button><button class="opt" type="button"><code class="inl">pip print</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اطبع إصدار بايثون الرئيسي والفرعي باستخدام sys.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">import sys
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم sys.version_info.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">import sys
+
+print(sys.version_info.major)
+print(sys.version_info.minor)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اطبع مسار مجلد بايثون الذي يبحث فيه عن الحزم.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">import sys
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>اطبع sys.path.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">import sys
+
+for p in sys.path:
+    print(p)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا نستخدم بيئة افتراضية لكل مشروع؟</p><details class="ans"><summary>الإجابة</summary><p>لعزل حزم كل مشروع عن غيره، فلا تتعارض الإصدارات، ويكون المشروع قابلًا للنقل وإعادة التثبيت من requirements.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما فايدة تثبيت إصدار محدد للحزمة؟</p><details class="ans"><summary>الإجابة</summary><p>يمنع تغيّرًا مفاجئًا في السلوك عند صدور إصدار جديد، فيبقى المشروع يعمل بنفس النتيجة على أي جهاز.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-regex.html"><span class="k">الدرس السابق</span><span class="t">التعبيرات النمطية</span></a><a class="next" href="py-try-except.html"><span class="k">الدرس التالي</span><span class="t">معالجة الأخطاء</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-pip">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

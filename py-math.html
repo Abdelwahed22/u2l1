@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الرياضيات — بايثون · Pixtor edu</title>
+<meta name="description" content="وحدة math في بايثون: الجذور والتقريب والأسس والدوال المثلثية والدوال المدمجة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٣١</p><h1>الرياضيات</h1>
+<p class="lead">بايثون فيها دوال رياضية مدمجة، ووحدة <code class="inl">math</code> تضيف الجذور واللوغاريتمات والدوال المثلثية. مش محتاج تكتب المعادلات من الصفر.</p></div>
+<section class="py-topic" id="t1" data-title="١. الدوال المدمجة">
+<h2>١. الدوال المدمجة</h2>
+<p><code class="inl">min</code> و<code class="inl">max</code> و<code class="inl">abs</code> و<code class="inl">round</code> و<code class="inl">pow</code> متاحة بدون استيراد:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 1">print(min(4, 9, 2))
+print(max(4, 9, 2))
+print(abs(-7))
+print(round(3.567, 1))
+print(pow(2, 5))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الجذر التربيعي">
+<h2>٢. الجذر التربيعي</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 2">import math
+print(math.sqrt(49))
+print(math.sqrt(2))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. التقريب لأعلى ولأسفل">
+<h2>٣. التقريب لأعلى ولأسفل</h2>
+<p><code class="inl">floor</code> تنزل للعدد الصحيح الأقل، و<code class="inl">ceil</code> تطلع للأعلى:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 3">import math
+print(math.floor(3.9))
+print(math.ceil(3.1))
+print(math.floor(-3.1))
+print(math.ceil(-3.9))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الثوابت">
+<h2>٤. الثوابت</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 4">import math
+print(round(math.pi, 4))
+print(round(math.e, 4))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. اللوغاريتم والأس">
+<h2>٥. اللوغاريتم والأس</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 5">import math
+print(math.log10(1000))
+print(math.log(math.e))
+print(math.exp(1))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. المسافة بين نقطتين">
+<h2>٦. المسافة بين نقطتين</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 6">import math
+
+x1, y1 = 0, 0
+x2, y2 = 3, 4
+d = math.hypot(x2 - x1, y2 - y1)
+print(d)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الدوال المثلثية">
+<h2>٧. الدوال المثلثية</h2>
+<p>الزوايا بالقوسان (radians)، وتحوّل بالدرجات بـ <code class="inl">radians</code> و<code class="inl">degrees</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 7">import math
+print(round(math.sin(math.radians(30)), 3))
+print(math.degrees(math.pi))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li><code class="inl">min</code> و<code class="inl">max</code> و<code class="inl">abs</code> و<code class="inl">round</code> مدمجة.</li><li><code class="inl">sqrt</code> للجذر، و<code class="inl">pow</code> أو <code class="inl">**</code> للأس.</li><li><code class="inl">floor</code> و<code class="inl">ceil</code> للتقريب لأسفل وأعلى.</li><li><code class="inl">math.pi</code> و<code class="inl">math.e</code> ثوابت جاهزة.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="floor تنزل لأقرب عدد صحيح أقل."><p class="q-t">١. ما ناتج <code class="inl">math.floor(4.9)</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">5</code></button><button class="opt" type="button"><code class="inl">4</code></button><button class="opt" type="button"><code class="inl">4.9</code></button><button class="opt" type="button"><code class="inl">0</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="sqrt تعني square root."><p class="q-t">٢. أي دالة تعطي الجذر التربيعي؟</p><div class="opts"><button class="opt" type="button"><code class="inl">math.pow</code></button><button class="opt" type="button"><code class="inl">math.sqrt</code></button><button class="opt" type="button"><code class="inl">math.root</code></button><button class="opt" type="button"><code class="inl">math.exp</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="بايثون تقرّب للنصف الزوجي، فـ 2.5 تصبح 2."><p class="q-t">٣. ما ناتج <code class="inl">round(2.5)</code> في بايثون؟</p><div class="opts"><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">2</code></button><button class="opt" type="button"><code class="inl">2.5</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اطبع الجذر التربيعي لـ 225، وقيمة باي مقربة لخانتين.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">import math
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم math.sqrt و round(math.pi, 2).</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">import math
+
+print(math.sqrt(225))
+print(round(math.pi, 2))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>لديك قائمة أرقام، اطبع أصغر وأكبر قيمة ومجموعها.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">nums = [12, 5, 30, 8]
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم min و max و sum.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">nums = [12, 5, 30, 8]
+print(min(nums))
+print(max(nums))
+print(sum(nums))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما الفرق بين round و floor و ceil؟</p><details class="ans"><summary>الإجابة</summary><p>round تقرّب لأقرب عدد صحيح، floor تنزل دائمًا للأسفل، وceil تطلع دائمًا للأعلى.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا نحول الدرجات إلى قوسان قبل الدوال المثلثية؟</p><details class="ans"><summary>الإجابة</summary><p>لأن دوال math تستقبل الزاوية بالتقدير الدائري (radians) لا بالدرجات، فنستخدم math.radians.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-dates.html"><span class="k">الدرس السابق</span><span class="t">التواريخ</span></a><a class="next" href="py-json.html"><span class="k">الدرس التالي</span><span class="t">JSON</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-math">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

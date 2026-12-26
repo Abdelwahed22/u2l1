@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المكررات — بايثون · Pixtor edu</title>
+<meta name="description" content="المكررات في بايثون: iter و next و StopIteration، وبناء صنف مكرر بـ __iter__ و __next__.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٢٦</p><h1>المكررات</h1>
+<p class="lead">المكرر كائن بيطلع عناصره واحد ورا التاني. حلقة for مبنية عليه من جوه، وفهمه يخليك تبني حاجات بتولد قيمها وقت الحاجة بدل ما تخزنها كلها.</p></div>
+<section class="py-topic" id="t1" data-title="١. iter و next">
+<h2>١. iter و next</h2>
+<p><code class="inl">iter()</code> ترجع مكررًا من أي شيء قابل للتكرار، و<code class="inl">next()</code> تطلع العنصر اللي بعده:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 1">nums = [10, 20, 30]
+it = iter(nums)
+print(next(it))
+print(next(it))
+print(next(it))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. StopIteration">
+<h2>٢. StopIteration</h2>
+<p>لما العناصر تخلص، <code class="inl">next()</code> ترفع استثناء <code class="inl">StopIteration</code>. حلقة for هي اللي بتوقفه بهدوء:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 2">it = iter([1, 2])
+print(next(it))
+print(next(it))
+try:
+    print(next(it))
+except StopIteration:
+    print("خلصت العناصر")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. ماذا يحدث داخل for">
+<h2>٣. ماذا يحدث داخل for</h2>
+<p>حلقة for تعمل ثلاث خطوات: تجيب المكرر، تنادي next في كل لفة، وتوقف عند StopIteration:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 3">nums = [5, 6]
+it = iter(nums)
+while True:
+    try:
+        print(next(it))
+    except StopIteration:
+        break</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. صنف مكرر">
+<h2>٤. صنف مكرر</h2>
+<p>أي صنف فيه <code class="inl">__iter__</code> ترجع نفسه و<code class="inl">__next__</code> ترجع العنصر التالي يصبح مكررًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="17" aria-label="كود المثال 4">class Counter:
+    def __init__(self, limit):
+        self.limit = limit
+        self.n = 1
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.n &gt; self.limit:
+            raise StopIteration
+        v = self.n
+        self.n += 1
+        return v
+
+for i in Counter(4):
+    print(i)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. مكرر لا نهائي مع حد">
+<h2>٥. مكرر لا نهائي مع حد</h2>
+<p>لو الحد مش موجود، المكرر يمشي للأبد، فاستخدمه دايمًا مع شرط توقف:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="14" aria-label="كود المثال 5">class Evens:
+    def __init__(self):
+        self.n = 0
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        self.n += 2
+        return self.n
+
+e = Evens()
+for _ in range(5):
+    print(next(e))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. المكرر والذاكرة">
+<h2>٦. المكرر والذاكرة</h2>
+<p>المكرر بيولد القيمة وقت الطلب، فما بيحتاجش يخزن كل العناصر. القائمة بتخزن الكل من الأول:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 6">squares = [x * x for x in range(5)]
+gen = (x * x for x in range(5))
+print(squares)
+print(gen)
+print(list(gen))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الخلاصة">
+<h2>٧. الخلاصة</h2>
+<ul><li><code class="inl">iter()</code> تجيب المكرر، و<code class="inl">next()</code> تجيب العنصر التالي.</li><li>نهاية العناصر = استثناء <code class="inl">StopIteration</code>.</li><li><code class="inl">__iter__</code> و<code class="inl">__next__</code> هما عقد المكرر.</li><li>المكرر يستهلك مرة واحدة، بعدها بينتهي.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="StopIteration هي إشارة النهاية القياسية."><p class="q-t">١. ما الذي ترفعه <code class="inl">next()</code> عند نهاية العناصر؟</p><div class="opts"><button class="opt" type="button"><code class="inl">ValueError</code></button><button class="opt" type="button"><code class="inl">StopIteration</code></button><button class="opt" type="button"><code class="inl">IndexError</code></button><button class="opt" type="button"><code class="inl">KeyError</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="المكرر يرجع نفسه ليعمل في حلقة for."><p class="q-t">٢. ما الدالة التي يجب أن يرجعها <code class="inl">__iter__</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">قائمة بالعناصر</code></button><button class="opt" type="button"><code class="inl">المكرر نفسه</code></button><button class="opt" type="button"><code class="inl">عدد العناصر</code></button><button class="opt" type="button"><code class="inl">None</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="كل استدعاء iter يصنع مكررًا جديدًا من القائمة."><p class="q-t">٣. ماذا يعطي <code class="inl">list(iter([1,2]))</code> ثم <code class="inl">list(iter([1,2]))</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">[1, 2] ثم [1, 2]</code></button><button class="opt" type="button"><code class="inl">[1, 2] ثم []</code></button><button class="opt" type="button"><code class="inl">[] ثم [1, 2]</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اعمل صنف <code class="inl">Countdown</code> يعد تنازليًا من رقم لـ 1 ثم يقف.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="محرر تمرين 4">class Countdown:
+    def __init__(self, start):
+        self.n = start
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        # أكمل
+        pass</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>لو n صفر ارفع StopIteration، غير كده ارجع n وقلله.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="16" aria-label="حل التمرين 4">class Countdown:
+    def __init__(self, start):
+        self.n = start
+
+    def __iter__(self):
+        return self
+
+    def __next__(self):
+        if self.n &lt;= 0:
+            raise StopIteration
+        v = self.n
+        self.n -= 1
+        return v
+
+for i in Countdown(3):
+    print(i)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>استخدم iter و next في حلقة while لطباعة عناصر قائمة أسماء.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">names = ["أحمد", "سارة", "علي"]
+# اطبعهم باستخدام iter و next</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>اجلب المكرر، ثم while True مع try/except.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="حل التمرين 5">names = ["أحمد", "سارة", "علي"]
+it = iter(names)
+while True:
+    try:
+        print(next(it))
+    except StopIteration:
+        break</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا المكرر أفضل من القائمة في البيانات الضخمة؟</p><details class="ans"><summary>الإجابة</summary><p>لأنه يولد عنصرًا واحدًا في الذاكرة وقت الحاجة، بدل تخزين كل العناصر مرة واحدة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين iterable ومكرر؟</p><details class="ans"><summary>الإجابة</summary><p>القابل للتكرار شيء يمكن عمل iter منه مثل القائمة، أما المكرر فهو الكائن الذي يحتفظ بموضعه ويعطي next عنصرًا كل مرة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-inheritance.html"><span class="k">الدرس السابق</span><span class="t">الوراثة</span></a><a class="next" href="py-polymorphism.html"><span class="k">الدرس التالي</span><span class="t">تعدد الأشكال</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-iterators">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

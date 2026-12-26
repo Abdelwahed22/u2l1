@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدات — بايثون · Pixtor edu</title>
+<meta name="description" content="الوحدات في بايثون: import و from و as، إنشاء وحدة خاصة، و __name__.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٢٩</p><h1>الوحدات</h1>
+<p class="lead">الوحدة ملف بايثون فيه دوال ومتغيرات تستخدمها في ملف آخر. تقسيم البرنامج لوحدات يخلي كل ملف صغير وواضح، وتقدر تعيد استخدام الكود في مشاريع تانية.</p></div>
+<section class="py-topic" id="t1" data-title="١. استيراد وحدة">
+<h2>١. استيراد وحدة</h2>
+<p><code class="inl">import</code> تجيب وحدة كاملة، وتوصل لأي شيء جواها بنقطة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 1">import math
+print(math.sqrt(16))
+print(math.pi)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. from … import">
+<h2>٢. from … import</h2>
+<p>لو محتاج اسمًا واحدًا فقط، استورده مباشرة واكتبه بدون اسم الوحدة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 2">from math import sqrt, pi
+print(sqrt(81))
+print(round(pi, 2))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. as للاختصار">
+<h2>٣. as للاختصار</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 3">import datetime as dt
+now = dt.datetime.now()
+print(now.year)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. وحدة من إنشائك">
+<h2>٤. وحدة من إنشائك</h2>
+<p>أي ملف بايثون وحدة. لو عندك ملف <code class="inl">tools.py</code> فيه دالة <code class="inl">add</code>، تستوردها في ملف تاني كده:</p>
+<pre class="term" dir="ltr">tools.py
+
+def add(a, b):
+    return a + b
+
+main.py
+
+import tools
+print(tools.add(2, 3))
+
+أو: from tools import add</pre>
+<div class="note"><b>ملاحظة:</b> الملفان لازم يكونا في نفس المجلد. المحرر هنا بيشغّل ملفًا واحدًا، فالاستيراد بين ملفين محتاج تشغيل على جهازك.</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. أسماء بديلة عند الاستيراد">
+<h2>٥. أسماء بديلة عند الاستيراد</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 4">from math import factorial as fact
+print(fact(5))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. __name__ و __main__">
+<h2>٦. __name__ و __main__</h2>
+<p>كل ملف له <code class="inl">__name__</code>. لو الملف بيتشغّل مباشرة تكون قيمته <code class="inl">__main__</code>، ولو مستوردًا تكون اسم الملف:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 5">print(__name__)
+
+def main():
+    print("الكود الأساسي")
+
+if __name__ == "__main__":
+    main()</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="tip"><b>فايدة:</b> الشرط ده يمنع تنفيذ الكود الأساسي عند استيراد الملف من ملف آخر، ويشغّله فقط لما تشغّله أنت.</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. وحدات جاهزة مفيدة">
+<h2>٧. وحدات جاهزة مفيدة</h2>
+<div class="tw"><table><thead><tr><th class="mono">الوحدة</th><th>الاستخدام</th></tr></thead><tbody><tr><td class="mono">math</td><td>دوال رياضية</td></tr><tr><td class="mono">random</td><td>أرقام عشوائية</td></tr><tr><td class="mono">datetime</td><td>التواريخ والأوقات</td></tr><tr><td class="mono">json</td><td>قراءة وكتابة JSON</td></tr><tr><td class="mono">re</td><td>التعبيرات النمطية</td></tr><tr><td class="mono">os</td><td>التعامل مع النظام والملفات</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li><code class="inl">import x</code> تجيب الوحدة كاملة، و<code class="inl">from x import y</code> تجيب اسمًا واحدًا.</li><li><code class="inl">as</code> تختصر الاسم.</li><li>أي ملف بايثون يصبح وحدة تستوردها.</li><li><code class="inl">__name__ == "__main__"</code> تحمي كود التشغيل.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="صيغة from … import تجيب اسمًا واحدًا."><p class="q-t">١. كيف تستورد دالة <code class="inl">sqrt</code> وحدها من <code class="inl">math</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">import sqrt from math</code></button><button class="opt" type="button"><code class="inl">from math import sqrt</code></button><button class="opt" type="button"><code class="inl">import math.sqrt</code></button><button class="opt" type="button"><code class="inl">use math.sqrt</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="الملف الرئيسي يأخذ الاسم __main__."><p class="q-t">٢. ما قيمة <code class="inl">__name__</code> عند تشغيل الملف مباشرة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">اسم الملف</code></button><button class="opt" type="button"><code class="inl">__main__</code></button><button class="opt" type="button"><code class="inl">main</code></button><button class="opt" type="button"><code class="inl">فارغة</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="as تعطي اسمًا بديلًا للوحدة."><p class="q-t">٣. ماذا يفعل <code class="inl">import datetime as dt</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">يستورد دالة واحدة</code></button><button class="opt" type="button"><code class="inl">يستورد الوحدة باسم مختصر dt</code></button><button class="opt" type="button"><code class="inl">يحذف الوحدة</code></button><button class="opt" type="button"><code class="inl">يعيد تسمية الملف</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>استورد <code class="inl">random</code> واطبع رقمًا عشوائيًا من 1 لـ 10، ثم استورد <code class="inl">sqrt</code> من math واطبع جذر 144.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">import random
+# أكمل</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم random.randint ثم from math import sqrt.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="حل التمرين 4">import random
+from math import sqrt
+
+print(random.randint(1, 10))
+print(sqrt(144))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اكتب شرط __name__ == "__main__" مع دالة main تطبع جملة، ثم شغّله.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 5">def main():
+    print("بدأ")
+
+# اكتب الشرط</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>if __name__ == "__main__": main()</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="حل التمرين 5">def main():
+    print("بدأ")
+
+if __name__ == "__main__":
+    main()</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما فايدة تقسيم البرنامج إلى وحدات؟</p><details class="ans"><summary>الإجابة</summary><p>كل ملف يبقى مسؤولية واحدة واضحة، ويسهل اختباره وإعادة استخدامه، وتقل فرص التعارض في الأسماء.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين import module و from module import name؟</p><details class="ans"><summary>الإجابة</summary><p>الأولى تجيب الوحدة كاملة وتستخدم أسماءها بنقطة، والثانية تجيب الاسم مباشرة إلى نطاقك الحالي.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-scope.html"><span class="k">الدرس السابق</span><span class="t">نطاق المتغيرات</span></a><a class="next" href="py-dates.html"><span class="k">الدرس التالي</span><span class="t">التواريخ</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-modules">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>
