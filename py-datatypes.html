@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أنواع البيانات — بايثون · Pixtor edu</title>
+<meta name="description" content="أنواع البيانات المدمجة في بايثون: النص والعدد الصحيح والعشري والقوائم والصفوف والقواميس والمجموعات والمنطقي وNone، وكيف تعرف نوع أي قيمة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٧</p><h1>أنواع البيانات</h1>
+<p class="lead">لكل قيمة في بايثون نوع، والنوع هو ما يحدد العمليات المسموحة عليها. في هذا الدرس تتعرف على الأنواع المدمجة كلها بنظرة سريعة، وكيف تعرف نوع أي قيمة وتحوّل بين الأنواع.</p></div>
+<h2>١. لماذا يهمنا النوع؟</h2>
+<p>النوع يحدد ما تستطيع فعله بالقيمة: النص يُدمج بنص، والرقم يُجمع برقم، والقائمة تُرتَّب. ولهذا تظهر أخطاء مثل <bdi>TypeError</bdi> عند الخلط بين الأنواع.</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 1">print("5" + "3")   # دمج نصين
+print(5 + 3)       # جمع رقمين
+# print("5" + 3)   # خطأ: نص + رقم</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٢. الأنواع المدمجة</h2>
+<div class="tw"><table><thead><tr><th>النوع</th><th>المعنى</th><th>مثال</th></tr></thead><tbody><tr><td class="mono">str</td><td>نص</td><td class="mono">"أحمد"</td></tr><tr><td class="mono">int</td><td>عدد صحيح</td><td class="mono">20</td></tr><tr><td class="mono">float</td><td>عدد عشري</td><td class="mono">3.14</td></tr><tr><td class="mono">complex</td><td>عدد مركّب</td><td class="mono">2j</td></tr><tr><td class="mono">list</td><td>قائمة قابلة للتعديل</td><td class="mono">["أ", "ب"]</td></tr><tr><td class="mono">tuple</td><td>صفّ ثابت لا يتغير</td><td class="mono">("أ", "ب")</td></tr><tr><td class="mono">range</td><td>مدى أرقام</td><td class="mono">range(6)</td></tr><tr><td class="mono">dict</td><td>قاموس مفتاح وقيمة</td><td class="mono">{"name": "أحمد"}</td></tr><tr><td class="mono">set</td><td>مجموعة بلا تكرار</td><td class="mono">{"أ", "ب"}</td></tr><tr><td class="mono">frozenset</td><td>مجموعة ثابتة</td><td class="mono">frozenset({"أ"})</td></tr><tr><td class="mono">bool</td><td>صواب أو خطأ</td><td class="mono">True</td></tr><tr><td class="mono">bytes</td><td>بيانات ثنائية</td><td class="mono">b"abc"</td></tr><tr><td class="mono">NoneType</td><td>لا قيمة</td><td class="mono">None</td></tr></tbody></table></div>
+<h2>٣. النصوص str</h2>
+<p>النص سلسلة حروف بين علامتي تنصيص، وله عمليات كثيرة مثل الطول والتكبير والتقطيع:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 2">name = "أحمد"
+print(type(name))
+print(len(name))
+print(name.upper())
+print(name + " عبدالواحد")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٤. الأرقام: int و float و complex</h2>
+<p>العدد الصحيح بلا فاصلة، والعشري بفاصلة، والمركّب بحرف <code class="inl">j</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">سنتوسع في الأرقام في الدرس التالي</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 3">a = 20
+b = 3.5
+c = 2j
+print(type(a))
+print(type(b))
+print(type(c))
+print(a + b)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٥. القوائم والصفوف والمدى</h2>
+<p>القائمة مجموعة مرتبة قابلة للتعديل، والصفّ مثلها لكنه ثابت لا يتغير بعد الإنشاء:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 4">fruits = ["تفاح", "موز", "عنب"]
+print(fruits)
+print(fruits[0])
+fruits.append("مانجو")
+print(fruits)
+
+point = (10, 20)
+print(point)
+print(type(point))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>أما <code class="inl">range</code> فتولّد سلسلة أرقام، وتُستخدم كثيرًا مع الحلقات:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 5">print(range(5))
+print(list(range(5)))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٦. القواميس dict</h2>
+<p>القاموس يحفظ أزواجًا من مفتاح وقيمة، وتصل إلى القيمة بالمفتاح:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 6">student = {"name": "أحمد", "age": 20, "city": "المنصورة"}
+print(student)
+print(student["name"])
+student["age"] = 21
+print(student)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٧. المجموعات set</h2>
+<p>المجموعة تحفظ قيمًا بلا تكرار وبلا ترتيب، وهي مفيدة لإزالة التكرار:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 7">letters = {"أ", "ب", "أ", "ج"}
+print(letters)
+print(len(letters))
+
+frozen = frozenset({"أ", "ب"})
+print(type(frozen))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٨. المنطقي bool</h2>
+<p>قيمتان فقط: <code class="inl">True</code> و<code class="inl">False</code>، وناتج أي مقارنة يكون منهما:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 8">print(5 &gt; 3)
+print(5 == 3)
+print(type(True))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٩. bytes و None</h2>
+<p><code class="inl">bytes</code> للبيانات الثنائية مثل محتوى ملف صورة. و<code class="inl">None</code> تعني «لا قيمة»، وتُستخدم كقيمة ابتدائية أو كناتج دالة لا تُرجع شيئًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 9</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 9">data = b"abc"
+print(data)
+print(type(data))
+
+result = None
+print(result)
+print(type(result))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>١٠. معرفة النوع</h2>
+<p><code class="inl">type</code> تعرض النوع، و<code class="inl">isinstance</code> تجيب سؤالًا: هل هذه القيمة من هذا النوع؟</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 10</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 10">x = 3.14
+print(type(x))
+print(isinstance(x, float))
+print(isinstance(x, int))
+print(isinstance("نص", str))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>١١. تحويل الأنواع</h2>
+<p>كل نوع يمكن بناؤه بدالته، فيتحول النوع:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 11</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 11">print(int("15"))
+print(float("2.5"))
+print(str(99))
+print(list("abc"))
+print(tuple([1, 2]))
+print(set([1, 1, 2]))
+print(bool(0), bool(1), bool(""), bool("نص"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> التحويل لا ينجح دائمًا. <code class="inl">int("أحمد")</code> يعطي <bdi>ValueError</bdi> لأن النص ليس رقمًا. وتحويل النص إلى <code class="inl">bool</code> يعطي <code class="inl">True</code> لأي نص غير فارغ.</div>
+<h2>١٢. الخلاصة</h2>
+<ul><li>النوع يحدد العمليات المتاحة على القيمة.</li><li>أشهر الأنواع: <code class="inl">str</code> و<code class="inl">int</code> و<code class="inl">float</code> و<code class="inl">list</code> و<code class="inl">tuple</code> و<code class="inl">dict</code> و<code class="inl">set</code> و<code class="inl">bool</code>.</li><li><code class="inl">None</code> تعني لا قيمة، ونوعها <code class="inl">NoneType</code>.</li><li><code class="inl">type</code> تعرض النوع، و<code class="inl">isinstance</code> تتحقق منه.</li><li>التحويل يكون ببناء النوع: <code class="inl">int</code> و<code class="inl">str</code> و<code class="inl">list</code> وغيرها.</li></ul>
+<section class="py-sec" id="exercises"><h2>تمارين وأسئلة</h2><p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p><div class="exs">
+<div class="q" data-ans="1" data-why="وجود الفاصلة العشرية يجعلها float."><p class="q-t">١. ما نوع القيمة <code class="inl">3.14</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">int</code></button><button class="opt" type="button"><code class="inl">float</code></button><button class="opt" type="button"><code class="inl">str</code></button><button class="opt" type="button"><code class="inl">complex</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="الصفّ tuple ثابت، بينما القائمة والقاموس والمجموعة قابلة للتعديل."><p class="q-t">٢. أي نوع لا يقبل التعديل بعد إنشائه؟</p><div class="opts"><button class="opt" type="button"><code class="inl">list</code></button><button class="opt" type="button"><code class="inl">dict</code></button><button class="opt" type="button"><code class="inl">tuple</code></button><button class="opt" type="button"><code class="inl">set</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="المجموعة set تحذف التكرار تلقائيًا، فيتبقى عنصران."><p class="q-t">٣. ما ناتج <code class="inl">len({"أ", "ب", "أ"})</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">2</code></button><button class="opt" type="button"><code class="inl">1</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="None قيمة من نوع NoneType تعني «لا قيمة»."><p class="q-t">٤. ما نوع <code class="inl">None</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">bool</code></button><button class="opt" type="button"><code class="inl">str</code></button><button class="opt" type="button"><code class="inl">NoneType</code></button><button class="opt" type="button"><code class="inl">int</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>ما الفرق بين list وtuple؟</p><details class="ans"><summary>الإجابة</summary><p>الاثنان مجموعة مرتبة من القيم، لكن القائمة قابلة للتعديل (إضافة وحذف وتغيير)، والصفّ ثابت لا يتغير بعد إنشائه.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>أنشئ قاموسًا فيه اسمك وعمرك، واطبع قيمة الاسم وحدها.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 6">person = {"name": "أحمد", "age": 20}
+# اطبع الاسم</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>الوصول للقيمة يكون بالمفتاح بين قوسين مربعين.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 6">person = {"name": "أحمد", "age": 20}
+print(person["name"])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="q" data-ans="1" data-why="النص الفارغ يُعتبر خطأً، وكذلك الصفر والقائمة الفارغة."><p class="q-t">٧. ماذا يعطي <code class="inl">bool("")</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">True</code></button><button class="opt" type="button"><code class="inl">False</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">None</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>لماذا يعطي <code class="inl">int("أحمد")</code> خطأ؟</p><details class="ans"><summary>الإجابة</summary><p>لأن التحويل لا يغيّر المعنى، والنص «أحمد» ليس رقمًا، فيرفع بايثون <bdi>ValueError</bdi>.</p></details></div>
+</div></section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-variables.html"><span class="k">الدرس السابق</span><span class="t">المتغيرات</span></a><a class="next" href="py-numbers.html"><span class="k">الدرس التالي</span><span class="t">الأرقام</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-datatypes">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

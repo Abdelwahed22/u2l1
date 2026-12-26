@@ -92,6 +92,54 @@
     "llm-generative-ai": {
       "youtube": "",
       "title": ""
+    },
+    "py-intro": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-install": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-syntax": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-output": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-comments": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-variables": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-datatypes": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-numbers": {
+      "youtube": "",
+      "title": ""
+    },
+    "lab-python": {
+      "youtube": "",
+      "title": ""
+    },
+    "lab-html": {
+      "youtube": "",
+      "title": ""
+    },
+    "lab-css": {
+      "youtube": "",
+      "title": ""
+    },
+    "lab-javascript": {
+      "youtube": "",
+      "title": ""
     }
   }
 }

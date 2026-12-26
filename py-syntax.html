@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>صيغة بايثون — بايثون · Pixtor edu</title>
+<meta name="description" content="المسافات البادئة، والسطر كجملة واحدة، وحساسية حالة الأحرف، وعلامات التنصيص، وقواعد كتابة كود سليم.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٣</p><h1>صيغة بايثون</h1>
+<p class="lead">لكل لغة برمجة قواعد كتابة، وبايثون تشتهر بقواعد قليلة وواضحة. أهمها: المسافة البادئة جزء من الكود، وكل سطر جملة، والحروف الكبيرة تختلف عن الصغيرة. في هذا الدرس تتعلم هذه القواعد بالأمثلة.</p></div>
+<h2>١. المسافات البادئة</h2>
+<p>في لغات كثيرة تُكتب الأوامر بين أقواس <code class="inl">{ }</code> لتحديد ما ينتمي إلى بعضه. في بايثون تُستخدم المسافات البادئة (إزاحة السطر إلى اليمين) لهذا الغرض، وهي جزء من الصيغة لا زينة.</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">المسافة قبل print إلزامية هنا</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 1">if 5 &gt; 2:
+    print("خمسة أكبر من اثنين")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>السطر <code class="inl">print</code> مبدوء بأربع مسافات، فهو ينتمي إلى جملة <code class="inl">if</code> التي فوقه. لو حذفت المسافة ظهر خطأ. وسنشرح <code class="inl">if</code> بالتفصيل في درس الشروط، والمهم هنا أن ترى المسافة.</p>
+<div class="note"><b>القاعدة:</b> استخدم أربع مسافات للإزاحة، ولا تخلط المسافات بعلامة <bdi>Tab</bdi> في نفس الملف. المحرر هنا يحوّل <bdi>Tab</bdi> إلى أربع مسافات تلقائيًا.</div>
+<h2>٢. السطر جملة</h2>
+<p>كل جملة في بايثون تنتهي بنهاية السطر، ولا تحتاج إلى فاصلة منقوطة كما في لغات أخرى:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">print("السطر الأول")
+print("السطر الثاني")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>تستطيع كتابة فاصلة منقوطة بين جملتين في سطر واحد، لكن الأسلوب المفضّل هو سطر لكل جملة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 3">print("جملة أولى") ; print("جملة ثانية")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٣. حساسية حالة الأحرف</h2>
+<p>بايثون تفرّق بين الحروف الكبيرة والصغيرة، فالأسماء التالية مختلفة تمامًا عن بعضها: <code class="inl">age</code> و<code class="inl">Age</code> و<code class="inl">AGE</code>.</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">شيل التعليق من السطر الأخير وشوف</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 4">age = 20
+print(age)
+# print(Age) لو شلت علامة التعليق هتلاقي خطأ</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٤. علامات التنصيص</h2>
+<p>النص يُكتب بين علامتي تنصيص مفردة <code class="inl">'</code> أو مزدوجة <code class="inl">"</code>، والنتيجة واحدة.</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 5">print("نص بعلامات مزدوجة")
+print('نص بعلامات مفردة')</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>لو احتوى النص على علامة تنصيص، استخدم النوع الآخر حوله:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 6">print("قال لي: 'الدرس سهل'")
+print('وقال: "سأذاكره اليوم"')</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٥. تقسيم السطر الطويل</h2>
+<p>لو كانت الجملة طويلة، يمكنك إكمالها في السطر التالي بوضع خط مائل عكسي <code class="inl">\</code> في نهاية السطر، أو بفتح قوس وإغلاقه على عدة أسطر:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 7">total = 10 + 20 + \
+        30 + 40
+print(total)
+
+names = ["أحمد",
+         "سارة",
+         "محمد"]
+print(names)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٦. التعليقات</h2>
+<p>التعليق يبدأ بعلامة <code class="inl">#</code> ويُهمله المفسّر، فيُستخدم لشرح الكود أو لتعطيل سطر مؤقتًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 8"># هذا تعليق ولن يُنفَّذ
+print("هذا يُنفَّذ")  # وتعليق بعد الجملة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>سنشرح التعليقات بتفصيل في درس التعليقات.</p>
+<h2>٧. المتغيرات</h2>
+<p>المتغير اسم يُخزَّن فيه قيمة، ويُكتب بلا كلمات مفتاحية:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 9</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 9">name = "أحمد"
+age = 20
+print(name)
+print(age)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>سنشرح المتغيرات بالتفصيل في درس المتغيرات.</p>
+<h2>٨. أخطاء صيغة شائعة</h2>
+<ul><li>إزاحة خاطئة داخل بلوك: <bdi>IndentationError</bdi>.</li><li>نسيان النقطتين <code class="inl">:</code> بعد <code class="inl">if</code> أو <code class="inl">for</code> أو <code class="inl">def</code>.</li><li>قوس أو علامة تنصيص غير مغلقة: <bdi>SyntaxError</bdi>.</li><li>كتابة اسم دالة بحرف كبير: <code class="inl">Print</code> غير معروفة.</li></ul>
+<p>جرّب هذا المثال لترى خطأ الإزاحة بعينك:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 10</span><span class="ex-hint">خطأ مقصود: المسافة ناقصة</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 10">if 5 &gt; 2:
+print("من غير مسافة")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٩. الخلاصة</h2>
+<ul><li>المسافات البادئة جزء من صيغة بايثون، وأربع مسافات هي العُرف.</li><li>كل سطر جملة، والفاصلة المنقوطة اختيارية وغير مستحبة.</li><li>بايثون تفرّق بين الحروف الكبيرة والصغيرة.</li><li>النص بين تنصيص مفرد أو مزدوج، و<code class="inl">#</code> للتعليق.</li></ul>
+<section class="py-sec" id="exercises"><h2>تمارين وأسئلة</h2><p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p><div class="exs">
+<div class="q" data-ans="1" data-why="الإزاحة تحدد البلوك بدل الأقواس، وهي جزء من الصيغة وليست تنسيقًا."><p class="q-t">١. ما وظيفة المسافات البادئة في بايثون؟</p><div class="opts"><button class="opt" type="button">تجميل الكود فقط</button><button class="opt" type="button">تحديد الجمل التي تنتمي إلى بلوك واحد</button><button class="opt" type="button">زيادة سرعة التنفيذ</button><button class="opt" type="button">لا وظيفة لها</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="print بحروف صغيرة، والنص بين قوسين."><p class="q-t">٢. أي جملة صحيحة لطباعة نص؟</p><div class="opts"><button class="opt" type="button"><code class="inl">print("مرحبا")</code></button><button class="opt" type="button"><code class="inl">PRINT("مرحبا")</code></button><button class="opt" type="button"><code class="inl">Print("مرحبا")</code></button><button class="opt" type="button"><code class="inl">print "مرحبا"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="العلامة المفردة حول النص تسمح بوجود علامات مزدوجة داخله."><p class="q-t">٣. ما ناتج <code class="inl">print('قال: "أهلا"')</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">خطأ لأن فيها علامتي تنصيص</code></button><button class="opt" type="button"><code class="inl">قال: "أهلا"</code></button><button class="opt" type="button"><code class="inl">قال: أهلا</code></button><button class="opt" type="button"><code class="inl">"أهلا"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="بايثون تفرّق بين الحالة، فلا يتساوى اسمان إلا بحروف متطابقة تمامًا."><p class="q-t">٤. أي اسمين متساويان في بايثون؟</p><div class="opts"><button class="opt" type="button"><code class="inl">name و Name</code></button><button class="opt" type="button"><code class="inl">name و NAME</code></button><button class="opt" type="button"><code class="inl">name و name</code></button><button class="opt" type="button"><code class="inl">Name و NAME</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>متى تستخدم الخط المائل العكسي <code class="inl">\</code> في نهاية السطر؟</p><details class="ans"><summary>الإجابة</summary><p>عندما تكون الجملة أطول من أن تُكتب في سطر واحد، فنكملها في السطر التالي. وبديله الأفضل فتح قوس وإغلاقه على عدة أسطر.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>اكتب جملة تطبع نصًا يحتوي على كلمة بين علامتي تنصيص مزدوجة.</p><details class="ans"><summary>الإجابة</summary><p>نحيط النص بعلامات مفردة: <code class="inl">print('قال المعلم: "الواجب غدًا"')</code>، أو نهرب من العلامات المزدوجة بـ <code class="inl">\"</code>.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>اكتب برنامجًا يطبع اسمك في سطر، ويطبع عمرك في سطر ثانٍ، مع تعليق يشرح كل سطر.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 7"># اسمك
+
+# عمرك</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم print لكل سطر، وضع # قبل الشرح.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 7"># طباعة الاسم
+print("أحمد")
+# طباعة العمر
+print(20)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>لماذا يُنصح بعدم خلط المسافات بـ <bdi>Tab</bdi> في ملف واحد؟</p><details class="ans"><summary>الإجابة</summary><p>لأن بايثون تحسب الإزاحة بدقة، وخلط الاثنين قد يعطي مستويات إزاحة غير متساوية فتظهر <bdi>IndentationError</bdi> أو <bdi>TabError</bdi>.</p></details></div>
+</div></section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-install.html"><span class="k">الدرس السابق</span><span class="t">تثبيت بايثون والبدء</span></a><a class="next" href="py-output.html"><span class="k">الدرس التالي</span><span class="t">مخرجات بايثون</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-syntax">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

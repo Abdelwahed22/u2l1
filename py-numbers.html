@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأرقام — بايثون · Pixtor edu</title>
+<meta name="description" content="أنواع الأرقام في بايثون والتحويل بينها والعمليات الحسابية، ومكتبتا random و math.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٨</p><h1>الأرقام</h1>
+<p class="lead">بايثون تتعامل مع ثلاثة أنواع من الأرقام: الصحيح والعشري والمركّب. في هذا الدرس تتعلم الفرق بينها، والعمليات الحسابية كلها، وكيف تستخدم مكتبتي random و math.</p></div>
+<h2>١. ثلاثة أنواع</h2>
+<div class="tw"><table><thead><tr><th>النوع</th><th>المعنى</th><th>مثال</th></tr></thead><tbody><tr><td class="mono">int</td><td>عدد صحيح بلا فاصلة</td><td class="mono">20, -7, 1000</td></tr><tr><td class="mono">float</td><td>عدد بفاصلة عشرية</td><td class="mono">3.14, -0.5, 2.0</td></tr><tr><td class="mono">complex</td><td>عدد مركّب</td><td class="mono">2j, 3+4j</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">a = 20
+b = 3.5
+c = 2j
+print(type(a))
+print(type(b))
+print(type(c))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٢. الأعداد الصحيحة int</h2>
+<p>لا حد أقصى لطول العدد الصحيح في بايثون، فيمكن جمع أعداد ضخمة بلا قلق:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 2">big = 12345678901234567890
+print(big + 1)
+print(10 // 3)
+print(10 % 3)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٣. الأعداد العشرية float</h2>
+<p>العدد العشري يُكتب بفاصلة، أو بأس عشري مثل <code class="inl">1e3</code> أي ١٠٠٠:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 3">price = 19.99
+print(price * 3)
+print(1e3)
+print(type(1e3))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>دقة الفاصلة العشرية:</b> قد تلاحظ أن <code class="inl">print(0.1 + 0.2)</code> يعطي <code class="inl">0.30000000000000004</code>. هذا ليس خطأً من بايثون، بل طبيعة تمثيل الأعداد العشرية في الحاسب. عند الحاجة إلى دقة مالية استخدم <code class="inl">round</code> أو وحدة <bdi>decimal</bdi>.</div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 4">print(0.1 + 0.2)
+print(round(0.1 + 0.2, 2))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٤. الأعداد المركّبة complex</h2>
+<p>العدد المركّب جزء حقيقي وجزء تخيلي يُكتب بحرف <code class="inl">j</code>. وهو نادر في برامج المبتدئين، لكنه موجود:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">real و imag خاصيتان بلا أقواس</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 5">z = 3 + 4j
+print(z)
+print(z.real)
+print(z.imag)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٥. التحويل بين الأنواع</h2>
+<p><code class="inl">int</code> تقطع الجزء العشري، و<code class="inl">float</code> تضيف فاصلة، و<code class="inl">complex</code> تحوّل إلى مركّب:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 6">print(int(3.9))
+print(float(5))
+print(complex(2))
+print(int("42"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> <code class="inl">int(3.9)</code> يعطي <code class="inl">3</code> لا <code class="inl">4</code>، لأنه يقطع ولا يقرّب. وللتقريب استخدم <code class="inl">round(3.9)</code>.</div>
+<h2>٦. العمليات الحسابية</h2>
+<div class="tw"><table><thead><tr><th>العملية</th><th>المعنى</th><th>مثال</th></tr></thead><tbody><tr><td class="mono">+</td><td>جمع</td><td class="mono">5 + 2 = 7</td></tr><tr><td class="mono">-</td><td>طرح</td><td class="mono">5 - 2 = 3</td></tr><tr><td class="mono">*</td><td>ضرب</td><td class="mono">5 * 2 = 10</td></tr><tr><td class="mono">/</td><td>قسمة (ناتجها عشري دائمًا)</td><td class="mono">5 / 2 = 2.5</td></tr><tr><td class="mono">//</td><td>قسمة صحيحة (بدون كسر)</td><td class="mono">5 // 2 = 2</td></tr><tr><td class="mono">%</td><td>باقي القسمة</td><td class="mono">5 % 2 = 1</td></tr><tr><td class="mono">**</td><td>أُس</td><td class="mono">5 ** 2 = 25</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 7">print(7 + 3)
+print(7 - 3)
+print(7 * 3)
+print(7 / 3)
+print(7 // 3)
+print(7 % 3)
+print(7 ** 3)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>ويمكن جمع الأقواس لترتيب العمليات:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 8">print(2 + 3 * 4)
+print((2 + 3) * 4)
+print(10 - 2 - 3)
+print(10 - (2 - 3))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٧. مكتبة random</h2>
+<p>لتوليد أرقام عشوائية، استورد الوحدة <code class="inl">random</code> ثم استخدم دوالها:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 9</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 9">import random
+
+print(random.randint(1, 6))      # عدد صحيح من 1 إلى 6
+print(random.random())            # عدد عشري بين 0 و1
+print(random.choice(["أ", "ب", "ج"]))  # اختيار عشوائي
+
+cards = [1, 2, 3, 4, 5]
+random.shuffle(cards)
+print(cards)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>كل تشغيل يعطي نتيجة مختلفة. ولو أردت نتائج قابلة للتكرار، ثبّت البذرة بـ <code class="inl">seed</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 10</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 10">import random
+random.seed(7)
+print(random.randint(1, 100))
+print(random.randint(1, 100))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٨. مكتبة math</h2>
+<p>تحتوي دوال رياضية جاهزة وثوابت مثل باي:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 11</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 11">import math
+
+print(math.sqrt(16))
+print(math.ceil(4.2))
+print(math.floor(4.8))
+print(math.pi)
+print(math.e)
+print(math.pow(2, 5))
+print(math.gcd(12, 18))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="tip"><b>فرق مهم:</b> <code class="inl">math.ceil(4.2)</code> تعطي <code class="inl">5</code> لأنها ترفع لأعلى، و<code class="inl">math.floor(4.8)</code> تعطي <code class="inl">4</code> لأنها تخفض لأسفل، أما <code class="inl">round(4.5)</code> فتقرب لأقرب عدد صحيح.</div>
+<h2>٩. الخلاصة</h2>
+<ul><li>الأنواع: <code class="inl">int</code> و<code class="inl">float</code> و<code class="inl">complex</code>.</li><li><code class="inl">/</code> تعطي ناتجًا عشريًا، و<code class="inl">//</code> تعطي الجزء الصحيح، و<code class="inl">%</code> باقي القسمة.</li><li><code class="inl">**</code> للأس، و<code class="inl">round</code> للتقريب، و<code class="inl">int</code> تقطع الكسر.</li><li><code class="inl">random</code> للأرقام العشوائية، و<code class="inl">math</code> للدوال الرياضية.</li></ul>
+<section class="py-sec" id="exercises"><h2>تمارين وأسئلة</h2><p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p><div class="exs">
+<div class="q" data-ans="1" data-why="القسمة الصحيحة // تحذف الكسر، فيبقى 3."><p class="q-t">١. ما ناتج <code class="inl">17 // 5</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">3.4</code></button><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">4</code></button><button class="opt" type="button"><code class="inl">2</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="باقي قسمة 17 على 5 هو 2، لأن 15 يقبل القسمة ويتبقى 2."><p class="q-t">٢. ما ناتج <code class="inl">17 % 5</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">2</code></button><button class="opt" type="button"><code class="inl">0</code></button><button class="opt" type="button"><code class="inl">3.4</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="int تقطع الجزء العشري ولا تقرّب. للتقريب استخدم round(3.99) فتعطي 4."><p class="q-t">٣. ما ناتج <code class="inl">int(3.99)</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">4</code></button><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">3.99</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="randint تأخذ حدين وتُرجع عددًا صحيحًا بينهما شاملًا الطرفين."><p class="q-t">٤. أي دالة تعطي عددًا صحيحًا عشوائيًا بين 1 و6؟</p><div class="opts"><button class="opt" type="button"><code class="inl">random.random(1, 6)</code></button><button class="opt" type="button"><code class="inl">random.randint(1, 6)</code></button><button class="opt" type="button"><code class="inl">random.choice(1, 6)</code></button><button class="opt" type="button"><code class="inl">random.shuffle(1, 6)</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="التمثيل الثنائي للكسور العشرية تقريبي، فيظهر فرق صغير جدًا في آخر الأرقام."><p class="q-t">٥. لماذا <code class="inl">0.1 + 0.2</code> لا يساوي <code class="inl">0.3</code> بالضبط؟</p><div class="opts"><button class="opt" type="button"><code class="inl">خطأ في بايثون</code></button><button class="opt" type="button"><code class="inl">لأن الأعداد العشرية تُخزَّن بتقريب في الحاسب</code></button><button class="opt" type="button"><code class="inl">لأن 0.1 نص</code></button><button class="opt" type="button"><code class="inl">لأن الجمع غير مسموح</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>اطبع ناتج: ٧ أُس ٣، وباقي قسمة ٧ على ٣، والقسمة الصحيحة لـ ٧ على ٣.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 6"># اطبع الثلاث نتائج</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم <code class="inl">**</code> و<code class="inl">%</code> و<code class="inl">//</code>.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 6">print(7 ** 3)
+print(7 % 3)
+print(7 // 3)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>استخدم <code class="inl">math</code> لطباعة الجذر التربيعي لـ ٨١، وأصغر عدد صحيح أكبر من ٦.١.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 7">import math
+# اطبع الجذر ثم ceil</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>math.sqrt و math.ceil.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 7">import math
+print(math.sqrt(81))
+print(math.ceil(6.1))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>ما الفرق بين <code class="inl">/</code> و<code class="inl">//</code> و<code class="inl">%</code>؟</p><details class="ans"><summary>الإجابة</summary><p><code class="inl">/</code> قسمة عادية ناتجها عشري، و<code class="inl">//</code> قسمة صحيحة تُرجع الجزء الصحيح وتحذف الكسر، و<code class="inl">%</code> تُرجع باقي القسمة.</p></details></div>
+</div></section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-datatypes.html"><span class="k">الدرس السابق</span><span class="t">أنواع البيانات</span></a><a class="next" href="lab-python.html"><span class="k">خلصت</span><span class="t">فهرس دروس بايثون</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-numbers">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التعليقات — بايثون · Pixtor edu</title>
+<meta name="description" content="التعليقات في بايثون: تعليق السطر بـ #، والتعليقات المتعددة الأسطر، ولماذا نكتب تعليقات جيدة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٥</p><h1>التعليقات</h1>
+<p class="lead">التعليق نص يكتبه المبرمج للمبرمج، ويتجاهله بايثون تمامًا عند التنفيذ. يُستخدم لشرح الفكرة، أو لتذكير نفسك بشيء، أو لتعطيل سطر مؤقتًا. في هذا الدرس تتعلم أنواع التعليقات ومتى تكتبها.</p></div>
+<h2>١. تعليق السطر الواحد</h2>
+<p>يبدأ التعليق بعلامة <code class="inl">#</code>، وكل ما بعدها في نفس السطر يُهمله المفسّر:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 1"># هذا تعليق كامل السطر
+print("هذا سطر يعمل")  # وهذا تعليق بعد الجملة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>لاحظ أن الجملة قبل <code class="inl">#</code> تُنفَّذ عاديًا، وأن ما بعد العلامة لا يظهر في الناتج.</p>
+<h2>٢. التعليقات لا تُنفَّذ</h2>
+<p>أقوى دليل على أن التعليق لا يعمل: اكتب كودًا صحيحًا داخل تعليق، فلن يحدث شيء.</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2"># print("لن تظهر هذه الرسالة")
+print("أما هذه فتظهر")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>ولهذا يستخدم المبرمجون التعليقات لتعطيل سطر مؤقتًا أثناء التجربة، بدل حذفه.</p>
+<h2>٣. تعليقات متعددة الأسطر</h2>
+<p>بايثون لا تملك تعليقًا خاصًا بعدة أسطر، والطريقتان الشائعتان هما تكرار <code class="inl">#</code>، أو استخدام نص بين ثلاث علامات تنصيص:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 3"># السطر الأول من الشرح
+# السطر الثاني من الشرح
+# السطر الثالث من الشرح
+print("بعد التعليقات")
+
+"""
+هذا نص بين ثلاث علامات تنصيص.
+بايثون تنشئه ثم تتجاهله لأنه غير مسنَد إلى متغير.
+"""
+print("بعد النص")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>تنبيه مهم:</b> النص بين ثلاث علامات تنصيص ليس تعليقًا في الحقيقة، بل نص عادي غير مسنَد. يعمل عمليًا كتعليق، لكن بايثون تحتفظ به في الذاكرة. الأسلوب الأنظف للشرح الطويل هو تكرار <code class="inl">#</code>، أو كتابة <bdi>docstring</bdi> داخل دالة أو وحدة.</div>
+<h2>٤. لماذا نكتب تعليقات؟</h2>
+<ul><li><b>توضيح الفكرة:</b> لماذا اخترنا هذا الحل، لا كيف يعمل الكود.</li><li><b>تذكير:</b> ملاحظة لنفسك أو لزميلك لاحقًا.</li><li><b>تعطيل مؤقت:</b> إيقاف سطر أثناء التجربة دون حذفه.</li><li><b>توثيق:</b> وصف ما تفعله الدالة وما تقبله وما تُرجعه.</li></ul>
+<h2>٥. تعليق يشرح «لماذا» لا «ماذا»</h2>
+<p>الكود الجيد يوضح نفسه بنفسه، والتعليق يضيف ما لا يقوله الكود:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 4"># سيئ: يعيد الوصف نفسه
+price = 100  # سعر المنتج
+
+# جيد: يشرح سببًا لا يظهر في الكود
+price = 100  # السعر بدون ضريبة، والضريبة تُحسب في الفاتورة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٦. توثيق الدوال بـ docstring</h2>
+<p>أول نص داخل الدالة يُسمى <bdi>docstring</bdi>، ويُستخدم لتوثيقها، ويظهر عند طلب المساعدة عنها:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 5">def greet(name):
+    """ترجع تحية باسم الشخص المُمرَّر."""
+    return f"أهلا {name}"
+
+print(greet("أحمد"))
+print(greet.__doc__)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>لاحظ أن هذه المرة النص بين ثلاث علامات تنصيص له وظيفة حقيقية، فهو توثيق الدالة لا تعليق مهمَل.</p>
+<h2>٧. الخلاصة</h2>
+<ul><li><code class="inl">#</code> تعليق لسطر واحد، ويُهمله المفسّر.</li><li>التعليقات تُستخدم للشرح والتعطيل المؤقت والتوثيق.</li><li>لا يوجد تعليق خاص بعدة أسطر، والأنظف تكرار <code class="inl">#</code>.</li><li>التعليق الجيد يشرح السبب لا الوصف.</li></ul>
+<section class="py-sec" id="exercises"><h2>تمارين وأسئلة</h2><p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p><div class="exs">
+<div class="q" data-ans="1" data-why="المفسّر يتخطى كل ما بعد # في السطر."><p class="q-t">١. ما الذي يحدث للتعليقات عند تنفيذ البرنامج؟</p><div class="opts"><button class="opt" type="button">تُطبع على الشاشة</button><button class="opt" type="button">يتم تجاهلها</button><button class="opt" type="button">تُنفَّذ أولًا</button><button class="opt" type="button">تسبب خطأ</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="الجملة قبل # تُنفَّذ، وما بعدها يُهمل. والخيار الثالث يطبع علامة # مع النص."><p class="q-t">٢. أي جملة تطبع «أهلا» فقط؟</p><div class="opts"><button class="opt" type="button"><code class="inl">print("أهلا") # تعليق</code></button><button class="opt" type="button"><code class="inl"># print("أهلا")</code></button><button class="opt" type="button"><code class="inl">print("# أهلا")</code></button><button class="opt" type="button"><code class="inl">"# أهلا"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="أول نص داخل الدالة يُحفظ كتوثيق، ويظهر عند قراءة __doc__."><p class="q-t">٣. ما أفضل وصف للنص بين ثلاث علامات تنصيص في بداية دالة؟</p><div class="opts"><button class="opt" type="button">تعليق مهمَل</button><button class="opt" type="button">نص عادي لا يُنفَّذ</button><button class="opt" type="button">توثيق الدالة <bdi>docstring</bdi></button><button class="opt" type="button">خطأ في الصيغة</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="التعليق المفيد يشرح السبب الذي لا يظهر من الكود نفسه."><p class="q-t">٤. أي تعليق أفضل؟</p><div class="opts"><button class="opt" type="button"><code class="inl">x = x + 1  # نزيد x</code></button><button class="opt" type="button"><code class="inl">x = x + 1  # نبدأ العد من الواحد لأن الترقيم في الفاتورة يبدأ من ١</code></button><button class="opt" type="button"><code class="inl"># كود</code></button><button class="opt" type="button"><code class="inl">x = x + 1  # سطر مهم</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اذكر ثلاث حالات تستخدم فيها التعليقات.</p><details class="ans"><summary>الإجابة</summary><p>شرح سبب اختيار حل معيّن، وتذكير بشيء لاحقًا، وتعطيل سطر مؤقتًا أثناء التجربة، وتوثيق دالة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا لا يُنصح باستخدام النص بين ثلاث علامات تنصيص كبديل دائم للتعليقات؟</p><details class="ans"><summary>الإجابة</summary><p>لأنه ليس تعليقًا حقيقيًا: بايثون تنشئ نصًا وتتركه في الذاكرة بدون استخدام، وهو أبطأ وأقل وضوحًا من تكرار #.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>اكتب برنامجًا فيه تعليق يشرح وظيفته، ثم يطبع رقمك المفضل. وعطّل سطرًا آخر بالتعليق.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 7"># اكتب التعليق هنا
+print(7)
+
+# print("هذا السطر معطّل")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>ضع # قبل السطر الذي تريد تعطيله، واكتب تعليقًا واضحًا أعلى الكود.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 7"># برنامج يطبع رقمي المفضل
+print(7)
+
+# print("هذا السطر معطّل")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>ما الفرق بين <code class="inl">#</code> و<code class="inl">"""</code> من ناحية التنفيذ؟</p><details class="ans"><summary>الإجابة</summary><p><code class="inl">#</code> يُهمله المفسّر تمامًا ولا يترك أثرًا. <code class="inl">"""</code> ينشئ كائن نص فعليًا، ويُهمل فقط لأنه غير مسنَد لمتغير، أو يُحفظ كتوثيق لو كان أول نص في دالة.</p></details></div>
+</div></section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-output.html"><span class="k">الدرس السابق</span><span class="t">مخرجات بايثون</span></a><a class="next" href="py-variables.html"><span class="k">الدرس التالي</span><span class="t">المتغيرات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-comments">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

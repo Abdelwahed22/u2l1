@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المتغيرات — بايثون · Pixtor edu</title>
+<meta name="description" content="إنشاء المتغيرات في بايثون، وقواعد التسمية، والإسناد المتعدد، وفك التغليف، ومعرفة نوع المتغير.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٦</p><h1>المتغيرات</h1>
+<p class="lead">المتغير اسم نحفظ فيه قيمة لنستخدمها بعد ذلك. في بايثون تُنشئ المتغير بمجرد إسناد قيمة إليه، بلا كلمات مفتاحية ولا تحديد نوع. في هذا الدرس تتعلم قواعد التسمية، والطرق المختلفة للإسناد.</p></div>
+<h2>١. إنشاء متغير</h2>
+<p>اكتب الاسم، ثم علامة <code class="inl">=</code>، ثم القيمة. لا تحتاج إلى تعريف نوع المتغير، فبايثون تعرفه من القيمة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 1">name = "أحمد"
+age = 20
+print(name)
+print(age)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>لاحظ أن <code class="inl">print(name)</code> بدون علامات تنصيص تطبع قيمة المتغير، أما <code class="inl">print("name")</code> فتطبع الكلمة نفسها.</p>
+<h2>٢. قواعد تسمية المتغيرات</h2>
+<ul><li>يبدأ الاسم بحرف أو بشرطة سفلية <code class="inl">_</code>، ولا يبدأ برقم.</li><li>يحتوي حروفًا وأرقامًا وشرطات سفلية فقط، فلا مسافات ولا شرطات عادية.</li><li>حساس لحالة الأحرف: <code class="inl">age</code> غير <code class="inl">Age</code>.</li><li>لا يكون كلمة محجوزة في اللغة مثل <code class="inl">if</code> أو <code class="inl">for</code> أو <code class="inl">class</code>.</li></ul>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 2">student_name = "سارة"   # صحيح
+student2 = "محمد"       # صحيح
+_private = 1            # صحيح
+
+# 2student = "خطأ"      # لا يبدأ برقم
+# student-name = "خطأ"  # لا شرطات عادية
+# class = 5             # كلمة محجوزة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٣. أسماء واضحة</h2>
+<p>اختر اسمًا يقول معناه. العُرف الشائع في بايثون هو الحروف الصغيرة مع شرطة سفلية بين الكلمات، ويُسمى <bdi>snake_case</bdi>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 3">total_price = 250
+items_count = 3
+print(total_price * items_count)
+
+# أسماء سيئة: x = 250، a1 = 3</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٤. إسناد عدة متغيرات</h2>
+<p>يمكن إسناد قيم متعددة في سطر واحد:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 4">x, y, z = "أحمد", "سارة", "محمد"
+print(x)
+print(y)
+print(z)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>ويمكن إعطاء نفس القيمة لأكثر من متغير:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 5">a = b = c = "بايثون"
+print(a)
+print(b)
+print(c)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٥. فك التغليف</h2>
+<p>لو كانت القيم في قائمة، يمكن توزيعها على متغيرات بنفس الترتيب:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 6">names = ["أحمد", "سارة", "محمد"]
+first, second, third = names
+print(first)
+print(third)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> عدد المتغيرات يجب أن يساوي عدد القيم، وإلا ظهرت رسالة <bdi>ValueError</bdi>.</div>
+<h2>٦. طباعة المتغيرات</h2>
+<p>استخدم <code class="inl">print</code> مع اسم المتغير، أو ادمجه في نص بـ <code class="inl">f-string</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 7">name = "أحمد"
+age = 20
+print("الاسم:", name)
+print(f"{name} عمره {age} سنة")
+print(name + " " + str(age))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٧. نوع المتغير</h2>
+<p>بايثون لغة ديناميكية النوع: نوع المتغير يتبع القيمة، ويستطيع المتغير أن يحمل نوعًا آخر لاحقًا. والدالة <code class="inl">type</code> تخبرك بالنوع الحالي:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 8">x = 5
+print(type(x))
+
+x = "نص"
+print(type(x))
+
+x = 3.14
+print(type(x))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٨. تحويل النوع</h2>
+<p>تستطيع تحديد النوع بنفسك بكتابة اسم النوع كدالة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 9</span><span class="ex-hint">قبل التحويل الجمع كان سيعطي خطأ</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 9">age = "20"
+print(type(age))
+
+age = int(age)
+print(type(age))
+print(age + 1)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٩. نطاق المتغير</h2>
+<p>المتغير المُنشأ خارج الدوال متاح في كل الملف ويُسمى عامًا. والمتغير المُنشأ داخل دالة يخصها وحدها ويُسمى محليًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 10</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 10">message = "متغير عام"
+
+def show():
+    local = "متغير محلي"
+    print(local)
+    print(message)
+
+show()
+print(message)
+# print(local) هيدي خطأ لأنه خارج الدالة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>لو أردت تعديل متغير عام من داخل دالة، استخدم الكلمة <code class="inl">global</code>، وهذا يُستعمل بحذر لأن الكود الواضح يقلّل الحاجة إليه.</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 11</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 11">counter = 0
+
+def bump():
+    global counter
+    counter = counter + 1
+
+bump()
+bump()
+print(counter)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>١٠. حذف متغير</h2>
+<p>الكلمة <code class="inl">del</code> تحذف المتغير، وبعدها يصبح غير موجود:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 12</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 12">temp = "قيمة مؤقتة"
+print(temp)
+del temp
+# print(temp) هيدي NameError لأنه اتحذف</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>١١. الخلاصة</h2>
+<ul><li>المتغير يُنشأ بالإسناد <code class="inl">=</code> بلا تعريف نوع.</li><li>الاسم يبدأ بحرف أو <code class="inl">_</code>، ويحتوي حروفًا وأرقامًا و<code class="inl">_</code> فقط.</li><li><code class="inl">snake_case</code> هو العُرف الشائع للتسمية.</li><li><code class="inl">type</code> تعرض نوع القيمة، و<code class="inl">int</code> و<code class="inl">str</code> و<code class="inl">float</code> تحوّل بين الأنواع.</li><li><code class="inl">del</code> تحذف المتغير.</li></ul>
+<section class="py-sec" id="exercises"><h2>تمارين وأسئلة</h2><p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p><div class="exs">
+<div class="q" data-ans="2" data-why="لا يبدأ برقم، ولا يحتوي شرطة عادية، ولا يكون كلمة محجوزة."><p class="q-t">١. أي اسم متغير صحيح؟</p><div class="opts"><button class="opt" type="button"><code class="inl">2name</code></button><button class="opt" type="button"><code class="inl">my-name</code></button><button class="opt" type="button"><code class="inl">my_name</code></button><button class="opt" type="button"><code class="inl">class</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="علامات التنصيص تجعلها نصًا يُطبع كما هو. لطباعة القيمة اكتب print(x)."><p class="q-t">٢. ما ناتج <code class="inl">print("x")</code> لو كان <code class="inl">x = 5</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">5</code></button><button class="opt" type="button"><code class="inl">x</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">"5"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="علامات التنصيص تجعل 20 نصًا لا رقمًا، ولهذا نحتاج int(x) للجمع."><p class="q-t">٣. ما نوع القيمة في <code class="inl">x = "20"</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">int</code></button><button class="opt" type="button"><code class="inl">str</code></button><button class="opt" type="button"><code class="inl">float</code></button><button class="opt" type="button"><code class="inl">bool</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="عدد المتغيرات يجب أن يساوي عدد القيم في فك التغليف."><p class="q-t">٤. ماذا يحدث في <code class="inl">a, b = 1, 2, 3</code>؟</p><div class="opts"><button class="opt" type="button">يعمل وتُهمل القيمة الثالثة</button><button class="opt" type="button">يعطي <bdi>ValueError</bdi></button><button class="opt" type="button">يعطي <bdi>SyntaxError</bdi></button><button class="opt" type="button">يضع 3 في b</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اذكر أربع قواعد لتسمية المتغيرات.</p><details class="ans"><summary>الإجابة</summary><p>يبدأ بحرف أو شرطة سفلية، لا يبدأ برقم، لا يحتوي مسافات أو شرطات عادية، حساس لحالة الأحرف، وليس كلمة محجوزة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>أنشئ متغيرين: اسمك وعمرك، واطبع جملة واحدة فيهما باستخدام <code class="inl">f-string</code>.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 6">name = "أحمد"
+age = 20
+# اطبع الجملة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>ضع f قبل النص واكتب اسم المتغير بين قوسين.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 6">name = "أحمد"
+age = 20
+print(f"اسمي {name} وعمري {age} سنة")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين المتغير العام والمتغير المحلي؟</p><details class="ans"><summary>الإجابة</summary><p>العام يُنشأ خارج الدوال ويُرى في كل الملف، والمحلي يُنشأ داخل دالة ولا يُرى خارجها.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>حوّل النص <code class="inl">"15"</code> إلى رقم، واطبع ناتج جمعه على 5.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 8">n = "15"
+# حوّل ثم اطبع</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم int() ثم اطبع الجمع.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 8">n = "15"
+n = int(n)
+print(n + 5)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+</div></section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-comments.html"><span class="k">الدرس السابق</span><span class="t">التعليقات</span></a><a class="next" href="py-datatypes.html"><span class="k">الدرس التالي</span><span class="t">أنواع البيانات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-variables">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

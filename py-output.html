@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مخرجات بايثون — بايثون · Pixtor edu</title>
+<meta name="description" content="الدالة print وطباعة أكثر من قيمة، والفاصل sep والنهاية end، وطباعة الأرقام، ودمج النصوص وf-strings.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٤</p><h1>مخرجات بايثون</h1>
+<p class="lead">أي برنامج يحتاج أن يعرض نتيجة عمل ما. في بايثون الدالة print هي الوسيلة الأساسية لذلك. في هذا الدرس تتعلم كيف تطبع نصًا وأرقامًا وقيمًا متعددة، وكيف تتحكم في شكل الطباعة.</p></div>
+<h2>١. طباعة نص</h2>
+<p>أبسط استخدام: ضع النص بين علامتي تنصيص داخل <code class="inl">print</code>.</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 1">print("أهلا بك في بايثون")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٢. طباعة أكثر من قيمة</h2>
+<p>ضع القيم بين الأقواس مفصولة بفاصلة، وسيطبع بايثون بينها مسافة واحدة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">print("الاسم:", "أحمد")
+print("العمر:", 20, "سنة")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>الفاصلة هنا ليست جزءًا من الناتج، وإنما تفصل بين القيم المطبوعة.</p>
+<h2>٣. التحكم في الفاصل بـ sep</h2>
+<p>المعامل <code class="inl">sep</code> يحدد ما يوضع بين القيم بدل المسافة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 3">print("2026", "12", "27", sep="-")
+print("أحمد", "سارة", "محمد", sep=" | ")
+print("أ", "ب", "ج", sep="")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٤. التحكم في نهاية السطر بـ end</h2>
+<p><code class="inl">print</code> ينتهي بسطر جديد تلقائيًا. غيّر ذلك بالمعامل <code class="inl">end</code> ليطبع أكثر من طباعة على سطر واحد:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 4">print("هذا", end=" ")
+print("في نفس", end=" ")
+print("السطر")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٥. طباعة الأرقام والعمليات</h2>
+<p>يمكنك طباعة الأرقام مباشرة، أو كتابة عملية حسابية داخل الأقواس فيحسبها بايثون أولًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 5">print(10)
+print(2 + 3)
+print(7 * 6)
+print(10 / 4)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>لاحظ الفرق بين <code class="inl">print(2 + 3)</code> الذي يطبع <code class="inl">5</code>، و<code class="inl">print("2 + 3")</code> الذي يطبع <code class="inl">2 + 3</code> لأنه نص.</p>
+<h2>٦. دمج النصوص</h2>
+<p>علامة <code class="inl">+</code> بين نصين تدمجهما في نص واحد:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 6">print("أحمد" + " " + "عبدالواحد")
+print("المجموع: " + str(2 + 3))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> لا يمكن جمع نص برقم مباشرة، فالجملة <code class="inl">print("العمر: " + 20)</code> تعطي <bdi>TypeError</bdi>. الحل تحويل الرقم إلى نص بـ <code class="inl">str(20)</code> أو استخدام <code class="inl">f-string</code> في القسم التالي.</div>
+<h2>٧. الطباعة بـ f-strings</h2>
+<p>أسهل وأوضح طريقة لدمج المتغيرات داخل نص: ضع حرف <code class="inl">f</code> قبل النص، واكتب المتغير بين قوسين <code class="inl">{ }</code>.</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 7">name = "أحمد"
+age = 20
+print(f"اسمي {name} وعمري {age} سنة")
+print(f"بعد خمس سنين هيكون عمري {age + 5}")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="tip"><b>لماذا f-strings؟</b> لأنها تُبقي النص مقروءًا، وتسمح بحساب أي تعبير داخل الأقواس، فلا تحتاج إلى تحويل الأنواع يدويًا.</div>
+<h2>٨. علامات خاصة داخل النص</h2>
+<ul><li><code class="inl">\n</code> سطر جديد داخل النص.</li><li><code class="inl">\t</code> مسافة جدولة (تاب).</li><li><code class="inl">\"</code> علامة تنصيص مزدوجة داخل نص محاط بمزدوجة.</li><li><code class="inl">\\</code> خط مائل عكسي واحد.</li></ul>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 8">print("السطر الأول\nالسطر الثاني")
+print("الاسم:\tأحمد")
+print("قال: \"سأبدأ الآن\"")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<h2>٩. الخلاصة</h2>
+<ul><li><code class="inl">print</code> تطبع قيمة أو أكثر.</li><li><code class="inl">sep</code> تحدد الفاصل بين القيم، و<code class="inl">end</code> تحدد نهاية الطباعة.</li><li>الأرقام تُطبع مباشرة، والنصوص بين تنصيص.</li><li><code class="inl">f-string</code> أفضل طريقة لدمج المتغيرات داخل نص.</li></ul>
+<section class="py-sec" id="exercises"><h2>تمارين وأسئلة</h2><p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p><div class="exs">
+<div class="q" data-ans="1" data-why="الفاصلة تفصل بين قيمتين، وبينهما مسافة واحدة افتراضيًا."><p class="q-t">١. ما ناتج <code class="inl">print("3", "4")</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">34</code></button><button class="opt" type="button"><code class="inl">3 4</code></button><button class="opt" type="button"><code class="inl">3, 4</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="sep تحدد ما يوضع بين القيم، فيظهر الشرطة بينها."><p class="q-t">٢. كيف تطبع <code class="inl">2026-12-27</code> في جملة واحدة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">print("2026", "12", "27", sep="-")</code></button><button class="opt" type="button"><code class="inl">print("2026-12-27", sep="-")</code></button><button class="opt" type="button"><code class="inl">print("2026" + "-" + "12" + "-" + "27", sep="-")</code></button><button class="opt" type="button"><code class="inl">print(2026-12-27)</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="بدل السطر الجديد في نهاية الطباعة، نضع مسافة فيكمل ما بعدها على نفس السطر."><p class="q-t">٣. ما الذي يفعله <code class="inl">end=" "</code>؟</p><div class="opts"><button class="opt" type="button">يحذف المسافات</button><button class="opt" type="button">يجعل الطباعة التالية تكمل في نفس السطر</button><button class="opt" type="button">يطبع مسافة قبل النص</button><button class="opt" type="button">ينهي البرنامج</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="f-string تسمح بكتابة التعبير داخل الأقواس. والجملة الأولى تعطي TypeError لأن الجمع بين نص ورقم غير مسموح."><p class="q-t">٤. أي جملة تطبع «العمر: 20»؟</p><div class="opts"><button class="opt" type="button"><code class="inl">print("العمر: " + 20)</code></button><button class="opt" type="button"><code class="inl">print(f"العمر: {20}")</code></button><button class="opt" type="button"><code class="inl">print("العمر: " 20)</code></button><button class="opt" type="button"><code class="inl">print("العمر: " , sep=20)</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>ما الفرق بين <code class="inl">print(2 + 3)</code> و<code class="inl">print("2 + 3")</code>؟</p><details class="ans"><summary>الإجابة</summary><p>الأولى تحسب العملية فتطبع <code class="inl">5</code>، والثانية تطبع النص كما هو <code class="inl">2 + 3</code>.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>اطبع سطرًا فيه اسمك وعمرك باستخدام <code class="inl">f-string</code>، وسطرًا ثانيًا فيه تاريخ اليوم مفصولًا بشرطات باستخدام <code class="inl">sep</code>.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="محرر تمرين 6">name = "أحمد"
+age = 20
+# اطبع الاسم والعمر
+
+# اطبع التاريخ</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم f قبل النص للاسم والعمر، و sep="-" للتاريخ.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 6">name = "أحمد"
+age = 20
+print(f"اسمي {name} وعمري {age} سنة")
+print("2026", "12", "27", sep="-")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا تظهر رسالة <bdi>TypeError</bdi> عند كتابة <code class="inl">print("المجموع: " + 5)</code>؟ وما الحل؟</p><details class="ans"><summary>الإجابة</summary><p>لأن <code class="inl">+</code> بين نص ورقم غير معرّفة في بايثون. الحل <code class="inl">print("المجموع: " + str(5))</code> أو <code class="inl">print(f"المجموع: {5}")</code>.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>اطبع ثلاثة أسماء على سطر واحد يفصل بينها فاصلة ومسافة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 8">print("أحمد", "سارة", "محمد")
+# عدّل الجملة عشان الفاصل يبقى ", "</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>نضيف sep=", ".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 8">print("أحمد", "سارة", "محمد", sep=", ")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+</div></section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-syntax.html"><span class="k">الدرس السابق</span><span class="t">صيغة بايثون</span></a><a class="next" href="py-comments.html"><span class="k">الدرس التالي</span><span class="t">التعليقات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-output">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

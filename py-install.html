@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تثبيت بايثون والبدء — بايثون · Pixtor edu</title>
+<meta name="description" content="كيف تنزّل بايثون على جهازك وتتأكد من تثبيته، وتشغّل أول ملف، والفرق بين الطرفية التفاعلية والمحرر.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٢</p><h1>تثبيت بايثون والبدء</h1>
+<p class="lead">في الدرس السابق عرفت ما هي بايثون. في هذا الدرس تعرف كيف تحصل عليها على جهازك، وتتأكد أنها تعمل، وتشغّل أول ملف بايثون. ولو مش عايز تثبت حاجة، محرر الموقع كافٍ للتعلم.</p></div>
+<h2>١. هل تحتاج إلى تثبيت؟</h2>
+<p>لتعلم اللغة على هذا الموقع لا تحتاج إلى تثبيت شيء: محرر كل مثال يشغّل بايثون داخل المتصفح. لكن التثبيت على جهازك يفيدك في المشاريع الحقيقية: قراءة ملفات، والتعامل مع المكتبات، وتشغيل برامج من الطرفية.</p>
+<div class="tip"><b>نصيحة:</b> ابدأ بمحرر الموقع حتى تفهم الأساسيات، وثبّت بايثون على جهازك في نفس الوقت إن أردت. الاثنان يعملان بنفس اللغة.</div>
+<h2>٢. تنزيل بايثون</h2>
+<ol><li>افتح الموقع الرسمي <bdi>python.org</bdi> ثم صفحة <bdi>Downloads</bdi>.</li><li>اختر نسخة نظامك: ويندوز أو ماك أو لينكس. الموقع يقترح النسخة المناسبة تلقائيًا.</li><li>في ويندوز: أثناء التثبيت ضع علامة على <bdi>Add python.exe to PATH</bdi> قبل الضغط على <bdi>Install Now</bdi>. هذه الخطوة تجعل الأمر <code class="inl">python</code> متاحًا في الطرفية.</li><li>انتظر حتى ينتهي التثبيت، ثم أغلق الطرفية وافتحها من جديد.</li></ol>
+<p>في ماك ولينكس غالبًا يكون بايثون ٣ مثبتًا بالفعل، وتستطيع التأكد من الخطوة التالية.</p>
+<h2>٣. التأكد من التثبيت</h2>
+<p>افتح الطرفية (في ويندوز: <bdi>Command Prompt</bdi> أو <bdi>PowerShell</bdi>) واكتب الأمر التالي:</p>
+<pre class="term" dir="ltr">python --version</pre>
+<p>سيظهر رقم الإصدار، مثل <code class="inl">Python 3.12.4</code>. ولو ظهرت رسالة أن الأمر غير معروف، جرّب:</p>
+<pre class="term" dir="ltr">py --version</pre>
+<div class="note"><b>خطأ شائع:</b> رسالة <bdi>python is not recognized</bdi> في ويندوز معناها أن بايثون غير مضاف إلى <bdi>PATH</bdi>. أعد التثبيت واختر <bdi>Add python.exe to PATH</bdi>، أو استخدم الأمر <bdi>py</bdi> بدلًا منه.</div>
+<h2>٤. أول ملف بايثون</h2>
+<p>أنشئ ملفًا باسم <code class="inl">hello.py</code> في أي مجلد، واكتب فيه سطرًا واحدًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 1">print("أول ملف بايثون عندي")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>احفظ الملف، ثم من الطرفية في نفس المجلد شغّله بالأمر:</p>
+<pre class="term" dir="ltr">python hello.py</pre>
+<p>ستظهر الرسالة على الشاشة. لاحظ أن امتداد الملف <code class="inl">.py</code> هو ما يخبر النظام أن هذا كود بايثون.</p>
+<h2>٥. الوضع التفاعلي</h2>
+<p>لو كتبت <code class="inl">python</code> وحدها في الطرفية، تفتح لك جلسة تفاعلية تبدأ بعلامة <code class="inl">&gt;&gt;&gt;</code>. تكتب فيها سطرًا فينفّذ فورًا، وهي مفيدة للتجارب السريعة:</p>
+<pre class="term" dir="ltr">&gt;&gt;&gt; 2 + 3
+5
+&gt;&gt;&gt; print("مرحبا")
+مرحبا
+&gt;&gt;&gt; exit()</pre>
+<p>لاحظ الفرق: في الوضع التفاعلي يطبع بايثون نتيجة أي تعبير تلقائيًا، أما في الملف فلا يطبع إلا ما تطلبه بـ <code class="inl">print</code>.</p>
+<h2>٦. محررات يمكنك استخدامها</h2>
+<div class="tw"><table><thead><tr><th>المحرر</th><th>ملاحظات</th></tr></thead><tbody><tr><td class="mono">IDLE</td><td>يُثبَّت مع بايثون نفسه، بسيط ومناسب للبداية.</td></tr><tr><td class="mono">VS Code</td><td>محرر مجاني مشهور، وله إضافة رسمية لبايثون.</td></tr><tr><td class="mono">PyCharm</td><td>بيئة تطوير كاملة، لها نسخة مجانية.</td></tr><tr><td class="mono">Jupyter</td><td>مناسب لتحليل البيانات والتجارب التفاعلية.</td></tr></tbody></table></div>
+<p>كل هذه المحررات تكتب نفس اللغة، والفرق في الأدوات المساعدة فقط.</p>
+<h2>٧. كيف يعمل محرر هذا الموقع؟</h2>
+<p>المحرر هنا يشغّل بايثون داخل المتصفح باستخدام محرك <bdi>Pyodide</bdi>، وهو نسخة من بايثون مبنية بـ <bdi>WebAssembly</bdi>. أي أن الكود يعمل على جهازك ولا يُرسل إلى أي سيرفر.</p>
+<p>لهذا السبب لا تحتاج إلى تثبيت، ولا تحتاج إلى إنترنت بعد تحميل الصفحة والمحرك. وأول تشغيل في الصفحة يستغرق بضع ثوانٍ فقط.</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">شوف إصدار بايثون اللي بيشتغل في المتصفح</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">import sys
+print(sys.version)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>حدود المحرر:</b> المحرر لا يقرأ من لوحة المفاتيح، فالدالة <code class="inl">input()</code> لا تعمل فيه. ولا يصل إلى ملفات جهازك. هذه الحدود لا تمنع تعلم اللغة، وسنتعامل مع الملفات لاحقًا في دروس متقدمة.</div>
+<h2>٨. الخلاصة</h2>
+<ul><li>تنزيل بايثون من <bdi>python.org</bdi>، وفي ويندوز لا تنسَ <bdi>Add python.exe to PATH</bdi>.</li><li><code class="inl">python --version</code> تتأكد من التثبيت، و<code class="inl">python hello.py</code> تشغّل ملفًا.</li><li>الوضع التفاعلي <code class="inl">&gt;&gt;&gt;</code> للتجارب السريعة، والملف للمشاريع.</li><li>محرر الموقع يشغّل بايثون في المتصفح بلا تثبيت.</li></ul>
+<section class="py-sec" id="exercises"><h2>تمارين وأسئلة</h2><p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p><div class="exs">
+<div class="q" data-ans="0" data-why="الأمر python ثم اسم الملف. في ويندوز قد يعمل py hello.py أيضًا."><p class="q-t">١. ما الأمر الذي يشغّل ملفًا اسمه <code class="inl">hello.py</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">python hello.py</code></button><button class="opt" type="button"><code class="inl">run hello.py</code></button><button class="opt" type="button"><code class="inl">hello.py python</code></button><button class="opt" type="button"><code class="inl">start hello.py</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="الرسالة معناها أن النظام لا يعرف مكان الأمر، وغالبًا الحل إعادة التثبيت مع Add python.exe to PATH."><p class="q-t">٢. ظهرت رسالة <bdi>python is not recognized</bdi>. ما السبب الأرجح؟</p><div class="opts"><button class="opt" type="button">بايثون غير مثبت</button><button class="opt" type="button">بايثون مثبت لكنه غير مضاف إلى <bdi>PATH</bdi></button><button class="opt" type="button">الملف تالف</button><button class="opt" type="button">الجهاز لا يدعم بايثون</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="في الجلسة التفاعلية &gt;&gt;&gt; يُظهر بايثون نتيجة كل تعبير مباشرة."><p class="q-t">٣. ما الفرق بين الوضع التفاعلي والملف؟</p><div class="opts"><button class="opt" type="button">لا فرق</button><button class="opt" type="button">التفاعلي يطبع نتيجة التعبير تلقائيًا، والملف لا يطبع إلا ما تطلبه بـ print</button><button class="opt" type="button">الملف أسرع فقط</button><button class="opt" type="button">التفاعلي لا يقبل النصوص</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="البرنامج يعمل داخل المتصفح بلا مدخلات من لوحة المفاتيح، فنضع القيم داخل الكود مباشرة."><p class="q-t">٤. لماذا لا تعمل <code class="inl">input()</code> في محرر الموقع؟</p><div class="opts"><button class="opt" type="button">لأنها محذوفة من بايثون</button><button class="opt" type="button">لأن المحرر لا يقرأ من لوحة المفاتيح</button><button class="opt" type="button">لأنها تحتاج إنترنت</button><button class="opt" type="button">لأنها تعمل في بايثون ٢ فقط</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اكتب خطوات تثبيت بايثون على ويندوز باختصار.</p><details class="ans"><summary>الإجابة</summary><p>من <bdi>python.org</bdi> ← <bdi>Downloads</bdi> ← نسخة ويندوز ← وضع علامة <bdi>Add python.exe to PATH</bdi> ← <bdi>Install Now</bdi> ← إغلاق الطرفية وفتحها ثم <code class="inl">python --version</code> للتأكد.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما معنى أن محرك المحرر مبني بـ <bdi>WebAssembly</bdi>؟</p><details class="ans"><summary>الإجابة</summary><p>أي أن بايثون مُترجم ليعمل داخل المتصفح نفسه، فيُنفَّذ الكود على جهازك بدون سيرفر وبدون تثبيت.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>اطبع إصدار بايثون الذي يعمل في المحرر.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 7">import sys
+# اطبع sys.version</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استوردنا الوحدة sys، ثم نطبع الخاصية version.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 7">import sys
+print(sys.version)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>لماذا يُنصح بإغلاق الطرفية وفتحها بعد التثبيت؟</p><details class="ans"><summary>الإجابة</summary><p>لأن الطرفية تقرأ متغيرات البيئة مرة واحدة عند فتحها، ومنها <bdi>PATH</bdi>، فتحتاج فتحًا جديدًا لتتعرف على الأمر الجديد.</p></details></div>
+</div></section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-intro.html"><span class="k">الدرس السابق</span><span class="t">مقدمة عن بايثون</span></a><a class="next" href="py-syntax.html"><span class="k">الدرس التالي</span><span class="t">صيغة بايثون</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-install">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>
