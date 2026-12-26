@@ -204,6 +204,62 @@
     "py-classes": {
       "youtube": "",
       "title": ""
+    },
+    "py-inheritance": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-iterators": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-polymorphism": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-scope": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-modules": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-dates": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-math": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-json": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-regex": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-pip": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-try-except": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-user-input": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-string-formatting": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-file-handling": {
+      "youtube": "",
+      "title": ""
     }
   }
 }
