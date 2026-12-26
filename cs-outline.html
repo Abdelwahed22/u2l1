@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الإطار الخارجي — CSS · Pixtor edu</title>
+<meta name="description" content="الإطار الخارجي في CSS: outline وخصائصه، والفرق بينه وبين border، وإزالة إطار التركيز بأمان.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="css-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-css"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس CSS</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس CSS"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>CSS</bdi> · الدرس ٨</p><h1>الإطار الخارجي</h1>
+<p class="lead">الإطار الخارجي خط بيتdraw حوالين العنصر من بره، مش بيشغل مساحة ومش بيأثر على التخطيط. بيستخدم أكتر حاجة لإظهار التركيز على الأزرار والحقول.</p></div>
+<section class="py-topic" id="t1" data-title="١. الإطار الخارجي">
+<h2>١. الإطار الخارجي</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 1">.box {
+  outline: 2px solid #b3261e;
+  outline-offset: 4px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الفرق عن border">
+<h2>٢. الفرق عن border</h2>
+<div class="tw"><table><thead><tr><th>الوجه</th><th class="mono">border</th><th class="mono">outline</th></tr></thead><tbody><tr><td>شغل مساحة؟</td><td>أيوه</td><td>لأ</td></tr><tr><td>بيغير الأبعاد؟</td><td>أيوه</td><td>لأ</td></tr><tr><td>زوايا مدورة؟</td><td>أيوه</td><td>لأ في المتصفحات القديمة</td></tr><tr><td>الاستخدام</td><td>إطار دائم</td><td>تركيز وتنبيه</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. المسافة بين الإطار والعنصر">
+<h2>٣. المسافة بين الإطار والعنصر</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 2">.box {
+  outline: 3px dashed #0b6e5f;
+  outline-offset: 6px;
+  padding: 12px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. إطار التركيز على الأزرار">
+<h2>٤. إطار التركيز على الأزرار</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 3">.btn {
+  padding: 8px 16px;
+  border: 1px solid #0b6e5f;
+  background: #eef3f5;
+}
+.btn:focus-visible {
+  outline: 3px solid #b3261e;
+  outline-offset: 2px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<div class="note"><b>مهم</b> لو شلت الإطار بـ <code class="inl">outline: none</code> من غير بديل، مستخدم الكيبورد مش هيشوف هو واقف فين. بدّله بإطار أوضح مش تحذفه.</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الخلاصة">
+<h2>٥. الخلاصة</h2>
+<ul><li><code class="inl">outline</code> بره العنصر ومش بيشغل مساحة.</li><li><code class="inl">outline-offset</code> بتحدد بعده عن العنصر.</li><li><code class="inl">border</code> جزء من التخطيط، <code class="inl">outline</code> لأ.</li><li>استخدم <code class="inl">:focus-visible</code> لإطار تركيز واضح.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="الـ outline مش بيشغل مساحة ولا بيأثر على التخطيط."><p class="q-t">١. هل الإطار الخارجي بيغير أبعاد العنصر؟</p><div class="opts"><button class="opt" type="button">أيوه زي الحد</button><button class="opt" type="button">لأ</button><button class="opt" type="button">بس لو سميك</button><button class="opt" type="button">بس في الجداول</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="outline-offset هي المسافة بين العنصر وإطاره الخارجي."><p class="q-t">٢. أي خاصية بتحدد بعد الإطار عن العنصر؟</p><div class="opts"><button class="opt" type="button"><code class="inl">outline-offset</code></button><button class="opt" type="button"><code class="inl">border-offset</code></button><button class="opt" type="button"><code class="inl">outline-gap</code></button><button class="opt" type="button"><code class="inl">margin-outline</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="مستخدم الكيبورد محتاج يشوف هو واقف فين."><p class="q-t">٣. إزالة إطار التركيز بدون بديل مشكلة ليه؟</p><div class="opts"><button class="opt" type="button">بتسرّع الصفحة</button><button class="opt" type="button">بتخفي مكان التركيز لمستخدم الكيبورد</button><button class="opt" type="button">بتكسر التخطيط</button><button class="opt" type="button">بتغير الخط</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اعمل إطار خارجي أحمر 2px حول الصندوق وبعده 4px.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">.box {
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم outline وoutline-offset.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">.box {
+  outline: 2px solid #b3261e;
+  outline-offset: 4px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أظهر إطار تركيز واضح على الزر لما يتنقل ليه بالكيبورد.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">.btn {
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم :focus-visible.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">.btn:focus-visible {
+  outline: 3px solid #b3261e;
+  outline-offset: 2px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>إمتى تختار outline بدل border؟</p><details class="ans"><summary>الإجابة</summary><p>لما تحتاج تنبيه مؤقت مش بيغير التخطيط، زي إطار التركيز أو تحديد عنصر فيه خطأ في نموذج. الحد العادي بيدخل في الحساب، فلو بدّلته بإطار خارجي الصفحة مش هتتحرك.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="cs-box-model.html"><span class="k">الدرس السابق</span><span class="t">نموذج الصندوق</span></a><a class="next" href="cs-text.html"><span class="k">الدرس التالي</span><span class="t">تنسيق النص</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="cs-outline">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="css-chapters.js"></script>
+<script src="css-course.js"></script>
+</body></html>

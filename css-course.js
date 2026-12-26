@@ -167,8 +167,14 @@
       '<h2>عنوان فرعي</h2>' +
       '<p>فقرة نصية لتجربة الخط واللون والمسافات. <a href="#">رابط داخل النص</a></p>' +
       '<div class="box"><h3>بطاقة</h3><p>نص داخل صندوق لتجربة الحدود والحشو والخلفية.</p></div>' +
+      '<div class="card"><h3>كارت</h3><p>نص داخل الكارت للتجربة.</p></div>' +
+      '<p class="note">ملاحظة قصيرة للتجربة.</p>' +
+      '<div class="a">العنصر أ</div>' +
+      '<div class="b">العنصر ب</div>' +
+      '<div class="c">العنصر ج</div>' +
+      '<div class="thumb"></div>' +
       '<ul><li>عنصر أول</li><li>عنصر ثاني</li></ul>' +
-      '<button>زر</button>' +
+      '<button class="btn">زر</button>' +
       '<table><tr><th>الاسم</th><th>الدرجة</th></tr><tr><td>أحمد</td><td>90</td></tr></table>' +
       '</div>';
     return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +

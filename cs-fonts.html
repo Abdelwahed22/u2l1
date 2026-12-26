@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الخطوط — CSS · Pixtor edu</title>
+<meta name="description" content="الخطوط في CSS: font-family وسلاسل الخطوط، والحجم والوزن والنمط، ووحدات الحجم، وخطوط الويب.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="css-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-css"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس CSS</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس CSS"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>CSS</bdi> · الدرس ١٠</p><h1>الخطوط</h1>
+<p class="lead">الخط هو أول حاجة بتحس بيها في أي صفحة. تختار عائلة الخط، وتحجمه، وتحدد وزنه وسمكه، وتكتب بدائل لو الخط مش موجود.</p></div>
+<section class="py-topic" id="t1" data-title="١. عائلة الخط">
+<h2>١. عائلة الخط</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 1">body {
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p>بتحط أكتر من خط، والمتصفح بياخد أول واحد متاح. آخر واحد دايمًا عائلة عامة زي <code class="inl">sans-serif</code> أو <code class="inl">serif</code> أو <code class="inl">monospace</code> كضمان.</p>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الحجم">
+<h2>٢. الحجم</h2>
+<div class="tw"><table><thead><tr><th>الوحدة</th><th>ملاحظة</th></tr></thead><tbody><tr><td class="mono">px</td><td>ثابت ومباشر</td></tr><tr><td class="mono">rem</td><td>نسبة لحجم الجذر، أريح للتجاوب</td></tr><tr><td class="mono">em</td><td>نسبة لحجم العنصر الأب</td></tr><tr><td class="mono">%</td><td>نسبة لحجم الأب</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 2">h1 { font-size: 2rem; }
+p { font-size: 1rem; }
+.note { font-size: 0.875rem; }</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. الوزن والنمط">
+<h2>٣. الوزن والنمط</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 3">h1 {
+  font-weight: 700;
+}
+h2 {
+  font-weight: 500;
+}
+.note {
+  font-style: italic;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الاختصار">
+<h2>٤. الاختصار</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 4">p {
+  font: italic 500 16px/1.7 "Segoe UI", sans-serif;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p>الاختصار بيمشي: النمط، الوزن، الحجم/المسافة بين السطور، ثم العائلة. لو كتبت الاختصار لازم تكتب الحجم والعائلة، وإلا السطر كله بيتجاهل.</p>
+</section>
+<section class="py-topic" id="t5" data-title="٥. خط من جوجل">
+<h2>٥. خط من جوجل</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 5">@import url("https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&amp;display=swap");
+
+h1 {
+  font-family: "Readex Pro", sans-serif;
+  font-weight: 700;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li>دايمًا حط بدائل وخط عام في آخر السلسلة.</li><li><code class="inl">rem</code> أريح من <code class="inl">px</code> للتجاوب.</li><li><code class="inl">font-weight</code> من ١٠٠ لـ ٩٠٠، مش كل الخطوط بتدعم كل الأوزان.</li><li>الاختصار سريع بس سهل يغلط، استخدم الخصائص المفصلة لو مش متأكد.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="دي عائلة عامة المتصفح دايمًا لاقيها."><p class="q-t">١. ليه بنحط sans-serif في آخر font-family؟</p><div class="opts"><button class="opt" type="button">لتحسين السرعة</button><button class="opt" type="button">كبديل لو الخط مش موجود</button><button class="opt" type="button">لتغيير الحجم</button><button class="opt" type="button">لإضافة ظل</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="rem = root em، يعني حجم خط الجذر."><p class="q-t">٢. rem بتتنسب لإيه؟</p><div class="opts"><button class="opt" type="button">حجم العنصر الأب</button><button class="opt" type="button">حجم جذر الصفحة</button><button class="opt" type="button">عرض الشاشة</button><button class="opt" type="button">حجم النافذة</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="٧٠٠ عريض، و٤٠٠ عادي."><p class="q-t">٣. font-weight: 700 معناها؟</p><div class="opts"><button class="opt" type="button">حجم ٧٠٠</button><button class="opt" type="button">عريض</button><button class="opt" type="button">مائل</button><button class="opt" type="button">مسافة ٧٠٠</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="الحجم والعائلة إلزاميين في الاختصار."><p class="q-t">٤. إيه اللي لازم يكون في اختصار font؟</p><div class="opts"><button class="opt" type="button">الحجم والعائلة</button><button class="opt" type="button">الوزن واللون</button><button class="opt" type="button">المسافة والحد</button><button class="opt" type="button">المحاذاة والحجم</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اجعل خط الصفحة Tahoma ببديل sans-serif وحجم الفقرات 16px.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 5">body {
+}
+p {
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>font-family ثم font-size.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="حل التمرين 5">body {
+  font-family: Tahoma, sans-serif;
+}
+p {
+  font-size: 16px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>خلي العنوان 2rem ووزنه 700.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 6">h1 {
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>font-size وfont-weight.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 6">h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ليه منعتمد على خطوط النظام بدل تحميل خط لكل حاجة؟</p><details class="ans"><summary>الإجابة</summary><p>لأن خطوط الويب بتزود وقت التحميل، وأحيانًا النص يظهر بخط مؤقت ثم يتغير. خطوط النظام بتظهر فورًا، فنستخدم خط ويب للعناوين أو الهوية بس.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="cs-text.html"><span class="k">الدرس السابق</span><span class="t">تنسيق النص</span></a><a class="next" href="cs-backgrounds.html"><span class="k">الدرس التالي</span><span class="t">الخلفيات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="cs-fonts">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="css-chapters.js"></script>
+<script src="css-course.js"></script>
+</body></html>
