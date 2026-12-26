@@ -76,9 +76,12 @@ a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid va
 .ed-note{font-size:.9rem;color:var(--muted);display:grid;gap:4px}
 .ed-note b{color:var(--accent)}
 @media(max-width:560px){
-  #edSrc{min-height:260px;font-size:16px}
-  #edPre{min-height:200px;font-size:.88rem}
-  #edFrame{height:320px}
+  .ed-langs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ed-lang{justify-content:center;padding:10px 8px}
+  #edSrc{min-height:240px;font-size:16px}
+  #edPre{min-height:160px;font-size:.88rem}
+  #edFrame{height:280px}
+  .ed-hero h1{font-size:1.6rem}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
