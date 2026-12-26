@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الشروط — بايثون · Pixtor edu</title>
+<meta name="description" content="الشروط في بايثون: if و elif و else، والشروط المتداخلة، والاختصار، والمسافات البادئة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١٧</p><h1>الشروط</h1>
+<p class="lead">الشرط يجعل البرنامج يتخذ قرارًا: ينفّذ جزءًا من الكود إذا تحققت حالة معينة، ويتخطاه إذا لم تتحقق. في هذا الدرس تتعلم if و elif و else وكيف تكتب شروطًا واضحة.</p></div>
+<section class="py-topic" id="t1" data-title="١. if">
+<h2>١. if</h2>
+<p><code class="inl">if</code> تنفّذ الكتلة التي تحتها إذا كان الشرط صوابًا، والكتلة تُزاح بأربع مسافات وتنتهي النقطتان السطر قبلها:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 1">age = 20
+if age &gt;= 18:
+    print("بالغ")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>لو كان الشرط خطأً، لا يُنفَّذ شيء ويُكمل البرنامج من بعد الكتلة.</p>
+</section>
+<section class="py-topic" id="t2" data-title="٢. else">
+<h2>٢. else</h2>
+<p><code class="inl">else</code> تنفّذ بديلًا عندما يكون الشرط خطأً:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 2">age = 15
+if age &gt;= 18:
+    print("بالغ")
+else:
+    print("صغير")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. elif">
+<h2>٣. elif</h2>
+<p><code class="inl">elif</code> تفحص شرطًا آخر بعد فشل الأول، ويمكن تكرارها عدة مرات:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="11" aria-label="كود المثال 3">grade = 78
+if grade &gt;= 90:
+    print("ممتاز")
+elif grade &gt;= 80:
+    print("جيد جدًا")
+elif grade &gt;= 70:
+    print("جيد")
+elif grade &gt;= 50:
+    print("مقبول")
+else:
+    print("راسب")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>مهم:</b> بايثون يفحص الشروط بالترتيب ويتوقف عند أول شرط صواب، فلا تُنفَّذ أكثر من كتلة واحدة.</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. شرط مختصر">
+<h2>٤. شرط مختصر</h2>
+<p>يمكن كتابة if و else في سطر واحد عندما تكون النتيجة قيمة واحدة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 4">age = 20
+status = "بالغ" if age &gt;= 18 else "صغير"
+print(status)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. أكثر من شرط">
+<h2>٥. أكثر من شرط</h2>
+<p>استخدم <code class="inl">and</code> و<code class="inl">or</code> و<code class="inl">not</code> لتركيب الشروط:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 5">age = 25
+has_license = True
+
+if age &gt;= 18 and has_license:
+    print("يمكنه القيادة")
+
+if age &lt; 18 or not has_license:
+    print("لا يمكنه القيادة")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. شروط متداخلة">
+<h2>٦. شروط متداخلة</h2>
+<p>يمكن وضع شرط داخل شرط، مع زيادة الإزاحة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 6">age = 20
+has_id = False
+
+if age &gt;= 18:
+    if has_id:
+        print("دخول مسموح")
+    else:
+        print("محتاج إثبات هوية")
+else:
+    print("غير مسموح بالسن")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. pass">
+<h2>٧. pass</h2>
+<p>إذا أردت كتابة شرط بلا كود بعد (مثلًا لتفكر فيه لاحقًا) استخدم <code class="inl">pass</code>، لأن الكتلة الفارغة خطأ:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 7">x = 10
+if x &gt; 5:
+    pass   # هنكتب الكود بعدين
+print("بعد الشرط")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. أخطاء شائعة">
+<h2>٨. أخطاء شائعة</h2>
+<ul><li>نسيان النقطتين <code class="inl">:</code> بعد الشرط.</li><li>نسيان الإزاحة داخل الكتلة: <bdi>IndentationError</bdi>.</li><li>استخدام <code class="inl">=</code> بدل <code class="inl">==</code> في المقارنة.</li><li>مقارنة نص برقم دون تحويل.</li></ul>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 8">n = "20"
+# if n &gt; 18:  خطأ: TypeError
+if int(n) &gt; 18:
+    print("أكبر من 18")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. الخلاصة">
+<h2>٩. الخلاصة</h2>
+<ul><li><code class="inl">if</code> للشرط، و<code class="inl">elif</code> لشروط إضافية، و<code class="inl">else</code> للبديل.</li><li>الفحص بالترتيب ويتوقف عند أول صواب.</li><li>الإزاحة والنقطتان جزء من الصيغة.</li><li><code class="inl">and</code> و<code class="inl">or</code> و<code class="inl">not</code> لتركيب الشروط.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="الكتلة تُتخطى ويُكمل البرنامج من بعدها."><p class="q-t">١. ماذا يحدث إذا كان شرط <code class="inl">if</code> خطأً ولا يوجد <code class="inl">else</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">خطأ في التنفيذ</code></button><button class="opt" type="button"><code class="inl">يُتخطى الجزء وينفّذ ما بعده</code></button><button class="opt" type="button"><code class="inl">يتوقف البرنامج</code></button><button class="opt" type="button"><code class="inl">يعيد المحاولة</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="التنفيذ يتوقف عند أول شرط صواب."><p class="q-t">٢. كم كتلة تُنفَّذ في سلسلة if/elif/else؟</p><div class="opts"><button class="opt" type="button"><code class="inl">كل الكتل الصحيحة</code></button><button class="opt" type="button"><code class="inl">كتلة واحدة فقط</code></button><button class="opt" type="button"><code class="inl">كتلتان</code></button><button class="opt" type="button"><code class="inl">لا شيء</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="`=` إسناد، والمقارنة تحتاج `==`."><p class="q-t">٣. ما الخطأ في <code class="inl">if x = 5:</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لا خطأ</code></button><button class="opt" type="button"><code class="inl">استخدم == للمقارنة</code></button><button class="opt" type="button"><code class="inl">يجب حذف النقطتين</code></button><button class="opt" type="button"><code class="inl">x غير معرف</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="الشرط صواب فيُعاد الجزء الأول."><p class="q-t">٤. ما ناتج <code class="inl">"كبير" if 5 &gt; 3 else "صغير"</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">كبير</code></button><button class="opt" type="button"><code class="inl">صغير</code></button><button class="opt" type="button"><code class="inl">True</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اطبع «موجب» أو «سالب» أو «صفر» حسب قيمة المتغير n.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">n = -3
+# اكتب الشرط</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم if و elif و else.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="حل التمرين 5">n = -3
+if n &gt; 0:
+    print("موجب")
+elif n &lt; 0:
+    print("سالب")
+else:
+    print("صفر")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>اطبع «ناجح» إذا كانت الدرجة ٥٠ أو أكثر، وإلا «راسب». جرّب تغيير القيمة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 6">grade = 45
+# اكتب الشرط</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>شرط واحد مع else.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="حل التمرين 6">grade = 45
+if grade &gt;= 50:
+    print("ناجح")
+else:
+    print("راسب")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا نستخدم <code class="inl">pass</code>؟</p><details class="ans"><summary>الإجابة</summary><p>لأن كتلة if لا يجوز أن تكون فارغة، فنضع pass مؤقتًا حتى نكتب الكود لاحقًا.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>ما الفرق بين <code class="inl">if x &gt; 5 and x &lt; 10</code> و<code class="inl">if x &gt; 5 or x &lt; 10</code>؟</p><details class="ans"><summary>الإجابة</summary><p>الأول يحتاج الشرطين معًا (بين 5 و10)، والثاني يكفيه أحدهما، وهو صواب لأي عدد تقريبًا.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-dictionaries.html"><span class="k">الدرس السابق</span><span class="t">القواميس</span></a><a class="next" href="py-match.html"><span class="k">الدرس التالي</span><span class="t">مطابقة الأنماط</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-if-else">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

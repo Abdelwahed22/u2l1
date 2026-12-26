@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مطابقة الأنماط — بايثون · Pixtor edu</title>
+<meta name="description" content="جملة match في بايثون: مطابقة قيمة بعدة أنماط، والنمط الافتراضي، وأكثر من نمط، وشرط إضافي.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١٨</p><h1>مطابقة الأنماط</h1>
+<p class="lead">جملة match تختار أحد المسارات بمقارنة قيمة بأنماط. هي بديل أنظف من سلسلة if/elif طويلة عندما تفحص قيمة واحدة. في هذا الدرس تتعلم صيغتها وحالاتها.</p></div>
+<section class="py-topic" id="t1" data-title="١. الصيغة">
+<h2>١. الصيغة</h2>
+<p>تكتب <code class="inl">match</code> ثم القيمة، وتحتها <code class="inl">case</code> لكل نمط، وكل كتلة تُزاح:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 1">command = "start"
+
+match command:
+    case "start":
+        print("بدء")
+    case "stop":
+        print("إيقاف")
+    case _:
+        print("أمر غير معروف")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>الشرطة السفلية <code class="inl">_</code> نمط افتراضي يطابق أي قيمة، مثل <code class="inl">else</code>.</p>
+</section>
+<section class="py-topic" id="t2" data-title="٢. أكثر من نمط">
+<h2>٢. أكثر من نمط</h2>
+<p>استخدم <code class="inl">|</code> لمطابقة عدة قيم في حالة واحدة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 2">day = "الجمعة"
+
+match day:
+    case "الجمعة" | "السبت":
+        print("إجازة")
+    case _:
+        print("يوم عمل")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. شرط إضافي">
+<h2>٣. شرط إضافي</h2>
+<p>يمكن إضافة <code class="inl">if</code> بعد النمط لفحص شرط إضافي:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 3">grade = 85
+
+match grade:
+    case g if g &gt;= 90:
+        print("ممتاز")
+    case g if g &gt;= 70:
+        print("جيد")
+    case _:
+        print("محتاج تحسين")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. مطابقة الأنواع">
+<h2>٤. مطابقة الأنواع</h2>
+<p>يمكن مطابقة نوع القيمة بدل قيمتها:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 4">value = 42
+
+match value:
+    case int():
+        print("عدد صحيح")
+    case str():
+        print("نص")
+    case _:
+        print("نوع آخر")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. متى تستخدمها؟">
+<h2>٥. متى تستخدمها؟</h2>
+<ul><li>عندما تفحص قيمة واحدة مقابل قائمة ثابتة من الاحتمالات.</li><li>في القوائم الاختيارية وأوامر الألعاب والرسائل.</li><li>عندما تحتاج فحص النوع أو الشكل، لا مجرد المساواة.</li></ul>
+<div class="note"><b>انتبه:</b> <code class="inl">match</code> متاحة من بايثون ٣.١٠، وهي متوفرة في محرر الموقع. ولو كان الإصدار أقدم فاستخدم if/elif.</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li><code class="inl">match</code> ثم <code class="inl">case</code> لكل نمط، و<code class="inl">_</code> للافتراضي.</li><li><code class="inl">|</code> لمطابقة عدة قيم، و<code class="inl">if</code> لشرط إضافي.</li><li>تختصر سلاسل if/elif الطويلة وتوضح النية.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="الشرطة السفلية تطابق أي قيمة، فهي مثل else."><p class="q-t">١. ما وظيفة <code class="inl">case _:</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">مطابقة الشرطة السفلية فقط</code></button><button class="opt" type="button"><code class="inl">الحالة الافتراضية</code></button><button class="opt" type="button"><code class="inl">إيقاف المطابقة</code></button><button class="opt" type="button"><code class="inl">خطأ في الصيغة</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="الرمز | يعني «أو» في الأنماط."><p class="q-t">٢. كيف تطابق قيمتين في حالة واحدة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">case "أ", "ب"</code></button><button class="opt" type="button"><code class="inl">case "أ" | "ب"</code></button><button class="opt" type="button"><code class="inl">case "أ" and "ب"</code></button><button class="opt" type="button"><code class="inl">case ["أ", "ب"]</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="يتوقف عند أول نمط يطابق."><p class="q-t">٣. كم حالة تُنفَّذ في match؟</p><div class="opts"><button class="opt" type="button"><code class="inl">كل الحالات المطابقة</code></button><button class="opt" type="button"><code class="inl">حالة واحدة فقط</code></button><button class="opt" type="button"><code class="inl">حالتان</code></button><button class="opt" type="button"><code class="inl">لا شيء</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>متى تفضّل match على if/elif؟</p><details class="ans"><summary>الإجابة</summary><p>عندما تفحص قيمة واحدة مقابل عدة احتمالات ثابتة، فيكون الكود أقصر وأوضح من سلسلة شروط.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اكتب match على متغير <code class="inl">color</code> يطبع اسمًا بالعربية لكل لون، وافتراضيًا «لون غير معروف».</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">color = "red"
+# اكتب match</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>ثلاث حالات ولون افتراضي.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="حل التمرين 5">color = "red"
+match color:
+    case "red":
+        print("أحمر")
+    case "green":
+        print("أخضر")
+    case _:
+        print("لون غير معروف")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>هل يمكن استخدام match بدون الحالة الافتراضية؟</p><details class="ans"><summary>الإجابة</summary><p>نعم، لكن لو لم يطابق أي نمط فلن يُنفَّذ شيء، وقد يكون ذلك مقصودًا أو خطأً حسب الحالة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-if-else.html"><span class="k">الدرس السابق</span><span class="t">الشروط</span></a><a class="next" href="py-while.html"><span class="k">الدرس التالي</span><span class="t">حلقة while</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-match">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

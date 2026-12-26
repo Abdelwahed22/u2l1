@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حلقة while — بايثون · Pixtor edu</title>
+<meta name="description" content="حلقة while في بايثون: التكرار بشرط، وbreak وcontinue، والحلقة اللانهائية، وwhile مع else.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١٩</p><h1>حلقة while</h1>
+<p class="lead">حلقة while تكرر كتلة من الكود ما دام الشرط صوابًا. تُستخدم عندما لا تعرف عدد التكرارات مسبقًا. في هذا الدرس تتعلم كيف تكتبها وتوقفها وتتجنب الحلقة اللانهائية.</p></div>
+<section class="py-topic" id="t1" data-title="١. الشكل الأساسي">
+<h2>١. الشكل الأساسي</h2>
+<p>الشرط يُفحص قبل كل دورة، ولو كان خطأً من البداية لا تُنفَّذ الحلقة إطلاقًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 1">i = 1
+while i &lt;= 5:
+    print(i)
+    i += 1
+print("انتهت الحلقة")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>مهم:</b> لا تنسَ تغيير المتغير داخل الحلقة (<code class="inl">i += 1</code>)، وإلا بقي الشرط صوابًا إلى الأبد وحدثت حلقة لانهائية.</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. break">
+<h2>٢. break</h2>
+<p><code class="inl">break</code> تخرج من الحلقة فورًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 2">i = 1
+while True:
+    print(i)
+    if i == 3:
+        break
+    i += 1
+print("خرجنا")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. continue">
+<h2>٣. continue</h2>
+<p><code class="inl">continue</code> تتخطى بقية الدورة وتنتقل إلى التالية:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 3">i = 0
+while i &lt; 6:
+    i += 1
+    if i == 3:
+        continue
+    print(i)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. else مع while">
+<h2>٤. else مع while</h2>
+<p>يمكن إضافة <code class="inl">else</code> وتُنفَّذ عندما تنتهي الحلقة بدون <code class="inl">break</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 4">i = 1
+while i &lt;= 3:
+    print(i)
+    i += 1
+else:
+    print("انتهت طبيعيًا")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 5">i = 1
+while i &lt;= 3:
+    print(i)
+    if i == 2:
+        break
+    i += 1
+else:
+    print("لن تُطبع")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. جمع مدخلات حتى شرط">
+<h2>٥. جمع مدخلات حتى شرط</h2>
+<p>مثال عملي: نجمع أرقامًا حتى نصل إلى حد معين:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 6">total = 0
+n = 1
+while total &lt; 20:
+    total += n
+    n += 1
+print("المجموع", total, "بعد", n - 1, "أرقام")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. while أو for؟">
+<h2>٦. while أو for؟</h2>
+<div class="tw"><table><thead><tr><th>الحالة</th><th>الأفضل</th></tr></thead><tbody><tr><td>عدد التكرارات معروف</td><td class="mono">for</td></tr><tr><td>التكرار حتى يتحقق شرط</td><td class="mono">while</td></tr><tr><td>المرور على قائمة أو نص</td><td class="mono">for</td></tr><tr><td>انتظار حالة تتغير</td><td class="mono">while</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الخلاصة">
+<h2>٧. الخلاصة</h2>
+<ul><li><code class="inl">while</code> تكرر ما دام الشرط صوابًا.</li><li>غيّر المتغير داخل الحلقة لتتوقف.</li><li><code class="inl">break</code> خروج فوري، و<code class="inl">continue</code> تخطي دورة.</li><li><code class="inl">else</code> تُنفَّذ لو انتهت الحلقة بدون break.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="0" data-why="لو بقي الشرط صوابًا دائمًا لن تتوقف الحلقة."><p class="q-t">١. ما سبب الحلقة اللانهائية؟</p><div class="opts"><button class="opt" type="button"><code class="inl">نسيان تحديث المتغير الذي يعتمد عليه الشرط</code></button><button class="opt" type="button"><code class="inl">استخدام while بدل for</code></button><button class="opt" type="button"><code class="inl">وجود print داخل الحلقة</code></button><button class="opt" type="button"><code class="inl">الشرط الطويل</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="break تخرج من الحلقة كاملة، وcontinue تتخطى دورة واحدة."><p class="q-t">٢. ما الذي يفعله <code class="inl">break</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">يتخطى دورة واحدة</code></button><button class="opt" type="button"><code class="inl">يخرج من الحلقة</code></button><button class="opt" type="button"><code class="inl">يعيد تشغيلها</code></button><button class="opt" type="button"><code class="inl">يوقف البرنامج</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="القيم 0 و1 و2، ثم يصبح 3 فيفشل الشرط."><p class="q-t">٣. كم مرة تُطبع «مرحبا» في <code class="inl">i=0; while i&lt;3: print("مرحبا"); i+=1</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">2</code></button><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">4</code></button><button class="opt" type="button"><code class="inl">لا نهائي</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اطبع الأعداد من ١ إلى ٥ بحلقة while.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">i = 1
+# اكتب الحلقة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>لا تنسَ i += 1.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">i = 1
+while i &lt;= 5:
+    print(i)
+    i += 1</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اجمع الأعداد من ١ إلى ١٠ بحلقة while واطبع المجموع.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 5">total = 0
+i = 1
+# اكتب الحلقة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف i إلى total في كل دورة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="حل التمرين 5">total = 0
+i = 1
+while i &lt;= 10:
+    total += i
+    i += 1
+print(total)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>متى تختار while بدل for؟</p><details class="ans"><summary>الإجابة</summary><p>عندما لا تعرف عدد التكرارات مسبقًا وتكرر حتى يتحقق شرط، مثل الانتظار أو القراءة حتى نهاية البيانات.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين break وcontinue؟</p><details class="ans"><summary>الإجابة</summary><p>break تخرج من الحلقة نهائيًا، وcontinue تتخطى بقية الدورة الحالية وتكمل بالدورة التالية.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-match.html"><span class="k">الدرس السابق</span><span class="t">مطابقة الأنماط</span></a><a class="next" href="py-for.html"><span class="k">الدرس التالي</span><span class="t">حلقة for</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-while">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

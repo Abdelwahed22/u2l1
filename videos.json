@@ -172,6 +172,38 @@
     "py-dictionaries": {
       "youtube": "",
       "title": ""
+    },
+    "py-if-else": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-match": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-while": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-for": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-functions": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-lambda": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-arrays": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-classes": {
+      "youtube": "",
+      "title": ""
     }
   }
 }

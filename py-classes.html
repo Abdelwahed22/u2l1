@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأصناف والكائنات — بايثون · Pixtor edu</title>
+<meta name="description" content="الأصناف في بايثون: تعريف الصنف و__init__ والخصائص والدوال والأصناف والكائنات.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٢٤</p><h1>الأصناف والكائنات</h1>
+<p class="lead">الصنف قالب تصنع منه كائنات، ولكل كائن خصائصه ودواله. هو أساس البرمجة الكائنية التي تنظم البرامج الكبيرة. في هذا الدرس تعرّف صنفك الأول وتنشئ منه كائنات.</p></div>
+<section class="py-topic" id="t1" data-title="١. الصنف والكائن">
+<h2>١. الصنف والكائن</h2>
+<p>الصنف مثل القالب، والكائن نسخة منه لها بياناتها الخاصة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 1">class Student:
+    name = "أحمد"
+    age = 20
+
+s1 = Student()
+print(s1.name)
+print(s1.age)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. __init__">
+<h2>٢. __init__</h2>
+<p><code class="inl">__init__</code> دالة تُنفَّذ تلقائيًا عند إنشاء الكائن، وتُستخدم لتعيين قيمه. و<code class="inl">self</code> تشير إلى الكائن نفسه:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 2">class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+s1 = Student("أحمد", 20)
+s2 = Student("سارة", 21)
+print(s1.name, s1.age)
+print(s2.name, s2.age)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>مهم:</b> <code class="inl">self</code> ليست كلمة محجوزة لكنها العُرف، ويجب أن تكون أول معامل في كل دالة داخل الصنف. ولا تمررها عند الاستدعاء، فبايثون تفعل ذلك تلقائيًا.</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. دوال الصنف">
+<h2>٣. دوال الصنف</h2>
+<p>أي دالة داخل الصنف تصبح طريقة تُستدعى من الكائن:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="14" aria-label="كود المثال 3">class Student:
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    def greet(self):
+        return f"أهلا {self.name}"
+
+    def is_adult(self):
+        return self.age &gt;= 18
+
+s = Student("أحمد", 20)
+print(s.greet())
+print(s.is_adult())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. تعديل الخصائص">
+<h2>٤. تعديل الخصائص</h2>
+<p>تعدّل خاصية الكائن مباشرة، وكل كائن مستقل عن الآخر:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="15" aria-label="كود المثال 4">class Counter:
+    def __init__(self):
+        self.value = 0
+
+    def bump(self):
+        self.value += 1
+
+c1 = Counter()
+c2 = Counter()
+c1.bump()
+c1.bump()
+print(c1.value)
+print(c2.value)
+c1.value = 10
+print(c1.value)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. __str__">
+<h2>٥. __str__</h2>
+<p>دالة خاصة تحدد كيف يظهر الكائن عند طباعته:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 5">class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+p = Point(3, 7)
+print(p)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. خاصية على مستوى الصنف">
+<h2>٦. خاصية على مستوى الصنف</h2>
+<p>الخاصية المعرَّفة داخل الصنف وخارج <code class="inl">__init__</code> تشترك فيها كل الكائنات، إلا إذا عدّلها كائن:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 6">class Student:
+    school = "مدرسة النور"
+
+    def __init__(self, name):
+        self.name = name
+
+a = Student("أحمد")
+b = Student("سارة")
+print(a.school, b.school)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. حذف خاصية">
+<h2>٧. حذف خاصية</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 7">class Student:
+    def __init__(self, name):
+        self.name = name
+
+s = Student("أحمد")
+print(s.name)
+del s.name
+# print(s.name)  خطأ: AttributeError</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الخلاصة">
+<h2>٨. الخلاصة</h2>
+<ul><li>الصنف قالب، والكائن نسخة منه.</li><li><code class="inl">__init__</code> تُنفَّذ عند الإنشاء وتضع الخصائص.</li><li><code class="inl">self</code> تشير إلى الكائن الحالي.</li><li>دوال الصنف تصل إلى خصائصه عبر <code class="inl">self</code>.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="تُستدعى تلقائيًا عند إنشاء الكائن لتهيئته."><p class="q-t">١. متى تُنفَّذ <code class="inl">__init__</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">عند تعريف الصنف</code></button><button class="opt" type="button"><code class="inl">عند إنشاء كائن</code></button><button class="opt" type="button"><code class="inl">عند طباعة الكائن</code></button><button class="opt" type="button"><code class="inl">لا تُنفَّذ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="self تصل إلى خصائص ودوال الكائن الذي استُدعيت منه."><p class="q-t">٢. ما وظيفة <code class="inl">self</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">تشير إلى الصنف</code></button><button class="opt" type="button"><code class="inl">تشير إلى الكائن الحالي</code></button><button class="opt" type="button"><code class="inl">اسم بديل للدالة</code></button><button class="opt" type="button"><code class="inl">متغير عام</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="استدعاء الصنف ينشئ كائنًا جديدًا منه."><p class="q-t">٣. ما ناتج <code class="inl">class A: pass</code> ثم <code class="inl">A()</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">كائن جديد من الصنف A</code></button><button class="opt" type="button"><code class="inl">None</code></button><button class="opt" type="button"><code class="inl">اسم الصنف</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>أنشئ صنف <code class="inl">Car</code> له لون وسرعة، ودالة تطبع «اللون يسير بسرعة»</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 4">class Car:
+    def __init__(self, color, speed):
+        # أكمل
+        pass</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>خزّن القيم في self ثم اكتب دالة تطبعها.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="حل التمرين 4">class Car:
+    def __init__(self, color, speed):
+        self.color = color
+        self.speed = speed
+
+    def show(self):
+        print(self.color, "يسير بسرعة", self.speed)
+
+c = Car("أحمر", 120)
+c.show()</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أنشئ صنف <code class="inl">Rectangle</code> له عرض وطول، ودالة ترجع المساحة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 5">class Rectangle:
+    def __init__(self, w, h):
+        pass</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>المساحة = العرض × الطول.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="حل التمرين 5">class Rectangle:
+    def __init__(self, w, h):
+        self.w = w
+        self.h = h
+
+    def area(self):
+        return self.w * self.h
+
+r = Rectangle(3, 4)
+print(r.area())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما الفرق بين الصنف والكائن؟</p><details class="ans"><summary>الإجابة</summary><p>الصنف هو القالب الذي يحدد الخصائص والدوال، والكائن نسخة منفذة منه لها قيمها الخاصة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا لا نمرر <code class="inl">self</code> عند استدعاء الدالة من الكائن؟</p><details class="ans"><summary>الإجابة</summary><p>لأن بايثون تمرر الكائن تلقائيًا كأول معامل، فتمريرها مرة أخرى يسبب خطأ في عدد المعاملات.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-arrays.html"><span class="k">الدرس السابق</span><span class="t">المصفوفات</span></a><a class="next" href="lab-python.html"><span class="k">انتهت الدروس</span><span class="t">فهرس دروس بايثون</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-classes">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

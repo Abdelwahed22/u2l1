@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المصفوفات — بايثون · Pixtor edu</title>
+<meta name="description" content="المصفوفات في بايثون: القوائم كمصفوفات، والوصول بالفهرس، والمصفوفات المتعددة، ووحدة array.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٢٣</p><h1>المصفوفات</h1>
+<p class="lead">بايثون لا تحتوي مصفوفة في اللغة نفسها، لكن القائمة تقوم بدورها: مجموعة قيم مرتبة يمكن الوصول لكل واحدة بفهرس. في هذا الدرس تتعامل مع القوائم كمصفوفات، ومع المصفوفات المتعددة، وتتعرف على وحدة array.</p></div>
+<section class="py-topic" id="t1" data-title="١. القائمة هي المصفوفة">
+<h2>١. القائمة هي المصفوفة</h2>
+<p>كل ما تحتاجه للعمل بمصفوفة موجود في القائمة: فهرس وطول وحلقة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">numbers = [10, 20, 30, 40]
+print(numbers[0])
+print(numbers[2])
+print(len(numbers))
+numbers[1] = 25
+print(numbers)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. المرور والحساب">
+<h2>٢. المرور والحساب</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 2">numbers = [10, 20, 30, 40]
+total = 0
+for n in numbers:
+    total += n
+print("المجموع", total)
+print("المتوسط", total / len(numbers))
+print("الأكبر", max(numbers))
+print("الأصغر", min(numbers))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. الإضافة والحذف">
+<h2>٣. الإضافة والحذف</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 3">a = [1, 2, 3]
+a.append(4)        # في النهاية
+a.insert(0, 0)     # في البداية
+a.remove(2)        # بالقيمة
+last = a.pop()     # حذف وإرجاع الأخير
+print(a)
+print(last)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. مصفوفة متعددة الأبعاد">
+<h2>٤. مصفوفة متعددة الأبعاد</h2>
+<p>قائمة داخل قائمة تصنع جدولًا، وتصل إلى الخلية بفهرسين:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="11" aria-label="كود المثال 4">grid = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+print(grid[0])
+print(grid[1][2])
+print(grid[2][0])
+
+grid[1][2] = 60
+print(grid[1])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>وللمرور على كل خلية تحتاج حلقتين:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 5">grid = [[1, 2], [3, 4]]
+for row in grid:
+    for cell in row:
+        print(cell, end=" ")
+    print()</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. التقطيع">
+<h2>٥. التقطيع</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 6">a = [0, 1, 2, 3, 4, 5]
+print(a[1:4])
+print(a[:3])
+print(a[-2:])
+print(a[::2])
+print(a[::-1])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. وحدة array">
+<h2>٦. وحدة array</h2>
+<p>لو أردت مصفوفة أرقام فقط بحجم أصغر في الذاكرة، استخدم وحدة array مع تحديد النوع:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 7">import array
+
+nums = array.array("i", [1, 2, 3, 4])
+print(nums)
+print(nums[0])
+nums.append(5)
+print(len(nums))
+print(type(nums))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>متى؟</b> للمبتدئين القائمة تكفي في كل الحالات. array تفيد في البيانات الرقمية الكبيرة جدًا أو عند التعامل مع ملفات ثنائية، وnumpy هو الخيار الأشهر لتحليل البيانات.</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الخلاصة">
+<h2>٧. الخلاصة</h2>
+<ul><li>القائمة تقوم بدور المصفوفة في بايثون.</li><li>الفهرس يبدأ من صفر، والتقطيع يأخذ جزءًا.</li><li>القائمة داخل قائمة تعطي مصفوفة متعددة.</li><li>array للأرقام فقط وبذاكرة أقل.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="الفهرس 1 هو العنصر الثاني."><p class="q-t">١. ما ناتج <code class="inl">[5, 6, 7][1]</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">5</code></button><button class="opt" type="button"><code class="inl">6</code></button><button class="opt" type="button"><code class="inl">7</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="العد يبدأ من صفر، فالصف الثاني فهرسه 1 والعمود الثالث فهرسه 2."><p class="q-t">٢. كيف تصل إلى العنصر في الصف الثاني والعمود الثالث؟</p><div class="opts"><button class="opt" type="button"><code class="inl">grid[2][3]</code></button><button class="opt" type="button"><code class="inl">grid[1][2]</code></button><button class="opt" type="button"><code class="inl">grid[3][2]</code></button><button class="opt" type="button"><code class="inl">grid[2, 3]</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="وحدة array تخزّن الأرقام بنوع محدد وبذاكرة أقل من القائمة."><p class="q-t">٣. أي وحدة توفر مصفوفة أرقام بحجم أصغر؟</p><div class="opts"><button class="opt" type="button"><code class="inl">math</code></button><button class="opt" type="button"><code class="inl">array</code></button><button class="opt" type="button"><code class="inl">random</code></button><button class="opt" type="button"><code class="inl">json</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>لديك مصفوفة أرقام. اطبع مجموعها ومتوسطها.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">a = [4, 8, 15, 16, 23, 42]
+# اطبع المجموع ثم المتوسط</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم sum و len.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 4">a = [4, 8, 15, 16, 23, 42]
+print(sum(a))
+print(sum(a) / len(a))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أنشئ مصفوفة ٢×٢ واطبع كل خلية في سطر.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">grid = [[1, 2], [3, 4]]
+# اطبع الخلايا</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>حلقتان متداخلتان.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">grid = [[1, 2], [3, 4]]
+for row in grid:
+    for cell in row:
+        print(cell)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما الفرق بين القائمة ووحدة array؟</p><details class="ans"><summary>الإجابة</summary><p>القائمة تقبل أي أنواع وتنمو بحرية، وarray تحفظ نوعًا واحدًا (أرقامًا غالبًا) بذاكرة أقل وأداء أفضل للبيانات الكبيرة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>كيف تطبع مصفوفة ٣×٣ كجدول؟</p><details class="ans"><summary>الإجابة</summary><p>بحلقة على الصفوف ثم حلقة على خلايا كل صف، وطباعة سطر جديد بعد كل صف.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-lambda.html"><span class="k">الدرس السابق</span><span class="t">دوال لامبدا</span></a><a class="next" href="py-classes.html"><span class="k">الدرس التالي</span><span class="t">الأصناف والكائنات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-arrays">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>
