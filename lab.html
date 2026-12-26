@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>العملي · بايثون وHTML وCSS وJavaScript — Pixtor edu</title>
+<meta name="description" content="قسم العملي في Pixtor edu: دروس عملية في بايثون وHTML وCSS وJavaScript، كل درس بشرحه وبفيديو. المحتوى بيتضاف هنا أول ما يجهز.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{
+  --bg:#EEF3F5; --surface:#FFFFFF; --surface2:#E3EBEE; --fg:#10242C; --muted:#4D646E; --line:#C9D7DC;
+  --accent:#0B7A85; --accent-ink:#FFFFFF; --accent-soft:#D3EEF0;
+  --good:#17814F; --good-soft:#D8F0E3; --bad:#B8312A; --bad-soft:#F8DDDA;
+  --f-display:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1A20; --surface:#132830; --surface2:#1A343E; --fg:#E3EFF2; --muted:#9DB6BE; --line:#27434D;
+    --accent:#3FC1CC; --accent-ink:#05262B; --accent-soft:#12383E;
+    --good:#4CC98A; --good-soft:#123626; --bad:#FF8A80; --bad-soft:#3E1B19;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1A20; --surface:#132830; --surface2:#1A343E; --fg:#E3EFF2; --muted:#9DB6BE; --line:#27434D;
+  --accent:#3FC1CC; --accent-ink:#05262B; --accent-soft:#12383E;
+  --good:#4CC98A; --good-soft:#123626; --bad:#FF8A80; --bad-soft:#3E1B19;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:1rem;line-height:1.75}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,h3,h4,p{margin:0}
+h1,h2{text-wrap:balance}
+img{max-width:100%}
+main.gutter{padding-block:26px 56px;display:grid;gap:20px}
+.kicker{font-family:var(--f-mono);font-size:.82rem;letter-spacing:.04em;color:var(--accent);font-weight:600;direction:ltr;text-align:right}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.65rem,3.6vw,2.7rem);line-height:1.25}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.3}
+.lead{font-size:1.08rem;color:var(--muted);max-width:68ch}
+.muted{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tag{display:inline-flex;gap:6px;align-items:center;padding:3px 12px;border-radius:999px;font-size:.84rem;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:9px 18px;border-radius:10px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:border-color .15s,background .15s,filter .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{filter:brightness(1.08)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px;min-width:0}
+.panel h3{font-family:var(--f-display);font-size:1.08rem}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Hero */
+.lab-hero{
+  display:grid;
+  gap:12px;
+  padding:clamp(20px,3vw,36px);
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:linear-gradient(135deg,var(--surface) 0%,var(--accent-soft) 100%);
+}
+.lab-hero .badge-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Lesson cards */
+.lab-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;align-items:start}
+.lesson-card{display:grid;gap:6px;align-content:start;padding:16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:inherit;text-decoration:none;transition:border-color .15s,transform .15s,background .15s}
+.lesson-card:hover{border-color:var(--accent);background:var(--surface2);transform:translateY(-2px)}
+.lesson-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lesson-badge{font-size:.76rem;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.lesson-en{font-family:var(--f-mono);font-size:.76rem;font-weight:700;color:var(--accent);direction:ltr}
+.lesson-card b{font-family:var(--f-display);font-size:1.06rem;color:var(--fg)}
+.lesson-card span.d{font-size:.9rem;color:var(--muted);line-height:1.55}
+.lesson-go{font-size:.84rem;font-weight:700;color:var(--accent);margin-top:2px}
+.soon-card{border-style:dashed;background:transparent}
+.soon-card .lesson-go{color:var(--muted)}
+
+.site-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site-top" id="site-top">
+  <div class="site-nav-mount"></div>
+</header>
+<script src="nav.js?v=8"></script>
+
+<main class="gutter">
+
+  <section class="lab-hero" aria-label="العملي">
+    <p class="kicker">Practice · العملي</p>
+    <h1>العملي</h1>
+    <p class="lead">قسم لوحده للشرح العملي: بايثون وHTML وCSS وJavaScript. كل درس ليه صفحته، وجوّه الدرس تاب «الفيديو» جنب الشرح.</p>
+    <div class="badge-row">
+      <span class="tag">المحتوى قيد الإعداد</span>
+      <span class="muted">البنية جاهزة، وكل درس هيتفتح محتواه وفيديوه هنا أول ما يجهز إن شاء الله.</span>
+    </div>
+  </section>
+
+  <section aria-label="دروس العملي">
+    <div class="row" style="justify-content:space-between;align-items:flex-end;margin-bottom:14px">
+      <div>
+        <p class="kicker">Practical Lessons</p>
+        <h2>دروس العملي</h2>
+      </div>
+      <span class="muted">افتح أي درس، وهتلاقي تاب «الفيديو» جوّاه</span>
+    </div>
+
+    <div class="lab-list">
+      <a class="lesson-card" href="lab-python.html">
+        <div class="lesson-card-top"><span class="lesson-badge">الدرس ١</span><span class="lesson-en">PYTHON</span></div>
+        <b>بايثون</b>
+        <span class="d">المتغيرات، والشروط، والحلقات، والدوال.</span>
+        <span class="lesson-go">افتح الدرس ←</span>
+      </a>
+
+      <a class="lesson-card" href="lab-html.html">
+        <div class="lesson-card-top"><span class="lesson-badge">الدرس ٢</span><span class="lesson-en">HTML</span></div>
+        <b>HTML</b>
+        <span class="d">بنية صفحة الويب، والعناصر، والوسوم الدلالية.</span>
+        <span class="lesson-go">افتح الدرس ←</span>
+      </a>
+
+      <a class="lesson-card" href="lab-css.html">
+        <div class="lesson-card-top"><span class="lesson-badge">الدرس ٣</span><span class="lesson-en">CSS</span></div>
+        <b>CSS</b>
+        <span class="d">التنسيق، والتخطيط، والتصميم المتجاوب للموبايل.</span>
+        <span class="lesson-go">افتح الدرس ←</span>
+      </a>
+
+      <a class="lesson-card" href="lab-javascript.html">
+        <div class="lesson-card-top"><span class="lesson-badge">الدرس ٤</span><span class="lesson-en">JAVASCRIPT</span></div>
+        <b>JavaScript</b>
+        <span class="d">التفاعل في المتصفح، والأحداث، وتغيير الصفحة بالكود.</span>
+        <span class="lesson-go">افتح الدرس ←</span>
+      </a>
+
+      <article class="lesson-card soon-card">
+        <div class="lesson-card-top"><span class="lesson-badge">قريبًا</span><span class="lesson-en">MORE</span></div>
+        <b>دروس تانية</b>
+        <span class="d">أي مادة عملية جديدة هتتضاف هنا بنفس الطريقة.</span>
+        <span class="lesson-go">هيتضاف قريبًا</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="ملاحظة">
+    <h3>ملاحظة</h3>
+    <p class="muted">شرح المنهج النظري زي ما هو في الوحدات والدروس. العملي هنا لوحده، وبيتضاف بالتدريج.</p>
+    <div class="row"><a class="btn primary" href="index.html">رجوع للوحدات والدروس ←</a></div>
+  </section>
+
+  <footer class="site-footer">
+    <span><strong>Pixtor edu</strong> · منصة الشرح العملي والتجارب التفاعلية</span>
+    <span>إعداد وتطوير: المهندس أحمد عبدالواحد</span>
+  </footer>
+</main>
+
+</body>
+</html>
