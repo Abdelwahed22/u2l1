@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>العناوين — HTML · Pixtor edu</title>
+<meta name="description" content="عناوين h1 إلى h6، ترتيبها، وأهميتها لمحركات البحث وقارئات الشاشة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٦</p><h1>العناوين</h1>
+<p class="lead">العناوين تعطي الصفحة هيكلًا: عنوان رئيسي، ثم أقسام، ثم أقسام فرعية. المتصفح يعرضها بأحجام مختلفة، ومحرك البحث يفهم منها موضوع الصفحة.</p></div>
+<section class="py-topic" id="t1" data-title="١. ستة مستويات">
+<h2>١. ستة مستويات</h2>
+<p>من <code class="inl">&lt;h1&gt;</code> الأكبر إلى <code class="inl">&lt;h6&gt;</code> الأصغر:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">&lt;h1&gt;عنوان رئيسي&lt;/h1&gt;
+&lt;h2&gt;عنوان قسم&lt;/h2&gt;
+&lt;h3&gt;عنوان فرعي&lt;/h3&gt;
+&lt;h4&gt;مستوى رابع&lt;/h4&gt;
+&lt;h5&gt;مستوى خامس&lt;/h5&gt;
+&lt;h6&gt;مستوى سادس&lt;/h6&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الحجم والترتيب">
+<h2>٢. الحجم والترتيب</h2>
+<p>الحجم مجرد نتيجة افتراضية للتنسيق، والأهم هو <b>الترتيب المنطقي</b>. لا تتخطَّ مستوى: h2 ثم h4 بدون h3 تربك البنية:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 2">&lt;h1&gt;كتاب HTML&lt;/h1&gt;
+&lt;h2&gt;الفصل الأول&lt;/h2&gt;
+&lt;h3&gt;درس أول&lt;/h3&gt;
+&lt;h2&gt;الفصل الثاني&lt;/h2&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. عنوان واحد رئيسي">
+<h2>٣. عنوان واحد رئيسي</h2>
+<p>الأفضل أن تحتوي الصفحة على <code class="inl">&lt;h1&gt;</code> واحد يعبر عن موضوعها، ثم h2 للأقسام:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 3">&lt;h1&gt;دليل المبتدئين&lt;/h1&gt;
+&lt;h2&gt;ما ستحتاجه&lt;/h2&gt;
+&lt;p&gt;حاسب ومتصفح.&lt;/p&gt;
+&lt;h2&gt;الخطوة الأولى&lt;/h2&gt;
+&lt;p&gt;افتح محرر نصوص.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. العناوين ليست للتكبير">
+<h2>٤. العناوين ليست للتكبير</h2>
+<p>لو أردت نصًا كبيرًا فقط، استخدم CSS لا h1. العنوان عنصر دلالي يصف المحتوى:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 4">&lt;p style="font-size:26px;font-weight:bold"&gt;نص كبير بتنسيق&lt;/p&gt;
+&lt;h2&gt;عنوان حقيقي&lt;/h2&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. فايدتها">
+<h2>٥. فايدتها</h2>
+<ul><li>الزائر يمسح الصفحة بسرعة من العناوين.</li><li>محركات البحث تعرف موضوع كل قسم.</li><li>قارئات الشاشة تتنقل بين العناوين.</li></ul>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li>ستة مستويات من h1 إلى h6.</li><li>الترتيب المنطقي أهم من الحجم.</li><li>h1 واحد للصفحة غالبًا.</li><li>للتكبير استخدم CSS لا العناوين.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="h1 أكبر مستوى في العناوين."><p class="q-t">١. أي عنوان هو الأكبر افتراضيًا؟</p><div class="opts"><button class="opt" type="button"><code class="inl">h6</code></button><button class="opt" type="button"><code class="inl">h1</code></button><button class="opt" type="button"><code class="inl">h3</code></button><button class="opt" type="button"><code class="inl">h4</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="عنوان رئيسي واحد يعبر عن موضوع الصفحة."><p class="q-t">٢. كم عنوان h1 يُفضّل في الصفحة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">واحد</code></button><button class="opt" type="button"><code class="inl">ثلاثة</code></button><button class="opt" type="button"><code class="inl">بقدر الأقسام</code></button><button class="opt" type="button"><code class="inl">لا يهم</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="العناوين عناصر دلالية، والتكبير وظيفة CSS."><p class="q-t">٣. لماذا لا نستخدم h1 لتكبير نص عادي؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لأنه لا يعمل</code></button><button class="opt" type="button"><code class="inl">لأنه يفسد بنية الصفحة ودلالتها</code></button><button class="opt" type="button"><code class="inl">لأنه بطيء</code></button><button class="opt" type="button"><code class="inl">لأنه غير مدعوم</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اكتب عنوانًا رئيسيًا وقسمين كل منهما عنوان فرعي وفقرة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;h1&gt;موضوعي&lt;/h1&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم h2 ثم p لكل قسم.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="حل التمرين 4">&lt;h1&gt;موضوعي&lt;/h1&gt;
+&lt;h2&gt;القسم الأول&lt;/h2&gt;
+&lt;p&gt;نص القسم الأول.&lt;/p&gt;
+&lt;h2&gt;القسم الثاني&lt;/h2&gt;
+&lt;p&gt;نص القسم الثاني.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اكتب عنوان h2 بلون أزرق باستخدام style.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">&lt;!-- عنوان ملون --&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم h2 مع style="color:blue".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 5">&lt;h2 style="color:#1565c0"&gt;عنوان أزرق&lt;/h2&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>كيف تساعد العناوين محركات البحث؟</p><details class="ans"><summary>الإجابة</summary><p>تخبره بموضوع الصفحة وأقسامها، فيفهم المحتوى ويصنفه في نتائج البحث بشكل أدق.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما معنى الترتيب المنطقي للعناوين؟</p><details class="ans"><summary>الإجابة</summary><p>أن تتدرج من h1 إلى h2 ثم h3 بلا تخطي مستويات، فتبقى بنية الصفحة شجرة واضحة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-attributes.html"><span class="k">الدرس السابق</span><span class="t">الخصائص</span></a><a class="next" href="ht-paragraphs.html"><span class="k">الدرس التالي</span><span class="t">الفقرات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-headings">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

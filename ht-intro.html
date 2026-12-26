@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مقدمة عن HTML — HTML · Pixtor edu</title>
+<meta name="description" content="ما هي HTML، وما وظيفتها في صفحات الويب، وكيف يقرأها المتصفح، وأول صفحة تكتبها.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ١</p><h1>مقدمة عن HTML</h1>
+<p class="lead">HTML هي اللغة التي تُكتب بها صفحات الويب. كل صفحة تفتحها على الإنترنت مبنية من عناصر HTML، وهي التي تخبر المتصفح: هذا عنوان، وهذه فقرة، وهذه صورة، وهذا رابط.</p></div>
+<section class="py-topic" id="t1" data-title="١. ما هي HTML">
+<h2>١. ما هي HTML</h2>
+<p>HTML اختصار HyperText Markup Language أي لغة ترميز النص التشعبي. ليست لغة برمجة فيها شروط وحلقات، بل لغة <b>وصف</b> تحدد شكل المحتوى وتركيبه:</p>
+<ul><li>المحتوى هو النص والصورة والفيديو.</li><li>الترميز هو الوسوم التي تحدد نوع كل جزء.</li><li>المتصفح يقرأ الوسوم ويعرض النتيجة.</li></ul>
+</section>
+<section class="py-topic" id="t2" data-title="٢. أول صفحة">
+<h2>٢. أول صفحة</h2>
+<p>أي صفحة HTML تبدأ بوسم <code class="inl">&lt;html&gt;</code> وتنتهي به، وجواها رأس <code class="inl">head</code> وجسم <code class="inl">body</code>. جرّب:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 1">&lt;!doctype html&gt;
+&lt;html lang="ar"&gt;
+&lt;head&gt;
+  &lt;title&gt;أول صفحة&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;أهلا بك&lt;/h1&gt;
+  &lt;p&gt;هذه أول صفحة أكتبها.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. الوسم والكائن">
+<h2>٣. الوسم والكائن</h2>
+<p>الوسم مكتوب بين <code class="inl">&lt;</code> و<code class="inl">&gt;</code>، وأشهر وسم هو الفقرة <code class="inl">&lt;p&gt;</code>. أغلب الوسوم تُفتح ثم تُغلق بعلامة مائلة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">&lt;p&gt;هذه فقرة.&lt;/p&gt;
+&lt;p&gt;وهذه فقرة أخرى.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. هل HTML لغة برمجة">
+<h2>٤. هل HTML لغة برمجة</h2>
+<div class="tw"><table><thead><tr><th class="mono">المقارنة</th><th>HTML</th></tr></thead><tbody><tr><td class="mono">النوع</td><td>لغة ترميز</td></tr><tr><td class="mono">المتغيرات</td><td>لا يوجد</td></tr><tr><td class="mono">الحلقات والشروط</td><td>لا يوجد</td></tr><tr><td class="mono">الوظيفة</td><td>وصف بنية المحتوى</td></tr></tbody></table></div>
+<div class="note"><b>مهم:</b> HTML تصف المحتوى، وCSS تنسقه، وJavaScript تجعله يتفاعل. الثلاثة يعملون معًا في كل صفحة ويب.</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. من يكتب HTML">
+<h2>٥. من يكتب HTML</h2>
+<ul><li>مطور الويب يكتب الملفات ويحفظها بامتداد <code class="inl">.html</code>.</li><li>المتصفح يقرأ الملف ويعرضه للمستخدم.</li><li>محرر الكود في هذه الصفحة يشغّل الملف ويعرض النتيجة فورًا.</li></ul>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li>HTML لغة ترميز لوصف صفحات الويب.</li><li>الصفحة تتكون من عناصر لكل منها وسم.</li><li>المتصفح هو من يحول الوسوم إلى شكل مرئي.</li><li>لا تحتاج تثبيت شيء لتجربتها هنا.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="HyperText Markup Language أي لغة ترميز النص التشعبي."><p class="q-t">١. ماذا تعني HTML؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لغة برمجة كائنية</code></button><button class="opt" type="button"><code class="inl">لغة ترميز النص التشعبي</code></button><button class="opt" type="button"><code class="inl">قاعدة بيانات</code></button><button class="opt" type="button"><code class="inl">مكتبة تصميم</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="p اختصار paragraph أي فقرة."><p class="q-t">٢. أي وسم يمثل فقرة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">&lt;h1&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;p&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;div&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;span&gt;</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="هذه خصائص لغات البرمجة، وHTML لغة ترميز فقط."><p class="q-t">٣. هل HTML تحتوي على حلقات وشروط؟</p><div class="opts"><button class="opt" type="button"><code class="inl">نعم</code></button><button class="opt" type="button"><code class="inl">لا</code></button><button class="opt" type="button"><code class="inl">أحيانًا</code></button><button class="opt" type="button"><code class="inl">فقط في الإصدار الجديد</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اكتب صفحة فيها عنوان «مرحبا» وفقرة فيها اسمك.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;h1&gt;مرحبا&lt;/h1&gt;
+&lt;!-- أضف فقرة باسمك --&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم <p> للفقرة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 4">&lt;h1&gt;مرحبا&lt;/h1&gt;
+&lt;p&gt;اسمي أحمد.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اكتب صفحة كاملة من doctype إلى html مع head وbody.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="محرر تمرين 5">&lt;!doctype html&gt;
+&lt;html lang="ar"&gt;
+&lt;!-- أكمل --&gt;
+&lt;/html&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف head فيها title، وbody فيها عنوان.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="حل التمرين 5">&lt;!doctype html&gt;
+&lt;html lang="ar"&gt;
+&lt;head&gt;
+  &lt;title&gt;صفحتي&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;أهلا&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما الفرق بين HTML وCSS؟</p><details class="ans"><summary>الإجابة</summary><p>HTML تبني المحتوى وبنية الصفحة، وCSS تنسق شكلها من ألوان وخطوط ومسافات.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا نقول إن HTML ليست لغة برمجة؟</p><details class="ans"><summary>الإجابة</summary><p>لأنها لا تحتوي على منطق تنفيذي مثل المتغيرات والشروط والحلقات، بل تصف المحتوى فقط ليعرضه المتصفح.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="lab-html.html"><span class="k">رجوع</span><span class="t">فهرس دروس HTML</span></a><a class="next" href="ht-editors.html"><span class="k">الدرس التالي</span><span class="t">المحررات وكتابة أول صفحة</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-intro">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

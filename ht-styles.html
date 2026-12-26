@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التنسيق المباشر — HTML · Pixtor edu</title>
+<meta name="description" content="خصيصة style: تغيير اللون والخلفية والخط والحجم والمحاذاة والحدود والمسافات داخل العنصر.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٨</p><h1>التنسيق المباشر</h1>
+<p class="lead">خصيصة <code class="inl">style</code> تسمح بتنسيق عنصر واحد مباشرة بدون ملف CSS خارجي. مفيدة للتجارب السريعة، لكن في المشاريع الكبيرة يُفضّل ملف CSS.</p></div>
+<section class="py-topic" id="t1" data-title="١. اللون">
+<h2>١. اللون</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 1">&lt;p style="color:#b3261e"&gt;نص أحمر&lt;/p&gt;
+&lt;p style="color:rgb(20,120,80)"&gt;نص أخضر&lt;/p&gt;
+&lt;h2 style="color:#1565c0"&gt;عنوان أزرق&lt;/h2&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الخلفية">
+<h2>٢. الخلفية</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">&lt;p style="background-color:#eef3f5;padding:10px"&gt;فقرة بخلفية فاتحة&lt;/p&gt;
+&lt;h1 style="background-color:#0b6e5f;color:#fff;padding:12px"&gt;عنوان بخلفية غامقة&lt;/h1&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. الخط">
+<h2>٣. الخط</h2>
+<p><code class="inl">font-family</code> نوع الخط، و<code class="inl">font-size</code> الحجم:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 3">&lt;p style="font-family:Tahoma,sans-serif;font-size:20px"&gt;نص بخط وحجم مخصصين&lt;/p&gt;
+&lt;p style="font-size:12px"&gt;نص صغير&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. المحاذاة">
+<h2>٤. المحاذاة</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 4">&lt;p style="text-align:center"&gt;في الوسط&lt;/p&gt;
+&lt;p style="text-align:left"&gt;إلى اليسار&lt;/p&gt;
+&lt;p style="text-align:right"&gt;إلى اليمين&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الحدود والمسافات">
+<h2>٥. الحدود والمسافات</h2>
+<div class="tw"><table><thead><tr><th class="mono">الخاصية</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">border</td><td>إطار حول العنصر</td></tr><tr><td class="mono">padding</td><td>مسافة داخلية</td></tr><tr><td class="mono">margin</td><td>مسافة خارجية</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 5">&lt;p style="border:2px solid #0b6e5f;padding:12px;margin:16px 0"&gt;فقرة بإطار وحشو&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. أكثر من خاصية">
+<h2>٦. أكثر من خاصية</h2>
+<p>تضع أكثر من خاصية في نفس style بفاصلة منقوطة بينها:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 6">&lt;div style="background:#10242C;color:#E3EFF2;padding:16px;border-radius:12px"&gt;
+  &lt;h2 style="color:#7fd1c1;margin:0 0 8px"&gt;بطاقة&lt;/h2&gt;
+  &lt;p style="margin:0"&gt;نص داخل بطاقة منسقة.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<div class="tip"><b>نصيحة:</b> التنسيق المباشر للتجربة فقط. لما يتكرر نفس الشكل في أكثر من عنصر، انقله إلى ملف CSS.</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الخلاصة">
+<h2>٧. الخلاصة</h2>
+<ul><li><code class="inl">style</code> تنسيق داخل العنصر نفسه.</li><li><code class="inl">color</code> للنص و<code class="inl">background-color</code> للخلفية.</li><li><code class="inl">padding</code> داخلي و<code class="inl">margin</code> خارجي.</li><li>أكثر من خاصية تفصل بينها بفاصلة منقوطة.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="color خاصة بلون النص."><p class="q-t">١. أي خاصية تغير لون النص؟</p><div class="opts"><button class="opt" type="button"><code class="inl">background-color</code></button><button class="opt" type="button"><code class="inl">color</code></button><button class="opt" type="button"><code class="inl">font</code></button><button class="opt" type="button"><code class="inl">border</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="padding مسافة داخل الإطار، وmargin خارجه."><p class="q-t">٢. ما الفرق بين padding وmargin؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لا فرق</code></button><button class="opt" type="button"><code class="inl">padding داخلي وmargin خارجي</code></button><button class="opt" type="button"><code class="inl">padding خارجي وmargin داخلي</code></button><button class="opt" type="button"><code class="inl">كلاهما للحدود</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="الفاصلة المنقوطة تفصل التعريفات."><p class="q-t">٣. كيف تفصل بين خاصيتين في style؟</p><div class="opts"><button class="opt" type="button"><code class="inl">بفاصلة عادية</code></button><button class="opt" type="button"><code class="inl">بفاصلة منقوطة</code></button><button class="opt" type="button"><code class="inl">بنقطة</code></button><button class="opt" type="button"><code class="inl">بمسافة فقط</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اجعل فقرة بلون أبيض وخلفية زرقاء وحشو 12px.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;p style=""&gt;نص منسق&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>اكتب color وbackground وpadding داخل style.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 4">&lt;p style="color:#fff;background:#1565c0;padding:12px"&gt;نص منسق&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اجعل عنوان h1 في وسط الصفحة بخط 32px.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">&lt;h1 style=""&gt;عنوان&lt;/h1&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم text-align وfont-size.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 5">&lt;h1 style="text-align:center;font-size:32px"&gt;عنوان&lt;/h1&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>متى نستخدم style المباشر ومتى نستخدم CSS خارجي؟</p><details class="ans"><summary>الإجابة</summary><p>المباشر للتجربة السريعة أو عنصر واحد، والخارجي عندما يتكرر التنسيق في عدة صفحات ليكون التعديل من مكان واحد.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا نفضل CSS على التنسيق المباشر في المشاريع؟</p><details class="ans"><summary>الإجابة</summary><p>لأنه يفصل المحتوى عن الشكل، ويقلل التكرار، ويسهل تعديل كل الصفحات من ملف واحد.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-paragraphs.html"><span class="k">الدرس السابق</span><span class="t">الفقرات</span></a><a class="next" href="lab-html.html"><span class="k">انتهت الدروس</span><span class="t">فهرس دروس HTML</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-styles">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>
