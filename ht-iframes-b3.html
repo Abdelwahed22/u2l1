@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الإطارات — HTML · Pixtor edu</title>
+<meta name="description" content="iframe: تضمين صفحة داخل صفحة، وخصائص العرض والارتفاع والحدود والأمان.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٢٣</p><h1>الإطارات</h1>
+<p class="lead"><code class="inl">&lt;iframe&gt;</code> نافذة تعرض صفحة أخرى داخل صفحتك: فيديو يوتيوب، خريطة، أو نموذج من موقع آخر.</p></div>
+<section class="py-topic" id="t1" data-title="١. إطار بسيط">
+<h2>١. إطار بسيط</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 1">&lt;iframe src="https://example.com" width="100%" height="220" title="مثال"&gt;&lt;/iframe&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. العرض والارتفاع">
+<h2>٢. العرض والارتفاع</h2>
+<p>العرض والارتفاع بالبكسل أو بالنسبة المئوية. <code class="inl">100%</code> تجعل الإطار متجاوبًا مع الحاوية:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">&lt;iframe src="https://example.com" style="width:100%;height:200px;border:1px solid #99a;border-radius:10px" title="إطار"&gt;&lt;/iframe&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. بلا حدود">
+<h2>٣. بلا حدود</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 3">&lt;iframe src="https://example.com" style="width:100%;height:180px;border:0" title="إطار بلا حدود"&gt;&lt;/iframe&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الأمان والخصوصية">
+<h2>٤. الأمان والخصوصية</h2>
+<ul><li><code class="inl">sandbox</code> تقيد ما يمكن للصفحة المضمنة فعله.</li><li><code class="inl">loading="lazy"</code> تؤجل تحميل الإطار حتى يقترب من الظهور.</li><li><code class="inl">title</code> ضروري لقارئ الشاشة.</li><li>لا تضمّن صفحات لا تثق بها.</li></ul>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 4">&lt;iframe src="https://example.com" loading="lazy" sandbox="allow-scripts" title="إطار مقيد" style="width:100%;height:180px;border:0"&gt;&lt;/iframe&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الخلاصة">
+<h2>٥. الخلاصة</h2>
+<ul><li><code class="inl">iframe</code> تضمّن صفحة داخل صفحة.</li><li><code class="inl">src</code> مصدر الصفحة.</li><li><code class="inl">loading="lazy"</code> لتحسين السرعة.</li><li><code class="inl">sandbox</code> و<code class="inl">title</code> للأمان والوصول.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="iframe تعرض صفحة داخل إطار."><p class="q-t">١. ما وظيفة iframe؟</p><div class="opts"><button class="opt" type="button"><code class="inl">إضافة صورة</code></button><button class="opt" type="button"><code class="inl">تضمين صفحة داخل صفحة</code></button><button class="opt" type="button"><code class="inl">إنشاء جدول</code></button><button class="opt" type="button"><code class="inl">تعريف نموذج</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="src تحدد مصدر الإطار."><p class="q-t">٢. أي خصيصة تحدد مصدر الصفحة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">href</code></button><button class="opt" type="button"><code class="inl">src</code></button><button class="opt" type="button"><code class="inl">url</code></button><button class="opt" type="button"><code class="inl">link</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="تؤجل التحميل لتسريع الصفحة."><p class="q-t">٣. ما فايدة loading="lazy"؟</p><div class="opts"><button class="opt" type="button"><code class="inl">تحميل أسرع للصفحة</code></button><button class="opt" type="button"><code class="inl">تأجيل تحميل الإطار حتى يظهر</code></button><button class="opt" type="button"><code class="inl">إخفاء الإطار</code></button><button class="opt" type="button"><code class="inl">تكبير الإطار</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>أضف إطارًا بعرض كامل وارتفاع 200 بلا حدود.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;!-- أضف الإطار --&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم iframe مع style.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 4">&lt;iframe src="https://example.com" title="إطار" style="width:100%;height:200px;border:0"&gt;&lt;/iframe&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أضف إطارًا بعنوان مناسب وتحميل مؤجل.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">&lt;!-- أضف الإطار --&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف title وloading="lazy".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 5">&lt;iframe src="https://example.com" title="مثال مضمن" loading="lazy" style="width:100%;height:180px;border:0"&gt;&lt;/iframe&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا نضع title للإطار؟</p><details class="ans"><summary>الإجابة</summary><p>لأن قارئ الشاشة يعلن عنوان الإطار للمستخدم، فيعرف ما يحتويه قبل التنقل إليه.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما خطر تضمين صفحة غير موثوقة؟</p><details class="ans"><summary>الإجابة</summary><p>قد تعرض محتوى مضللًا أو تحاول خداع المستخدم، ولهذا نستخدم sandbox ولا نضمّن إلا مصادر معروفة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-id.html"><span class="k">الدرس السابق</span><span class="t">المعرفات</span></a><a class="next" href="ht-javascript.html"><span class="k">الدرس التالي</span><span class="t">JavaScript داخل HTML</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-iframes">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

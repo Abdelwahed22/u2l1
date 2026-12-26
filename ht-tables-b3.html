@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الجداول — HTML · Pixtor edu</title>
+<meta name="description" content="الجداول في HTML: table وtr وth وtd، والرؤوس، ودمج الخلايا، والحدود والتنسيق.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ١٧</p><h1>الجداول</h1>
+<p class="lead">الجدول يعرض بيانات في صفوف وأعمدة: درجات، أسعار، مواعيد. أساسه ثلاثة وسوم: table للجدول، tr للصف، td للخلية.</p></div>
+<section class="py-topic" id="t1" data-title="١. جدول بسيط">
+<h2>١. جدول بسيط</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="14" aria-label="كود المثال 1">&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;الاسم&lt;/th&gt;
+    &lt;th&gt;الدرجة&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;أحمد&lt;/td&gt;
+    &lt;td&gt;90&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;سارة&lt;/td&gt;
+    &lt;td&gt;85&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الرأس والخلية">
+<h2>٢. الرأس والخلية</h2>
+<p><code class="inl">&lt;th&gt;</code> خلية رأس تظهر عريضة وفي الوسط، و<code class="inl">&lt;td&gt;</code> خلية بيانات عادية:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 2">&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;المنتج&lt;/th&gt;&lt;th&gt;السعر&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;قلم&lt;/td&gt;&lt;td&gt;10&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;دفتر&lt;/td&gt;&lt;td&gt;25&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. caption وthead وtbody">
+<h2>٣. caption وthead وtbody</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 3">&lt;table border="1"&gt;
+  &lt;caption&gt;درجات الفصل&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;الاسم&lt;/th&gt;&lt;th&gt;الدرجة&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;علي&lt;/td&gt;&lt;td&gt;77&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;منى&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. دمج الخلايا">
+<h2>٤. دمج الخلايا</h2>
+<p><code class="inl">colspan</code> تدمج أعمدة، و<code class="inl">rowspan</code> تدمج صفوفًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 4">&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th colspan="2"&gt;النتيجة&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;أحمد&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td rowspan="2"&gt;المجموع&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;175&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. التنسيق">
+<h2>٥. التنسيق</h2>
+<p>الحدود القديمة تُكتب بـ border، والأفضل تنسيقها بـ CSS:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 5">&lt;style&gt;
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #99a; padding: 8px; text-align: right; }
+  th { background: #eef3f5; }
+&lt;/style&gt;
+&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;البند&lt;/th&gt;&lt;th&gt;القيمة&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;الإيجار&lt;/td&gt;&lt;td&gt;3000&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li><code class="inl">table</code> الجدول و<code class="inl">tr</code> الصف و<code class="inl">td</code> الخلية.</li><li><code class="inl">th</code> خلية رأس.</li><li><code class="inl">colspan</code> و<code class="inl">rowspan</code> للدمج.</li><li><code class="inl">border-collapse</code> تجعل الحدود خطًا واحدًا.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="tr اختصار table row."><p class="q-t">١. أي وسم للصف في الجدول؟</p><div class="opts"><button class="opt" type="button"><code class="inl">td</code></button><button class="opt" type="button"><code class="inl">tr</code></button><button class="opt" type="button"><code class="inl">th</code></button><button class="opt" type="button"><code class="inl">table</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="colspan تمدد الخلية على عدة أعمدة."><p class="q-t">٢. ما وظيفة colspan؟</p><div class="opts"><button class="opt" type="button"><code class="inl">دمج صفوف</code></button><button class="opt" type="button"><code class="inl">دمج أعمدة</code></button><button class="opt" type="button"><code class="inl">إضافة عنوان</code></button><button class="opt" type="button"><code class="inl">تلوين الخلية</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="border-collapse تدمج الحدود المتلاصقة."><p class="q-t">٣. أي خصيصة تجعل حدود الجدول خطًا واحدًا؟</p><div class="opts"><button class="opt" type="button"><code class="inl">border:1</code></button><button class="opt" type="button"><code class="inl">border-collapse:collapse</code></button><button class="opt" type="button"><code class="inl">cellpadding</code></button><button class="opt" type="button"><code class="inl">spacing</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>أنشئ جدولًا بصفين: رأس فيه «الاسم» و«العمر»، وصف بيانات باسمك وعمرك.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;table border="1"&gt;
+&lt;/table&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف tr للرأس وآخر للبيانات.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th&gt;الاسم&lt;/th&gt;&lt;th&gt;العمر&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;أحمد&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اعمل خلية رأس تدمج عمودين.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">&lt;table border="1"&gt;
+&lt;/table&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم th مع colspan="2".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">&lt;table border="1"&gt;
+  &lt;tr&gt;&lt;th colspan="2"&gt;النتيجة&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;أحمد&lt;/td&gt;&lt;td&gt;90&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا نستخدم thead وtbody؟</p><details class="ans"><summary>الإجابة</summary><p>لتنظيم الجدول دلاليًا: thead للرأس وtbody للبيانات، فيسهل تنسيق كل جزء ويسهل على قارئ الشاشة التنقل.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين th وtd؟</p><details class="ans"><summary>الإجابة</summary><p>th خلية رأس تعبر عن عنوان عمود أو صف وتظهر بارزة، وtd خلية بيانات عادية.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-favicon.html"><span class="k">الدرس السابق</span><span class="t">أيقونة الموقع</span></a><a class="next" href="ht-lists.html"><span class="k">الدرس التالي</span><span class="t">القوائم</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-tables">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

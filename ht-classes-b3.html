@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأصناف — HTML · Pixtor edu</title>
+<meta name="description" content="خصيصة class: تنسيق مجموعة عناصر معًا، وأكثر من صنف للعنصر نفسه.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٢١</p><h1>الأصناف</h1>
+<p class="lead">الصنف اسم تعطيه لعناصر كثيرة، فتُنسق كلها بقاعدة واحدة. هو الأساس الذي يجعل CSS عمليًا بدل تكرار التنسيق في كل عنصر.</p></div>
+<section class="py-topic" id="t1" data-title="١. تعريف صنف">
+<h2>١. تعريف صنف</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">&lt;style&gt;
+  .note { background:#eef3f5; border-right:4px solid #0b6e5f; padding:10px; }
+&lt;/style&gt;
+&lt;p class="note"&gt;ملاحظة أولى&lt;/p&gt;
+&lt;p class="note"&gt;ملاحظة ثانية&lt;/p&gt;
+&lt;p&gt;فقرة عادية بلا صنف.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. أكثر من صنف">
+<h2>٢. أكثر من صنف</h2>
+<p>العنصر يقبل أكثر من صنف بمسافة بينهم:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 2">&lt;style&gt;
+  .box { border:1px solid #99a; padding:10px; }
+  .warn { background:#ffe9a8; }
+&lt;/style&gt;
+&lt;div class="box"&gt;عادي&lt;/div&gt;
+&lt;div class="box warn"&gt;تحذير&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. صنف لعنصر معين">
+<h2>٣. صنف لعنصر معين</h2>
+<p>يمكن تخصيص القاعدة لنوع عنصر بعينه:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 3">&lt;style&gt;
+  p.big { font-size:20px; }
+&lt;/style&gt;
+&lt;p class="big"&gt;فقرة كبيرة&lt;/p&gt;
+&lt;span class="big"&gt;سبان لا يتأثر&lt;/span&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. فايدتها">
+<h2>٤. فايدتها</h2>
+<ul><li>تنسيق واحد لعناصر كثيرة.</li><li>يمكن إعادة استخدام نفس الصنف في كل الصفحات.</li><li>تسمح بتركيب تنسيقات من عدة أصناف.</li></ul>
+</section>
+<section class="py-topic" id="t5" data-title="٥. تسمية جيدة">
+<h2>٥. تسمية جيدة</h2>
+<div class="tw"><table><thead><tr><th class="mono">جيد</th><th>سيئ</th></tr></thead><tbody><tr><td class="mono">card</td><td class="mono">red-box-2</td></tr><tr><td class="mono">btn-primary</td><td class="mono">bigbutton</td></tr><tr><td class="mono">note</td><td class="mono">x1</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li><code class="inl">class</code> اسم يتكرر على عناصر كثيرة.</li><li>القاعدة تبدأ بنقطة <code class="inl">.note</code>.</li><li>أكثر من صنف بمسافة بينهم.</li><li>اختر أسماء معبرة عن الوظيفة.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="النقطة تسبق اسم الصنف."><p class="q-t">١. كيف تكتب محدد صنف في CSS؟</p><div class="opts"><button class="opt" type="button"><code class="inl">#note</code></button><button class="opt" type="button"><code class="inl">.note</code></button><button class="opt" type="button"><code class="inl">note</code></button><button class="opt" type="button"><code class="inl">*note</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="المسافة تفصل بين الأصناف."><p class="q-t">٢. كيف تعطي عنصرًا أكثر من صنف؟</p><div class="opts"><button class="opt" type="button"><code class="inl">class="a,b"</code></button><button class="opt" type="button"><code class="inl">class="a b"</code></button><button class="opt" type="button"><code class="inl">class="a;b"</code></button><button class="opt" type="button"><code class="inl">class="a|b"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="الصنف يتكرر على عناصر كثيرة."><p class="q-t">٣. ما فايدة الصنف؟</p><div class="opts"><button class="opt" type="button"><code class="inl">تنسيق عنصر واحد فقط</code></button><button class="opt" type="button"><code class="inl">تنسيق مجموعة عناصر بقاعدة واحدة</code></button><button class="opt" type="button"><code class="inl">إضافة صورة</code></button><button class="opt" type="button"><code class="inl">تعريف جدول</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>أنشئ صنفًا اسمه highlight بخلفية صفراء وطبّقه على فقرة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 4">&lt;style&gt;
+&lt;/style&gt;
+&lt;p&gt;نص&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>عرّف .highlight ثم class="highlight".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">&lt;style&gt;
+  .highlight { background:#ffe9a8; padding:6px; }
+&lt;/style&gt;
+&lt;p class="highlight"&gt;نص&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اعمل صنفين box وrounded وطبّقهما معًا على div.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 5">&lt;style&gt;
+&lt;/style&gt;
+&lt;div&gt;محتوى&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم class="box rounded".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="حل التمرين 5">&lt;style&gt;
+  .box { border:1px solid #99a; padding:10px; }
+  .rounded { border-radius:10px; }
+&lt;/style&gt;
+&lt;div class="box rounded"&gt;محتوى&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا الأصناف أفضل من التنسيق المباشر؟</p><details class="ans"><summary>الإجابة</summary><p>لأنها تُعرَّف مرة وتُستخدم في عناصر وصفحات كثيرة، فيقل التكرار ويسهل التعديل الشامل.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>كيف تختار اسم صنف جيدًا؟</p><details class="ans"><summary>الإجابة</summary><p>باسم يعبر عن وظيفة العنصر مثل card أو btn أو note، لا عن شكله أو لونه، حتى يبقى صالحًا لو تغير التصميم.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-div-span.html"><span class="k">الدرس السابق</span><span class="t">div وspan</span></a><a class="next" href="ht-id.html"><span class="k">الدرس التالي</span><span class="t">المعرفات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-classes">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JavaScript داخل HTML — HTML · Pixtor edu</title>
+<meta name="description" content="إضافة JavaScript إلى الصفحة: script، والأحداث، وتغيير المحتوى، و noscript.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٢٤</p><h1>JavaScript داخل HTML</h1>
+<p class="lead">HTML تبني المحتوى، وCSS تنسقه، وJavaScript تجعله يتفاعل: زر يغيّر نصًا، نموذج يتحقق من المدخلات، وقت يتحدث وحده.</p></div>
+<section class="py-topic" id="t1" data-title="١. وسم script">
+<h2>١. وسم script</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 1">&lt;p id="out"&gt;قبل&lt;/p&gt;
+&lt;script&gt;
+  document.getElementById("out").textContent = "بعد";
+&lt;/script&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. دالة تُستدعى بزر">
+<h2>٢. دالة تُستدعى بزر</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">&lt;p id="msg"&gt;اضغط الزر.&lt;/p&gt;
+&lt;button onclick="document.getElementById('msg').textContent = 'تم الضغط!'"&gt;اضغط&lt;/button&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. تغيير التنسيق">
+<h2>٣. تغيير التنسيق</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 3">&lt;p id="c"&gt;نص يتغير لونه.&lt;/p&gt;
+&lt;button onclick="document.getElementById('c').style.color = '#b3261e'"&gt;لوّنه&lt;/button&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. أين نكتب السكربت">
+<h2>٤. أين نكتب السكربت</h2>
+<div class="tw"><table><thead><tr><th class="mono">المكان</th><th>ملاحظة</th></tr></thead><tbody><tr><td class="mono">في head</td><td>يُفضّل defer حتى يجهز DOM</td></tr><tr><td class="mono">قبل نهاية body</td><td>الأشهر والأبسط</td></tr><tr><td class="mono">ملف خارجي</td><td class="mono"><script src="app.js"></td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. noscript">
+<h2>٥. noscript</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 4">&lt;noscript&gt;
+  &lt;p&gt;جافاسكريبت متوقفة في متصفحك.&lt;/p&gt;
+&lt;/noscript&gt;
+&lt;p&gt;هذا النص يظهر دائمًا.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li><code class="inl">script</code> يضيف كود JavaScript.</li><li><code class="inl">onclick</code> حدث زر شائع.</li><li><code class="inl">getElementById</code> تصل لعنصر بمعرفه.</li><li><code class="inl">noscript</code> لمن أوقف جافاسكريبت.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="script هو وسم السكربت."><p class="q-t">١. أي وسم يضيف JavaScript؟</p><div class="opts"><button class="opt" type="button"><code class="inl">&lt;js&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;script&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;code&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;javascript&gt;</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="تجلب العنصر الذي يحمل المعرف المطلوب."><p class="q-t">٢. ما وظيفة getElementById؟</p><div class="opts"><button class="opt" type="button"><code class="inl">إضافة عنصر جديد</code></button><button class="opt" type="button"><code class="inl">الوصول لعنصر بمعرفه</code></button><button class="opt" type="button"><code class="inl">حذف الصفحة</code></button><button class="opt" type="button"><code class="inl">تحميل صورة</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="بديل لمن لا تعمل عنده جافاسكريبت."><p class="q-t">٣. ما فايدة noscript؟</p><div class="opts"><button class="opt" type="button"><code class="inl">إخفاء الكود</code></button><button class="opt" type="button"><code class="inl">محتوى يظهر لو كانت جافاسكريبت متوقفة</code></button><button class="opt" type="button"><code class="inl">تشغيل السكربت</code></button><button class="opt" type="button"><code class="inl">إضافة ستايل</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>زر يغيّر نص فقرة عند الضغط.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;p id="t"&gt;قديم&lt;/p&gt;
+&lt;button&gt;غيّر&lt;/button&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم onclick مع textContent.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 4">&lt;p id="t"&gt;قديم&lt;/p&gt;
+&lt;button onclick="document.getElementById('t').textContent = 'جديد'"&gt;غيّر&lt;/button&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>استخدم script لتغيير لون عنوان عند تحميل الصفحة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">&lt;h1 id="h"&gt;عنوان&lt;/h1&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف script بعد العنصر.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">&lt;h1 id="h"&gt;عنوان&lt;/h1&gt;
+&lt;script&gt;
+  document.getElementById("h").style.color = "#0b6e5f";
+&lt;/script&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا نضع السكربت قبل نهاية body؟</p><details class="ans"><summary>الإجابة</summary><p>لأن العناصر تكون قد بُنيت فيصل إليها الكود مباشرة، ولأن تحميله في النهاية لا يعطل عرض الصفحة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين HTML وJavaScript؟</p><details class="ans"><summary>الإجابة</summary><p>HTML تصف المحتوى وبنية الصفحة، وJavaScript لغة برمجة تنفذ منطقًا وتتفاعل مع المستخدم وتغير الصفحة أثناء الاستخدام.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-iframes.html"><span class="k">الدرس السابق</span><span class="t">الإطارات</span></a><a class="next" href="lab-html.html"><span class="k">انتهت الدروس</span><span class="t">فهرس دروس HTML</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-javascript">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

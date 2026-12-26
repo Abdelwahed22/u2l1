@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>div وspan — HTML · Pixtor edu</title>
+<meta name="description" content="استخدام div كحاوية تخطيط وspan لتنسيق جزء من النص، والفرق بينهما عمليًا.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٢٠</p><h1>div وspan</h1>
+<p class="lead"><code class="inl">div</code> و<code class="inl">span</code> عنصران بلا معنى دلالي، وظيفتهما الحصر: div يجمع عناصر في كتلة، وspan يحدد جزءًا من نص. تُستخدمان مع CSS بكثرة.</p></div>
+<section class="py-topic" id="t1" data-title="١. div كحاوية">
+<h2>١. div كحاوية</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 1">&lt;div style="border:1px solid #99a;padding:12px;border-radius:8px"&gt;
+  &lt;h3&gt;بطاقة&lt;/h3&gt;
+  &lt;p&gt;كل ما هنا داخل حاوية واحدة.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. span لتنسيق جزء">
+<h2>٢. span لتنسيق جزء</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">&lt;p&gt;السعر &lt;span style="color:#b3261e;font-weight:bold"&gt;120&lt;/span&gt; جنيه فقط.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. أكثر من صندوق">
+<h2>٣. أكثر من صندوق</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 3">&lt;div style="display:flex;gap:10px;flex-wrap:wrap"&gt;
+  &lt;div style="flex:1;min-width:120px;background:#eef3f5;padding:12px"&gt;الأول&lt;/div&gt;
+  &lt;div style="flex:1;min-width:120px;background:#e8f0ea;padding:12px"&gt;الثاني&lt;/div&gt;
+  &lt;div style="flex:1;min-width:120px;background:#f0eef5;padding:12px"&gt;الثالث&lt;/div&gt;
+&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. div أم عنصر دلالي">
+<h2>٤. div أم عنصر دلالي</h2>
+<p>لو كان هناك عنصر دلالي مناسب مثل <code class="inl">header</code> أو <code class="inl">nav</code> أو <code class="inl">article</code> فاستخدمه. div للحالات العامة فقط:</p>
+<div class="tw"><table><thead><tr><th class="mono">الحالة</th><th>الأفضل</th></tr></thead><tbody><tr><td class="mono">رأس الصفحة</td><td class="mono">header</td></tr><tr><td class="mono">قائمة تنقل</td><td class="mono">nav</td></tr><tr><td class="mono">محتوى مستقل</td><td class="mono">article</td></tr><tr><td class="mono">حاوية عامة</td><td class="mono">div</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الخلاصة">
+<h2>٥. الخلاصة</h2>
+<ul><li><code class="inl">div</code> كتلي للحصر والتخطيط.</li><li><code class="inl">span</code> سطري لجزء من نص.</li><li>بلا معنى دلالي، فاستخدم الدلالي عند وجوده.</li><li>مع CSS يصنعان أي تخطيط.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="span سطري ومناسب لجزء داخل نص."><p class="q-t">١. أي عنصر يستخدم لتنسيق جزء من نص؟</p><div class="opts"><button class="opt" type="button"><code class="inl">div</code></button><button class="opt" type="button"><code class="inl">span</code></button><button class="opt" type="button"><code class="inl">section</code></button><button class="opt" type="button"><code class="inl">article</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="div حاوية كتلية للتخطيط."><p class="q-t">٢. ما وظيفة div الأساسية؟</p><div class="opts"><button class="opt" type="button"><code class="inl">إضافة صورة</code></button><button class="opt" type="button"><code class="inl">حصر عناصر في كتلة</code></button><button class="opt" type="button"><code class="inl">إنشاء رابط</code></button><button class="opt" type="button"><code class="inl">تعريف جدول</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="header عنصر دلالي لرأس الصفحة."><p class="q-t">٣. أي عنصر أفضل لرأس الصفحة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">div</code></button><button class="opt" type="button"><code class="inl">header</code></button><button class="opt" type="button"><code class="inl">span</code></button><button class="opt" type="button"><code class="inl">b</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اعمل بطاقة div فيها عنوان وفقرة وبحدود.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;div&gt;
+&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف style وh3 وp.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">&lt;div style="border:1px solid #99a;padding:12px;border-radius:8px"&gt;
+  &lt;h3&gt;بطاقة&lt;/h3&gt;
+  &lt;p&gt;محتوى البطاقة.&lt;/p&gt;
+&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>لوّن كلمة واحدة داخل فقرة باستخدام span.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">&lt;p&gt;هذه &lt;span&gt;كلمة&lt;/span&gt; ملونة.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف style="color:#b3261e".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 5">&lt;p&gt;هذه &lt;span style="color:#b3261e"&gt;كلمة&lt;/span&gt; ملونة.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>متى نستخدم div ومتى عنصرًا دلاليًا؟</p><details class="ans"><summary>الإجابة</summary><p>نستخدم الدلالي عندما يعبر عن معنى واضح مثل header أو nav أو article، وdiv للحاويات العامة التي لا معنى دلالي لها.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا div وspan بلا معنى دلالي؟</p><details class="ans"><summary>الإجابة</summary><p>لأنهما لا يخبران عن نوع المحتوى، بل يخدمان التخطيط والتنسيق فقط، ولهذا لا تفيد محركات البحث وقارئات الشاشة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-block-inline.html"><span class="k">الدرس السابق</span><span class="t">العناصر الكتلية والسطرية</span></a><a class="next" href="ht-classes.html"><span class="k">الدرس التالي</span><span class="t">الأصناف</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-div-span">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>
