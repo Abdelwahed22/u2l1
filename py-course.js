@@ -67,7 +67,7 @@
     var side = $('.py-side-body');
     var count = String(CH.length).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
     if (side) {
-      side.innerHTML = '<a class="py-side-h" href="lab-python.html">دروس بايثون<span>' + count + ' دروس</span></a>' + html;
+      side.innerHTML = '<a class="py-side-h" href="lab-python.html">دروس بايثون<span>' + count + ' درسًا</span></a>' + html;
     }
     var mob = $('.py-idxm-body');
     if (mob) mob.innerHTML = html;
