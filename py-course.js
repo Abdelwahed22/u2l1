@@ -172,7 +172,7 @@
   function autoSize(ta) {
     ta.style.height = 'auto';
     var h = ta.scrollHeight + 2;
-    ta.style.height = Math.min(h, 460) + 'px';
+    ta.style.height = Math.min(h + 4, 1400) + 'px';
   }
 
   function setBusy(ex, busy, msg) {

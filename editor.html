@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>محرر الأكواد — Pixtor edu</title>
+<meta name="description" content="محرر أكواد مجاني على Pixtor edu: اكتب بايثون أو HTML أو CSS أو JavaScript وشغّلها فورًا في المتصفح، وشوف النتيجة على طول.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<style>
+:root{
+  --bg:#EEF3F5; --surface:#FFFFFF; --surface2:#E3EBEE; --fg:#10242C; --muted:#4D646E; --line:#C9D7DC;
+  --accent:#0B7A85; --accent-ink:#FFFFFF; --accent-soft:#D3EEF0;
+  --good:#17814F; --good-soft:#D8F0E3; --bad:#B8312A; --bad-soft:#F8DDDA;
+  --code:#F5F9FA;
+  --f-display:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1A20; --surface:#132830; --surface2:#1A343E; --fg:#E3EFF2; --muted:#9DB6BE; --line:#27434D;
+    --accent:#3FC1CC; --accent-ink:#05262B; --accent-soft:#12383E;
+    --good:#4CC98A; --good-soft:#123626; --bad:#FF8A80; --bad-soft:#3E1B19; --code:#0F222A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1A20; --surface:#132830; --surface2:#1A343E; --fg:#E3EFF2; --muted:#9DB6BE; --line:#27434D;
+  --accent:#3FC1CC; --accent-ink:#05262B; --accent-soft:#12383E;
+  --good:#4CC98A; --good-soft:#123626; --bad:#FF8A80; --bad-soft:#3E1B19; --code:#0F222A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{font-size:100%} html.big{font-size:118%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.8}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+h1,h2,p{margin:0}
+.g{padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+.kicker{font-family:var(--f-mono);font-size:.8rem;color:var(--accent);font-weight:600;direction:ltr;text-align:right}
+h1{font-family:var(--f-display);font-size:clamp(1.6rem,3.8vw,2.3rem);line-height:1.3}
+.lead{color:var(--muted);max-width:66ch;font-size:1.04rem}
+.ed-main{max-width:1180px;margin-inline:auto;padding-block:22px 56px;display:grid;gap:16px}
+.ed-hero{display:grid;gap:8px}
+.btn{font:inherit;font-weight:600;border:1px solid var(--line);background:var(--surface2);color:var(--fg);padding:8px 16px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.55;cursor:progress}
+a:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.ed-langs{display:flex;flex-wrap:wrap;gap:8px}
+.ed-lang{font:inherit;font-weight:700;font-size:.95rem;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.ed-lang[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.ed-lang .dot{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.7}
+
+.ed-exs{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ed-exs b{font-size:.85rem;color:var(--muted);font-weight:600}
+.ed-ex{font:inherit;font-size:.85rem;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);cursor:pointer}
+.ed-ex:hover{border-color:var(--accent);color:var(--accent)}
+
+.ed-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:900px){.ed-grid{grid-template-columns:minmax(0,1fr)}}
+.ed-pane{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:grid;min-width:0}
+.ed-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;background:var(--surface2);border-bottom:1px solid var(--line);font-size:.82rem;font-weight:700;font-family:var(--f-mono);direction:ltr}
+.ed-bar .h{color:var(--muted);font-weight:500;font-family:var(--f-body);direction:rtl}
+#edSrc{display:block;width:100%;min-height:340px;border:0;margin:0;padding:12px 14px;background:var(--code);color:var(--fg);font-family:var(--f-mono);font-size:.95rem;line-height:1.7;direction:ltr;text-align:left;resize:vertical;tab-size:4;white-space:pre;overflow:auto}
+.ed-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line)}
+.ed-state{font-size:.85rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.ed-state.busy::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#edPre{margin:0;padding:14px;background:var(--code);font-family:var(--f-mono);font-size:.92rem;line-height:1.7;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word;min-height:340px;max-height:520px;overflow:auto}
+#edPre.err{color:var(--bad)}
+#edPre.empty{color:var(--muted);direction:rtl;text-align:right;font-family:var(--f-body);font-style:italic}
+#edFrame{width:100%;height:420px;border:0;background:#fff;display:block}
+.ed-note{font-size:.9rem;color:var(--muted);display:grid;gap:4px}
+.ed-note b{color:var(--accent)}
+@media(max-width:560px){
+  #edSrc{min-height:260px;font-size:16px}
+  #edPre{min-height:200px;font-size:.88rem}
+  #edFrame{height:320px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site-top" id="site-top"><div class="site-nav-mount"></div></header>
+<script src="nav.js?v=11"></script>
+
+<main class="g ed-main">
+
+  <section class="ed-hero">
+    <p class="kicker">Playground · محرر الأكواد</p>
+    <h1>محرر الأكواد</h1>
+    <p class="lead">اكتب كودك هنا وجرّبه فورًا: بايثون، أو HTML وCSS وJavaScript بمعاينة مباشرة للنتيجة.
+    مفيش تثبيت ومفيش حساب، وكل حاجة بتشتغل جوه المتصفح.</p>
+  </section>
+
+  <div class="ed-langs" role="group" aria-label="اختر اللغة">
+    <button class="ed-lang" type="button" data-lang="python" aria-pressed="true"><span class="dot"></span>بايثون</button>
+    <button class="ed-lang" type="button" data-lang="html" aria-pressed="false"><span class="dot"></span>HTML</button>
+    <button class="ed-lang" type="button" data-lang="css" aria-pressed="false"><span class="dot"></span>CSS</button>
+    <button class="ed-lang" type="button" data-lang="js" aria-pressed="false"><span class="dot"></span>JavaScript</button>
+  </div>
+
+  <div class="ed-exs" id="edExs"><b>أمثلة:</b></div>
+
+  <div class="ed-grid">
+    <div class="ed-pane">
+      <div class="ed-bar"><span id="edFile">main.py</span><span class="h">اكتب أو عدّل ثم اضغط تشغيل</span></div>
+      <textarea id="edSrc" spellcheck="false" dir="ltr" aria-label="محرر الكود"></textarea>
+      <div class="ed-actions">
+        <button class="btn p" id="edRun" type="button">▶ تشغيل</button>
+        <button class="btn" id="edReset" type="button">إرجاع للمثال</button>
+        <button class="btn" id="edClear" type="button">مسح</button>
+        <span class="ed-state" id="edState" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="ed-pane">
+      <div class="ed-bar"><span id="edOutTitle">Output</span><span class="h" id="edOutHint">المخرجات</span></div>
+      <pre id="edPre" dir="ltr"></pre>
+      <iframe id="edFrame" sandbox="allow-scripts allow-same-origin" title="معاينة النتيجة" hidden></iframe>
+    </div>
+  </div>
+
+  <p class="ed-note"><b>ملاحظة:</b> محرر بايثون بيحمّل المحرك أول مرة عند الضغط على «تشغيل» فياخد شوية ثواني، وبعدها يبقى فوري.
+  ودالة <code style="font-family:var(--f-mono)">input()</code> مش بتشتغل هنا لأن البرنامج مش بيقرأ من لوحة المفاتيح، فحط القيم جوه الكود.</p>
+
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var src = $('edSrc'), runBtn = $('edRun'), state = $('edState'), pre = $('edPre'), frame = $('edFrame');
+  var exs = $('edExs'), fileLbl = $('edFile'), outTitle = $('edOutTitle'), outHint = $('edOutHint');
+
+  var LANGS = {
+    python: {
+      name: 'بايثون', file: 'main.py', kind: 'py', out: 'Output',
+      examples: [
+        { t: 'ترحيب', c: 'name = "أحمد"\nage = 20\nprint(f"أهلا {name}، عمرك {age} سنة")' },
+        { t: 'حلقة وجمع', c: 'total = 0\nfor n in range(1, 11):\n    total += n\nprint("المجموع:", total)\nprint("المتوسط:", total / 10)' },
+        { t: 'قائمة وقاموس', c: 'grades = {"رياضيات": 90, "علوم": 80, "لغة": 70}\nfor k, v in grades.items():\n    print(k, "=", v)\nprint("المتوسط:", sum(grades.values()) / len(grades))' }
+      ]
+    },
+    html: {
+      name: 'HTML', file: 'index.html', kind: 'web', out: 'Preview',
+      examples: [
+        { t: 'صفحة بسيطة', c: '<h1>أهلا بك</h1>\n<p>هذه صفحة ويب بسيطة.</p>\n<ul>\n  <li>عنصر أول</li>\n  <li>عنصر ثاني</li>\n</ul>' },
+        { t: 'نموذج', c: '<h2>تسجيل</h2>\n<form>\n  <label>الاسم <input type="text" placeholder="اسمك"></label><br><br>\n  <label>البريد <input type="email" placeholder="you@mail.com"></label><br><br>\n  <button type="button">إرسال</button>\n</form>' }
+      ]
+    },
+    css: {
+      name: 'CSS', file: 'style.css', kind: 'web', out: 'Preview',
+      examples: [
+        { t: 'بطاقة', c: 'body{font-family:sans-serif;padding:16px}\n.card{background:#0B7A85;color:#fff;padding:18px;border-radius:14px;max-width:320px}\n.card h2{margin:0 0 6px}\n.card p{margin:0;opacity:.9}' },
+        { t: 'زر متدرج', c: 'body{font-family:sans-serif;padding:24px}\nbutton{background:linear-gradient(135deg,#0B7A85,#3FC1CC);color:#fff;border:0;padding:12px 22px;border-radius:999px;font-size:1rem;cursor:pointer}\nbutton:hover{filter:brightness(1.1)}' }
+      ]
+    },
+    js: {
+      name: 'JavaScript', file: 'main.js', kind: 'web', out: 'Preview',
+      examples: [
+        { t: 'حلقة وطباعة', c: 'for (let i = 1; i <= 5; i++) {\n  console.log("العدد", i, "ومربعه", i * i);\n}' },
+        { t: 'قائمة وعناصر', c: 'const names = ["أحمد", "سارة", "علي"];\nnames.forEach((n, i) => console.log(i + 1, n));\nconsole.log("العدد الكلي:", names.length);' }
+      ]
+    }
+  };
+
+  var lang = 'python';
+  var current = 0;
+
+  function setLang(l) {
+    lang = l;
+    current = 0;
+    document.querySelectorAll('.ed-lang').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === l));
+    });
+    var L = LANGS[l];
+    fileLbl.textContent = L.file;
+    outTitle.textContent = L.out;
+    outHint.textContent = L.kind === 'py' ? 'المخرجات' : 'معاينة النتيجة';
+    renderExamples();
+    loadExample(0);
+    resetOutput(L.kind === 'py' ? 'الكود هيظهر هنا بعد التشغيل.' : 'النتيجة هتظهر هنا بعد التشغيل.');
+  }
+
+  function renderExamples() {
+    exs.innerHTML = '<b>أمثلة:</b>';
+    LANGS[lang].examples.forEach(function (e, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ed-ex';
+      b.textContent = e.t;
+      b.addEventListener('click', function () { loadExample(i); });
+      exs.appendChild(b);
+    });
+  }
+
+  function loadExample(i) {
+    current = i;
+    src.value = LANGS[lang].examples[i].c;
+    autoSize();
+    state.textContent = '';
+  }
+
+  var frameUrl = null;
+
+  function resetOutput(msg) {
+    pre.hidden = false;
+    frame.hidden = true;
+    if (frameUrl) { URL.revokeObjectURL(frameUrl); frameUrl = null; }
+    frame.removeAttribute('src');
+    pre.className = 'empty';
+    pre.textContent = msg || '';
+  }
+
+  function autoSize() {
+    src.style.height = 'auto';
+    src.style.height = Math.max(340, Math.min(src.scrollHeight + 4, 620)) + 'px';
+  }
+
+  /* ---------- بايثون: Pyodide ---------- */
+  var PY_VER = '0.29.5';
+  var PY_BASE = 'https://cdn.jsdelivr.net/pyodide/v' + PY_VER + '/full/';
+  var pyPromise = null, pyReady = false;
+
+  function loadPy() {
+    if (pyPromise) return pyPromise;
+    pyPromise = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = PY_BASE + 'pyodide.js';
+      s.onload = function () {
+        window.loadPyodide({ indexURL: PY_BASE }).then(function (py) {
+          try { py.setStdin({ stdin: function () { return ''; } }); } catch (e) {}
+          pyReady = true;
+          resolve(py);
+        }, reject);
+      };
+      s.onerror = function () { reject(new Error('مش قادر أوصل لملفات المحرّك.')); };
+      document.head.appendChild(s);
+    });
+    return pyPromise;
+  }
+
+  function busy(on, msg) {
+    runBtn.disabled = on;
+    state.textContent = msg || '';
+    state.classList.toggle('busy', !!on);
+  }
+
+  function showOut(text, kind) {
+    pre.hidden = false;
+    frame.hidden = true;
+    pre.className = kind || '';
+    pre.textContent = text;
+  }
+
+  function runPython() {
+    var code = src.value;
+    var note = /(^|[^\w.])input\s*\(/.test(code)
+      ? 'ملحوظة: input() مش بتشتغل هنا، حط القيمة جوه الكود.\n\n' : '';
+    showOut('', '');
+    busy(true, pyReady ? 'بيشتغل…' : 'بيحمّل محرك بايثون أول مرة… (ثواني)');
+    loadPy().then(function (py) {
+      var buf = '';
+      var paint = function (t) { buf += t; showOut(buf, ''); };
+      try {
+        py.setStdout({ batched: function (t) { paint(t + '\n'); } });
+        py.setStderr({ batched: function (t) { paint(t + '\n'); } });
+      } catch (e) {}
+      var ns = py.globals.get('dict')();
+      return py.runPythonAsync(code, { globals: ns }).then(function () {
+        if (!buf.replace(/\s/g, '')) showOut(note ? note.trim() : 'الكود اشتغل تمام، من غير أي مخرجات.', 'empty');
+        else if (note) showOut(note + buf, '');
+      }, function (err) {
+        showOut(note + ((err && (err.message || err.type)) || String(err)), 'err');
+      }).then(function () { try { ns.destroy && ns.destroy(); } catch (e) {} });
+    }).catch(function (err) {
+      showOut('مش قادر أحمّل محرّك بايثون. اتأكد إن النت شغّال وجرّب تاني.\n' + ((err && err.message) || ''), 'err');
+    }).then(function () { busy(false, ''); });
+  }
+
+  /* ---------- الويب: معاينة في إطار معزول ---------- */
+  function webDoc(kind, code) {
+    var head = '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+      '<style>body{font-family:system-ui,"Segoe UI",Tahoma,sans-serif;padding:14px;line-height:1.7;color:#10242C;margin:0}pre{white-space:pre-wrap;font-family:ui-monospace,Consolas,monospace;direction:ltr;text-align:left}</style>';
+    if (kind === 'html') {
+      return code.indexOf('<html') > -1 || code.indexOf('<!doctype') > -1 ? code : head + '</head><body>' + code + '</body></html>';
+    }
+    if (kind === 'css') {
+      return head + '<style>' + code + '</style></head><body>' +
+        '<div class="card"><h2>عنوان تجريبي</h2><p>فقرة لتجربة التنسيق والمسافات والألوان.</p></div>' +
+        '<p>فقرة عادية تحت البطاقة.</p><button>زر تجريبي</button></body></html>';
+    }
+    // JavaScript: نلتقط console.log ونعرضه في الصفحة
+    return head + '</head><body><pre id="out"></pre><script>' +
+      'var out=document.getElementById("out");' +
+      'function w(t){out.textContent+=t+"\\n";}' +
+      '["log","warn","error","info"].forEach(function(k){var o=console[k];console[k]=function(){var a=[].slice.call(arguments).map(function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ");w(a);o&&o.apply(console,arguments);};});' +
+      'try{\n' + code + '\n}catch(e){w("خطأ: " + e.message);}' +
+      '<\/script></body></html>';
+  }
+
+  function runWeb() {
+    pre.hidden = true;
+    frame.hidden = false;
+    frame.srcdoc = webDoc(lang, src.value);
+    state.textContent = '';
+  }
+
+  function run() {
+    if (lang === 'python') runPython();
+    else runWeb();
+  }
+
+  /* ---------- الأزرار والاختصارات ---------- */
+  document.querySelectorAll('.ed-lang').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.getAttribute('data-lang')); });
+  });
+  runBtn.addEventListener('click', run);
+  $('edReset').addEventListener('click', function () { loadExample(current); });
+  $('edClear').addEventListener('click', function () {
+    src.value = '';
+    autoSize();
+    resetOutput(lang === 'python' ? 'الكود هيظهر هنا بعد التشغيل.' : 'النتيجة هتظهر هنا بعد التشغيل.');
+    src.focus();
+  });
+  src.addEventListener('input', autoSize);
+  src.addEventListener('keydown', function (e) {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      var a = src.selectionStart, b = src.selectionEnd;
+      src.value = src.value.slice(0, a) + '    ' + src.value.slice(b);
+      src.selectionStart = src.selectionEnd = a + 4;
+      autoSize();
+    } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      run();
+    }
+  });
+
+  setLang('python');
+})();
+</script>
+</body></html>
