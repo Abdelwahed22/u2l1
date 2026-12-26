@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التصميم المتجاوب — HTML · Pixtor edu</title>
+<meta name="description" content="التصميم المتجاوب: viewport، الصور المرنة، media queries، ووحدات القياس النسبية.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٢٨</p><h1>التصميم المتجاوب</h1>
+<p class="lead">المستخدم يفتح موقعك من موبايل وتابلت ولابتوب. التصميم المتجاوب يعني أن الصفحة تتكيف مع عرض الشاشة بدل أن تنكسر أو تخرج عن الحدود.</p></div>
+<section class="py-topic" id="t1" data-title="١. الأساس: viewport">
+<h2>١. الأساس: viewport</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 1">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;p&gt;هذا الوسم يجعل عرض الصفحة يساوي عرض الشاشة.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. صور مرنة">
+<h2>٢. صور مرنة</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">&lt;img src="https://picsum.photos/800/300" alt="صورة" style="max-width:100%;height:auto"&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. media queries">
+<h2>٣. media queries</h2>
+<p>قواعد تُطبق فقط عند عرض شاشة معين:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 3">&lt;style&gt;
+  .box { background:#eef3f5; padding:16px; }
+  @media (max-width: 600px) {
+    .box { background:#ffe9a8; font-size:14px; }
+  }
+&lt;/style&gt;
+&lt;div class="box"&gt;صغّر الشاشة أو كبّرها ولاحظ اللون.&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. وحدات نسبية">
+<h2>٤. وحدات نسبية</h2>
+<div class="tw"><table><thead><tr><th class="mono">الوحدة</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">%</td><td>نسبة من الأب</td></tr><tr><td class="mono">rem</td><td>نسبة من حجم خط الجذر</td></tr><tr><td class="mono">vw</td><td>نسبة من عرض الشاشة</td></tr><tr><td class="mono">px</td><td>قيمة ثابتة</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. تخطيط يتكيف">
+<h2>٥. تخطيط يتكيف</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 4">&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px"&gt;
+  &lt;div style="background:#eef3f5;padding:14px"&gt;بطاقة&lt;/div&gt;
+  &lt;div style="background:#e8f0ea;padding:14px"&gt;بطاقة&lt;/div&gt;
+  &lt;div style="background:#f0eef5;padding:14px"&gt;بطاقة&lt;/div&gt;
+&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li><code class="inl">viewport</code> أول شرط للتصميم المتجاوب.</li><li><code class="inl">max-width:100%</code> للصور.</li><li><code class="inl">@media</code> تغيّر التنسيق حسب العرض.</li><li><code class="inl">auto-fit</code> تجعل الشبكة تتكيف تلقائيًا.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="viewport يضبط العرض على الشاشة."><p class="q-t">١. ما الوسم الأساسي للتصميم المتجاوب؟</p><div class="opts"><button class="opt" type="button"><code class="inl">meta charset</code></button><button class="opt" type="button"><code class="inl">meta viewport</code></button><button class="opt" type="button"><code class="inl">link icon</code></button><button class="opt" type="button"><code class="inl">meta description</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="max-width تمنع التجاوز مع الحفاظ على التناسب."><p class="q-t">٢. كيف تجعل الصورة لا تتجاوز الشاشة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">width:1000px</code></button><button class="opt" type="button"><code class="inl">max-width:100%</code></button><button class="opt" type="button"><code class="inl">height:500px</code></button><button class="opt" type="button"><code class="inl">border:1px</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="تُطبق القواعد داخل @media حسب عرض الشاشة."><p class="q-t">٣. ما وظيفة media query؟</p><div class="opts"><button class="opt" type="button"><code class="inl">تحميل صورة</code></button><button class="opt" type="button"><code class="inl">تطبيق تنسيق عند عرض معين</code></button><button class="opt" type="button"><code class="inl">إضافة رابط</code></button><button class="opt" type="button"><code class="inl">تعريف نموذج</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اجعل خلفية div تتحول للأصفر عند عرض أقل من 600px.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 4">&lt;style&gt;
+&lt;/style&gt;
+&lt;div&gt;محتوى&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم @media (max-width:600px).</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="حل التمرين 4">&lt;style&gt;
+  div { background:#eef3f5; padding:12px; }
+  @media (max-width: 600px) { div { background:#ffe9a8; } }
+&lt;/style&gt;
+&lt;div&gt;محتوى&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اعمل شبكة تتكيف تلقائيًا بحد أدنى 150px.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">&lt;div style="display:grid"&gt;&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم repeat(auto-fit,minmax(150px,1fr)).</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">&lt;div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"&gt;
+  &lt;div style="background:#eef3f5;padding:12px"&gt;أ&lt;/div&gt;
+  &lt;div style="background:#e8f0ea;padding:12px"&gt;ب&lt;/div&gt;
+&lt;/div&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا لا يكفي تصميم واحد لكل الشاشات؟</p><details class="ans"><summary>الإجابة</summary><p>لأن عرض الموبايل صغير ويحتاج خطًا أكبر وأعمدة أقل، بينما الشاشة الكبيرة تتسع لأعمدة أكثر، فالتصميم الواحد إما ينكسر أو يصبح غير مقروء.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما فايدة الوحدة rem؟</p><details class="ans"><summary>الإجابة</summary><p>ترتبط بحجم خط الجذر، فتكبر وتصغر مع إعدادات المستخدم، وتحافظ على التناسب والوصولية أفضل من px الثابت.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-layout.html"><span class="k">الدرس السابق</span><span class="t">التخطيط</span></a><a class="next" href="ht-forms.html"><span class="k">الدرس التالي</span><span class="t">النماذج</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-responsive">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

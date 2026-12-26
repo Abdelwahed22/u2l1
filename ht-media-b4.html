@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوسائط — HTML · Pixtor edu</title>
+<meta name="description" content="الفيديو والصوت في HTML: video وaudio وsource وcontrols، والعناصر الدلالية والرموز.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٣٢</p><h1>الوسائط</h1>
+<p class="lead">HTML تعرض الفيديو والصوت مباشرة بدون أي مكتبات: وسم video أو audio مع خصائص التحكم. ونكمل برموز HTML التي تكتب أشكالًا خاصة.</p></div>
+<section class="py-topic" id="t1" data-title="١. فيديو">
+<h2>١. فيديو</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 1">&lt;video controls width="320"&gt;
+  &lt;source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"&gt;
+  متصفحك لا يدعم الفيديو.
+&lt;/video&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. خصائص الفيديو">
+<h2>٢. خصائص الفيديو</h2>
+<div class="tw"><table><thead><tr><th class="mono">الخصيصة</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">controls</td><td>أزرار التشغيل</td></tr><tr><td class="mono">autoplay</td><td>تشغيل تلقائي</td></tr><tr><td class="mono">muted</td><td>بدون صوت</td></tr><tr><td class="mono">loop</td><td>تكرار</td></tr><tr><td class="mono">poster</td><td>صورة قبل التشغيل</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. صوت">
+<h2>٣. صوت</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 2">&lt;audio controls&gt;
+  &lt;source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg"&gt;
+  متصفحك لا يدعم الصوت.
+&lt;/audio&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الرموز">
+<h2>٤. الرموز</h2>
+<p>بعض الحروف لها رموز خاصة تُكتب بأسمائها أو بأرقامها:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 3">&lt;p&gt;&amp;lt; و&amp;gt; للوسوم&lt;/p&gt;
+&lt;p&gt;&amp;amp; للعلامة &amp;amp;&lt;/p&gt;
+&lt;p&gt;&amp;copy; حقوق النشر&lt;/p&gt;
+&lt;p&gt;&amp;hearts; &amp;rarr; &amp;check;&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. عناصر دلالية سريعة">
+<h2>٥. عناصر دلالية سريعة</h2>
+<ul><li><code class="inl">figure</code> و<code class="inl">figcaption</code> لصورة مع تعليق.</li><li><code class="inl">mark</code> للتظليل.</li><li><code class="inl">time</code> للتاريخ.</li><li><code class="inl">details</code> و<code class="inl">summary</code> لقسم يُفتح ويُغلق.</li></ul>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 4">&lt;details&gt;
+  &lt;summary&gt;اضغط لعرض التفاصيل&lt;/summary&gt;
+  &lt;p&gt;محتوى مخفي حتى تفتحه.&lt;/p&gt;
+&lt;/details&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li><code class="inl">video</code> و<code class="inl">audio</code> مع <code class="inl">controls</code>.</li><li><code class="inl">source</code> يحدد الملف ونوعه.</li><li><code class="inl">&amp;lt;</code> و<code class="inl">&amp;amp;</code> لكتابة الرموز.</li><li><code class="inl">details</code> قسم قابل للفتح.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="controls تعرض شريط التشغيل."><p class="q-t">١. أي خصيصة تعرض أزرار التحكم في الفيديو؟</p><div class="opts"><button class="opt" type="button"><code class="inl">autoplay</code></button><button class="opt" type="button"><code class="inl">controls</code></button><button class="opt" type="button"><code class="inl">loop</code></button><button class="opt" type="button"><code class="inl">muted</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="&amp;lt; تعني less than."><p class="q-t">٢. كيف تكتب علامة أصغر من <code class="inl">&lt;</code> كنص؟</p><div class="opts"><button class="opt" type="button"><code class="inl">&amp;lt;</code></button><button class="opt" type="button"><code class="inl">&amp;gt;</code></button><button class="opt" type="button"><code class="inl">&amp;amp;</code></button><button class="opt" type="button"><code class="inl">&amp;copy;</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="details مع summary تصنع قسمًا قابلًا للفتح."><p class="q-t">٣. أي عنصر يجعل قسمًا قابلًا للفتح والإغلاق؟</p><div class="opts"><button class="opt" type="button"><code class="inl">&lt;section&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;details&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;div&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;aside&gt;</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>أضف فيديو بعناصر تحكم وعرض 300.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;!-- أضف الفيديو --&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم video controls width="300".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 4">&lt;video controls width="300"&gt;
+  &lt;source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4"&gt;
+  متصفحك لا يدعم الفيديو.
+&lt;/video&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اكتب فقرة فيها رمز & وعلامة < بشكل صحيح.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">&lt;p&gt;اكتب الرموز هنا&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم &amp; و&lt;.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 5">&lt;p&gt;الرمز &amp;amp; وعلامة &amp;lt; تُكتب برموز HTML.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا نحتاج source داخل video؟</p><details class="ans"><summary>الإجابة</summary><p>لأنه يحدد ملف الفيديو ونوعه، ويمكن وضع أكثر من source بصيغ مختلفة ليختار المتصفح ما يدعمه.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا نكتب الرموز مثل &lt; بدل العلامة نفسها؟</p><details class="ans"><summary>الإجابة</summary><p>لأن العلامة نفسها يفهمها المتصفح كبداية وسم فيكسر الصفحة، والرمز يجعلها تظهر كنص عادي.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-input-types.html"><span class="k">الدرس السابق</span><span class="t">أنواع الإدخال</span></a><a class="next" href="lab-html.html"><span class="k">انتهت الدروس</span><span class="t">فهرس دروس HTML</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-media">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>

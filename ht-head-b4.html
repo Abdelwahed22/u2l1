@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عنصر head — HTML · Pixtor edu</title>
+<meta name="description" content="ما يوضع داخل head: title وmeta وlink وstyle وscript، وأثرها على البحث والعرض.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="ht-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-html"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٢٦</p><h1>عنصر head</h1>
+<p class="lead"><code class="inl">head</code> رأس الصفحة: كل ما لا يراه الزائر لكن تحتاجه الصفحة والمتصفح ومحركات البحث.</p></div>
+<section class="py-topic" id="t1" data-title="١. المحتوى الأساسي">
+<h2>١. المحتوى الأساسي</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;عنوان الصفحة&lt;/title&gt;
+&lt;/head&gt;
+&lt;p&gt;المحتوى المرئي هنا.&lt;/p&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. title">
+<h2>٢. title</h2>
+<p>عنوان التبويب ونتيجة البحث. الأفضل أقل من ٦٠ حرفًا ويصف الصفحة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">&lt;title&gt;دروس HTML للمبتدئين | موقعي&lt;/title&gt;
+&lt;h1&gt;دروس HTML&lt;/h1&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. meta description">
+<h2>٣. meta description</h2>
+<p>وصف قصير يظهر تحت العنوان في نتائج البحث:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 3">&lt;meta name="description" content="شرح HTML بالعربي بأمثلة وتمارين لكل درس."&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. viewport والترميز">
+<h2>٤. viewport والترميز</h2>
+<div class="tw"><table><thead><tr><th class="mono">الوسم</th><th>الفايدة</th></tr></thead><tbody><tr><td class="mono">meta charset</td><td>عرض الحروف العربية صح</td></tr><tr><td class="mono">meta viewport</td><td>تصميم متجاوب على الموبايل</td></tr><tr><td class="mono">link stylesheet</td><td>ربط ملف CSS</td></tr><tr><td class="mono">link icon</td><td>أيقونة التبويب</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. مثال كامل">
+<h2>٥. مثال كامل</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 4">&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;صفحتي&lt;/title&gt;
+  &lt;meta name="description" content="صفحة تجريبية"&gt;
+  &lt;style&gt;body{font-family:Tahoma}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;&lt;h1&gt;أهلا&lt;/h1&gt;&lt;/body&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li><code class="inl">head</code> معلومات لا تظهر للزائر.</li><li><code class="inl">title</code> للتبويب والبحث.</li><li><code class="inl">meta description</code> وصف نتيجة البحث.</li><li><code class="inl">viewport</code> ضروري للموبايل.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="title عنصر من عناصر head."><p class="q-t">١. أين يوضع title؟</p><div class="opts"><button class="opt" type="button"><code class="inl">في body</code></button><button class="opt" type="button"><code class="inl">في head</code></button><button class="opt" type="button"><code class="inl">في footer</code></button><button class="opt" type="button"><code class="inl">في table</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="تخبر المتصفح بعرض الصفحة على الأجهزة الصغيرة."><p class="q-t">٢. ما فايدة meta viewport؟</p><div class="opts"><button class="opt" type="button"><code class="inl">تحسين الألوان</code></button><button class="opt" type="button"><code class="inl">ضبط العرض على الموبايل</code></button><button class="opt" type="button"><code class="inl">إضافة أيقونة</code></button><button class="opt" type="button"><code class="inl">تحميل الخطوط</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="link مع rel=stylesheet يربط الملف."><p class="q-t">٣. أي وسم يربط ملف CSS؟</p><div class="opts"><button class="opt" type="button"><code class="inl">&lt;script&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;link rel="stylesheet"&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;style src&gt;</code></button><button class="opt" type="button"><code class="inl">&lt;css&gt;</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اكتب head فيه ترميز وviewport وعنوان.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">&lt;head&gt;
+&lt;/head&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف meta charset وmeta viewport وtitle.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="حل التمرين 4">&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;صفحتي&lt;/title&gt;
+&lt;/head&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أضف وصفًا للصفحة في meta description.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 5">&lt;head&gt;
+  &lt;title&gt;دروس&lt;/title&gt;
+&lt;/head&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>أضف meta name="description".</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">&lt;head&gt;
+  &lt;title&gt;دروس&lt;/title&gt;
+  &lt;meta name="description" content="دروس HTML بالعربي"&gt;
+&lt;/head&gt;</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لماذا يهم title لمحركات البحث؟</p><details class="ans"><summary>الإجابة</summary><p>لأنه العنوان الذي يظهر في نتائج البحث وفي التبويب، ويساعد المستخدم على اختيار النتيجة المناسبة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين meta description والوصف المرئي؟</p><details class="ans"><summary>الإجابة</summary><p>description لا يظهر داخل الصفحة، بل في نتائج البحث كمقتطف تحت العنوان، أما الوصف المرئي فيُكتب داخل body.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="ht-filepaths.html"><span class="k">الدرس السابق</span><span class="t">المسارات</span></a><a class="next" href="ht-layout.html"><span class="k">الدرس التالي</span><span class="t">التخطيط</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="ht-head">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="ht-chapters.js"></script>
+<script src="ht-course.js"></script>
+</body></html>
