@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الصفوف — بايثون · Pixtor edu</title>
+<meta name="description" content="الصفوف في بايثون: الإنشاء والوصول وفك التغليف والفرق بينها وبين القوائم ومتى تستخدمها.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١٤</p><h1>الصفوف</h1>
+<p class="lead">الصفّ مجموعة قيم مرتبة لا تتغير بعد إنشائها. تشبه القائمة في الوصول والتقطيع، وتختلف عنها في الثبات. في هذا الدرس تعرف كيف تنشئه، وتفكك قيمه، ومتى تختاره على القائمة.</p></div>
+<section class="py-topic" id="t1" data-title="١. إنشاء صف">
+<h2>١. إنشاء صف</h2>
+<p>الصفّ بين قوسين عاديين، والعنصر الواحد يحتاج فاصلة بعده وإلا أصبح نصًا أو رقمًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">point = (10, 20)
+single = (5,)
+not_tuple = (5)
+print(point, type(point))
+print(single, type(single))
+print(not_tuple, type(not_tuple))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> الفاصلة هي ما يصنع الصف، لا القوسان. <code class="inl">(5)</code> عدد، و<code class="inl">(5,)</code> صف فيه عنصر واحد.</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الوصول والتقطيع">
+<h2>٢. الوصول والتقطيع</h2>
+<p>نفس قواعد القائمة: فهرس من الصفر أو من النهاية، وتقطيع:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 2">days = ("السبت", "الأحد", "الاثنين", "الثلاثاء")
+print(days[0])
+print(days[-1])
+print(days[1:3])
+print(len(days))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. الصفّ ثابت">
+<h2>٣. الصفّ ثابت</h2>
+<p>لا يمكن تعديل عناصره، ولا إضافة أو حذف:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 3">point = (10, 20)
+# point[0] = 5   خطأ: TypeError
+print(point)
+# لو احتجت تعديلًا حوّله إلى قائمة ثم أعد تحويله
+p = list(point)
+p[0] = 5
+point = tuple(p)
+print(point)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. فك التغليف">
+<h2>٤. فك التغليف</h2>
+<p>يمكن توزيع عناصر الصف على متغيرات في خطوة واحدة، وهذا من أكثر استخداماته:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 4">point = (3, 7)
+x, y = point
+print(x, y)
+
+name, age, city = ("أحمد", 20, "المنصورة")
+print(name, city)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>ويمكن استخدام <code class="inl">*</code> لتجميع الباقي:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 5">first, *rest = (1, 2, 3, 4)
+print(first)
+print(rest)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. دواله">
+<h2>٥. دواله</h2>
+<div class="tw"><table><thead><tr><th>الدالة</th><th>ما تفعله</th></tr></thead><tbody><tr><td class="mono">count(x)</td><td>عدد مرات ظهور قيمة</td></tr><tr><td class="mono">index(x)</td><td>موضع أول ظهور</td></tr><tr><td class="mono">len(t)</td><td>عدد العناصر</td></tr><tr><td class="mono">max(t) / min(t)</td><td>أكبر وأصغر قيمة</td></tr><tr><td class="mono">sum(t)</td><td>مجموع العناصر</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 6">t = (4, 1, 4, 9)
+print(t.count(4))
+print(t.index(9))
+print(max(t), min(t), sum(t))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الدمج والتكرار">
+<h2>٦. الدمج والتكرار</h2>
+<p><code class="inl">+</code> تدمج صفين في صف جديد، و<code class="inl">*</code> تكرر:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 7">a = (1, 2)
+b = (3, 4)
+print(a + b)
+print(a * 3)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. التحويل بين القائمة والصف">
+<h2>٧. التحويل بين القائمة والصف</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 8">l = [1, 2, 3]
+t = tuple(l)
+print(t, type(t))
+print(list(t), type(list(t)))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. متى تستخدم الصف؟">
+<h2>٨. متى تستخدم الصف؟</h2>
+<ul><li>لبيانات لا تتغير بطبيعتها: إحداثيات نقطة، تاريخ ميلاد، أبعاد صورة.</li><li>لإرجاع أكثر من قيمة من دالة في وقت واحد.</li><li>كعناصر داخل مجموعة <code class="inl">set</code> أو كمفاتيح قاموس، لأن القوائم لا تصلح لذلك.</li></ul>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 9</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 9">def min_max(numbers):
+    return min(numbers), max(numbers)
+
+low, high = min_max([4, 9, 2])
+print(low, high)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. الفرق بين الصف والقائمة">
+<h2>٩. الفرق بين الصف والقائمة</h2>
+<div class="tw"><table><thead><tr><th>الوجه</th><th>القائمة</th><th>الصف</th></tr></thead><tbody><tr><td>الشكل</td><td class="mono">[1, 2]</td><td class="mono">(1, 2)</td></tr><tr><td>التعديل</td><td>مسموح</td><td>غير مسموح</td></tr><tr><td>السرعة</td><td>أبطأ قليلًا</td><td>أسرع قليلًا</td></tr><tr><td>الاستخدام</td><td>بيانات متغيرة</td><td>بيانات ثابتة</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t10" data-title="١٠. الخلاصة">
+<h2>١٠. الخلاصة</h2>
+<ul><li>الصفّ يُكتب <code class="inl">( )</code> والعنصر الواحد يحتاج فاصلة.</li><li>لا يتغير بعد الإنشاء، لكن يمكن تحويله إلى قائمة ثم إعادته.</li><li>فك التغليف يوزع عناصره على متغيرات.</li><li>يُستخدم للبيانات الثابتة ولإرجاع عدة قيم من دالة.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="بدون فاصلة يصبح عددًا. الصف هو `(5,)`."><p class="q-t">١. ما نوع <code class="inl">(5)</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">tuple</code></button><button class="opt" type="button"><code class="inl">int</code></button><button class="opt" type="button"><code class="inl">list</code></button><button class="opt" type="button"><code class="inl">str</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="فك التغليف يوزع القيم بالترتيب."><p class="q-t">٢. ما ناتج <code class="inl">x, y = (1, 2)</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">x = 1 و y = 2</code></button><button class="opt" type="button"><code class="inl">x = 2 و y = 1</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">x = (1, 2)</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="الصف ثابت، فلا يمكن تعديل عناصره."><p class="q-t">٣. أي عملية غير مسموحة على الصف؟</p><div class="opts"><button class="opt" type="button"><code class="inl">t[0]</code></button><button class="opt" type="button"><code class="inl">len(t)</code></button><button class="opt" type="button"><code class="inl">t[0] = 9</code></button><button class="opt" type="button"><code class="inl">t.count(1)</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="المفتاح يجب أن يكون ثابتًا، والصف ثابت بخلاف القائمة."><p class="q-t">٤. لماذا يصلح الصف مفتاحًا في القاموس بينما القائمة لا؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لأنه أسرع</code></button><button class="opt" type="button"><code class="inl">لأنه ثابت ولا يتغير</code></button><button class="opt" type="button"><code class="inl">لأنه أقصر</code></button><button class="opt" type="button"><code class="inl">لأنه يقبل التكرار</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أنشئ صفًا فيه اسمك وعمرك، ثم فكك عناصره واطبع كل قيمة في سطر.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">person = ("أحمد", 20)
+# فكك ثم اطبع</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>name, age = person.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">person = ("أحمد", 20)
+name, age = person
+print(name)
+print(age)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لديك <code class="inl">t = (4, 8, 2)</code>. اطبع مجموعه وأكبر قيمة فيه.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 6">t = (4, 8, 2)
+# اطبع sum ثم max</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم sum و max.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 6">t = (4, 8, 2)
+print(sum(t))
+print(max(t))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>كيف تعدّل قيمة داخل صف؟</p><details class="ans"><summary>الإجابة</summary><p>لا يمكن تعديله مباشرة. حوّله إلى قائمة <code class="inl">list(t)</code>، عدّل، ثم أعد تحويله <code class="inl">tuple(l)</code>، أو أنشئ صفًا جديدًا.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>اذكر حالتين تستخدم فيهما الصف بدل القائمة.</p><details class="ans"><summary>الإجابة</summary><p>بيانات ثابتة مثل إحداثيات نقطة أو تاريخ، وإرجاع أكثر من قيمة من دالة في وقت واحد.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-lists.html"><span class="k">الدرس السابق</span><span class="t">القوائم</span></a><a class="next" href="py-sets.html"><span class="k">الدرس التالي</span><span class="t">المجموعات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-tuples">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

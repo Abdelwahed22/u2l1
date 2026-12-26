@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>النصوص — بايثون · Pixtor edu</title>
+<meta name="description" content="النصوص في بايثون: الفهرسة والتقطيع والطول والدوال الشائعة والدمج والتنسيق وعلامات الهروب.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١٠</p><h1>النصوص</h1>
+<p class="lead">النص سلسلة من الحروف، وهو أكثر نوع تتعامل معه. في هذا الدرس تتعلم كيف تصل إلى أي حرف، وتقطع أجزاء من النص، وتستخدم الدوال الجاهزة للتعديل والبحث والتقسيم.</p></div>
+<section class="py-topic" id="t1" data-title="١. إنشاء نص">
+<h2>١. إنشاء نص</h2>
+<p>النص بين علامتي تنصيص مفردة أو مزدوجة، ويمكن أن يمتد على أكثر من سطر بثلاث علامات:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 1">a = "مرحبا"
+b = "مرحبا"
+c = """سطر أول
+سطر ثانٍ"""
+print(a)
+print(b)
+print(c)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الفهرسة">
+<h2>٢. الفهرسة</h2>
+<p>كل حرف له رقم موضع يبدأ من الصفر، والفهرس السالب يبدأ من آخر النص:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 2">s = "Python"
+print(s[0])
+print(s[1])
+print(s[-1])
+print(s[-2])
+print(len(s))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. التقطيع">
+<h2>٣. التقطيع</h2>
+<p>التقطيع يأخذ جزءًا من النص بصيغة <code class="inl">[من:إلى:الخطوة]</code>، والنهاية غير مشمولة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 3">s = "Python Programming"
+print(s[0:6])
+print(s[7:])
+print(s[:6])
+print(s[-11:])
+print(s[::2])
+print(s[::-1])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>لاحظ:</b> <code class="inl">s[::-1]</code> تعكس النص، لأن الخطوة سالبة فتسير من النهاية إلى البداية.</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. النص لا يتغير">
+<h2>٤. النص لا يتغير</h2>
+<p>النص في بايثون ثابت: لا يمكن تعديل حرف داخله، وأي «تعديل» ينشئ نصًا جديدًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 4">s = "hello"
+# s[0] = "H"   خطأ: TypeError
+s2 = "H" + s[1:]
+print(s2)
+s = s.replace("hello", "أهلا")
+print(s)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. دوال شائعة">
+<h2>٥. دوال شائعة</h2>
+<div class="tw"><table><thead><tr><th>الدالة</th><th>ما تفعله</th></tr></thead><tbody><tr><td class="mono">len(s)</td><td>عدد الحروف</td></tr><tr><td class="mono">s.upper() / s.lower()</td><td>تحويل الحالة</td></tr><tr><td class="mono">s.strip()</td><td>حذف المسافات من الطرفين</td></tr><tr><td class="mono">s.replace(a, b)</td><td>استبدال</td></tr><tr><td class="mono">s.split(sep)</td><td>تقسيم إلى قائمة</td></tr><tr><td class="mono">sep.join(list)</td><td>دمج قائمة في نص</td></tr><tr><td class="mono">s.find(x)</td><td>موضع أول ظهور أو -1</td></tr><tr><td class="mono">s.count(x)</td><td>عدد مرات الظهور</td></tr><tr><td class="mono">s.startswith(x) / s.endswith(x)</td><td>هل يبدأ أو ينتهي بـ</td></tr><tr><td class="mono">s.capitalize() / s.title()</td><td>أول حرف كبير</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 5">s = "  Python is fun  "
+print(len(s))
+print(s.strip())
+print(s.strip().upper())
+print(s.replace("fun", "سهل"))
+print(s.strip().split(" "))
+print("-".join(["2026", "12", "27"]))
+print(s.find("is"))
+print(s.count("n"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الدمج والتكرار">
+<h2>٦. الدمج والتكرار</h2>
+<p><code class="inl">+</code> تدمج نصين، و<code class="inl">*</code> تكرر النص:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 6">first = "أحمد"
+last = "عبدالواحد"
+print(first + " " + last)
+print("-" * 20)
+print("مرحبا " * 3)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. التنسيق بـ f-strings">
+<h2>٧. التنسيق بـ f-strings</h2>
+<p>أفضل طريقة لدمج المتغيرات داخل نص، وتسمح بتنسيق الأرقام:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 7">name = "أحمد"
+price = 1234.5678
+print(f"الاسم: {name}")
+print(f"السعر: {price:.2f}")
+print(f"السعر: {price:,.1f}")
+print(f"{name!r}")
+print(f"{25:&gt;6}|")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>ويمكن استخدام <code class="inl">format</code> أيضًا، لكن <code class="inl">f-string</code> أوضح.</p>
+</section>
+<section class="py-topic" id="t8" data-title="٨. البحث والاحتواء">
+<h2>٨. البحث والاحتواء</h2>
+<p>استخدم <code class="inl">in</code> لمعرفة هل نص داخل نص آخر، و<code class="inl">not in</code> للعكس:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 8">s = "أتعلم بايثون"
+print("بايثون" in s)
+print("جافا" in s)
+print("جافا" not in s)
+print("بايثون" in s.lower())</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. علامات الهروب">
+<h2>٩. علامات الهروب</h2>
+<div class="tw"><table><thead><tr><th>العلامة</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">\n</td><td>سطر جديد</td></tr><tr><td class="mono">\t</td><td>مسافة جدولة</td></tr><tr><td class="mono">\\</td><td>خط مائل عكسي</td></tr><tr><td class="mono">\"</td><td>علامة تنصيص مزدوجة</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 9</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 9">print("سطر\nسطر")
+print("اسم:\tأحمد")
+print("قال: \"أهلا\"")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t10" data-title="١٠. الخلاصة">
+<h2>١٠. الخلاصة</h2>
+<ul><li>الفهرسة تبدأ من صفر، والسالب من النهاية.</li><li>التقطيع <code class="inl">[من:إلى:خطوة]</code> والنهاية غير مشمولة.</li><li>النص ثابت، والتعديل ينشئ نصًا جديدًا.</li><li><code class="inl">strip</code> و<code class="inl">replace</code> و<code class="inl">split</code> و<code class="inl">join</code> و<code class="inl">find</code> أكثر الدوال استخدامًا.</li><li><code class="inl">f-string</code> أفضل طريقة للتنسيق.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="الفهرس صفر هو P، والواحد هو y."><p class="q-t">١. ما ناتج <code class="inl">"Python"[1]</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">P</code></button><button class="opt" type="button"><code class="inl">y</code></button><button class="opt" type="button"><code class="inl">Py</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="من الفهرس 0 إلى 6 لأن النهاية 7 غير مشمولة، فالناتج 7 حروف: Program."><p class="q-t">٢. ما ناتج <code class="inl">"Programming"[0:7]</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">Program</code></button><button class="opt" type="button"><code class="inl">Programm</code></button><button class="opt" type="button"><code class="inl">rogramm</code></button><button class="opt" type="button"><code class="inl">Progra</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="upper تحوّل كل الحروف إلى كبيرة."><p class="q-t">٣. ما ناتج <code class="inl">"abc".upper()</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">abc</code></button><button class="opt" type="button"><code class="inl">ABC</code></button><button class="opt" type="button"><code class="inl">Abc</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="split تقسم النص عند الفاصل وترجع قائمة. أما list(s) فتعطي قائمة حروف."><p class="q-t">٤. كيف تحصل على قائمة كلمات من نص مفصول بمسافات؟</p><div class="opts"><button class="opt" type="button"><code class="inl">s.split(" ")</code></button><button class="opt" type="button"><code class="inl">s.join(" ")</code></button><button class="opt" type="button"><code class="inl">s.strip()</code></button><button class="opt" type="button"><code class="inl">list(s)</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>لديك النص <code class="inl">"  بايثون سهلة  "</code>. اطبع نسخة بدون مسافات، ثم اطبع عدد حروفها.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">s = "  بايثون سهلة  "
+# اطبع النسخة النظيفة ثم طولها</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم strip ثم len.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">s = "  بايثون سهلة  "
+t = s.strip()
+print(t)
+print(len(t))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>اقسم النص <code class="inl">"2026-12-27"</code> إلى ثلاثة أجزاء واطبع السنة وحدها.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 6">d = "2026-12-27"
+# قسّم ثم اطبع الجزء الأول</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>split("-") ترجع قائمة، والجزء الأول هو السنة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 6">d = "2026-12-27"
+parts = d.split("-")
+print(parts[0])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا يظهر خطأ عند كتابة <code class="inl">s[0] = "H"</code>؟</p><details class="ans"><summary>الإجابة</summary><p>لأن النص غير قابل للتعديل، فيُنشئ بايثون نصًا جديدًا بدل تعديل الحرف. استخدم <code class="inl">s = "H" + s[1:]</code>.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>ما الفرق بين <code class="inl">find</code> و<code class="inl">index</code>؟</p><details class="ans"><summary>الإجابة</summary><p>كلتاهما ترجع موضع أول ظهور، لكن <code class="inl">find</code> ترجع -1 إذا لم تجد، و<code class="inl">index</code> ترفع <code class="inl">ValueError</code>.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-casting.html"><span class="k">الدرس السابق</span><span class="t">التحويل بين الأنواع</span></a><a class="next" href="py-booleans.html"><span class="k">الدرس التالي</span><span class="t">القيم المنطقية</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-strings">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>العمليات — بايثون · Pixtor edu</title>
+<meta name="description" content="العمليات في بايثون: الحسابية والإسناد والمقارنة والمنطقية والعضوية والهوية والبتية، وأولوية التنفيذ.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١٢</p><h1>العمليات</h1>
+<p class="lead">العمليات هي الرموز التي تربط القيم ببعضها: جمع وطرح ومقارنة وربط شروط. في هذا الدرس تجمع كل أنواع العمليات في مكان واحد، مع أولوية التنفيذ وأكثر الأخطاء شيوعًا.</p></div>
+<section class="py-topic" id="t1" data-title="١. العمليات الحسابية">
+<h2>١. العمليات الحسابية</h2>
+<div class="tw"><table><thead><tr><th>العملية</th><th>المعنى</th><th>مثال</th></tr></thead><tbody><tr><td class="mono">+</td><td>جمع</td><td class="mono">5 + 2 = 7</td></tr><tr><td class="mono">-</td><td>طرح</td><td class="mono">5 - 2 = 3</td></tr><tr><td class="mono">*</td><td>ضرب</td><td class="mono">5 * 2 = 10</td></tr><tr><td class="mono">/</td><td>قسمة</td><td class="mono">5 / 2 = 2.5</td></tr><tr><td class="mono">//</td><td>قسمة صحيحة</td><td class="mono">5 // 2 = 2</td></tr><tr><td class="mono">%</td><td>باقي القسمة</td><td class="mono">5 % 2 = 1</td></tr><tr><td class="mono">**</td><td>أُس</td><td class="mono">5 ** 2 = 25</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 1">x, y = 15, 4
+print(x + y, x - y, x * y)
+print(x / y, x // y, x % y, x ** 2)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. عمليات الإسناد">
+<h2>٢. عمليات الإسناد</h2>
+<p>تختصر كتابة المتغير مع العملية في خطوة واحدة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 2">n = 10
+n += 5   # n = n + 5
+print(n)
+n -= 3
+print(n)
+n *= 2
+print(n)
+n //= 5
+print(n)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="tw"><table><thead><tr><th>العملية</th><th>تكافئ</th></tr></thead><tbody><tr><td class="mono">+=</td><td class="mono">x = x + y</td></tr><tr><td class="mono">-=</td><td class="mono">x = x - y</td></tr><tr><td class="mono">*=</td><td class="mono">x = x * y</td></tr><tr><td class="mono">/=</td><td class="mono">x = x / y</td></tr><tr><td class="mono">//=</td><td class="mono">x = x // y</td></tr><tr><td class="mono">%=</td><td class="mono">x = x % y</td></tr><tr><td class="mono">**=</td><td class="mono">x = x ** y</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. عمليات المقارنة">
+<h2>٣. عمليات المقارنة</h2>
+<p>ترجع <code class="inl">True</code> أو <code class="inl">False</code>، وتُستخدم في الشروط:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 3">a, b = 7, 3
+print(a == b, a != b)
+print(a &gt; b, a &lt; b)
+print(a &gt;= 7, b &lt;= 2)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. العمليات المنطقية">
+<h2>٤. العمليات المنطقية</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 4">print(True and False)
+print(True or False)
+print(not True)
+print((5 &gt; 3) and ("أ" == "أ"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. عمليات العضوية">
+<h2>٥. عمليات العضوية</h2>
+<p><code class="inl">in</code> و<code class="inl">not in</code> تسألان: هل القيمة موجودة داخل نص أو قائمة أو قاموس؟</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 5">print("س" in "سارة")
+print(3 in [1, 2, 3])
+print("name" in {"name": "أحمد"})
+print(9 not in [1, 2, 3])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. عمليات الهوية">
+<h2>٦. عمليات الهوية</h2>
+<p><code class="inl">is</code> تسأل: هل المتغيران يشيران إلى نفس الكائن في الذاكرة؟ وهي ليست مثل <code class="inl">==</code> التي تقارن القيم:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 6">a = [1, 2]
+b = [1, 2]
+c = a
+print(a == b)
+print(a is b)
+print(a is c)
+print(a is None, a is not None)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>قاعدة عملية:</b> استخدم <code class="inl">==</code> لمقارنة القيم، و<code class="inl">is</code> فقط مع <code class="inl">None</code> و<code class="inl">True</code> و<code class="inl">False</code>.</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. العمليات البتية">
+<h2>٧. العمليات البتية</h2>
+<p>تعمل على الأعداد في صورة بتات ثنائية، وتظهر أكثر في البرمجة منخفضة المستوى:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 7">a, b = 6, 3      # 6 = 110 و 3 = 011
+print(a &amp; b)     # and بتّي = 2
+print(a | b)     # or بتّي = 7
+print(a ^ b)     # xor = 5
+print(~a)        # نفي = -7
+print(a &lt;&lt; 1)    # إزاحة يسار = 12
+print(a &gt;&gt; 1)    # إزاحة يمين = 3</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. أولوية التنفيذ">
+<h2>٨. أولوية التنفيذ</h2>
+<p>الأقواس أولًا، ثم الأُس، ثم الضرب والقسمة، ثم الجمع والطرح، ثم المقارنات، ثم <code class="inl">not</code>، ثم <code class="inl">and</code>، ثم <code class="inl">or</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 8">print(2 + 3 * 4)
+print((2 + 3) * 4)
+print(2 ** 3 ** 2)
+print(not 5 &gt; 3 and 2 &gt; 1)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="tip"><b>نصيحة:</b> عند الشك ضع أقواسًا. القوس الواضح أفضل من نتيجة تخمينية.</div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. الخلاصة">
+<h2>٩. الخلاصة</h2>
+<ul><li><code class="inl">/</code> قسمة عشرية، و<code class="inl">//</code> قسمة صحيحة، و<code class="inl">%</code> باقي، و<code class="inl">**</code> أُس.</li><li>عمليات الإسناد المختصرة توفّر كتابة المتغير مرتين.</li><li><code class="inl">in</code> للعضوية، و<code class="inl">is</code> للهوية وتُستخدم مع <code class="inl">None</code> غالبًا.</li><li>الأقواس تتغلب على كل الأولويات.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="الضرب قبل الجمع: 3 * 4 = 12 ثم + 2 = 14."><p class="q-t">١. ما ناتج <code class="inl">2 + 3 * 4</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">20</code></button><button class="opt" type="button"><code class="inl">14</code></button><button class="opt" type="button"><code class="inl">24</code></button><button class="opt" type="button"><code class="inl">9</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="باقي القسمة 2، لأن 15 يقبل القسمة ويتبقى 2."><p class="q-t">٢. ما ناتج <code class="inl">17 % 5</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">2</code></button><button class="opt" type="button"><code class="inl">3.4</code></button><button class="opt" type="button"><code class="inl">0</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="قائمتان بقيم متساوية تعطيان True مع ==، وFalse مع is لأنهما كائنان مختلفان."><p class="q-t">٣. ما الفرق بين <code class="inl">==</code> و<code class="inl">is</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لا فرق</code></button><button class="opt" type="button"><code class="inl">== تقارن القيم و is تقارن الكائن نفسه</code></button><button class="opt" type="button"><code class="inl">is تقارن القيم و == تقارن الأنواع</code></button><button class="opt" type="button"><code class="inl">is للشروط فقط</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="n += 3 تكافئ n = n + 3 فتصبح 8."><p class="q-t">٤. ما ناتج <code class="inl">n = 5; n += 3</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">5</code></button><button class="opt" type="button"><code class="inl">8</code></button><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اطبع ناتج قسمة ٢٠ على ٦ بالقسمة العادية، ثم الصحيحة، ثم الباقي.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5"># اطبع الثلاثة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم / و // و %.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 5">print(20 / 6)
+print(20 // 6)
+print(20 % 6)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ابدأ بـ <code class="inl">x = 7</code>، اضربه في ٣ ثم اطرح ١ باستخدام عمليات الإسناد المختصرة، واطبع الناتج.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 6">x = 7
+# استخدم *= ثم -=</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>x *= 3 ثم x -= 1.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 6">x = 7
+x *= 3
+x -= 1
+print(x)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا <code class="inl">print(not 5 &gt; 3)</code> يعطي False؟</p><details class="ans"><summary>الإجابة</summary><p>لأن المقارنة 5 > 3 تُحسب أولًا (صواب)، ثم <code class="inl">not</code> تعكسها إلى خطأ. الأقواس هنا غير لازمة لكنها توضح.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>ما ناتج <code class="inl">6 &amp; 3</code> ولماذا؟</p><details class="ans"><summary>الإجابة</summary><p>الناتج 2، لأن 6 = 110 و3 = 011، والبتّي and يعطي 010 أي 2.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-booleans.html"><span class="k">الدرس السابق</span><span class="t">القيم المنطقية</span></a><a class="next" href="py-lists.html"><span class="k">الدرس التالي</span><span class="t">القوائم</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-operators">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

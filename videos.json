@@ -140,6 +140,38 @@
     "lab-javascript": {
       "youtube": "",
       "title": ""
+    },
+    "py-casting": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-strings": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-booleans": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-operators": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-lists": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-tuples": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-sets": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-dictionaries": {
+      "youtube": "",
+      "title": ""
     }
   }
 }

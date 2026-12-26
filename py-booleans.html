@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القيم المنطقية — بايثون · Pixtor edu</title>
+<meta name="description" content="القيم المنطقية في بايثون: True و False، وما يُعتبر صوابًا وما يُعتبر خطأً، وعمليات and و or و not.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١١</p><h1>القيم المنطقية</h1>
+<p class="lead">القيمة المنطقية نوع له قيمتان فقط: صواب وخطأ. وهي أساس كل قرار في البرنامج: الشروط والحلقات والتحقق من المدخلات. في هذا الدرس تعرف ما يُحسب صوابًا وما يُحسب خطأً، وكيف تربط أكثر من شرط.</p></div>
+<section class="py-topic" id="t1" data-title="١. قيمتان فقط">
+<h2>١. قيمتان فقط</h2>
+<p>النوع <code class="inl">bool</code> له قيمتان، ويكتبان بحرف كبير أول:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 1">a = True
+b = False
+print(a, type(a))
+print(b, type(b))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>أي مقارنة ترجع قيمة منطقية:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 2">print(10 &gt; 9)
+print(10 == 9)
+print(10 &lt; 9)
+print("أحمد" == "أحمد")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. ما يُعتبر خطأً؟">
+<h2>٢. ما يُعتبر خطأً؟</h2>
+<p>عند تحويل قيمة إلى منطقي، تكون هذه القيم خطأً: الصفر، والنص الفارغ، والقائمة والقاموس والمجموعة الفارغة، و<code class="inl">None</code>. وما عداها صواب:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 3">print(bool(0), bool(1), bool(-5))
+print(bool(""), bool(" "), bool("0"))
+print(bool([]), bool([0]))
+print(bool({}), bool(None))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>لاحظ:</b> النص <code class="inl">" "</code> (مسافة واحدة) يُعتبر صوابًا لأنه غير فارغ، وكذلك النص <code class="inl">"0"</code> لأنه نص لا رقم.</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. المقارنات">
+<h2>٣. المقارنات</h2>
+<div class="tw"><table><thead><tr><th>العملية</th><th>المعنى</th></tr></thead><tbody><tr><td class="mono">==</td><td>يساوي</td></tr><tr><td class="mono">!=</td><td>لا يساوي</td></tr><tr><td class="mono">></td><td>أكبر من</td></tr><tr><td class="mono"><</td><td>أصغر من</td></tr><tr><td class="mono">>=</td><td>أكبر أو يساوي</td></tr><tr><td class="mono"><=</td><td>أصغر أو يساوي</td></tr></tbody></table></div>
+<p>انتبه إلى الفرق بين <code class="inl">=</code> للإسناد و<code class="inl">==</code> للمقارنة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 4">x = 5          # إسناد
+print(x == 5)  # مقارنة
+print(x != 5)  # مقارنة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. and و or و not">
+<h2>٤. and و or و not</h2>
+<p><code class="inl">and</code> تكون صوابًا إذا كان الشرطان صوابًا، و<code class="inl">or</code> إذا كان أحدهما صوابًا، و<code class="inl">not</code> تعكس القيمة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 5">age = 20
+has_id = True
+print(age &gt;= 18 and has_id)
+print(age &lt; 18 or has_id)
+print(not has_id)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>ويمكن جمع أكثر من شرط بأقواس للتوضيح:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 6">grade = 85
+attendance = 0.9
+print((grade &gt;= 80) and (attendance &gt;= 0.75))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الدوال ترجع منطقيًا">
+<h2>٥. الدوال ترجع منطقيًا</h2>
+<p>بعض الدوال ترجع <code class="inl">True</code> أو <code class="inl">False</code> مباشرة، مثل <code class="inl">isinstance</code> و<code class="inl">startswith</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 7">print(isinstance(5, int))
+print("بايثون".startswith("با"))
+print("بايثون".endswith("ن"))
+print(5 in [1, 5, 9])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. استخدامها في الشروط">
+<h2>٦. استخدامها في الشروط</h2>
+<p>القيمة المنطقية هي ما يقرره <code class="inl">if</code>، ويمكن استخدامها مباشرة بدون مقارنة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 8">is_admin = True
+if is_admin:
+    print("مرحبا بك يا مدير")
+else:
+    print("مرحبا بك")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>وسنشرح <code class="inl">if</code> بتفصيل في درس الشروط.</p>
+</section>
+<section class="py-topic" id="t7" data-title="٧. الخلاصة">
+<h2>٧. الخلاصة</h2>
+<ul><li>القيمتان <code class="inl">True</code> و<code class="inl">False</code> بحرف كبير.</li><li>المقارنة ترجع قيمة منطقية، و<code class="inl">==</code> للمقارنة و<code class="inl">=</code> للإسناد.</li><li>الصفر والنص الفارغ والقيم الفارغة و<code class="inl">None</code> تُحسب خطأً.</li><li><code class="inl">and</code> و<code class="inl">or</code> و<code class="inl">not</code> تربط الشروط.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="0" data-why="النص &quot;0&quot; غير فارغ، فهو صواب. أما الرقم 0 فهو خطأ."><p class="q-t">١. ما ناتج <code class="inl">bool("0")</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">True</code></button><button class="opt" type="button"><code class="inl">False</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">0</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="الشرط الثاني خطأ، و and تحتاج الشرطين صوابًا."><p class="q-t">٢. ما ناتج <code class="inl">10 &gt; 5 and 3 &gt; 7</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">True</code></button><button class="opt" type="button"><code class="inl">False</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">7</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="5 == 5 صواب، و not تعكسه إلى خطأ."><p class="q-t">٣. ما ناتج <code class="inl">not (5 == 5)</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">True</code></button><button class="opt" type="button"><code class="inl">False</code></button><button class="opt" type="button"><code class="inl">5</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="الصفر خطأ. النص &quot;False&quot; غير فارغ فهو صواب، وكذلك القائمة التي فيها عنصر."><p class="q-t">٤. أي قيمة تُعتبر خطأً؟</p><div class="opts"><button class="opt" type="button"><code class="inl">" "</code></button><button class="opt" type="button"><code class="inl">[0]</code></button><button class="opt" type="button"><code class="inl">0</code></button><button class="opt" type="button"><code class="inl">"False"</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>ما الفرق بين <code class="inl">=</code> و<code class="inl">==</code>؟</p><details class="ans"><summary>الإجابة</summary><p><code class="inl">=</code> تسند قيمة إلى متغير، و<code class="inl">==</code> تقارن قيمتين وترجع True أو False.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>اطبع نتيجة: هل ٢٥ أكبر من ٢٠ وأصغر من ٣٠؟</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 6">n = 25
+# اطبع نتيجة الشرطين معًا</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>اجمع الشرطين بـ and.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 6">n = 25
+print(n &gt; 20 and n &lt; 30)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لديك <code class="inl">is_member = False</code> و<code class="inl">has_ticket = True</code>. اطبع هل يحق له الدخول (أحدهما يكفي).</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 7">is_member = False
+has_ticket = True
+# اطبع النتيجة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم or لأن أحدهما يكفي.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 7">is_member = False
+has_ticket = True
+print(is_member or has_ticket)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>لماذا <code class="inl">bool([])</code> تعطي <code class="inl">False</code>؟</p><details class="ans"><summary>الإجابة</summary><p>لأن القائمة الفارغة لا تحتوي عناصر، وبايثون يعتبر أي حاوية فارغة خطأً.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-strings.html"><span class="k">الدرس السابق</span><span class="t">النصوص</span></a><a class="next" href="py-operators.html"><span class="k">الدرس التالي</span><span class="t">العمليات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-booleans">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

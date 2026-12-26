@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التحويل بين الأنواع — بايثون · Pixtor edu</title>
+<meta name="description" content="تحويل الأنواع في بايثون: int و float و str و bool والقوائم والصفوف والمجموعات، والتحويل الضمني والصريح وأخطاؤه.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ٩</p><h1>التحويل بين الأنواع</h1>
+<p class="lead">التحويل بين الأنواع يعني تحويل قيمة من نوع إلى نوع آخر. تحتاجه كثيرًا: نص فيه رقم تريد جمعه، أو رقم تريد طباعته مع نص. في هذا الدرس تتعلم دوال التحويل ومتى تنجح ومتى تفشل.</p></div>
+<section class="py-topic" id="t1" data-title="١. التحويل الصريح">
+<h2>١. التحويل الصريح</h2>
+<p>تكتب اسم النوع كدالة حول القيمة، فترجع قيمة من النوع الجديد:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">x = int("15")
+y = float("2.5")
+z = str(99)
+print(x, type(x))
+print(y, type(y))
+print(z, type(z))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>لاحظ أن <code class="inl">type</code> تؤكد النوع بعد التحويل، وأن التحويل لا يغيّر القيمة الأصلية في المتغير إلا إذا أسندت الناتج إليه.</p>
+</section>
+<section class="py-topic" id="t2" data-title="٢. التحويل الضمني">
+<h2>٢. التحويل الضمني</h2>
+<p>أحيانًا يحوّل بايثون تلقائيًا دون أن تطلب، مثل جمع عدد صحيح بعدد عشري فيصبح الناتج عشريًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 2">a = 5      # int
+b = 2.5    # float
+print(a + b)
+print(type(a + b))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>لكنه لا يحوّل بين النص والرقم تلقائيًا، ولهذا تفشل <code class="inl">"5" + 3</code> وتحتاج تحويلًا صريحًا.</p>
+</section>
+<section class="py-topic" id="t3" data-title="٣. إلى عدد صحيح int">
+<h2>٣. إلى عدد صحيح int</h2>
+<p><code class="inl">int</code> تقطع الجزء العشري ولا تقرّب، وتفشل مع النص غير الرقمي:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 3">print(int(3.9))
+print(int(-3.9))
+print(int("42"))
+print(int(True), int(False))
+# print(int("أحمد"))  خطأ: ValueError</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> <code class="inl">int("2.5")</code> يعطي <bdi>ValueError</bdi> لأن النص ليس عددًا صحيحًا. حوّله أولًا بـ <code class="inl">float("2.5")</code> ثم <code class="inl">int</code>، أو استخدم <code class="inl">int(float("2.5"))</code>.</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. إلى عدد عشري float">
+<h2>٤. إلى عدد عشري float</h2>
+<p><code class="inl">float</code> تقبل الأعداد الصحيحة والنصوص الرقمية، وتضيف الجزء العشري:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 4">print(float(7))
+print(float("3.14"))
+print(float("-0.5"))
+print(float("1e3"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. إلى نص str">
+<h2>٥. إلى نص str</h2>
+<p><code class="inl">str</code> تحوّل أي قيمة إلى نص، وهي الحل عندما تريد دمج رقم مع نص:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 5">age = 20
+print("عمري " + str(age) + " سنة")
+print(str(3.5), str(True), str([1, 2]))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. إلى منطقي bool">
+<h2>٦. إلى منطقي bool</h2>
+<p><code class="inl">bool</code> ترجع <code class="inl">False</code> للصفر والنص الفارغ والقيم الفارغة، و<code class="inl">True</code> لغير ذلك:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 6">print(bool(0), bool(1))
+print(bool(""), bool("نص"))
+print(bool([]), bool([0]))
+print(bool(None))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. بين المجموعات">
+<h2>٧. بين المجموعات</h2>
+<p>يمكن التحويل بين القوائم والصفوف والمجموعات والقواميس:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 7">print(list("abc"))
+print(tuple([1, 2, 3]))
+print(set([1, 1, 2, 3]))
+print(list({"a": 1, "b": 2}))
+print(dict([("a", 1), ("b", 2)]))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> تحويل القاموس إلى مجموعة أو قائمة يعطي المفاتيح فقط، لا القيم.</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. أخطاء التحويل">
+<h2>٨. أخطاء التحويل</h2>
+<div class="tw"><table><thead><tr><th>العملية</th><th>النتيجة</th></tr></thead><tbody><tr><td class="mono">int("12")</td><td>نجاح: 12</td></tr><tr><td class="mono">int("12.5")</td><td><bdi>ValueError</bdi></td></tr><tr><td class="mono">int("abc")</td><td><bdi>ValueError</bdi></td></tr><tr><td class="mono">float("abc")</td><td><bdi>ValueError</bdi></td></tr><tr><td class="mono">int(None)</td><td><bdi>TypeError</bdi></td></tr></tbody></table></div>
+<p>عند التعامل مع مدخلات المستخدم، تحقق من النص قبل التحويل أو استخدم <code class="inl">try</code> و<code class="inl">except</code> كما سنرى في درس الأخطاء.</p>
+</section>
+<section class="py-topic" id="t9" data-title="٩. الخلاصة">
+<h2>٩. الخلاصة</h2>
+<ul><li>التحويل الصريح يكون باسم النوع: <code class="inl">int</code> و<code class="inl">float</code> و<code class="inl">str</code> و<code class="inl">bool</code>.</li><li><code class="inl">int</code> تقطع الكسر ولا تقرّب.</li><li>الجمع بين نص ورقم يحتاج <code class="inl">str</code> أو <code class="inl">f-string</code>.</li><li>التحويل الخاطئ يرفع <code class="inl">ValueError</code> أو <code class="inl">TypeError</code>.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="int تقطع الجزء العشري. للتقريب استخدم round(9.99) فتعطي 10."><p class="q-t">١. ما ناتج <code class="inl">int(9.99)</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">10</code></button><button class="opt" type="button"><code class="inl">9</code></button><button class="opt" type="button"><code class="inl">9.99</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="int لا تقبل نصًا عشريًا. حوّل إلى float أولًا ثم إلى int."><p class="q-t">٢. أي تحويل يرفع خطأ؟</p><div class="opts"><button class="opt" type="button"><code class="inl">float("3.5")</code></button><button class="opt" type="button"><code class="inl">int("3.5")</code></button><button class="opt" type="button"><code class="inl">str(3.5)</code></button><button class="opt" type="button"><code class="inl">bool("3.5")</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="النص الفارغ يُعتبر False، وأي نص غير فارغ True."><p class="q-t">٣. ما ناتج <code class="inl">bool("")</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">True</code></button><button class="opt" type="button"><code class="inl">False</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">None</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="لا يوجد تحويل تلقائي بين النص والرقم، فنحوّل: int(&quot;5&quot;) + 5."><p class="q-t">٤. لماذا تفشل <code class="inl">"5" + 5</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لأن الجمع غير مسموح في بايثون</code></button><button class="opt" type="button"><code class="inl">لأن أحد الطرفين نص والآخر رقم</code></button><button class="opt" type="button"><code class="inl">لأن 5 عدد فردي</code></button><button class="opt" type="button"><code class="inl">لأن النص أطول</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>لديك نصان <code class="inl">"7"</code> و<code class="inl">"3"</code>. اطبعهما مجموعهما كأرقام، ثم اطبعهما مدمجين كنص.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="محرر تمرين 5">a = "7"
+b = "3"
+# اطبع الجمع الرقمي
+
+# اطبع الدمج النصي</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم int() للجمع، والجمع العادي بين نصين يدمجهما.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">a = "7"
+b = "3"
+print(int(a) + int(b))
+print(a + b)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ما الفرق بين التحويل الضمني والصريح؟</p><details class="ans"><summary>الإجابة</summary><p>الضمني يفعله بايثون تلقائيًا عند الحاجة مثل جمع int مع float، والصريح تكتبه أنت باسم النوع مثل int("5").</p></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>كيف تحوّل النص <code class="inl">"2.5"</code> إلى عدد صحيح ٢؟</p><details class="ans"><summary>الإجابة</summary><p>بتحويلين: <code class="inl">int(float("2.5"))</code>. الأول يعطي 2.5 والثاني يقطع الكسر فيعطي 2.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>اقرأ القيمة <code class="inl">True</code> واطبع نوعها، ثم حوّلها إلى نص واطبع الطول.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 8">v = True
+# اطبع النوع ثم النص وطوله</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>type(v) ثم str(v) و len.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 8">v = True
+print(type(v))
+print(str(v), len(str(v)))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-numbers.html"><span class="k">الدرس السابق</span><span class="t">الأرقام</span></a><a class="next" href="py-strings.html"><span class="k">الدرس التالي</span><span class="t">النصوص</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-casting">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

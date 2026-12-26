@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القواميس — بايثون · Pixtor edu</title>
+<meta name="description" content="القواميس في بايثون: المفتاح والقيمة، والوصول والتعديل والحذف والمرور والقواميس المتداخلة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١٦</p><h1>القواميس</h1>
+<p class="lead">القاموس يحفظ بيانات مرتبطة: لكل مفتاح قيمة. هو أنسب نوع لتمثيل سجل فيه خصائص: اسم، عمر، مدينة. في هذا الدرس تتعلم الوصول إلى القيم وتعديلها والمرور على القاموس كله.</p></div>
+<section class="py-topic" id="t1" data-title="١. إنشاء قاموس">
+<h2>١. إنشاء قاموس</h2>
+<p>القاموس بين قوسين عاديين، وكل عنصر مفتاح ثم نقطتان ثم قيمة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 1">student = {"name": "أحمد", "age": 20, "city": "المنصورة"}
+print(student)
+print(len(student))
+print(type(student))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>ويمكن بناؤه بالدالة <code class="inl">dict</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">student = dict(name="أحمد", age=20)
+print(student)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الوصول إلى القيمة">
+<h2>٢. الوصول إلى القيمة</h2>
+<p>بالمفتاح بين قوسين مربعين، أو بالدالة <code class="inl">get</code> التي لا تخطئ لو المفتاح غير موجود:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 3">s = {"name": "أحمد", "age": 20}
+print(s["name"])
+print(s.get("age"))
+print(s.get("phone"))
+print(s.get("phone", "غير مسجل"))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> <code class="inl">s["phone"]</code> لمفتاح غير موجود ترفع <bdi>KeyError</bdi>. استخدم <code class="inl">get</code> عند الشك.</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. التعديل والإضافة">
+<h2>٣. التعديل والإضافة</h2>
+<p>الإسناد بمفتاح موجود يعدّل القيمة، وبمفتاح جديد يضيف عنصرًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 4">s = {"name": "أحمد", "age": 20}
+s["age"] = 21
+s["city"] = "المنصورة"
+print(s)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>و<code class="inl">update</code> تضيف أو تعدّل عدة عناصر مرة واحدة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 5">s = {"name": "أحمد"}
+s.update({"age": 20, "city": "المنصورة"})
+print(s)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الحذف">
+<h2>٤. الحذف</h2>
+<div class="tw"><table><thead><tr><th>الطريقة</th><th>ما تفعله</th></tr></thead><tbody><tr><td class="mono">pop(key)</td><td>يحذف المفتاح ويُرجع قيمته</td></tr><tr><td class="mono">popitem()</td><td>يحذف آخر عنصر</td></tr><tr><td class="mono">del d[key]</td><td>يحذف المفتاح</td></tr><tr><td class="mono">clear()</td><td>يفرّغ القاموس</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 6">s = {"name": "أحمد", "age": 20, "city": "المنصورة"}
+print(s.pop("age"))
+print(s)
+del s["city"]
+print(s)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. المرور على القاموس">
+<h2>٥. المرور على القاموس</h2>
+<p>الحلقة تمر على المفاتيح افتراضيًا، و<code class="inl">items</code> تعطي المفتاح والقيمة معًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 7">s = {"name": "أحمد", "age": 20}
+for k in s:
+    print(k)
+
+for k, v in s.items():
+    print(k, "=", v)
+
+print(list(s.keys()))
+print(list(s.values()))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. التحقق والطول">
+<h2>٦. التحقق والطول</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 8">s = {"name": "أحمد", "age": 20}
+print("name" in s)
+print("phone" in s)
+print(len(s))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. النسخ">
+<h2>٧. النسخ</h2>
+<p>مثل القائمة، الإسناد لا ينسخ. استخدم <code class="inl">copy</code> لنسخة مستقلة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 9</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 9">a = {"x": 1}
+b = a
+b["y"] = 2
+print(a)
+
+c = a.copy()
+c["z"] = 3
+print(a)
+print(c)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. قاموس متداخل">
+<h2>٨. قاموس متداخل</h2>
+<p>يمكن أن تكون القيمة قاموسًا أو قائمة، وهذا شائع في البيانات الحقيقية:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 10</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 10">students = {
+    "أحمد": {"age": 20, "grades": [90, 85]},
+    "سارة": {"age": 21, "grades": [95, 88]}
+}
+print(students["أحمد"]["age"])
+print(students["سارة"]["grades"][0])
+
+for name, info in students.items():
+    print(name, info["age"])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. الخلاصة">
+<h2>٩. الخلاصة</h2>
+<ul><li>القاموس أزواج مفتاح وقيمة، ومفاتيحه لا تتكرر.</li><li><code class="inl">get</code> آمنة للمفاتيح غير الموجودة.</li><li><code class="inl">keys</code> و<code class="inl">values</code> و<code class="inl">items</code> للمرور.</li><li><code class="inl">copy</code> لنسخة مستقلة، والإسناد لا ينسخ.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="0" data-why="الوصول بالمفتاح يُرجع قيمته."><p class="q-t">١. ما ناتج <code class="inl">{"a": 1}["a"]</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">1</code></button><button class="opt" type="button"><code class="inl">"a"</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">None</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="get ترجع None افتراضيًا، أو القيمة البديلة التي تحددها كوسيط ثانٍ."><p class="q-t">٢. ما الذي يعيده <code class="inl">d.get("x")</code> إذا لم يكن المفتاح موجودًا؟</p><div class="opts"><button class="opt" type="button"><code class="inl">خطأ KeyError</code></button><button class="opt" type="button"><code class="inl">None</code></button><button class="opt" type="button"><code class="inl">0</code></button><button class="opt" type="button"><code class="inl">نص فارغ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="items ترجع أزواج المفتاح والقيمة."><p class="q-t">٣. كيف تمر على المفاتيح والقيم معًا؟</p><div class="opts"><button class="opt" type="button"><code class="inl">for k in d</code></button><button class="opt" type="button"><code class="inl">for k, v in d.items()</code></button><button class="opt" type="button"><code class="inl">for v in d.values()</code></button><button class="opt" type="button"><code class="inl">for i in range(len(d))</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="الإسناد بمفتاح غير موجود يضيفه، وبمفتاح موجود يعدّل قيمته."><p class="q-t">٤. ماذا يحدث عند إسناد قيمة لمفتاح جديد؟</p><div class="opts"><button class="opt" type="button"><code class="inl">خطأ</code></button><button class="opt" type="button"><code class="inl">يضاف عنصر جديد</code></button><button class="opt" type="button"><code class="inl">يُحذف القاموس</code></button><button class="opt" type="button"><code class="inl">لا شيء</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أنشئ قاموسًا فيه اسمك وعمرك ومدينتك، واطبع جملة واحدة فيها الثلاثة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">me = {"name": "أحمد", "age": 20, "city": "المنصورة"}
+# اطبع الجملة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم f-string مع القيم من المفاتيح.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 5">me = {"name": "أحمد", "age": 20, "city": "المنصورة"}
+print(f"اسمي {me['name']} وعمري {me['age']} من {me['city']}")</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لديك قاموس درجات. اطبع كل مادة ودرجتها، ثم اطبع المتوسط.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 6">grades = {"رياضيات": 90, "علوم": 80, "لغة": 70}
+# اطبع كل مادة ثم المتوسط</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم items للمرور، و sum(values)/len.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 6">grades = {"رياضيات": 90, "علوم": 80, "لغة": 70}
+for k, v in grades.items():
+    print(k, v)
+print(sum(grades.values()) / len(grades))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>ما الفرق بين <code class="inl">d["x"]</code> و<code class="inl">d.get("x")</code>؟</p><details class="ans"><summary>الإجابة</summary><p>الأولى ترفع KeyError لو المفتاح غير موجود، والثانية ترجع None أو قيمة بديلة.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>لماذا لا يمكن أن يتكرر المفتاح في القاموس؟</p><details class="ans"><summary>الإجابة</summary><p>لأن كل مفتاح يعرّف موضع قيمة واحدة؛ لو أعدت المفتاح تُستبدل القيمة القديمة بالجديدة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-sets.html"><span class="k">الدرس السابق</span><span class="t">المجموعات</span></a><a class="next" href="lab-python.html"><span class="k">انتهت الدروس</span><span class="t">فهرس دروس بايثون</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-dictionaries">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

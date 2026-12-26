@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القوائم — بايثون · Pixtor edu</title>
+<meta name="description" content="القوائم في بايثون: الإنشاء والوصول والتعديل والإضافة والحذف والترتيب والنسخ وفهم القوائم.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١٣</p><h1>القوائم</h1>
+<p class="lead">القائمة تحفظ مجموعة قيم مرتبة في متغير واحد، ويمكن تعديلها بعد إنشائها. وهي أكثر أنواع البيانات استخدامًا بعد النص. في هذا الدرس تتعلم كل عملياتها الأساسية.</p></div>
+<section class="py-topic" id="t1" data-title="١. إنشاء قائمة">
+<h2>١. إنشاء قائمة</h2>
+<p>القائمة بين قوسين مربعين، وعناصرها مفصولة بفواصل، وقد تحمل أنواعًا مختلفة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 1">fruits = ["تفاح", "موز", "عنب"]
+numbers = [3, 1, 4, 1, 5]
+mixed = ["أحمد", 20, True, 3.5]
+empty = []
+print(fruits)
+print(len(fruits))
+print(type(fruits))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الوصول إلى العناصر">
+<h2>٢. الوصول إلى العناصر</h2>
+<p>بالفهرس من الصفر، أو بالفهرس السالب من النهاية، ويمكن التقطيع:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 2">f = ["تفاح", "موز", "عنب", "مانجو"]
+print(f[0])
+print(f[-1])
+print(f[1:3])
+print(f[:2])
+print(f[2:])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> الفهرس الخاطئ يرفع <bdi>IndexError</bdi>. تحقق من الطول بـ <code class="inl">len</code> أو استخدم <code class="inl">-1</code> لآخر عنصر.</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. التعديل">
+<h2>٣. التعديل</h2>
+<p>بخلاف النص، القائمة قابلة للتعديل:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 3">f = ["تفاح", "موز", "عنب"]
+f[1] = "بطيخ"
+print(f)
+f[0:2] = ["كيوي", "ليمون"]
+print(f)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الإضافة">
+<h2>٤. الإضافة</h2>
+<div class="tw"><table><thead><tr><th>الدالة</th><th>ما تفعله</th></tr></thead><tbody><tr><td class="mono">append(x)</td><td>يضيف عنصرًا في النهاية</td></tr><tr><td class="mono">insert(i, x)</td><td>يضيف في موضع محدد</td></tr><tr><td class="mono">extend(list)</td><td>يضيف عناصر قائمة أخرى</td></tr><tr><td class="mono">+</td><td>يدمج قائمتين في قائمة جديدة</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 4">f = ["تفاح", "موز"]
+f.append("عنب")
+print(f)
+f.insert(1, "كيوي")
+print(f)
+f.extend(["مانجو", "خوخ"])
+print(f)
+print(f + ["تين"])</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الحذف">
+<h2>٥. الحذف</h2>
+<div class="tw"><table><thead><tr><th>الطريقة</th><th>ما تفعله</th></tr></thead><tbody><tr><td class="mono">remove(x)</td><td>يحذف أول عنصر بقيمة معينة</td></tr><tr><td class="mono">pop()</td><td>يحذف ويُرجع الأخير</td></tr><tr><td class="mono">pop(i)</td><td>يحذف ويُرجع العنصر في الموضع</td></tr><tr><td class="mono">del f[i]</td><td>يحذف بالموضع</td></tr><tr><td class="mono">clear()</td><td>يفرّغ القائمة</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 5">f = ["تفاح", "موز", "عنب", "مانجو"]
+f.remove("موز")
+print(f)
+last = f.pop()
+print(last, f)
+del f[0]
+print(f)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الترتيب والعكس">
+<h2>٦. الترتيب والعكس</h2>
+<p><code class="inl">sort</code> ترتب القائمة نفسها، و<code class="inl">sorted</code> ترجع قائمة جديدة، و<code class="inl">reverse</code> تعكس الترتيب:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 6">n = [3, 1, 4, 1, 5]
+n.sort()
+print(n)
+n.sort(reverse=True)
+print(n)
+print(sorted(["ب", "أ", "ج"]))
+n.reverse()
+print(n)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> <code class="inl">sort</code> لا تعمل على قائمة فيها أنواع مختلطة لا يمكن مقارنتها، مثل نص ورقم، فترفع <bdi>TypeError</bdi>.</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. النسخ">
+<h2>٧. النسخ</h2>
+<p>الإسناد بـ <code class="inl">=</code> لا ينسخ القائمة، بل يجعل المتغيرين يشيران إلى نفس القائمة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 7">a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)
+
+c = a.copy()
+c.append(5)
+print(a)
+print(c)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="tip"><b>نسخة مستقلة:</b> استخدم <code class="inl">copy()</code> أو <code class="inl">list(a)</code> أو التقطيع <code class="inl">a[:]</code> لنسخة مستقلة، و<code class="inl">copy.deepcopy</code> للقوائم المتداخلة.</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. البحث والعد">
+<h2>٨. البحث والعد</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 8</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 8">n = [3, 1, 4, 1, 5]
+print(n.count(1))
+print(n.index(4))
+print(5 in n)
+print(9 in n)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. المرور على القائمة">
+<h2>٩. المرور على القائمة</h2>
+<p>الحلقة <code class="inl">for</code> تمر على العناصر واحدًا واحدًا:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 9</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 9">for f in ["تفاح", "موز", "عنب"]:
+    print("أحب", f)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>وإذا احتجت الموضع أيضًا استخدم <code class="inl">enumerate</code>:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 10</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 10">for i, f in enumerate(["تفاح", "موز"], start=1):
+    print(i, f)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t10" data-title="١٠. فهم القوائم">
+<h2>١٠. فهم القوائم</h2>
+<p>طريقة مختصرة لبناء قائمة من حلقة في سطر واحد:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 11</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 11">squares = [x * x for x in range(6)]
+print(squares)
+evens = [x for x in range(10) if x % 2 == 0]
+print(evens)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t11" data-title="١١. الخلاصة">
+<h2>١١. الخلاصة</h2>
+<ul><li>القائمة مرتبة وقابلة للتعديل، وتُكتب بين <code class="inl">[ ]</code>.</li><li><code class="inl">append</code> و<code class="inl">insert</code> و<code class="inl">extend</code> للإضافة، و<code class="inl">remove</code> و<code class="inl">pop</code> و<code class="inl">del</code> للحذف.</li><li><code class="inl">sort</code> ترتب في المكان، و<code class="inl">sorted</code> ترجع قائمة جديدة.</li><li><code class="inl">=</code> لا تنسخ القائمة، استخدم <code class="inl">copy()</code>.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="2" data-why="الفهرس -1 يعني آخر عنصر."><p class="q-t">١. ما ناتج <code class="inl">[10, 20, 30][-1]</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">10</code></button><button class="opt" type="button"><code class="inl">20</code></button><button class="opt" type="button"><code class="inl">30</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="append تضيف القيمة كما هي، وextend تفكك القائمة وتضيف عناصرها."><p class="q-t">٢. ما الفرق بين <code class="inl">append</code> و<code class="inl">extend</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لا فرق</code></button><button class="opt" type="button"><code class="inl">append تضيف عنصرًا واحدًا، وextend تضيف عناصر قائمة</code></button><button class="opt" type="button"><code class="inl">extend تضيف في البداية</code></button><button class="opt" type="button"><code class="inl">append تحذف</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="المتغيران يشيران إلى نفس القائمة، فأي تعديل يظهر فيهما."><p class="q-t">٣. ماذا يحدث لـ <code class="inl">a</code> بعد <code class="inl">b = a; b.append(4)</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لا يتغير</code></button><button class="opt" type="button"><code class="inl">يصبح فيه 4 أيضًا</code></button><button class="opt" type="button"><code class="inl">يصبح فارغًا</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="sort ترتب في المكان، وsorted ترجع قائمة جديدة بدون تعديل الأصل."><p class="q-t">٤. أي دالة ترتب القائمة نفسها؟</p><div class="opts"><button class="opt" type="button"><code class="inl">sorted(a)</code></button><button class="opt" type="button"><code class="inl">a.sort()</code></button><button class="opt" type="button"><code class="inl">a.reverse()</code></button><button class="opt" type="button"><code class="inl">len(a)</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>أنشئ قائمة بأسماء ثلاثة أصدقاء، أضف اسمًا رابعًا، ثم اطبع القائمة وطولها.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">friends = ["سارة", "محمد", "علي"]
+# أضف اسمًا واطبع</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم append ثم len.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">friends = ["سارة", "محمد", "علي"]
+friends.append("هدى")
+print(friends)
+print(len(friends))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لديك <code class="inl">n = [5, 2, 9, 1]</code>. رتبها تنازليًا واطبعها، ثم اطبع أكبر قيمة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 6">n = [5, 2, 9, 1]
+# رتب تنازليًا واطبع، ثم أكبر قيمة</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>sort(reverse=True) ثم max.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 6">n = [5, 2, 9, 1]
+n.sort(reverse=True)
+print(n)
+print(max(n))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>كيف تحذف عنصرًا بقيمته دون معرفة موضعه؟</p><details class="ans"><summary>الإجابة</summary><p>بـ <code class="inl">remove(القيمة)</code>، وهي تحذف أول ظهور فقط. لو تكررت القيمة تُحذف مرة واحدة في كل استدعاء.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>ما ناتج <code class="inl">[x * 2 for x in range(4)]</code>؟</p><details class="ans"><summary>الإجابة</summary><p>الناتج <code class="inl">[0, 2, 4, 6]</code>، لأن range(4) تعطي 0 و1 و2 و3، وكل واحد يُضرب في 2.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-operators.html"><span class="k">الدرس السابق</span><span class="t">العمليات</span></a><a class="next" href="py-tuples.html"><span class="k">الدرس التالي</span><span class="t">الصفوف</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-lists">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>

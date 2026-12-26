@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المجموعات — بايثون · Pixtor edu</title>
+<meta name="description" content="المجموعات في بايثون: الإنشاء والإضافة والحذف وعمليات الاتحاد والتقاطع والفرق، والمجموعات الثابتة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="py-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-python"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس بايثون</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس بايثون"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>Python</bdi> · الدرس ١٥</p><h1>المجموعات</h1>
+<p class="lead">المجموعة تحفظ قيمًا بلا ترتيب وبلا تكرار. تفيد عندما يهمك وجود القيمة لا ترتيبها، أو عندما تريد إزالة التكرار أو مقارنة مجموعتين. في هذا الدرس تتعلم عملياتها كلها.</p></div>
+<section class="py-topic" id="t1" data-title="١. إنشاء مجموعة">
+<h2>١. إنشاء مجموعة</h2>
+<p>المجموعة بين قوسين عاديين، وتحذف التكرار تلقائيًا، وترتيبها غير مضمون:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">colors = {"أحمر", "أخضر", "أزرق"}
+letters = set("aabbcc")
+print(colors)
+print(letters)
+print(type(colors))
+print(len(colors))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<div class="note"><b>انتبه:</b> <code class="inl">{}</code> ليست مجموعة فارغة بل قاموسًا فارغًا. للمجموعة الفارغة اكتب <code class="inl">set()</code>.</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. لا فهرسة ولا تقطيع">
+<h2>٢. لا فهرسة ولا تقطيع</h2>
+<p>لأن المجموعة بلا ترتيب، لا يمكن الوصول إليها بفهرس، لكن يمكن المرور عليها بحلقة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 2">colors = {"أحمر", "أخضر", "أزرق"}
+for c in colors:
+    print(c)
+# colors[0]   خطأ: TypeError</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. الإضافة والحذف">
+<h2>٣. الإضافة والحذف</h2>
+<div class="tw"><table><thead><tr><th>الدالة</th><th>ما تفعله</th></tr></thead><tbody><tr><td class="mono">add(x)</td><td>تضيف عنصرًا</td></tr><tr><td class="mono">update(list)</td><td>تضيف عدة عناصر</td></tr><tr><td class="mono">remove(x)</td><td>تحذف، وتخطئ لو غير موجود</td></tr><tr><td class="mono">discard(x)</td><td>تحذف، ولا تخطئ لو غير موجود</td></tr><tr><td class="mono">pop()</td><td>تحذف عنصرًا عشوائيًا</td></tr><tr><td class="mono">clear()</td><td>تفرّغ المجموعة</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="كود المثال 3">s = {"أ", "ب"}
+s.add("ج")
+print(s)
+s.update(["د", "هـ"])
+print(s)
+s.discard("د")
+print(s)
+s.discard("ز")   # لا خطأ
+print(s)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. عمليات المجموعات">
+<h2>٤. عمليات المجموعات</h2>
+<p>الاتحاد والتقاطع والفرق والفرق المتماثل، بعلامات أو بدوال:</p>
+<div class="tw"><table><thead><tr><th>العملية</th><th>الرمز</th><th>الدالة</th></tr></thead><tbody><tr><td>اتحاد</td><td class="mono">|</td><td class="mono">union</td></tr><tr><td>تقاطع</td><td class="mono">&</td><td class="mono">intersection</td></tr><tr><td>فرق</td><td class="mono">-</td><td class="mono">difference</td></tr><tr><td>فرق متماثل</td><td class="mono">^</td><td class="mono">symmetric_difference</td></tr></tbody></table></div>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 4">a = {1, 2, 3, 4}
+b = {3, 4, 5, 6}
+print(a | b)
+print(a &amp; b)
+print(a - b)
+print(a ^ b)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+<p>والدوال نفسها متاحة، وبعضها يعدّل المجموعة الأصلية مثل <code class="inl">update</code> و<code class="inl">intersection_update</code>.</p>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الاحتواء والمقارنة">
+<h2>٥. الاحتواء والمقارنة</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 5">a = {1, 2, 3}
+b = {1, 2, 3, 4}
+print(2 in a)
+print(a.issubset(b))
+print(b.issuperset(a))
+print(a.isdisjoint({9, 10}))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. إزالة التكرار">
+<h2>٦. إزالة التكرار</h2>
+<p>أشهر استخدام عملي: تنظيف قائمة فيها تكرار:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 6</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 6">votes = ["أحمد", "سارة", "أحمد", "علي", "سارة"]
+unique = set(votes)
+print(unique)
+print(len(unique))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t7" data-title="٧. المجموعة الثابتة">
+<h2>٧. المجموعة الثابتة</h2>
+<p><code class="inl">frozenset</code> مجموعة لا تتغير بعد إنشائها، وتصلح مفتاحًا في قاموس أو عنصرًا داخل مجموعة:</p>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 7</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 7">f = frozenset([1, 2, 3])
+print(f)
+print(type(f))
+# f.add(4)   خطأ: لا يوجد add</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div>
+</section>
+<section class="py-topic" id="t8" data-title="٨. الفرق بين المجموعة والقائمة">
+<h2>٨. الفرق بين المجموعة والقائمة</h2>
+<div class="tw"><table><thead><tr><th>الوجه</th><th>القائمة</th><th>المجموعة</th></tr></thead><tbody><tr><td>الترتيب</td><td>مرتبة</td><td>غير مرتبة</td></tr><tr><td>التكرار</td><td>مسموح</td><td>ممنوع</td></tr><tr><td>الفهرس</td><td>موجود</td><td>غير موجود</td></tr><tr><td>الاستخدام</td><td>تسلسل</td><td>عضوية ومقارنة</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t9" data-title="٩. الخلاصة">
+<h2>٩. الخلاصة</h2>
+<ul><li>المجموعة بلا ترتيب وبلا تكرار، وتُكتب <code class="inl">{ }</code> أو <code class="inl">set()</code>.</li><li><code class="inl">add</code> و<code class="inl">discard</code> و<code class="inl">remove</code> للتعديل.</li><li><code class="inl">|</code> اتحاد، و<code class="inl">&amp;</code> تقاطع، و<code class="inl">-</code> فرق، و<code class="inl">^</code> فرق متماثل.</li><li><code class="inl">set</code> وسيلة سريعة لإزالة التكرار.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="المجموعة تحذف التكرار، فيتبقى 1 و2 و3."><p class="q-t">١. ما ناتج <code class="inl">len({1, 1, 2, 3})</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">4</code></button><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">2</code></button><button class="opt" type="button"><code class="inl">خطأ</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="`{}` قاموس فارغ. المجموعة الفارغة `set()`."><p class="q-t">٢. كيف تنشئ مجموعة فارغة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">{}</code></button><button class="opt" type="button"><code class="inl">set()</code></button><button class="opt" type="button"><code class="inl">[]</code></button><button class="opt" type="button"><code class="inl">()</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="التقاطع &amp; يعطي العناصر المشتركة فقط."><p class="q-t">٣. ما ناتج <code class="inl">{1,2,3} &amp; {2,3,4}</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">{1,2,3,4}</code></button><button class="opt" type="button"><code class="inl">{2,3}</code></button><button class="opt" type="button"><code class="inl">{1,4}</code></button><button class="opt" type="button"><code class="inl">{1}</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="remove ترفع KeyError، وdiscard تتجاهل بهدوء."><p class="q-t">٤. ما الفرق بين <code class="inl">remove</code> و<code class="inl">discard</code>؟</p><div class="opts"><button class="opt" type="button"><code class="inl">لا فرق</code></button><button class="opt" type="button"><code class="inl">remove تخطئ لو العنصر غير موجود وdiscard لا تخطئ</code></button><button class="opt" type="button"><code class="inl">discard أسرع</code></button><button class="opt" type="button"><code class="inl">remove تحذف الكل</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>لديك قائمة بأرقام فيها تكرار. اطبع الأرقام الفريدة وعددها.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">nums = [1, 2, 2, 3, 4, 4, 4, 5]
+# اطبع الفريد وعدده</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>حوّلها إلى set ثم اطبع الطول.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="حل التمرين 5">nums = [1, 2, 2, 3, 4, 4, 4, 5]
+u = set(nums)
+print(u)
+print(len(u))</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>لديك مجموعتان: طلاب بايثون وطلاب HTML. اطبع الطلاب المشتركين بينهما.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="محرر تمرين 6">py = {"أحمد", "سارة", "علي"}
+html = {"سارة", "هدى", "علي"}
+# اطبع المشتركين</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div><details class="ans"><summary>الحل</summary><p>استخدم & أو intersection.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 6">py = {"أحمد", "سارة", "علي"}
+html = {"سارة", "هدى", "علي"}
+print(py &amp; html)</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Output</div><pre class="ex-out"></pre></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٧</span><p>لماذا لا يمكن الوصول إلى عنصر مجموعة بفهرس؟</p><details class="ans"><summary>الإجابة</summary><p>لأن المجموعة غير مرتبة ولا تحفظ مواضع، فلا معنى لفهرس. تُستخدم فيها الحلقة أو العضوية بـ in.</p></details></div>
+<div class="task"><span class="task-n">تمرين ٨</span><p>ما ناتج <code class="inl">{1,2,3} - {2}</code>؟</p><details class="ans"><summary>الإجابة</summary><p>الناتج <code class="inl">{1, 3}</code>، لأن الفرق يحذف العناصر الموجودة في المجموعة الثانية.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="py-tuples.html"><span class="k">الدرس السابق</span><span class="t">الصفوف</span></a><a class="next" href="py-dictionaries.html"><span class="k">الدرس التالي</span><span class="t">القواميس</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="py-sets">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="py-chapters.js"></script>
+<script src="py-course.js"></script>
+</body></html>
