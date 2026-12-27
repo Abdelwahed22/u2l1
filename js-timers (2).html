@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>المؤقتات والتأجيل — HTML · Pixtor edu</title>
+<meta name="description" content="المؤقتات في JavaScript: setTimeout وsetInterval وclearInterval، وتأجيل الضغطات debounce.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="js-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-javascript"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav-v14.js"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٢٦</p><h1>المؤقتات والتأجيل</h1>
+<p class="lead">المؤقت بيأجل تنفيذ كود أو يكرره كل فترة. بيتستخدم للتأخير، وللتحديث الدوري، ولتنظيم الضغطات المتكررة.</p></div>
+<section class="py-topic" id="t1" data-title="١. التأجيل">
+<h2>١. التأجيل</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 1">let id = setTimeout(function () {
+  console.log("بعد نص ثانية");
+}, 500);
+clearTimeout(id);
+console.log("اتلغى قبل ما ينفذ");</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. التكرار">
+<h2>٢. التكرار</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 2">let n = 0;
+let timer = setInterval(function () {
+  n++;
+  console.log("دورة " + n);
+  if (n === 3) clearInterval(timer);
+}, 200);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. تأجيل الضغطات">
+<h2>٣. تأجيل الضغطات</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 3">function debounce(fn, ms) {
+  let t;
+  return function () {
+    clearTimeout(t);
+    t = setTimeout(fn, ms);
+  };
+}
+
+let onType = debounce(function () { console.log("خلصت كتابة"); }, 400);
+onType(); onType(); onType();</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p><code class="inl">debounce</code> بتخلي الدالة تتنفذ بعد ما المستخدم يبطّل يكتب، مش مع كل حرف. مفيدة في البحث والتحقق.</p>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الخلاصة">
+<h2>٤. الخلاصة</h2>
+<ul><li><code class="inl">setTimeout</code> بتأجل مرة واحدة.</li><li><code class="inl">setInterval</code> بتكرر لحد ما توقفها.</li><li><code class="inl">clearTimeout</code> و<code class="inl">clearInterval</code> بيلغوا المؤقت.</li><li><code class="inl">debounce</code> بتنظم التنفيذ المتكرر.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="setInterval."><p class="q-t">١. أي دالة بتكرر التنفيذ كل فترة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">setTimeout</code></button><button class="opt" type="button"><code class="inl">setInterval</code></button><button class="opt" type="button"><code class="inl">repeat</code></button><button class="opt" type="button"><code class="inl">loop</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="كل واحد له دالة الإلغاء."><p class="q-t">٢. إزاي تلغي مؤقت؟</p><div class="opts"><button class="opt" type="button"><code class="inl">clearTimeout / clearInterval</code></button><button class="opt" type="button"><code class="inl">stop()</code></button><button class="opt" type="button"><code class="inl">removeTimer</code></button><button class="opt" type="button"><code class="inl">cancel()</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="بتنفذ بعد هدوء الإدخال."><p class="q-t">٣. debounce بتعمل إيه؟</p><div class="opts"><button class="opt" type="button">تكرر التنفيذ</button><button class="opt" type="button">تأجل التنفيذ لحد ما يتوقف الإدخال</button><button class="opt" type="button">تلغي المؤقت</button><button class="opt" type="button">تسرّع الكود</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اطبع رسالة بعد ٣٠٠ مللي.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4"></textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>setTimeout.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 4">setTimeout(function () {
+  console.log("تم");
+}, 300);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اعمل عداد بيطبع ٣ مرات وبعدين يقف.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5"></textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>setInterval مع clearInterval.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="حل التمرين 5">let n = 0;
+let t = setInterval(function () {
+  n++;
+  console.log(n);
+  if (n === 3) clearInterval(t);
+}, 200);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ليه debounce مهم في حقل البحث؟</p><details class="ans"><summary>الإجابة</summary><p>لأنه بيمنع طلب جديد مع كل حرف، وده بيقلل الحمل على السيرفر وبيخلي النتيجة تظهر بعد ما المستخدم يخلص كلمة بدل ما تتغير وسط الكتابة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="js-scope.html"><span class="k">الدرس السابق</span><span class="t">النطاق والرفع</span></a><a class="next" href="js-modules.html"><span class="k">الدرس التالي</span><span class="t">الوحدات والتنظيم</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="js-timers">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="js-chapters.js"></script>
+<script src="js-course.js"></script>
+</body></html>

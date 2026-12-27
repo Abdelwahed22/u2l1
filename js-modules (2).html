@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الوحدات والتنظيم — HTML · Pixtor edu</title>
+<meta name="description" content="تنظيم الكود في JavaScript: تقسيم الملفات، والتصدير والاستيراد، ومبدأ المسؤولية الواحدة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="js-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-javascript"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav-v14.js"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٢٧</p><h1>الوحدات والتنظيم</h1>
+<p class="lead">لما الملف يكبر، بتقسّمه وحدات: كل وحدة مسؤولة عن حاجة واحدة، وتصدّر اللي غيرها محتاجه.</p></div>
+<section class="py-topic" id="t1" data-title="١. التصدير">
+<h2>١. التصدير</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="8" aria-label="كود المثال 1">// utils.js
+function sum(a, b) { return a + b; }
+function avg(nums) {
+  return sum(...nums) / nums.length;
+}
+const API = "https://example.com/api";
+
+console.log(sum(1, 2), avg([2, 4]), API);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الاستيراد">
+<h2>٢. الاستيراد</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 2">// main.js
+// import { sum, avg } from "./utils.js";
+// import * as utils from "./utils.js";
+
+// هنا بنحاكي نفس الفكرة محليًا
+const utils = {
+  sum: (a, b) =&gt; a + b,
+  avg: (n) =&gt; n.reduce((s, x) =&gt; s + x, 0) / n.length
+};
+console.log(utils.sum(3, 4));</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p>في المشاريع الحقيقية الملفات بتتقسم وبينها <code class="inl">import</code> و<code class="inl">export</code>، والمتصفح بيحمّلها بترتيب.</p>
+</section>
+<section class="py-topic" id="t3" data-title="٣. المسؤولية الواحدة">
+<h2>٣. المسؤولية الواحدة</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 3">// كل دالة بتعمل حاجة واحدة
+function formatPrice(n) { return n + " ج.م"; }
+function applyTax(n, rate) { return n + n * rate; }
+
+let price = applyTax(100, 0.14);
+console.log(formatPrice(price));</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. أسماء واضحة">
+<h2>٤. أسماء واضحة</h2>
+<ul><li><code class="inl">getUser</code> بتجيب، <code class="inl">setUser</code> بتحدد.</li><li><code class="inl">isOpen</code> و<code class="inl">hasItems</code> بترجع <code class="inl">true</code> أو <code class="inl">false</code>.</li><li>الاسم الطويل الواضح أفضل من القصير الغامض.</li></ul>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الخلاصة">
+<h2>٥. الخلاصة</h2>
+<ul><li>قسّم الملف لما يزيد عن مسؤوليته.</li><li><code class="inl">export</code> و<code class="inl">import</code> للربط بين الملفات.</li><li>دالة واحدة، مهمة واحدة.</li><li>الاسم بيوصف الفعل والنتيجة.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="0" data-why="export."><p class="q-t">١. أي كلمة بتصدّر من ملف؟</p><div class="opts"><button class="opt" type="button"><code class="inl">export</code></button><button class="opt" type="button"><code class="inl">send</code></button><button class="opt" type="button"><code class="inl">public</code></button><button class="opt" type="button"><code class="inl">share</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="دالة واحدة لمهمة واحدة."><p class="q-t">٢. مبدأ المسؤولية الواحدة معناه؟</p><div class="opts"><button class="opt" type="button">كل ملف كبير</button><button class="opt" type="button">كل دالة تعمل حاجة واحدة</button><button class="opt" type="button">كل متغير ثابت</button><button class="opt" type="button">كل صفحة ملف</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="الاسم بيوصف النتيجة بوضوح."><p class="q-t">٣. أي اسم أفضل لدالة بترجع هل القايمة فاضية؟</p><div class="opts"><button class="opt" type="button"><code class="inl">check</code></button><button class="opt" type="button"><code class="inl">isEmpty</code></button><button class="opt" type="button"><code class="inl">doIt</code></button><button class="opt" type="button"><code class="inl">x</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اعمل دالتين منفصلتين: واحدة تحسب الضريبة وواحدة تنسّق السعر.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4"></textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>دالة لكل مهمة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 4">function applyTax(n, rate) { return n + n * rate; }
+function formatPrice(n) { return n + " ج.م"; }
+console.log(formatPrice(applyTax(100, 0.14)));</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اجمع دالتين في كائن واحد واستخدمهم.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5"></textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>كائن بدوال.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="حل التمرين 5">const utils = {
+  sum: (a, b) =&gt; a + b,
+  avg: (n) =&gt; n.reduce((s, x) =&gt; s + x, 0) / n.length
+};
+console.log(utils.avg([2, 4, 6]));</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>إمتى تقسم ملف لجزئين؟</p><details class="ans"><summary>الإجابة</summary><p>لما تلاقي الملف فيه أكتر من مسؤولية واضحة، أو لما جزء منه بيتكرر في مكان تاني. التقسيم لمجرد إن الملف طويل بيضيف تعقيد من غير فايدة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="js-timers.html"><span class="k">الدرس السابق</span><span class="t">المؤقتات والتأجيل</span></a><a class="next" href="js-regex.html"><span class="k">الدرس التالي</span><span class="t">التعابير النمطية</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="js-modules">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="js-chapters.js"></script>
+<script src="js-course.js"></script>
+</body></html>
