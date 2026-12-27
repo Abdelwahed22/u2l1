@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ميزات حديثة — HTML · Pixtor edu</title>
+<meta name="description" content="ميزات JavaScript الحديثة: التفكيك destructuring، والانتشار spread، والمعامل الاختياري optional chaining.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="js-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-javascript"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav-v14.js"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٢٣</p><h1>ميزات حديثة</h1>
+<p class="lead">الميزات دي بتقصّر الكود وبتقلل الأخطاء. مش جديدة للدرجة، لكنها بقت الأساس في الكود اللي بتقراه في أي مشروع.</p></div>
+<section class="py-topic" id="t1" data-title="١. التفكيك">
+<h2>١. التفكيك</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 1">let user = { name: "أحمد", age: 26 };
+let { name, age } = user;
+console.log(name, age);
+
+let nums = [10, 20];
+let [first, second] = nums;
+console.log(first, second);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الانتشار">
+<h2>٢. الانتشار</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 2">let a = [1, 2];
+let b = [...a, 3];
+console.log(b);
+
+let base = { theme: "light" };
+let dark = { ...base, theme: "dark" };
+console.log(dark);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p>الانتشار بيعمل نسخة جديدة، فمش بيعدل الأصل. ده مهم لما تكون بتحدّث حالة في واجهة.</p>
+</section>
+<section class="py-topic" id="t3" data-title="٣. المعامل الاختياري">
+<h2>٣. المعامل الاختياري</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 3">let user = { name: "سارة" };
+console.log(user?.address?.city);
+console.log(user.address.city);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p><code class="inl">?.</code> بترجع <code class="inl">undefined</code> بدل ما ترمي خطأ لو الجزء اللي قبلها فاضي. السطر التاني بيرمي خطأ فعلًا.</p>
+</section>
+<section class="py-topic" id="t4" data-title="٤. القيمة الافتراضية">
+<h2>٤. القيمة الافتراضية</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 4">let cfg = { size: null };
+console.log(cfg.size ?? 16);
+console.log(cfg.width ?? 100);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p><code class="inl">??</code> بتستخدم البديل لو القيمة <code class="inl">null</code> أو <code class="inl">undefined</code> بس، مش لو صفر أو نص فاضي زي <code class="inl">||</code>.</p>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الخلاصة">
+<h2>٥. الخلاصة</h2>
+<ul><li><code class="inl">{ }</code> و<code class="inl">[ ]</code> في الشمال للتفكيك.</li><li><code class="inl">...</code> بتنسخ وتدمج.</li><li><code class="inl">?.</code> بتمنع خطأ الوصول لقيمة فاضية.</li><li><code class="inl">??</code> للقيمة الافتراضية الآمنة.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="2" data-why="الطريقتين شغالين، والتفكيك أقصر."><p class="q-t">١. إزاي تستخرج name من كائن user؟</p><div class="opts"><button class="opt" type="button"><code class="inl">let name = user.name</code></button><button class="opt" type="button"><code class="inl">let { name } = user</code></button><button class="opt" type="button"><code class="inl">الاتنين صح</code></button><button class="opt" type="button"><code class="inl">let name &lt;- user</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="بنسخ العناصر في مكان جديد."><p class="q-t">٢. spread بتعمل إيه؟</p><div class="opts"><button class="opt" type="button">تعدل الأصل</button><button class="opt" type="button">تنسخ وتدمج</button><button class="opt" type="button">تحذف خاصية</button><button class="opt" type="button">تحول لنص</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="?? مش بتعتبر 0 أو &quot;&quot; فاضية."><p class="q-t">٣. الفرق بين ?? و||؟</p><div class="opts"><button class="opt" type="button">مفيش</button><button class="opt" type="button">?? بتشتغل مع null وundefined بس</button><button class="opt" type="button">|| أسرع</button><button class="opt" type="button">?? للنصوص بس</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>فكّك كائن فيه name وage واطبعهم.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">let user = { name: "علي", age: 30 };</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>التفكيك.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 4">let user = { name: "علي", age: 30 };
+let { name, age } = user;
+console.log(name, age);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اعمل نسخة من مصفوفة وأضف عنصر من غير تعديل الأصل.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">let a = [1, 2];</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>spread.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 5">let a = [1, 2];
+let b = [...a, 3];
+console.log(a, b);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ليه optional chaining مهم مع بيانات السيرفر؟</p><details class="ans"><summary>الإجابة</summary><p>لأن البيانات الجاية من بره ممكن تكون ناقصة أو مختلفة عن المتوقع، وبدون ?. الكود بيرمي خطأ ويوقف الصفحة كلها بسبب خاصية واحدة مش موجودة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="js-fetch.html"><span class="k">الدرس السابق</span><span class="t">جلب البيانات</span></a><a class="next" href="js-project.html"><span class="k">الدرس التالي</span><span class="t">مشروع صغير وخلاصة</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="js-modern">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="js-chapters.js"></script>
+<script src="js-course.js"></script>
+</body></html>

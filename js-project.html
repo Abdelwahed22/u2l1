@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مشروع صغير وخلاصة — HTML · Pixtor edu</title>
+<meta name="description" content="تطبيق عملي على JavaScript: قائمة مهام بسيطة، وربط البيانات بالصفحة، وأفضل ممارسات الكتابة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="js-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-javascript"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav-v14.js"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٢٤</p><h1>مشروع صغير وخلاصة</h1>
+<p class="lead">في الدرس ده بنجمع كل اللي اتعلمناه: مصفوفة بيانات، عرضها في الصفحة، إضافة وحذف، وتحديث الواجهة بعد كل تغيير.</p></div>
+<section class="py-topic" id="t1" data-title="١. البيانات">
+<h2>١. البيانات</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 1">let tasks = [
+  { id: 1, text: "مراجعة الدرس" },
+  { id: 2, text: "حل التمارين" }
+];
+console.log(tasks.length);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. العرض">
+<h2>٢. العرض</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="10" aria-label="كود المثال 2">function render(items) {
+  let list = document.getElementById("list");
+  list.innerHTML = "";
+  for (const t of items) {
+    let li = document.createElement("li");
+    li.textContent = t.text;
+    list.appendChild(li);
+  }
+}
+render([{ text: "مهمة أولى" }, { text: "مهمة تانية" }]);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. الإضافة">
+<h2>٣. الإضافة</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 3">let tasks = [];
+function add(text) {
+  tasks.push({ id: Date.now(), text: text });
+  console.log("عدد المهام: " + tasks.length);
+}
+add("مهمة جديدة");
+add("مهمة تانية");</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الحذف">
+<h2>٤. الحذف</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 4">let tasks = [{ id: 1, text: "أ" }, { id: 2, text: "ب" }];
+function remove(id) {
+  tasks = tasks.filter(t =&gt; t.id !== id);
+  console.log(tasks.map(t =&gt; t.text));
+}
+remove(1);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. أفضل ممارسات">
+<h2>٥. أفضل ممارسات</h2>
+<ul><li>خلي البيانات في مكان واحد، والواجهة بتترسم منها.</li><li>الدالة تعمل حاجة واحدة.</li><li>الأسماء واضحة: <code class="inl">renderTasks</code> مش <code class="inl">doIt</code>.</li><li>جرب الحالات الفاضية: مفيش بيانات، بيانات كتير، إدخال غلط.</li></ul>
+</section>
+<section class="py-topic" id="t6" data-title="٦. خلاصة القسم">
+<h2>٦. خلاصة القسم</h2>
+<p>لو وصلت لهنا، عندك الأساس اللي تعمل بيه صفحة تتفاعل: متغيرات وأنواع، دوال وشروط وحلقات، مصفوفات وكائنات، DOM وأحداث، تخزين وطلبات. الباقي تدريب.</p>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="0" data-why="filter بترجع مصفوفة من غير العنصر."><p class="q-t">١. إزاي تحذف عنصر من مصفوفة بمعرّفه؟</p><div class="opts"><button class="opt" type="button"><code class="inl">filter</code></button><button class="opt" type="button"><code class="inl">push</code></button><button class="opt" type="button"><code class="inl">join</code></button><button class="opt" type="button"><code class="inl">slice فقط</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="لو مضفتش على القديم، العناصر تتكرر."><p class="q-t">٢. ليه بنفضي القايمة قبل إعادة العرض؟</p><div class="opts"><button class="opt" type="button">لتسريع الصفحة</button><button class="opt" type="button">عشان مفيش عناصر تتكرر</button><button class="opt" type="button">لتغيير اللون</button><button class="opt" type="button">لأن innerHTML ممنوعة</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="ده بيخلي التحديث متوقع."><p class="q-t">٣. إيه أهم عادة في تنظيم الكود؟</p><div class="opts"><button class="opt" type="button">كود قصير دايمًا</button><button class="opt" type="button">البيانات في مكان واحد والواجهة تترسم منها</button><button class="opt" type="button">استخدام متغيرات كثيرة</button><button class="opt" type="button">تعليق كل سطر</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اعرض مصفوفة مهام في القايمة list.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">let tasks = ["أ", "ب"];</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>حلقة مع createElement.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="حل التمرين 4">let tasks = ["أ", "ب"];
+let list = document.getElementById("list");
+list.innerHTML = "";
+for (const t of tasks) {
+  let li = document.createElement("li");
+  li.textContent = t;
+  list.appendChild(li);
+}
+console.log(list.children.length);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>احذف مهمة بالمعرّف ٢ من المصفوفة.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">let tasks = [{id:1,text:"أ"},{id:2,text:"ب"}];</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>filter.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 5">let tasks = [{id:1,text:"أ"},{id:2,text:"ب"}];
+tasks = tasks.filter(t =&gt; t.id !== 2);
+console.log(tasks.length);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>إيه أول حاجة تعملها لو الصفحة مش بتتفاعل زي المتوقع؟</p><details class="ans"><summary>الإجابة</summary><p>تفتح الكونسول تشوف فيه خطأ ولا لأ، وتطبع القيم اللي متوقعها قبل المكان اللي بايظ. أغلب المشاكل بتبان في أول سطرين من الكونسول.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="js-modern.html"><span class="k">الدرس السابق</span><span class="t">ميزات حديثة</span></a><a class="next" href="lab-javascript.html"><span class="k">انتهت الدروس</span><span class="t">فهرس دروس HTML</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="js-project">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="js-chapters.js"></script>
+<script src="js-course.js"></script>
+</body></html>

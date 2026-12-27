@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الأخطاء والتصحيح — HTML · Pixtor edu</title>
+<meta name="description" content="الأخطاء في JavaScript: try وcatch وfinally، وthrow، وأشهر أنواع الأخطاء، وطرق التصحيح.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="js-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-javascript"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav-v14.js"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ١٩</p><h1>الأخطاء والتصحيح</h1>
+<p class="lead">الخطأ بيحصل. الفرق إنك تعرف تمسكه وتتعامل معاه بدل ما الصفحة تقف كلها.</p></div>
+<section class="py-topic" id="t1" data-title="١. try وcatch">
+<h2>١. try وcatch</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="كود المثال 1">try {
+  let x = JSON.parse("نص مش JSON");
+  console.log(x);
+} catch (e) {
+  console.log("فيه خطأ: " + e.message);
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. finally">
+<h2>٢. finally</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 2">try {
+  console.log("بننفذ");
+} catch (e) {
+  console.log("خطأ");
+} finally {
+  console.log("ده بيتنفذ في كل الحالات");
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. throw">
+<h2>٣. throw</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="11" aria-label="كود المثال 3">function checkAge(age) {
+  if (age &lt; 0) {
+    throw new Error("السن مش ممكن يكون سالب");
+  }
+  return age;
+}
+try {
+  checkAge(-1);
+} catch (e) {
+  console.log(e.message);
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t4" data-title="٤. أشهر الأخطاء">
+<h2>٤. أشهر الأخطاء</h2>
+<div class="tw"><table><thead><tr><th>الخطأ</th><th>سببه</th></tr></thead><tbody><tr><td class="mono">SyntaxError</td><td>صيغة غلط في الكود</td></tr><tr><td class="mono">TypeError</td><td>استخدام قيمة بطريقة مش مناسبة</td></tr><tr><td class="mono">ReferenceError</td><td>اسم مش معرّف</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. التصحيح">
+<h2>٥. التصحيح</h2>
+<ul><li>اقرا رسالة الخطأ ورقم السطر.</li><li>اطبع القيم بـ <code class="inl">console.log</code> قبل المكان اللي بيكسر.</li><li>اختبر جزء صغير لوحده.</li></ul>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li><code class="inl">try/catch</code> بتمسك الخطأ.</li><li><code class="inl">finally</code> بتتنفذ في كل الحالات.</li><li><code class="inl">throw</code> بترمي خطأ بنفسك.</li><li>رسالة الخطأ بتقولك النوع والسبب.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="catch بتمسك الخطأ."><p class="q-t">١. أي كتلة بتمسك الخطأ؟</p><div class="opts"><button class="opt" type="button"><code class="inl">try</code></button><button class="opt" type="button"><code class="inl">catch</code></button><button class="opt" type="button"><code class="inl">finally</code></button><button class="opt" type="button"><code class="inl">throw</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="دايمًا بعد try/catch."><p class="q-t">٢. finally بتتنفذ إمتى؟</p><div class="opts"><button class="opt" type="button">لو فيه خطأ بس</button><button class="opt" type="button">لو مفيش خطأ بس</button><button class="opt" type="button">في كل الحالات</button><button class="opt" type="button">مش بتتنفذ</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="2" data-why="ReferenceError."><p class="q-t">٣. استخدام متغير مش معرّف بيطلع أي خطأ؟</p><div class="opts"><button class="opt" type="button"><code class="inl">TypeError</code></button><button class="opt" type="button"><code class="inl">SyntaxError</code></button><button class="opt" type="button"><code class="inl">ReferenceError</code></button><button class="opt" type="button"><code class="inl">RangeError</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>امسك خطأ تحويل نص غلط لـ JSON.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4"></textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>try وcatch مع JSON.parse.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="حل التمرين 4">try {
+  JSON.parse("مش JSON");
+} catch (e) {
+  console.log("فيه خطأ: " + e.message);
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>ارمي خطأ لو الرقم سالب.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5"></textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>throw new Error.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="9" aria-label="حل التمرين 5">function check(n) {
+  if (n &lt; 0) throw new Error("رقم سالب");
+  return n;
+}
+try {
+  check(-5);
+} catch (e) {
+  console.log(e.message);
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ليه منمسكش كل الأخطاء ونكمل من غير ما نعمل حاجة؟</p><details class="ans"><summary>الإجابة</summary><p>لأن كتم الخطأ بيخلي المشكلة تحصل تاني من غير ما تعرف. الأفضل تمسك اللي متوقع، وتتعامل معاه بمعنى، وتسيبه يظهر لو مش معروف عشان توصله بسرعة.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="js-storage.html"><span class="k">الدرس السابق</span><span class="t">التخزين المحلي</span></a><a class="next" href="js-classes.html"><span class="k">الدرس التالي</span><span class="t">الكلاسات</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="js-errors">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="js-chapters.js"></script>
+<script src="js-course.js"></script>
+</body></html>

@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>التخزين المحلي — HTML · Pixtor edu</title>
+<meta name="description" content="التخزين في المتصفح: localStorage وsessionStorage، والحفظ والقراءة والحذف، وحدوده.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="js-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-javascript"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav-v14.js"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ١٨</p><h1>التخزين المحلي</h1>
+<p class="lead"><code class="inl">localStorage</code> بيحفظ بيانات في المتصفح وبتفضل بعد ما تقفل الصفحة. مفيد لإعدادات بسيطة زي الوضع الليلي أو آخر صفحة.</p></div>
+<section class="py-topic" id="t1" data-title="١. الحفظ والقراءة">
+<h2>١. الحفظ والقراءة</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 1">localStorage.setItem("name", "أحمد");
+let n = localStorage.getItem("name");
+console.log(n);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. الحذف">
+<h2>٢. الحذف</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="كود المثال 2">localStorage.removeItem("name");
+console.log(localStorage.getItem("name"));</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. تخزين كائن">
+<h2>٣. تخزين كائن</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 3">let user = { name: "سارة", theme: "dark" };
+localStorage.setItem("user", JSON.stringify(user));
+let back = JSON.parse(localStorage.getItem("user"));
+console.log(back.theme);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p>التخزين بيقبل نصوص بس، فأي كائن لازم يتعمله <code class="inl">JSON.stringify</code> قبل الحفظ و<code class="inl">JSON.parse</code> بعد القراءة.</p>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الفرق عن sessionStorage">
+<h2>٤. الفرق عن sessionStorage</h2>
+<div class="tw"><table><thead><tr><th>النوع</th><th>بيفضل لحد إمتى</th></tr></thead><tbody><tr><td class="mono">localStorage</td><td>بعد قفل المتصفح</td></tr><tr><td class="mono">sessionStorage</td><td>لحد ما التاب يتقفل</td></tr></tbody></table></div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. الخلاصة">
+<h2>٥. الخلاصة</h2>
+<ul><li>التخزين نصي فقط.</li><li><code class="inl">JSON.stringify</code> قبل الحفظ و<code class="inl">JSON.parse</code> بعد القراءة.</li><li><code class="inl">localStorage</code> بيفضل، <code class="inl">sessionStorage</code> للتاب.</li><li>متحطش بيانات حساسة زي كلمات السر.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="0" data-why="setItem."><p class="q-t">١. أي دالة بتحفظ قيمة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">setItem</code></button><button class="opt" type="button"><code class="inl">saveItem</code></button><button class="opt" type="button"><code class="inl">putItem</code></button><button class="opt" type="button"><code class="inl">store</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="لازم تحوّل لكائن لنص."><p class="q-t">٢. إيه نوع القيمة اللي التخزين بيقبلها؟</p><div class="opts"><button class="opt" type="button">أي نوع</button><button class="opt" type="button">نص بس</button><button class="opt" type="button">أرقام بس</button><button class="opt" type="button">كائنات بس</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="مرتبط بالتاب."><p class="q-t">٣. sessionStorage بيفضل لحد إمتى؟</p><div class="opts"><button class="opt" type="button">للأبد</button><button class="opt" type="button">لحد قفل التاب</button><button class="opt" type="button">لحد إغلاق المتصفح</button><button class="opt" type="button">يوم واحد</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>احفظ اسم واقراه واطبعه.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4"></textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>setItem ثم getItem.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="حل التمرين 4">localStorage.setItem("name", "أحمد");
+console.log(localStorage.getItem("name"));</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>احفظ كائن ثم اقراه كـ كائن.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">let user = { name: "سارة" };</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>stringify وparse.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 5">let user = { name: "سارة" };
+localStorage.setItem("user", JSON.stringify(user));
+console.log(JSON.parse(localStorage.getItem("user")).name);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ليه منخزّنش كلمة السر في localStorage؟</p><details class="ans"><summary>الإجابة</summary><p>لأن أي كود في الصفحة يقدر يقراها، ولو حصل ثغرة في السكربت تتبعت بره. التخزين المحلي مكان لإعدادات بسيطة، مش للأسرار.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="js-json.html"><span class="k">الدرس السابق</span><span class="t">JSON</span></a><a class="next" href="js-errors.html"><span class="k">الدرس التالي</span><span class="t">الأخطاء والتصحيح</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="js-storage">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="js-chapters.js"></script>
+<script src="js-course.js"></script>
+</body></html>
