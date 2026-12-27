@@ -1,0 +1,529 @@
+{
+  "_note": "لينكات شرح الفيديو لكل درس. عدّل الملف من صفحة الإدارة admin.html ثم ارفعه هنا.",
+  "lessons": {
+    "1": {
+      "youtube": "",
+      "title": ""
+    },
+    "2": {
+      "youtube": "",
+      "title": ""
+    },
+    "3": {
+      "youtube": "",
+      "title": ""
+    },
+    "web-applications-architecture": {
+      "youtube": "",
+      "title": ""
+    },
+    "web-app-communication": {
+      "youtube": "",
+      "title": ""
+    },
+    "frontend-basics": {
+      "youtube": "",
+      "title": ""
+    },
+    "it-evolution-social-change": {
+      "youtube": "",
+      "title": ""
+    },
+    "ai-how-it-works": {
+      "youtube": "",
+      "title": ""
+    },
+    "ai-everyday-life-industry": {
+      "youtube": "",
+      "title": ""
+    },
+    "ai-ethics": {
+      "youtube": "",
+      "title": ""
+    },
+    "media-types": {
+      "youtube": "",
+      "title": ""
+    },
+    "information-design-ux": {
+      "youtube": "",
+      "title": ""
+    },
+    "evaluating-websites": {
+      "youtube": "",
+      "title": ""
+    },
+    "iterative-improvement": {
+      "youtube": "",
+      "title": ""
+    },
+    "data-collection": {
+      "youtube": "",
+      "title": ""
+    },
+    "data-cleaning": {
+      "youtube": "",
+      "title": ""
+    },
+    "open-data-apis": {
+      "youtube": "",
+      "title": ""
+    },
+    "statistical-inference": {
+      "youtube": "",
+      "title": ""
+    },
+    "regression-analysis": {
+      "youtube": "",
+      "title": ""
+    },
+    "data-visualisation": {
+      "youtube": "",
+      "title": ""
+    },
+    "ml-basics": {
+      "youtube": "",
+      "title": ""
+    },
+    "neural-networks": {
+      "youtube": "",
+      "title": ""
+    },
+    "llm-generative-ai": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-intro": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-install": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-syntax": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-output": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-comments": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-variables": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-datatypes": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-numbers": {
+      "youtube": "",
+      "title": ""
+    },
+    "lab-python": {
+      "youtube": "",
+      "title": ""
+    },
+    "lab-html": {
+      "youtube": "",
+      "title": ""
+    },
+    "lab-css": {
+      "youtube": "",
+      "title": ""
+    },
+    "lab-javascript": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-casting": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-strings": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-booleans": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-operators": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-lists": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-tuples": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-sets": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-dictionaries": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-if-else": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-match": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-while": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-for": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-functions": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-lambda": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-arrays": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-classes": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-inheritance": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-iterators": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-polymorphism": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-scope": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-modules": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-dates": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-math": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-json": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-regex": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-pip": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-try-except": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-user-input": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-string-formatting": {
+      "youtube": "",
+      "title": ""
+    },
+    "py-file-handling": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-intro": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-editors": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-basic": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-elements": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-attributes": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-headings": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-paragraphs": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-styles": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-formatting": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-quotations": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-comments": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-colors": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-css": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-links": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-images": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-favicon": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-tables": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-lists": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-block-inline": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-div-span": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-classes": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-id": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-iframes": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-javascript": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-filepaths": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-head": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-layout": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-responsive": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-forms": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-form-elements": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-input-types": {
+      "youtube": "",
+      "title": ""
+    },
+    "ht-media": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-intro": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-selectors": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-colors": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-borders": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-margins": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-padding": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-box-model": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-outline": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-text": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-fonts": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-backgrounds": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-gradients": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-shadows": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-dimensions": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-display": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-position": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-z-index": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-overflow": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-float": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-align": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-combinators": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-pseudo-classes": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-pseudo-elements": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-opacity": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-navigation": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-forms": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-tables": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-transitions": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-transforms": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-animations": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-flexbox": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-grid": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-responsive": {
+      "youtube": "",
+      "title": ""
+    },
+    "cs-variables": {
+      "youtube": "",
+      "title": ""
+    }
+  }
+}
