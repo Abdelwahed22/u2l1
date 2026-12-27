@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الطفو — CSS · Pixtor edu</title>
+<meta name="description" content="الطفو في CSS: float: left/right، وclear، والبديل الحديث بـ flexbox.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="css-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-css"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav.js?v=10"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس CSS</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس CSS"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>CSS</bdi> · الدرس ١٩</p><h1>الطفو</h1>
+<p class="lead"><code class="inl">float</code> بتخلي العنصر يعوم على جهة والنص يلتف حواليه. كانت طريقة عمل الأعمدة قديمًا، ودلوقتي مكانها الأشهر هو التفاف النص حوالين صورة.</p></div>
+<section class="py-topic" id="t1" data-title="١. الطفو">
+<h2>١. الطفو</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="كود المثال 1">.thumb {
+  float: left;
+  width: 90px;
+  height: 90px;
+  background: #cfe3e0;
+  margin: 0 0 8px 8px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t2" data-title="٢. clear">
+<h2>٢. clear</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 2">.note {
+  clear: both;
+  background: #e7d8c9;
+  padding: 10px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p><code class="inl">clear</code> بتمنع العنصر إنه يلتف جنب العنصر العائم، فبيبدأ سطر جديد تحته.</p>
+</section>
+<section class="py-topic" id="t3" data-title="٣. مشكلة الأب">
+<h2>٣. مشكلة الأب</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="11" aria-label="كود المثال 3">.box {
+  overflow: auto;
+  background: #eef3f5;
+  padding: 10px;
+}
+.thumb {
+  float: left;
+  width: 80px;
+  height: 80px;
+  background: #cfe3e0;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p>الأب اللي جواه عنصر عائم بيفقد ارتفاعه لأنه مش بيحسب العنصر العائم. الحل القديم <code class="inl">overflow: auto</code> أو <code class="inl">clearfix</code>، والحل الحديث إنك تستخدم فليكس.</p>
+</section>
+<section class="py-topic" id="t4" data-title="٤. الخلاصة">
+<h2>٤. الخلاصة</h2>
+<ul><li><code class="inl">float</code> للتفاف النص حوالين صورة أو شعار.</li><li><code class="inl">clear</code> بتمنع الالتفاف.</li><li>الأعمدة متعملش بـ <code class="inl">float</code> دلوقتي، استخدم فليكس أو جريد.</li><li>العنصر العائم بيطلع من التدفق فالأب ممكن ينهار.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="1" data-why="العنصر بيعوم والنص بيلتف."><p class="q-t">١. float: left بتعمل إيه؟</p><div class="opts"><button class="opt" type="button">تخفي العنصر</button><button class="opt" type="button">تخلي العنصر يعوم شمال والنص يلتف حواليه</button><button class="opt" type="button">توسّط العنصر</button><button class="opt" type="button">تثبته</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="0" data-why="بتبدأ سطر جديد تحت العنصر العائم."><p class="q-t">٢. clear بتعمل إيه؟</p><div class="opts"><button class="opt" type="button">تمنع الالتفاف جانب العنصر العائم</button><button class="opt" type="button">تشيل الخلفية</button><button class="opt" type="button">تصغر العنصر</button><button class="opt" type="button">تعمل سكرول</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="فليكس وجريد هما الأدوات الحديثة للتخطيط."><p class="q-t">٣. إيه البديل الحديث لعمل أعمدة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">float</code></button><button class="opt" type="button"><code class="inl">flexbox أو grid</code></button><button class="opt" type="button"><code class="inl">table</code></button><button class="opt" type="button"><code class="inl">position: absolute</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>خلي المربع يعوم شمال والنص يلتف حواليه.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4">.thumb {
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>float: left مع عرض.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="7" aria-label="حل التمرين 4">.thumb {
+  float: left;
+  width: 90px;
+  height: 90px;
+  background: #cfe3e0;
+  margin: 0 0 8px 8px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>امنع الملاحظة من الالتفاف جانب العنصر العائم.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">.note {
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>clear: both.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="حل التمرين 5">.note {
+  clear: both;
+  background: #e7d8c9;
+  padding: 10px;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Preview</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>ليه float اتسابت للتخطيط؟</p><details class="ans"><summary>الإجابة</summary><p>لأنها اتصممت للتفاف النص، وأي تخطيط بيها محتاج حيل إضافية زي clearfix. فليكس وجريد بيوزعوا المساحات بشكل مباشر وأوضح.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="cs-overflow.html"><span class="k">الدرس السابق</span><span class="t">الفيض</span></a><a class="next" href="cs-align.html"><span class="k">الدرس التالي</span><span class="t">المحاذاة</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="cs-float">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="css-chapters.js"></script>
+<script src="css-course.js"></script>
+</body></html>
