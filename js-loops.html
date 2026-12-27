@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الحلقات — HTML · Pixtor edu</title>
+<meta name="description" content="الحلقات في JavaScript: for وwhile وdo while، وbreak وcontinue، والمرور على المصفوفة.">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="nav.css">
+<link rel="stylesheet" href="js-course.css">
+</head>
+<body>
+
+<header class="site-top" id="site-top" data-lesson="lab-javascript"><div class="site-nav-mount"></div><nav class="g tabs" id="tabs" aria-label="أقسام الدرس"></nav></header>
+<script src="nav-v14.js"></script>
+<main class="g py-main">
+
+<section class="view" id="v-lesson">
+<details class="py-idxm"><summary>فهرس دروس HTML</summary><div class="py-idxm-body"></div></details>
+<div class="py-grid">
+<aside class="py-side" aria-label="فهرس دروس HTML"><div class="py-side-body"></div></aside>
+<article class="py-body">
+
+<div class="vh"><p class="kicker"><bdi>HTML</bdi> · الدرس ٨</p><h1>الحلقات</h1>
+<p class="lead">الحلقة بتكرر كود عدد مرات أو لحد ما شرط يتحقق. بدل ما تكتب نفس السطر عشر مرات، بتكتبه مرة وتحط حلقة.</p></div>
+<section class="py-topic" id="t1" data-title="١. حلقة for">
+<h2>١. حلقة for</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 1</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="كود المثال 1">for (let i = 1; i &lt;= 5; i++) {
+  console.log("العدد " + i);
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p><code class="inl">for</code> بتاخد تلاتة: البداية، الشرط، الزيادة. الحلقة بتفضل شغالة طول ما الشرط صح.</p>
+</section>
+<section class="py-topic" id="t2" data-title="٢. while">
+<h2>٢. while</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 2</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 2">let n = 1;
+while (n &lt;= 3) {
+  console.log(n);
+  n++;
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t3" data-title="٣. do while">
+<h2>٣. do while</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 3</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 3">let k = 5;
+do {
+  console.log("مرة واحدة على الأقل");
+  k++;
+} while (k &lt; 3);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+<p><code class="inl">do while</code> بتتنفذ مرة واحدة على الأقل حتى لو الشرط غلط من الأول.</p>
+</section>
+<section class="py-topic" id="t4" data-title="٤. break وcontinue">
+<h2>٤. break وcontinue</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 4</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="5" aria-label="كود المثال 4">for (let i = 1; i &lt;= 6; i++) {
+  if (i === 4) break;
+  if (i === 2) continue;
+  console.log(i);
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t5" data-title="٥. المرور على مصفوفة">
+<h2>٥. المرور على مصفوفة</h2>
+<div class="ex">
+<div class="ex-head"><span class="ex-k">مثال 5</span><span class="ex-hint">عدّل الكود وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="4" aria-label="كود المثال 5">let items = ["أ", "ب", "ج"];
+for (let i = 0; i &lt; items.length; i++) {
+  console.log(items[i]);
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div>
+</section>
+<section class="py-topic" id="t6" data-title="٦. الخلاصة">
+<h2>٦. الخلاصة</h2>
+<ul><li><code class="inl">for</code> لما تعرف عدد التكرار.</li><li><code class="inl">while</code> لما تنتظر شرط.</li><li><code class="inl">do while</code> لما لازم مرة واحدة على الأقل.</li><li><code class="inl">break</code> بتوقف و<code class="inl">continue</code> بتتخطى الدورة.</li></ul>
+</section>
+<section class="py-topic" id="ex" data-title="تمارين وأسئلة">
+<h2>تمارين وأسئلة</h2>
+<p class="muted">جاوب الأسئلة، وبعدين افتح «الإجابة» تشوف الحل والشرح. والتمارين اللي فيها محرر جرّبها بنفسك قبل ما تشوف الحل.</p>
+<div class="exs">
+<div class="q" data-ans="2" data-why="do while بتتنفذ قبل فحص الشرط."><p class="q-t">١. أي حلقة لازم تتنفذ مرة واحدة على الأقل؟</p><div class="opts"><button class="opt" type="button"><code class="inl">for</code></button><button class="opt" type="button"><code class="inl">while</code></button><button class="opt" type="button"><code class="inl">do while</code></button><button class="opt" type="button"><code class="inl">forEach</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="بتخرج من الحلقة خالص."><p class="q-t">٢. break بتعمل إيه؟</p><div class="opts"><button class="opt" type="button">تتخطى الدورة</button><button class="opt" type="button">توقف الحلقة</button><button class="opt" type="button">تعيد الحلقة</button><button class="opt" type="button">تطبع</button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="q" data-ans="1" data-why="i = 0 و1 و2، يعني ٣ مرات."><p class="q-t">٣. في for (let i = 0; i < 3; i++) الحلقة بتشتغل كام مرة؟</p><div class="opts"><button class="opt" type="button"><code class="inl">2</code></button><button class="opt" type="button"><code class="inl">3</code></button><button class="opt" type="button"><code class="inl">4</code></button><button class="opt" type="button"><code class="inl">0</code></button></div><p class="q-fb" aria-live="polite"></p><button class="btn sm q-again" type="button" hidden>جرّب تاني</button></div>
+<div class="task"><span class="task-n">تمرين ٤</span><p>اطبع الأرقام من ١ لـ ٥.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 4"></textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>for من ١ لـ ٥.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="3" aria-label="حل التمرين 4">for (let i = 1; i &lt;= 5; i++) {
+  console.log(i);
+}</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٥</span><p>اجمع أرقام مصفوفة واطبع المجموع.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">اكتب الكود</span><span class="ex-hint">جرّب بنفسك</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="2" aria-label="محرر تمرين 5">let nums = [2, 4, 6];</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div><details class="ans"><summary>الحل</summary><p>let total = 0 وحلقة for.</p><div class="ex">
+<div class="ex-head"><span class="ex-k">الحل</span><span class="ex-hint">عدّله وجرّبه</span></div>
+<textarea class="ex-src" spellcheck="false" dir="ltr" rows="6" aria-label="حل التمرين 5">let nums = [2, 4, 6];
+let total = 0;
+for (let i = 0; i &lt; nums.length; i++) {
+  total += nums[i];
+}
+console.log(total);</textarea>
+<div class="ex-bar"><button class="btn p ex-run" type="button">▶ تشغيل</button><button class="btn ex-reset" type="button">إرجاع</button><span class="ex-st" aria-live="polite"></span></div>
+<div class="ex-out-wrap" hidden><div class="ex-out-h">Console</div><iframe class="ex-prev" title="معاينة النتيجة" sandbox="allow-scripts allow-same-origin" loading="lazy"></iframe></div>
+</div></details></div>
+<div class="task"><span class="task-n">تمرين ٦</span><p>إمتى الحلقة اللانهائية تحصل؟</p><details class="ans"><summary>الإجابة</summary><p>لما الشرط يفضل صح للأبد، زي إنك تنسى تزوّد العداد أو تزوّده في اتجاه غلط. المتصفح بيقف في الحالة دي، فلازم تتأكد إن فيه حاجة بتقرب الحلقة من النهاية.</p></details></div>
+</div>
+</section>
+<nav class="py-pager" aria-label="التنقل بين الدروس"><a href="js-conditions.html"><span class="k">الدرس السابق</span><span class="t">الشروط</span></a><a class="next" href="lab-javascript.html"><span class="k">انتهت الدروس</span><span class="t">فهرس دروس HTML</span></a></nav>
+</article>
+</div>
+</section>
+
+<section class="view" id="v-video" hidden>
+ <div class="vh"><p class="kicker">Video</p><h1>شرح الفيديو</h1>
+ <p class="lead">شرح الدرس ده بالفيديو، هيتحط هنا أول ما يتوفر.</p></div>
+ <div class="panel" id="vidHost" data-slug="js-loops">
+  <p class="muted" id="vidMsg">الشرح بالفيديو لم يتوفر بعد، قريبًا إن شاء الله.</p>
+ </div>
+</section>
+
+</main>
+
+<script src="js-chapters.js"></script>
+<script src="js-course.js"></script>
+</body></html>
