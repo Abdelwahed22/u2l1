@@ -229,7 +229,7 @@
     id: 'lab',
     pill: 'العملي',
     en: 'PRACTICAL',
-    title: 'بايثون وHTML وCSS وJavaScript',
+    title: 'Python وHTML وCSS وJavaScript',
     lessons: [
       { id: 'lab-python', num: '١', title: 'بايثون', desc: 'دروس بايثون كاملة: شرح وأمثلة بمحرر كود وتمارين', href: 'lab-python.html' },
       { id: 'lab-html', num: '٢', title: 'HTML', desc: 'بنية صفحة الويب والعناصر والوسوم الدلالية', href: 'lab-html.html' },
@@ -370,7 +370,7 @@
     : isEditor
       ? 'محرر الأكواد · جرّب أي كود'
       : isLabHub
-      ? 'العملي · بايثون وHTML وCSS وJavaScript'
+      ? 'العملي · Python وHTML وCSS وJavaScript'
       : activeUnit && activeLesson && activeUnit.id === 'lab'
         ? `العملي · ${activeLesson.title}`
         : activeUnit && activeLesson
